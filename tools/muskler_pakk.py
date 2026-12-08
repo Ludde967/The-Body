@@ -152,6 +152,6 @@ v, f, _ = gather(bn, BONE_RATIO, 40, 5000, tendon=False)
 bones = put(v, f); print('bone tris', len(f))
 
 raw = gzip.compress(bytes(buf), 9)
-open(OUT + '/muscles.b64.txt', 'w').write(base64.b64encode(raw).decode())
+open(OUT + '/muscles.bin', 'wb').write(raw)
 json.dump({'muscles': muscles, 'decor': decor, 'bones': bones}, open(OUT + '/muscles.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('muscle tris drawn', tot, 'bytes', len(buf), 'gz', len(raw), 'count', len(muscles), 'with ins', sum(1 for e in muscles if e['ins']))

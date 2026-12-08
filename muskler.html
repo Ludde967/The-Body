@@ -191,6 +191,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz } from './oppgaver.js';
+import { LITE, MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js';
 
 /* ---------- Emner i appen ---------- */
 const MODULES = [
@@ -209,8 +210,8 @@ const LAG = {1:'ytterste lag', 2:'midtre lag', 3:'dypeste lag'};
 
 /* ---------- 3D-oppsett ---------- */
 const stage = $('stage');
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+const renderer = new THREE.WebGLRenderer({antialias:false});
+const BASE_PR = Math.min(devicePixelRatio, 1.5); renderer.setPixelRatio(BASE_PR);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 stage.prepend(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#1a1d22');
@@ -233,7 +234,7 @@ shadowFloor.rotation.x = -Math.PI/2; shadowFloor.position.y = -.001; shadowFloor
 const V = (x,y,z) => new THREE.Vector3(x,y,z);
 
 const MUSCLE_GLSL = `
-varying float vTen; varying float vAcr; varying vec3 vObj; varying vec3 vFib; uniform vec3 uTint; uniform float uTintAmt; uniform vec3 uCenter; float gStr = 0.0, gr = 0.0, gBump = 0.0;
+varying float vTen; varying float vAcr; varying vec3 vObj; varying vec3 vFib; uniform vec3 uTint; uniform float uTintAmt; uniform vec3 uCenter; uniform float uLite; float gStr = 0.0, gr = 0.0, gBump = 0.0;
 float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
   return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
@@ -247,7 +248,7 @@ function muscleMat(center){
   const m = new THREE.MeshStandardMaterial({color:'#ffffff', roughness:.55});
   m.userData.tint = {value:new THREE.Color(0)}; m.userData.amt = {value:0}; m.userData.center = {value:center || new THREE.Vector3()};
   m.onBeforeCompile = sh => {
-    sh.uniforms.uTint = m.userData.tint; sh.uniforms.uTintAmt = m.userData.amt; sh.uniforms.uCenter = m.userData.center;
+    sh.uniforms.uTint = m.userData.tint; sh.uniforms.uTintAmt = m.userData.amt; sh.uniforms.uCenter = m.userData.center; sh.uniforms.uLite = LITE;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float tendon; attribute float across; attribute vec3 fiber; varying float vAcr; varying float vTen; varying vec3 vObj; varying vec3 vFib;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTen = tendon; vAcr = across; vObj = position; vFib = fiber;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + MUSCLE_GLSL)
@@ -261,7 +262,9 @@ function muscleMat(center){
         float sh = 0.0, wsum = 0.0, rs = 0.0; gr = 0.0;
         for (int k = 0; k < 3; k++){
           float f = k == 0 ? 120.0 : k == 1 ? 340.0 : 900.0;
+          if (k == 2 && uLite > .5) break;                          // under bevegelse: de fineste fibrene hoppes over
           float w = 1.0 - smoothstep(.08, .25, fw * f);
+          if (w <= 0.0) continue;                                   // for fine til å synes her: spar regningen
           float u = across * f + (vn(lp * f * .03 + float(k) * 7.1) - .5) * .6;   // svakt bølgete bunter
           float id = floor(u), fu = fract(u);
           float b0 = h3(vec3(id, float(k), 3.0)), b1 = h3(vec3(id + 1.0, float(k), 3.0));
@@ -286,7 +289,7 @@ function muscleMat(center){
         { float hh = gBump * mix(.0009, .0004, t);
           normal = bumpN(-vViewPosition, normal, vec2(dFdx(hh), dFdy(hh)) * 900.0, faceDirection); }`);
   };
-  m.customProgramCacheKey = () => 'muscle-v10';
+  m.customProgramCacheKey = () => 'muscle-v11';
   return m;
 }
 const boneMat = new THREE.MeshStandardMaterial({color:'#e2d8bf', roughness:.65});
@@ -302,7 +305,6 @@ async function fetchBytes(url, onProgress){
   for (;;){ const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, total); }
   const out = new Uint8Array(got); let o = 0; for (const p of parts){ out.set(p, o); o += p.length; } return out;
 }
-function fromBase64(u8){ const bin = atob(new TextDecoder().decode(u8).trim()), out = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i); return out; }
 async function gunzipIfNeeded(u8){
   if (u8[0] !== 0x1f || u8[1] !== 0x8b) return u8.buffer;
   return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -329,16 +331,16 @@ const nameOf = (d, side, lang = 'no') => { const base = lang === 'la' ? d.la : d
 async function build(){
   const upd = (txt, f) => { $('loadTxt').textContent = txt; $('loadBar').style.width = Math.round(f*100) + '%'; };
   const data = await (await fetch('muscles.json')).json();
-  const bytes = await fetchBytes('muscles.b64.txt', (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
+  const bytes = await fetchBytes('muscles.bin', (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
   upd('Bygger musklene …', .95); await new Promise(r => setTimeout(r, 20));
-  const buf = BUF = await gunzipIfNeeded(fromBase64(bytes));
+  const buf = BUF = await gunzipIfNeeded(bytes);
   const bm = new THREE.Mesh(geometry(buf, data.bones), boneMat); bm.castShadow = bm.receiveShadow = true; bonesGroup.add(bm);
   for (const d of data.decor){ for (const mir of d.mirror ? [false, true] : [false]){ const m = new THREE.Mesh(geometry(buf, d.geo, mir), tendonMat); m.castShadow = m.receiveShadow = true; decorGroup.add(m); } }
   for (const d of data.muscles){
     DEF.set(d.id, d);
     const sides = d.paired ? ['h', 'v'] : [null];
     for (const side of sides){
-      const geo = geometry(buf, d.geo, side === 'v', {bvh:true}); geo.computeBoundingBox();
+      const geo = geometry(buf, d.geo, side === 'v'); geo.computeBoundingBox();
       const mat = muscleMat(geo.boundingBox.getCenter(new THREE.Vector3())), mesh = new THREE.Mesh(geo, mat);
       const id = side ? `${d.id}-${side}` : d.id;
       mesh.userData.id = id; mesh.castShadow = mesh.receiveShadow = true; root.add(mesh);
@@ -419,7 +421,7 @@ function renderInfo(){
 
 /* ---------- Utseende ---------- */
 const SEL = new THREE.Color('#ffc533'), HOV = new THREE.Color('#00a8ff'), OK = new THREE.Color('#1fbf5b'), NO = new THREE.Color('#ff2a1a'), BLACK = new THREE.Color(0);
-const flashes = new Map();
+const flashes = new Map(); let shadowKey = '';
 function isHidden(b){
   if (isolate && selected) return b !== selected;
   return hiddenSet.has(b.id) || b.lag < peel;
@@ -441,7 +443,10 @@ function paint(){
   insGroup.clear();
   if (selected && marksOn() && !Q) for (const a of attachments(selected)) insGroup.add(a.mesh);
   $('bUnhide').hidden = !hiddenSet.size; $('bUnhide').textContent = `Vis skjulte (${hiddenSet.size})`;
-  renderer.shadowMap.needsUpdate = true; invalidate(); markFor = undefined;
+  // skyggene tegnes på nytt bare når noe blir synlig eller usynlig (ikke ved hover og markering)
+  const sk = MUS.map(b => b.group.visible ? (b.mat.transparent ? 2 : 1) : 0).join('') + +bonesGroup.visible + +decorGroup.visible;
+  if (sk !== shadowKey){ shadowKey = sk; renderer.shadowMap.needsUpdate = true; }
+  invalidate(); markFor = undefined;
 }
 function setPeel(l){
   peel = l; $('layers').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String(+btn.dataset.l === l)));
@@ -515,8 +520,9 @@ canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-dow
 canvas.addEventListener('pointermove', e => { lastMove = e; });
 canvas.addEventListener('pointerleave', () => { lastMove = null; if (hovered){ hovered = null; paint(); } tip.style.display = 'none'; });
 let hoverT = 0;
+let bvhReady = false;
 function hoverStep(now){
-  if (!lastMove || lastMove.pointerType === 'touch' || down || now - hoverT < 50) return;
+  if (!bvhReady || !lastMove || lastMove.pointerType === 'touch' || down || now - hoverT < 50) return;
   hoverT = now; const e = lastMove; lastMove = null; const b = pick(e);
   if (b !== hovered){ hovered = b; paint(); }
   if (b && !Q){ const r = stage.getBoundingClientRect(); tip.style.display = 'block'; tip.style.left = (e.clientX-r.left)+'px'; tip.style.top = (e.clientY-r.top)+'px';
@@ -599,7 +605,12 @@ composer.addPass(new RenderPass(scene, camera));
 const ao = new GTAOPass(scene, camera, 1, 1); ao.updateGtaoMaterial({radius:.03, distanceExponent:1.4, thickness:1, scale:1.2, samples:12}); ao.blendIntensity = .8;
 composer.addPass(ao); composer.addPass(new OutputPass());
 const useAO = !matchMedia('(pointer: coarse)').matches;
-function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+const allMeshes = () => [...root.children, ...decorGroup.children, ...bonesGroup.children];
+const updateControls = dampedUpdate(controls, camera);
+const fastComposer = new EffectComposer(renderer);
+fastComposer.addPass(new RenderPass(scene, camera)); fastComposer.addPass(new OutputPass());
+const fast = new MotionQuality(fastComposer, {meshes: allMeshes, basePR: BASE_PR});
+function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(BASE_PR); composer.setSize(w, h); fast.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
 const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 { const h = homePose(); controls.target.copy(h.t); camera.position.copy(h.p); }
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -610,20 +621,24 @@ function loop(){
   if (fly){ const k = reduce ? 1 : Math.min((now - fly.t0)/700, 1), s = k<.5 ? 4*k*k*k : 1-((-2*k+2)**3)/2;
     camera.position.lerpVectors(fly.fromP, fly.toP, s); controls.target.lerpVectors(fly.fromT, fly.toT, s); if (k >= 1) fly = null; }
   if (flashes.size){ let ch = false; for (const [k, f] of flashes) if (now > f.until){ flashes.delete(k); ch = true; } if (ch) paint(); }
-  hoverStep(now); if (controls.update()) moving = true;
+  hoverStep(now); if (updateControls(now)) moving = true;
   if (moving){ lastMotion = now; aoDone = false; }
   const wantAO = useAO && !focusRegion, settle = !aoDone && now - lastMotion > 220;
   if (moving || dirty || settle){
-    ao.enabled = wantAO && !moving && !!(dirty || settle); composer.render(); dirty = false; if (!moving) aoDone = true;
-    placeMarks();
+    if (moving) fast.render(now);                                   // lett bilde mens det beveger seg
+    else { fast.end(); ao.enabled = wantAO; composer.render(); aoDone = true; } // stillbilde i full kvalitet
+    dirty = false; placeMarks();
   }
   requestAnimationFrame(loop);
 }
 renderInfo(); requestAnimationFrame(loop);
-build().then(() => {
+build().then(async () => {
   renderList(); renderInfo(); paint(); $('loading').remove(); window.__ready = true;
   if (location.hash === '#oppgaver') setTab(true);
   const start = byId.get(location.hash.slice(1)); if (start) select(start, true);
+  // etter første bilde: forbered det lette bildet og treffsjekken i ledig tid
+  await new Promise(r => setTimeout(r, 300));
+  await fast.warm(renderer, scene, camera); await buildBvhs(root.children); bvhReady = true; await buildLods(allMeshes(), {attrs: [['tendon', 1], ['across', 40]]}); window.__fastReady = true;
 }).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
 </script>
 </body>

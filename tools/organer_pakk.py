@@ -1,5 +1,5 @@
 # Bruk: python organer_pakk.py <dump.pkl> <utmappe>
-# Forenkler nettene, regner ut hvor overflaten er innhul (furer, groper) og pakker alt til organs.json + organs.b64.txt.
+# Forenkler nettene, regner ut hvor overflaten er innhul (furer, groper) og pakker alt til organs.json + organs.bin.
 import pickle, os, sys, json, gzip, base64, numpy as np, fast_simplification as fs
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from organer_definisjoner import O, DECOR
@@ -159,6 +159,6 @@ for k in bn:
 bv, bf = np.concatenate(vs), np.concatenate(fs_)
 bones = put(bv, bf); print('bone tris', len(bf))
 raw = gzip.compress(bytes(buf), 9)
-open(OUT + '/organs.b64.txt', 'w').write(base64.b64encode(raw).decode())
+open(OUT + '/organs.bin', 'wb').write(raw)
 json.dump({'organs': organs, 'decor': decor, 'bones': bones}, open(OUT + '/organs.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('organ tris', tot, 'bytes', len(buf), 'gz', len(raw), 'count', len(organs))
