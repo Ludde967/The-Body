@@ -1,4 +1,4 @@
-/* Felles oppgavemotor for skjelettet og musklene.
+/* Felles oppgavemotor for skjelettet, musklene og organene.
    Oppgavetype: klikk på strukturen eller skriv navnet. Språk: norsk eller latin.
    Språket bestemmer hvilket navn du får i klikkoppgavene og hvilket navn som godtas når du skriver.
    Beste resultat lagres per område, type og språk i localStorage. */
@@ -43,7 +43,7 @@ export class Quiz {
     this.el.innerHTML = `<h2>Oppgaver</h2><p class="sub">Velg type, språk og område. Navnene vises ikke når du peker i modellen.</p>
       <p class="seglabel">Oppgavetype</p>
       <div class="seg" role="group" aria-label="Oppgavetype">
-        <button data-t="click" aria-pressed="${t==='click'}">Klikk på ${noun[0]}en</button>
+        <button data-t="click" aria-pressed="${t==='click'}">Klikk på ${noun[2] || noun[0] + 'en'}</button>
         <button data-t="write" aria-pressed="${t==='write'}">Skriv navnet</button></div>
       <p class="seglabel">Språk</p>
       <div class="seg" role="group" aria-label="Språk">
@@ -78,18 +78,20 @@ export class Quiz {
     const head = `<div class="qhead"><span>${esc(area)} · ${Q.mode === 'click' ? 'klikk' : 'skriv'} · ${this.langName(Q.lang)}</span><span>${Q.i+1} av ${n} · ${Q.score} riktige</span></div><div class="qbar"><i style="width:${(Q.i/n*100).toFixed(1)}%"></i></div>`;
     const body = Q.mode === 'click'
       ? `<p class="ask">Klikk på</p><p class="target${Q.lang === 'la' ? ' la' : ''}">${esc(this.o.name(t, Q.lang, this.o.sidedClick))}</p>`
-      : `<p class="ask">Hva heter ${this.o.noun[0]}en som er markert? Svar på ${this.langName(Q.lang)}.</p><form class="qform" autocomplete="off"><input id="qIn" type="text" lang="${Q.lang === 'la' ? 'la' : 'nb'}" aria-label="Navnet på ${this.langName(Q.lang)}" placeholder="Skriv navnet på ${this.langName(Q.lang)}" ${Q.answered?'disabled':''} autocapitalize="off" spellcheck="false"><button class="btn">Svar</button></form>`;
+      : `<p class="ask">Hva heter ${this.o.noun[2] || this.o.noun[0] + 'en'} som er markert? Svar på ${this.langName(Q.lang)}.</p><form class="qform" autocomplete="off"><input id="qIn" type="text" lang="${Q.lang === 'la' ? 'la' : 'nb'}" aria-label="Navnet på ${this.langName(Q.lang)}" placeholder="Skriv navnet på ${this.langName(Q.lang)}" ${Q.answered?'disabled':''} autocapitalize="off" spellcheck="false"><button class="btn">Svar</button></form>`;
     const inp = this.el.querySelector('#qIn'), keep = Q.mode === 'write' && inp ? inp.value : '';
     this.el.innerHTML = head + body + fb + `<div class="row">${Q.answered ? `<button class="btn" data-act="next">Neste</button>` : `<button class="btn ghost" data-act="skip">Vis svaret</button>`}<button class="btn ghost" data-act="menu">Avslutt</button></div>`;
     const ni = this.el.querySelector('#qIn'); if (keep && ni) ni.value = keep;
   }
   check(t, raw){
-    let s = norm(raw); const side = /\b(venstre|hoyre|dexter|dextra|sinister|sinistra)\b/.exec(s);
-    s = bare(s.replace(/\b(venstre|hoyre|dexter|dextra|dextrum|sinister|sinistra|sinistrum|side)\b/g, ' ').replace(/\s+/g, ' ').trim());
-    if (!s) return {ok:false};
+    const SIDEW = /\b(venstre|hoyre|dexter|dextra|dextrum|sinister|sinistra|sinistrum|side)\b/g;
+    const raw0 = norm(raw), side = /\b(venstre|hoyre|dexter|dextra|sinister|sinistra)\b/.exec(raw0), ts = this.o.sideOf(t);
     const ans = [...new Set(this.o.answers(t, this.state.lang).flatMap(a => { const n = norm(a); return [n, bare(n), norm(a.replace(/\s*\(.*?\)/g, '')), bare(norm(a.replace(/\s*\(.*?\)/g, '')))]; }))].filter(Boolean);
+    // Når navnet selv inneholder høyre/venstre (som «høyre forkammer»), er sideordet en del av svaret og fjernes ikke
+    const sideInName = !ts && ans.some(a => { SIDEW.lastIndex = 0; return SIDEW.test(a); });
+    let s = sideInName ? bare(raw0) : bare(raw0.replace(SIDEW, ' ').replace(/\s+/g, ' ').trim());
+    if (!s) return {ok:false};
     const hit = ans.some(a => { const tol = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0; return a === s || lev(a, s) <= tol; });
-    const ts = this.o.sideOf(t);
     if (hit && side && ts){ const said = /^(venstre|sinist)/.test(side[1]) ? 'v' : 'h'; if (said !== ts) return {ok:false, side:true}; }
     if (!hit){ // riktig navn på feil språk gir et hint
       const other = this.o.answers(t, this.state.lang === 'la' ? 'no' : 'la').map(a => bare(norm(a)));

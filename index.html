@@ -100,7 +100,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <p class="lead">Lær hvordan kroppen er bygd og hvordan den virker, fra skjelettet og musklene til organer, legemidler og sykdom. Utforsk i 3D, og test deg selv med oppgaver.</p>
       <div class="short">
         <a class="sc main" id="continue" href="skjelett.html"><small>Start her</small><b>Utforsk skjelettet</b></a>
-        <a class="sc" href="muskler.html"><small>Nytt</small><b>Utforsk musklene</b></a>
+        <a class="sc" href="organer.html"><small>Nytt</small><b>Utforsk organene</b></a>
       </div>
     </div>
     <svg class="body-map" viewBox="0 0 360 440" role="img" aria-label="Illustrasjon av kroppen med skjelett og organer">
@@ -146,7 +146,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 
 <main>
   <section class="band wrap" id="temaer" aria-labelledby="tTitle">
-    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet og musklene er klare. De andre kommer etter hvert, i samme stil.</p></div>
+    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet, musklene og organene er klare. De andre kommer etter hvert, i samme stil.</p></div>
     <div class="grid" id="cards"></div>
   </section>
 
@@ -298,7 +298,7 @@ footer p{margin:0 0 4px;max-width:110ch}
   const TOPICS = [
     {id:'skjelett', navn:'Anatomi: skjelettet', tekst:'Alle 206 bein i 3D med norske og latinske navn, landemerker og oppgaver.', c:'#1d9a8c', ci:'#fff', open:true},
     {id:'muskler', navn:'Anatomi: musklene', tekst:'186 muskler og sener i 3D i lag fra ytterst til dypt, med utspring, feste, funksjon, nerve og oppgaver.', c:'#e5484d', ci:'#fff', open:true},
-    {id:'organer', navn:'Organer', tekst:'Hjerte, lunger, fordøyelse og de andre organene, og hvordan de henger sammen.', c:'#e05c8a', ci:'#fff'},
+    {id:'organer', navn:'Anatomi: organene', tekst:'88 organer og strukturer i 3D, fra hjernen til bekkenet, med realistisk vev, hva de gjør, hvor de ligger og oppgaver.', c:'#e05c8a', ci:'#fff', open:true},
     {id:'fysiologi', navn:'Fysiologi', tekst:'Hvordan kroppen virker: nerver, sirkulasjon, pust og regulering.', c:'#3b82d6', ci:'#fff'},
     {id:'farmakologi', navn:'Farmakologi', tekst:'Hvordan legemidler tas opp, virker og skilles ut av kroppen.', c:'#e69a1c', ci:'#2a1a00'},
     {id:'sykdom', navn:'Sykdomslære', tekst:'Hva som skjer når noe går galt: betennelse, infeksjon og vanlige sykdommer.', c:'#7a4fc9', ci:'#fff'},
@@ -313,12 +313,13 @@ footer p{margin:0 0 4px;max-width:110ch}
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   // Fortsett der du slapp
   try { const last = JSON.parse(get('kroppen-sist') || 'null');
-    if (last && /^[a-z0-9-]+$/.test(last.id)){ const a = document.getElementById('continue'); a.href = (last.page === 'muskler.html' ? 'muskler.html' : 'skjelett.html') + '#' + last.id;
+    if (last && /^[a-z0-9-]+$/.test(last.id)){ const a = document.getElementById('continue'); a.href = (['muskler.html', 'organer.html'].includes(last.page) ? last.page : 'skjelett.html') + '#' + last.id;
       a.querySelector('small').textContent = 'Fortsett der du slapp'; a.querySelector('b').textContent = last.name; } } catch {}
   // Fremgang: beste resultat per tema, område, oppgavetype og språk
   const AREAS = {
     skjelett: [['hode','Hode og hals'],['rygg','Ryggsøyle'],['bryst','Brystkasse'],['arm','Skulder, arm og hånd'],['bein','Bekken, bein og fot'],['alle','Hele kroppen']],
     muskler: [['hode','Hode og hals'],['rygg','Rygg og nakke'],['bryst','Bryst, mage og bekkenbunn'],['arm','Skulder, arm og hånd'],['bein','Hofte, bein og fot'],['alle','Hele kroppen']],
+    organer: [['hjerne','Hjernen'],['hals','Munn og hals'],['bryst','Brysthulen'],['buk','Bukhulen'],['bekken','Bekkenet'],['alle','Hele kroppen']],
   };
   const MODES = [['click','no','Klikk, norsk'],['click','la','Klikk, latin'],['write','no','Skriv, norsk'],['write','la','Skriv, latin']];
   const best = (prefix, area, type, lang) => get(`${prefix}-${area}-${type}-${lang}`) || (prefix === 'kroppen-best' && lang === 'no' ? get(`${prefix}-${area}-${type}`) : null);
@@ -330,10 +331,10 @@ footer p{margin:0 0 4px;max-width:110ch}
       if (m){ taken++; pct = Math.round(+m[1] / +m[2] * 100); pctSum += pct; }
       return `<span class="cell" title="${label}"><span class="bar" role="img" aria-label="${label}: ${m ? pct + ' prosent' : 'ikke tatt'}"><i style="width:${pct}%;--pc:${col}"></i></span><small>${m ? m[1] + '/' + m[2] : '–'}</small></span>`;
     }).join('') + `</div>`).join('') + `<p class="cta"><a class="alt" href="${topic}.html#oppgaver">Ta en oppgave</a></p></div>`;
-  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d');
+  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d') + box('organer', 'kroppen-o-best', 'Organene', '#e05c8a');
   document.getElementById('sum').innerHTML = taken
     ? `<div><b>${taken} av ${total}</b><span>oppgaver tatt</span></div><div><b>${Math.round(pctSum / taken)} %</b><span>gjennomsnitt, beste forsøk</span></div>`
-    : `<p class="empty">Du har ikke tatt noen oppgaver ennå. Ta din første i <a href="skjelett.html#oppgaver">skjelettet</a> eller <a href="muskler.html#oppgaver">musklene</a>, så dukker resultatet opp her.</p>`;
+    : `<p class="empty">Du har ikke tatt noen oppgaver ennå. Ta din første i <a href="skjelett.html#oppgaver">skjelettet</a>, <a href="muskler.html#oppgaver">musklene</a> eller <a href="organer.html#oppgaver">organene</a>, så dukker resultatet opp her.</p>`;
 }
 </script>
 </body>
