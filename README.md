@@ -17,6 +17,7 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `organs.json` og `organs.bin` – navn, forklaringer og geometri for organene (gzip)
 - `tools/organer_*.py` – skriptene som henter organene fra Z-Anatomy og pakker dem
 - `rask.js` – felles ytelseshjelp for muskel- og organsidene: lett bilde mens modellen beveger seg (forenklede nett, tilpasset oppløsning), full kvalitet når den står stille
+- `fysiologi.html` – fysiologi med fortalte animasjoner: hjertesyklusen (animert hjerte, Wiggers-diagram, stemme via nettleserens talesyntese, teksting, kapitler) og repetisjonskort, pluss emnelisten for kommende leksjoner
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
 
 ## Lisens og kilder

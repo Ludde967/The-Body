@@ -194,7 +194,7 @@ import { LITE, MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.
 /* ---------- Emner i appen ---------- */
 const MODULES = [
   {id:'skjelett', navn:'Skjelett', href:'skjelett.html'}, {id:'muskler', navn:'Muskler', href:'muskler.html'}, {id:'organer', navn:'Organer', href:'organer.html', her:true},
-  {id:'fysiologi', navn:'Fysiologi'}, {id:'farmakologi', navn:'Farmakologi'}, {id:'sykdom', navn:'Sykdomslære'},
+  {id:'fysiologi', navn:'Fysiologi', href:'fysiologi.html'}, {id:'farmakologi', navn:'Farmakologi'}, {id:'sykdom', navn:'Sykdomslære'},
 ];
 const $ = id => document.getElementById(id);
 $('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her?'aria-current="page"':''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
