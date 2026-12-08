@@ -1,8 +1,8 @@
 # Bruk: python muskler_pakk.py <utmappe> 0.15 2000 0.12  (forenklingsgrad for muskler, maks trekanter per del, grad for skjelettet)
-import pickle, sys, json, gzip, base64, numpy as np, fast_simplification as fs
+import pickle, os, sys, json, gzip, base64, numpy as np, fast_simplification as fs
 from scipy.spatial import cKDTree
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from muskler_definisjoner import M, DECOR_TENDON
-X = pickle.load(open('/tmp/work/dump.pkl', 'rb')); D, INS = X['D'], X['ins']
+X = pickle.load(open(os.environ.get('DUMP', '/tmp/work/dump.pkl'), 'rb')); D, INS = X['D'], X['ins']
 OUT = sys.argv[1]
 MUSCLE_RATIO, MUSCLE_MIN, MUSCLE_MAX = float(sys.argv[2]), 160, int(sys.argv[3])
 BONE_RATIO = float(sys.argv[4])
@@ -32,7 +32,7 @@ def tendon_attr(v_orig, f_orig, tf, v_new):
 buf = bytearray()
 def align():
     while len(buf) % 4: buf.append(0)
-def put(v, f, t=None):
+def put(v, f, t=None, fib=None):
     v = np.asarray(v, np.float64); f = np.asarray(f, np.int64)
     mn = v.min(0); mx = v.max(0); rng = np.maximum(mx - mn, 1e-9)
     q = np.round((v - mn) / rng * 65535).astype(np.uint16)
@@ -41,6 +41,7 @@ def put(v, f, t=None):
     align(); i = len(buf); buf.extend(f.astype(np.uint32 if i32 else np.uint16).tobytes())
     g = dict(p=p, i=i, v=len(v), n=int(f.size), i32=i32, mn=[round(float(x), 6) for x in mn], mx=[round(float(x), 6) for x in mx])
     if t is not None: g['t'] = len(buf); buf.extend(t.tobytes())
+    if fib is not None: align(); g['d'] = len(buf); buf.extend(np.clip(np.round(fib * 127), -127, 127).astype(np.int8).tobytes())
     return g
 
 def gather(names, ratio, lo, hi, tendon=True):
@@ -54,17 +55,25 @@ def gather(names, ratio, lo, hi, tendon=True):
         t = tendon_attr(vo, fo, tfo.astype(float), v2) if tendon else None
         vs.append(v2); fs_.append(f2 + off); ts.append(t); off += len(v2); tris += len(f2)
     v = np.concatenate(vs); f = np.concatenate(fs_); t = np.concatenate(ts) if tendon else None
+    gather.parts = vs
     return v, f, t
 
-muscles = []; tot = 0
-for m in M:
-    names = [p + ('.r' if m['paired'] else '') for p in m['parts']]
-    names = [n for n in names if n in D]
-    if not names: print('SKIP', m['id']); continue
-    v, f, t = gather(names, MUSCLE_RATIO, MUSCLE_MIN, MUSCLE_MAX)
-    tot += len(f) * (2 if m['paired'] else 1)
-    e = {k: m[k] for k in ('id','no','la','region','sub','lag','o','e','f','n','alt','paired')}
-    e['geo'] = put(v, f, t); muscles.append(e)
+def fibers(parts, target=None):
+    # Fiberretning per punkt: hovedaksen til hver del (PCA). Har muskelen et kjent feste,
+    # bøyes retningen mot festet, slik at vifteformede muskler får fibre som samles mot senen.
+    out = []
+    for v in parts:
+        c = v.mean(0); w, U = np.linalg.eigh(np.cov((v - c).T)); ax = U[:, -1]
+        d = np.tile(ax, (len(v), 1))
+        if target is not None:
+            if np.dot(target - c, ax) < 0: ax = -ax; d = -d
+            to = target - v; dist = np.linalg.norm(to, axis=1, keepdims=True)
+            ext = np.sqrt(w[-1]) * 2 + 1e-6
+            k = np.clip(dist / ext - .15, 0, 1) * .8  # nær festet: følg hovedaksen
+            d = (1 - k) * d + k * to / np.maximum(dist, 1e-9)
+        d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+        out.append(d)
+    return np.concatenate(out)
 
 # Utspring og feste
 MAP = {'Biceps brachii muscle':['biceps-brachii'],'Biceps femoris muscle':['biceps-femoris'],'Deltoid muscle':['deltoideus'],
@@ -85,6 +94,18 @@ for base, lst in INS.items():
     if not ids: print('INS unmapped', base); continue
     for k, name in lst:
         for i in ids: by.setdefault((i, k), []).append('INS:' + name)
+muscles = []; tot = 0
+for m in M:
+    names = [p + ('.r' if m['paired'] else '') for p in m['parts']]
+    names = [n for n in names if n in D]
+    if not names: print('SKIP', m['id']); continue
+    v, f, t = gather(names, MUSCLE_RATIO, MUSCLE_MIN, MUSCLE_MAX); parts = gather.parts
+    en = by.get((m['id'], 'e')); target = np.concatenate([D[n][0] for n in en]).mean(0) if en else None
+    fib = fibers(parts, target)
+    tot += len(f) * (2 if m['paired'] else 1)
+    e = {k: m[k] for k in ('id','no','la','region','sub','lag','o','e','f','n','alt','paired')}
+    e['geo'] = put(v, f, t, fib); muscles.append(e)
+
 for e in muscles:
     e['ins'] = {}
     for k in 'oe':
