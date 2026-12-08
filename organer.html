@@ -418,8 +418,9 @@ const ORG = [], byId = new Map(), DEF = new Map(), DECOR = [];
 const nameOf = (d, side, lang = 'no') => { const base = lang === 'la' ? d.la : d.no; return side ? `${base}, ${SIDE[side]}` : base; };
 async function build(){
   const upd = (txt, f) => { $('loadTxt').textContent = txt; $('loadBar').style.width = Math.round(f*100) + '%'; };
-  const data = await (await fetch('organs.json')).json();
-  const bytes = await fetchBytes('organs.bin', (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
+  const DATA_V = '2'; // øk når organs.json/organs.bin endres, så nettleseren ikke blander gamle og nye filer
+  const data = await (await fetch('organs.json?v=' + DATA_V)).json();
+  const bytes = await fetchBytes('organs.bin?v=' + DATA_V, (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
   upd('Bygger organene …', .95); await new Promise(r => setTimeout(r, 20));
   const buf = await gunzipIfNeeded(bytes);
   const bm = new THREE.Mesh(geometry(buf, data.bones), boneMat); bm.renderOrder = 5; bonesGroup.add(bm);
@@ -477,6 +478,8 @@ function renderInfo(){
     const n = [...DEF.values()].filter(inBody).length || 88;
     $('info').innerHTML = `<h1>Organene</h1><p class="latin">Viscera</p>
       <p>Organene gjør jobben som holder kroppen i live: hjernen styrer, hjertet pumper, lungene puster, fordøyelsesorganene henter næring og nyrene renser blodet. Klikk på et organ i modellen eller i listen for å se hva det heter, hva det gjør og hvor det ligger. Bruk lagene nederst for å ta bort lungene, det store nettet og hjernebarken og se det som ligger innenfor. Velg mann eller kvinne for å se kjønnsorganene til hver.</p>
+      <p class="seglabel">Kropp</p>
+      <div class="seg" role="group" aria-label="Kropp"><button data-s="m" aria-pressed="${SEX==='m'}">Mann</button><button data-s="f" aria-pressed="${SEX==='f'}">Kvinne</button></div>
       <div class="stats"><div><b>${n}</b><span>organer og strukturer</span></div><div><b>5</b><span>områder fra hjernen til bekkenet</span></div><div><b>3</b><span>lag fra ytterst til dypt</span></div></div>`;
     return;
   }
@@ -537,6 +540,7 @@ function setSex(x){
   paint(); renderList(); renderInfo();
   if ($('tabQuiz').getAttribute('aria-selected') === 'true' && !Q) quiz.menu();
 }
+$('info').addEventListener('click', e => { const btn = e.target.closest('button[data-s]'); if (btn) setSex(btn.dataset.s); });
 $('sexSel').addEventListener('click', e => { const btn = e.target.closest('button[data-s]'); if (btn && !btn.disabled) setSex(btn.dataset.s); });
 function setRegion(r, frame){
   focusRegion = r;
