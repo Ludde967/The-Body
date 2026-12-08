@@ -22,3 +22,15 @@
 
 `muscles.json` og `muscles.b64.txt` er en bearbeidelse av Z-Anatomy og deles derfor under samme lisens,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Organmodellen
+
+Organene på organsiden (`organs.json` og `organs.b64.txt`) kommer fra samme kilde, Z-Anatomy (`Startup.blend`), og deles under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Endringer gjort i dette prosjektet:
+
+- Valgt ut 88 organer og strukturer og slått sammen deler av samme organ (for eksempel hjernevindinger til lapper og fire klaffeflikker til én klaff).
+- Modifikatorene i Blender (glatting, tykkelse, kurver som rør) er brukt, og hjernevindingene er glattet ut.
+- Nettene er forenklet og koordinatene kvantisert til 16 bit, pakket med gzip og base64. Akser er gjort om fra Z opp til Y opp.
+- For hvert punkt er det lagret hvor innhul overflaten er, slik at furer og kontaktflater kan tegnes mørkere.
+- Vevsutseendet (farger, lapper, blodårer i overflaten) lages i nettleseren og er ikke en del av Z-Anatomy.
+- Norske navn, latinske navn, regioner, lag og alle forklaringer er skrevet for dette prosjektet.

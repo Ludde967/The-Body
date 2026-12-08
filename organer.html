@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organene i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="En interaktiv 3D-modell av organene i menneskekroppen på norsk: hjernen, munn og hals, hjertet og lungene, fordøyelsesorganene, nyrene og bekkenorganene. Du roterer og zoomer modellen, klikker på et organ for å se norsk og latinsk navn, hva det gjør og hvor det ligger, tar bort lag for å se dypere strukturer og tar oppgaver der du klikker på eller skriver navnet, på norsk eller latin. Ser ut som en anatomisk atlasplansje med vått, realistisk vev på mørk bakgrunn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rolig, klinisk og presis, som et godt anatomiatlas.
+   IDEA: samme utstillingsskap som skjelettet og musklene, nå med organene inne i kroppen.
+   PICTURE: selve 3D-modellen, stor og roterbar, med vått, levende vev mot grafitt og et svakt skjelett rundt.
+   COLOUR and TYPE: grafitt-scene, vevsfarger fra atlaset, gull for valgt organ, sterk blå for musepekeren; Inter Tight + Source Serif kursiv for latin.
+   LAYOUT: som muskelsiden: emner øverst, scene til venstre, infokort og organliste til høyre; stables under 860px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f2ee,#0f1113);--ink:light-dark(#15171a,#eceae4);--mute:light-dark(#5d6168,#9ca0a6);
+  --line:light-dark(#dcdad3,#262a2f);--card:light-dark(#ffffff,#16191d);--stage:#1a1d22;--bone:#ebe3cd;--acc:#e05c8a;--accInk:light-dark(#a8295a,#ff9cc0);--gold:#ffc533;
+  --orig:#2fd39b;--ins:#b77cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
+.brand:hover span{color:var(--accInk)}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand span{color:var(--mute);font-size:14px}
+nav.mods{display:flex;flex-wrap:wrap;gap:6px}
+nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+nav.mods a:hover{border-color:var(--ink)}
+nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+nav.mods span{color:var(--mute)}
+nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100vh - 70px)}
+.stage{position:relative;background:var(--stage);min-height:560px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.loading{position:absolute;inset:0;display:grid;place-content:center;gap:10px;color:#c9c5ba;font-size:15px;text-align:center;pointer-events:none;padding:20px}
+.bar{width:220px;height:4px;border-radius:2px;background:#2c3037;overflow:hidden;margin:auto}
+.bar i{display:block;height:100%;width:0;background:#e05c8a;transition:width .2s}
+.tools{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.tools>*{pointer-events:auto}
+.chip{border:1px solid #3a3f47;background:rgba(20,23,27,.8);color:#e8e5dc;border-radius:999px;padding:9px 14px;min-height:44px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
+.chip[aria-pressed=true]{background:var(--bone);color:#16181b;border-color:var(--bone);font-weight:600}
+.chip:hover{border-color:#6a707a}
+.chip:disabled{opacity:.45;cursor:default}
+.layers{display:flex;border:1px solid #3a3f47;background:rgba(20,23,27,.8);border-radius:999px;padding:3px;gap:2px;backdrop-filter:blur(6px);align-items:center}
+.layers b{font-size:13px;color:#a9adb3;font-weight:500;padding:0 6px 0 10px}
+.layers button{border:0;background:transparent;color:#e8e5dc;border-radius:999px;padding:7px 12px;min-height:38px;font-size:13px;cursor:pointer}
+.layers button[aria-pressed=true]{background:var(--bone);color:#16181b;font-weight:600}
+.regions{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.regions .chip{pointer-events:auto;min-height:38px;padding:7px 12px;font-size:13px}
+.tip{position:absolute;pointer-events:none;background:#0d0f12;color:#f2efe6;border:1px solid #3a3f47;border-radius:8px;padding:5px 9px;font-size:13px;white-space:nowrap;transform:translate(12px,12px);display:none}
+.tip i{font-family:"Source Serif 4",Georgia,serif;color:#b9b4a6;margin-left:6px}
+.marks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mk{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:#f4efe2}
+.mk::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);border:2px solid #fff;flex:none;transform:translateX(-50%)}
+.mk span{background:rgba(13,15,18,.85);border:1px solid var(--c);border-radius:6px;padding:2px 7px;margin-left:-4px}
+.layernote{position:absolute;left:14px;top:60px;color:#c9c5ba;font-size:13px;background:rgba(13,15,18,.7);border:1px solid #3a3f47;border-radius:8px;padding:4px 9px;display:none}
+.stage.quizzing .layernote.on{display:block}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px;min-height:48px;font-weight:600;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.quiz{padding:20px 22px;overflow-y:auto;flex:1}
+.quiz h2{font-size:26px;line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.quiz .sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.qgrid{display:grid;gap:8px;margin-bottom:18px}
+.qopt{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer}
+.qopt:hover{border-color:var(--acc)}
+.qopt small{color:var(--mute);font-size:13px;white-space:nowrap}
+.qopt.big{border-width:2px;font-weight:600}
+.seglabel{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.qbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.qbar i{display:block;height:100%;background:var(--acc)}
+.qhead{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.ask{font-size:15px;color:var(--mute);margin:8px 0 2px}
+.target{font-size:30px;font-weight:800;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
+.target.la{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:600}
+.qform{display:flex;gap:8px;margin:14px 0 6px}
+.qform input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:46px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;min-height:46px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:light-dark(#e3f6ea,#123323);color:light-dark(#11622f,#7fe0a2)}
+.fb.no{background:light-dark(#fde8e6,#3a1714);color:light-dark(#a3231a,#ff9a90)}
+.fb i{font-family:"Source Serif 4",Georgia,serif}
+.score{font-size:52px;font-weight:800;line-height:1}
+.wrongs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:2px;font-size:14px}
+.wrongs i{font-family:"Source Serif 4",Georgia,serif;color:var(--mute);margin-left:6px}
+.stage.quizzing .hint,.stage.quizzing .regions,.stage.quizzing #bIso,.stage.quizzing #bHide,.stage.quizzing #bUnhide,.stage.quizzing .layers{display:none}
+.hint{position:absolute;right:16px;top:60px;color:#8d9097;font-size:13px;text-align:right;pointer-events:none;max-width:300px}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:calc(100vh - 70px);position:sticky;top:0}
+.info{padding:22px 22px 18px;border-bottom:1px solid var(--line);overflow-y:auto;max-height:58vh}
+.info h1{font-size:32px;line-height:1.05;margin:0 0 4px;letter-spacing:-.02em;text-wrap:balance}
+.latin{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:19px;color:var(--mute);margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mute)}
+.tag.on{border-color:var(--accInk);color:var(--accInk)}
+.info p{margin:0 0 8px;max-width:62ch}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:12px 0 4px;font-size:15px}
+.facts dt{font-weight:600;color:var(--mute);font-size:13px;padding-top:2px;display:flex;align-items:center;gap:6px}
+.facts dd{margin:0}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.note{font-size:13px;color:var(--mute)}
+.lmh{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats b{display:block;font-size:26px;line-height:1.1}
+.stats span{font-size:13px;color:var(--mute)}
+.list{position:relative;overflow-y:auto;padding:14px 22px 22px;flex:1}
+.search{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.list details{border-bottom:1px solid var(--line)}
+.list summary{cursor:pointer;padding:12px 2px;font-weight:600;display:flex;gap:10px;list-style:none;min-height:44px;align-items:center}
+.list summary::-webkit-details-marker{display:none}
+.list summary span{color:var(--mute);font-weight:400;font-size:14px;margin-left:auto}
+.list summary::after{content:"+";color:var(--mute);font-weight:400;width:12px;text-align:center}
+.list details[open] summary::after{content:"−"}
+.list h3{font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+.list ul{list-style:none;margin:0 0 8px;padding:0}
+.list li button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;min-height:38px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.list li button:hover{background:var(--card)}
+.list li button[aria-current=true]{background:var(--acc);color:#fff}
+.list li button[aria-current=true] i{color:#ffe3e0}
+.list li i{font-family:"Source Serif 4",Georgia,serif;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+footer{padding:16px max(3vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer p{margin:0 0 4px;max-width:110ch}
+footer a{color:inherit}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;max-height:none;position:static}.info{max-height:none}.stage{min-height:64vh}.hint{display:none}}
+@media(max-width:600px){.info h1{font-size:28px}.regions .chip{font-size:12px;padding:6px 10px}.chip{font-size:13px;padding:8px 12px}.layers b{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
+  <nav class="mods" id="mods" aria-label="Emner"></nav>
+</header>
+<main>
+  <section class="stage" id="stage" aria-label="3D-modell av organene">
+    <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av organene …</span><div class="bar"><i id="loadBar"></i></div></div>
+    <div class="regions" id="regions" role="group" aria-label="Fokus på område"></div>
+    <div class="hint">Klikk på et organ for å zoome inn, klikk igjen for å gå nærmere · dra for å rotere · rull for å zoome · bruk lagene for å se det som ligger dypere</div>
+    <div class="layernote" id="layerNote"></div>
+    <div class="tools">
+      <div class="layers" id="layers" role="group" aria-label="Lag"><b>Lag</b>
+        <button data-l="1" aria-pressed="true">Alle</button><button data-l="2" aria-pressed="false">Uten ytterste</button><button data-l="3" aria-pressed="false">Bare dype</button></div>
+      <button class="chip" id="bIso" aria-pressed="false" disabled>Vis bare valgt organ</button>
+      <button class="chip" id="bHide" disabled>Skjul valgt organ</button>
+      <button class="chip" id="bUnhide" hidden>Vis skjulte</button>
+      <button class="chip" id="bBones" aria-pressed="true">Skjelett</button>
+      <button class="chip" id="bSpin" aria-pressed="false">Roter</button>
+      <button class="chip" id="bReset">Nullstill</button>
+    </div>
+    <div class="tip" id="tip"></div>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist" aria-label="Visning">
+      <button role="tab" id="tabExplore" aria-selected="true">Utforsk</button>
+      <button role="tab" id="tabQuiz" aria-selected="false">Oppgaver</button>
+    </div>
+    <div class="quiz" id="quiz" hidden aria-live="polite"></div>
+    <div class="info" id="info" aria-live="polite"></div>
+    <div class="list" id="explore">
+      <input class="search" id="q" type="search" placeholder="Søk, f.eks. lever, hjertet eller pons" aria-label="Søk etter organ">
+      <div id="list"></div>
+    </div>
+  </aside>
+</main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut organene, forenklet og komprimert modellene, laget vevsutseendet og skrevet norske navn og forklaringer. Den tilpassede modellen (<code>organs.json</code> og <code>organs.b64.txt</code>) deles under CC BY-SA 4.0.</p>
+  <p>Modellen er en mannskropp, så de kvinnelige kjønnsorganene mangler, og det samme gjør endetarmen. Fargene følger atlasets skikk: arterier og lungevener røde, vener og lungearterien blå. Vevsutseendet er tegnet i nettleseren og er en tilnærming. 3D-motoren er <a href="https://threejs.org">Three.js</a> (MIT-lisens). Til læring, ikke klinisk bruk.</p>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast; // rask treffsjekk
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Quiz } from './oppgaver.js';
+
+/* ---------- Emner i appen ---------- */
+const MODULES = [
+  {id:'skjelett', navn:'Skjelett', href:'skjelett.html'}, {id:'muskler', navn:'Muskler', href:'muskler.html'}, {id:'organer', navn:'Organer', href:'organer.html', her:true},
+  {id:'fysiologi', navn:'Fysiologi'}, {id:'farmakologi', navn:'Farmakologi'}, {id:'sykdom', navn:'Sykdomslære'},
+];
+const $ = id => document.getElementById(id);
+$('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her?'aria-current="page"':''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
+
+const REGIONS = [
+  {id:'hjerne', navn:'Hjernen'}, {id:'hals', navn:'Munn og hals'}, {id:'bryst', navn:'Brysthulen'},
+  {id:'buk', navn:'Bukhulen'}, {id:'bekken', navn:'Bekkenet'},
+];
+const SIDE = {v:'venstre', h:'høyre'};
+const LAG = {1:'ytterste lag', 2:'organlaget', 3:'dypt'};
+
+/* ---------- 3D-oppsett ---------- */
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true, stencil:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#1a1d22');
+const camera = new THREE.PerspectiveCamera(32, 1, 0.005, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = .02; controls.maxDistance = 5; controls.autoRotateSpeed = 1.2;
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; // skygger tegnes bare når noe endrer seg
+scene.add(new THREE.HemisphereLight('#fff4ea', '#30262a', .8));
+const key = new THREE.DirectionalLight('#fff6ec', 2.4); key.position.set(1, 3.2, 2.4); scene.add(key);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.normalBias = .001;
+Object.assign(key.shadow.camera, {left:-.4, right:.4, top:.6, bottom:-.6, near:1.5, far:6}); key.target.position.set(0, 1.2, 0); scene.add(key.target);
+const fill = new THREE.DirectionalLight('#ffe6d6', .8); fill.position.set(-2, 1.4, 2); scene.add(fill);
+const rim = new THREE.DirectionalLight('#a9bcff', 1.2); rim.position.set(-1.5, 2, -2.5); scene.add(rim);
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+
+/* ---------- Vevsutseende ----------
+   Ett felles skyggeprogram for alle organene. Hver vevstype får sine egne verdier: grunnfarge, flekker,
+   lapper (som leverlapper, lungelapper og kjertellapper), blodårer i overflaten, striper (lillehjernens folier,
+   luftrørets bruskringer), farge i furene (fett i hjertets furer, mørke furer i hjernen) og hvor blank overflaten er.
+   Furene kommer fra datafilen (hvor innhul overflaten er per punkt). */
+const ORGAN_GLSL = `
+varying float vCav; varying float vSec; varying vec3 vObj; uniform vec3 uTint; uniform float uTintAmt;
+uniform vec3 uC1, uC2, uC3, uCav, uSecC; uniform vec4 uP, uQ, uR;
+float hBump = 0.0, rMod = 0.0, wet = 0.0;
+float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+vec3 h33(vec3 p){ return vec3(h3(p), h3(p+vec3(19.1,7.3,3.7)), h3(p+vec3(5.9,31.7,13.3))); }
+float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
+  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ return vn(p)*.55 + vn(p*2.03+3.1)*.3 + vn(p*4.1+7.7)*.15; }
+vec2 wor(vec3 p){ vec3 i = floor(p), f = fract(p); float d1 = 8.0, d2 = 8.0;
+  for (int z=-1; z<=1; z++) for (int y=-1; y<=1; y++) for (int x=-1; x<=1; x++){
+    vec3 g = vec3(float(x),float(y),float(z)), r = g + h33(i+g)*.85 - f; float d = dot(r,r);
+    if (d < d1){ d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
+  return sqrt(vec2(d1, d2)); }
+vec3 bumpN(vec3 pos, vec3 n, vec2 dH, float fd){
+  vec3 sx = normalize(dFdx(pos)), sy = normalize(dFdy(pos)), r1 = cross(sy, n), r2 = cross(n, sx);
+  float det = dot(sx, r1) * fd; vec3 g = sign(det) * (dH.x*r1 + dH.y*r2); return normalize(abs(det)*n - g); }
+vec3 tissue(vec3 p){
+  // uP: lappfrekvens, lappstyrke, flekker, blodårer.  uQ: ujevnhet, ruhet, fure-farge, stripefrekvens.  uR: stripestyrke, blodåre-frekvens, fin tekstur, glans
+  float px = length(fwidth(p));
+  vec3 c = uC1;
+  float m = fbm(p*55.0); c = mix(c, uC2, smoothstep(.25,.85,m) * uP.z);           // store flekker
+  float fine = vn(p*420.0); c *= mix(1.0, mix(.9, 1.08, fine), uR.z);           // fin kornet tekstur
+  if (uP.y > 0.0){                                                                // lapper med skillevegger
+    float wF = uP.x, fade = 1.0 - smoothstep(.15, .5, px*wF);
+    vec2 w = wor(p*wF + vec3(vn(p*wF*.35))*.6); float gap = w.y - w.x, edge = 1.0 - smoothstep(.015, .08, gap);
+    float dome = smoothstep(0.0, .45, gap);
+    c *= mix(1.0, mix(.9, 1.07, dome), uP.y * fade);                              // hver lapp hvelver seg litt
+    c = mix(c, mix(c*.6, uC3, .4), edge * uP.y * fade * .6);                      // tynne skillevegger
+    hBump += (dome - edge) * uP.y * fade;
+    c = mix(c, uC3 * .5, smoothstep(.72, .8, vn(p*wF*6.0)) * edge * uP.y * fade);   // små mørke prikker langs veggene
+    rMod += edge * .15 * fade;
+  }
+  if (uP.w > 0.0){                                                                // blodårer i overflaten
+    float f = uR.y; vec3 q = p*f + vec3(fbm(p*f*.5))*1.3;
+    float r1 = 1.0 - abs(2.0*vn(q) - 1.0), r2 = 1.0 - abs(2.0*vn(q*2.3+5.0) - 1.0);
+    float fadeV = 1.0 - smoothstep(.2, .6, px*f*2.3);
+    float v = smoothstep(.87, .98, r1) + smoothstep(.92, .99, r2) * .65 * fadeV;
+    v *= smoothstep(.35, .6, vn(p*f*.25+11.0));                                    // årene finnes i noen områder, ikke overalt
+    c = mix(c, uC3, clamp(v,0.0,1.0) * uP.w); hBump += v * uP.w * .6;
+  }
+  if (uR.x > 0.0){                                                                // striper: folier eller bruskringer
+    float f = uQ.w, fade = 1.0 - smoothstep(.15, .45, px*f/6.28);
+    float s = sin(p.y*f + fbm(p*40.0)*3.0 + p.x*f*.15);
+    float ridge = smoothstep(-.2, .9, s);
+    c *= mix(1.0, mix(.72, 1.06, ridge), uR.x * fade); hBump += ridge * uR.x * fade * 1.2;
+  }
+  hBump += (fbm(p*160.0) - .5) * uQ.x;
+  return c;
+}`;
+const KINDS = {
+  //            grunnfarge   flekker      årer/vegger   furer       [lappfrekv, lapper, flekker, årer] [ujevnhet, ruhet, furer, stripefrekv] [striper, årefrekv, korn, glans]
+  hjerne:      ['#b5867c', '#9c7068', '#7a1620', '#341915', [0,0,.45,.9],   [.3,.46,1,0],      [0,40,.5,.5]],
+  lillehjerne: ['#c5958a', '#ae7f74', '#8a1c1f', '#45231e', [0,0,.3,.35],   [.2,.42,.85,2600], [.9,45,.4,.7]],
+  hjernestamme:['#e1c3b3', '#cfac9b', '#922a24', '#7a5548', [0,0,.3,.35],   [.15,.4,.5,0],     [0,50,.4,.6]],
+  hvit:        ['#efe5d2', '#e2d3bb', '#b98f7a', '#b49a82', [0,0,.2,0],     [.1,.45,.4,0],     [0,0,.3,.4]],
+  kjerne:      ['#a9877c', '#957166', '#6e3a33', '#5c3e37', [0,0,.3,0],     [.1,.45,.4,0],     [0,0,.4,.4]],
+  csf:         ['#9cc3e2', '#82aed3', '#5c8ab5', '#5f84a6', [0,0,.2,0],     [.05,.18,.4,0],    [0,0,.2,1]],
+  'kjertel-rod':['#b0614b', '#93473a', '#6d2a22', '#6a3328', [420,.35,.35,0],[.25,.38,.5,0],    [0,0,.5,.7]],
+  kjertel:     ['#e2b083', '#cf9568', '#a86246', '#9c6a48', [300,.75,.35,.2],[.6,.42,.6,0],    [0,90,.5,.6]],
+  skjoldkjertel:['#9c3a2b','#7f2a21', '#5c1a15', '#5c2219', [520,.3,.35,.25],[.3,.3,.5,0],     [0,90,.5,.8]],
+  binyre:      ['#d99434', '#c27a26', '#9a5a1f', '#8a5520', [360,.35,.45,0],[.4,.4,.5,0],     [0,0,.6,.6]],
+  brusk:       ['#d6e0e4', '#c5d1d8', '#a8b8c4', '#9aa7b2', [0,0,.25,0],    [.15,.3,.4,0],     [0,0,.3,.8]],
+  'brusk-elastisk':['#e5d3b6','#d6c09f','#b8a07e','#a48b6c',[0,0,.25,0],    [.15,.32,.4,0],    [0,0,.3,.8]],
+  tunge:       ['#c9726a', '#b25c56', '#8e3a38', '#7a3a35', [1400,.55,.35,0],[.8,.45,.5,0],    [0,0,.6,.6]],
+  slimhinne:   ['#cf8078', '#b8655e', '#8c2f2f', '#83433d', [0,0,.35,.3],   [.2,.32,.5,0],     [0,70,.4,.8]],
+  hjerte:      ['#74251f', '#8a3027', '#4e1410', '#e3bd5c', [0,0,.4,.2],    [.35,.38,1,0],     [0,60,.5,.7]],
+  klaff:       ['#ead9bc', '#dcc6a4', '#c4a27c', '#b89a74', [0,0,.3,0],     [.1,.35,.4,0],     [0,0,.3,.8]],
+  arterie:     ['#b5231d', '#9d1b17', '#7a120f', '#6d1410', [0,0,.2,0],     [.05,.28,.3,0],    [0,0,.2,.9]],
+  vene:        ['#3d4f9c', '#334389', '#26306a', '#252f62', [0,0,.2,0],     [.05,.3,.3,0],     [0,0,.2,.9]],
+  lungearterie:['#4260ae', '#38529b', '#26306a', '#2a3770', [0,0,.2,0],     [.05,.28,.3,0],    [0,0,.2,.9]],
+  lungevene:   ['#c2302a', '#a7251f', '#7a120f', '#701712', [0,0,.2,0],     [.05,.28,.3,0],    [0,0,.2,.9]],
+  luftror:     ['#e8d9c6', '#d8c3ac', '#b48f80', '#a07f6c', [0,0,.25,0],    [.2,.36,.5,1600],  [.85,0,.3,.7]],
+  lunge:       ['#d68783', '#a4606a', '#4e3a44', '#7c4d52', [75,.45,.6,0],  [.45,.48,.6,0],    [0,0,.9,.5]],
+  diafragma:   ['#7e2a22', '#93372c', '#5a1712', '#5d211b', [0,0,.4,0],     [.35,.42,.5,0],    [0,0,.7,.5]],
+  spiseror:    ['#c77c6c', '#b46a5a', '#86393a', '#80463c', [0,0,.35,.3],   [.25,.36,.5,0],    [0,70,.5,.7]],
+  tymus:       ['#e4b994', '#d4a07a', '#b07a5a', '#a27556', [260,.6,.35,0], [.5,.42,.5,0],     [0,0,.5,.6]],
+  mage:        ['#d99e8e', '#c7867a', '#7d2232', '#94574d', [0,0,.4,.65],   [.25,.3,.6,0],     [0,38,.4,.85]],
+  tarm:        ['#e2a593', '#cf8c7c', '#8a2436', '#9c5c50', [0,0,.4,.55],   [.2,.28,.6,0],     [0,42,.4,.9]],
+  kolon:       ['#d8a98c', '#c38f74', '#86303a', '#86573f', [0,0,.4,.4],    [.2,.32,.9,0],     [0,42,.4,.85]],
+  nett:        ['#ecc463', '#dfae4c', '#b04a3a', '#b48a3e', [140,.8,.35,.45],[.9,.3,.5,0],     [0,30,.4,.85]],
+  hinne:       ['#e9c7a6', '#dbb38f', '#b05a48', '#b08a6c', [0,0,.3,.3],    [.1,.3,.4,0],      [0,40,.3,.8]],
+  lever:       ['#5e2219', '#4a1a12', '#3a120d', '#3e150f', [650,.25,.45,0], [.15,.22,.45,0],   [0,0,.5,.95]],
+  galle:       ['#61793a', '#4f662d', '#3a4a22', '#3c4a24', [0,0,.35,.2],   [.1,.22,.4,0],     [0,60,.3,.95]],
+  milt:        ['#6c2b3c', '#55202f', '#3e1622', '#3c1822', [0,0,.4,0],     [.1,.25,.45,0],    [0,0,.5,.9]],
+  nyre:        ['#8b3425', '#71281c', '#4e1710', '#562018', [0,0,.35,0],    [.1,.24,.5,0],     [0,0,.5,.9]],
+  urinvei:     ['#e6d3b4', '#d4bc98', '#b07f6a', '#a68c6c', [0,0,.25,.2],   [.1,.32,.4,0],     [0,80,.3,.8]],
+  blaere:      ['#dcaa98', '#c99282', '#8f2f3a', '#9a6a5c', [0,0,.35,.4],   [.2,.32,.5,0],     [0,50,.4,.8]],
+  prostata:    ['#c98d70', '#b5785c', '#8a4c3a', '#86573f', [0,0,.35,.2],   [.25,.38,.5,0],    [0,60,.5,.7]],
+  testis:      ['#e8e5ec', '#d4d4e0', '#9a5070', '#a4a0b4', [0,0,.25,.35],  [.05,.25,.4,0],    [0,60,.3,.9]],
+  penis:       ['#cc8b7b', '#b77767', '#7c3a4a', '#86574a', [0,0,.35,.3],   [.15,.36,.5,0],    [0,50,.4,.7]],
+  sulcus:      ['#5e3730', '#4e2c26', '#3a1a16', '#3a1f1a', [0,0,.3,0],     [.1,.5,0,0],       [0,0,.3,.3]],
+  taenia:      ['#ead9c0', '#dcc6a8', '#b8a080', '#a89070', [0,0,.2,0],     [.1,.34,.3,0],     [0,0,.3,.8]],
+};
+const SEC_COLOR = new THREE.Color('#ece7dc');
+const lin = h => new THREE.Color(h);
+function organMat(kind){
+  const k = KINDS[kind] || KINDS.hinne;
+  const m = new THREE.MeshStandardMaterial({color:'#ffffff', roughness:k[5][1], metalness:0,
+    stencilWrite:true, stencilRef:1, stencilFunc:THREE.AlwaysStencilFunc, stencilZPass:THREE.ReplaceStencilOp});
+  const u = m.userData;
+  u.tint = {value:new THREE.Color(0)}; u.amt = {value:0};
+  const uni = {uC1:{value:lin(k[0])}, uC2:{value:lin(k[1])}, uC3:{value:lin(k[2])}, uCav:{value:lin(k[3])}, uSecC:{value:SEC_COLOR},
+    uP:{value:new THREE.Vector4(...k[4])}, uQ:{value:new THREE.Vector4(...k[5])}, uR:{value:new THREE.Vector4(...k[6])}};
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, uni); sh.uniforms.uTint = u.tint; sh.uniforms.uTintAmt = u.amt;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float cav; attribute float sec; varying float vCav; varying float vSec; varying vec3 vObj;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCav = cav; vSec = sec; vObj = position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + ORGAN_GLSL)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 tc = tissue(vObj);
+        float cv = clamp(vCav, -1.0, 1.0);
+        tc = mix(tc, uCav, smoothstep(.1, .75, cv) * uQ.z);          // furer og groper (fett i hjertet, mørke furer i hjernen)
+        tc *= 1.0 + clamp(-cv, 0.0, 1.0) * .07;                     // kanter og rygger litt lysere
+        tc = mix(tc, uSecC, smoothstep(.3, .7, vSec));               // bindevev og sener
+        diffuseColor.rgb *= tc;
+        diffuseColor.rgb = mix(diffuseColor.rgb, uTint, uTintAmt);`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = clamp(roughnessFactor + rMod + smoothstep(.2,.8,vCav)*.08 - (fbm(vObj*90.0)-.5)*.12*uR.w, .12, .95);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        { float hh = hBump * .00035;
+          normal = bumpN(-vViewPosition, normal, vec2(dFdx(hh), dFdy(hh)) * 900.0, faceDirection); }`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        { float ndv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);   // litt lys som slipper gjennom kantene (vått, levende vev)
+          totalEmissiveRadiance += diffuseColor.rgb * pow(1.0 - ndv, 3.0) * .15 * (1.0 - uTintAmt); }`);
+  };
+  m.customProgramCacheKey = () => 'organ-v3';
+  return m;
+}
+// Skjelettet vises bare der det ikke ligger et organ foran eller bak (stensil), så det aldri legger et slør over vevet
+const boneMat = new THREE.MeshStandardMaterial({color:'#e7dcc2', roughness:.7, transparent:true, opacity:.3, depthWrite:false,
+  stencilWrite:true, stencilRef:1, stencilFunc:THREE.NotEqualStencilFunc, stencilZPass:THREE.KeepStencilOp});
+
+/* ---------- Laste geometri ---------- */
+async function fetchBytes(url, onProgress){
+  const res = await fetch(url); if (!res.ok) throw new Error(url + ': ' + res.status);
+  const total = +res.headers.get('content-length') || 0, reader = res.body.getReader(), parts = []; let got = 0;
+  for (;;){ const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, total); }
+  const out = new Uint8Array(got); let o = 0; for (const p of parts){ out.set(p, o); o += p.length; } return out;
+}
+function fromBase64(u8){ const bin = atob(new TextDecoder().decode(u8).trim()), out = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i); return out; }
+async function gunzipIfNeeded(u8){
+  if (u8[0] !== 0x1f || u8[1] !== 0x8b) return u8.buffer;
+  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+function geometry(buf, g, opts = {}){
+  const q = new Uint16Array(buf, g.p, g.v*3), pos = new Float32Array(g.v*3);
+  for (let i=0;i<g.v*3;i++){ const k = i%3; pos[i] = g.mn[k] + q[i]/65535*(g.mx[k]-g.mn[k]); }
+  const idx = (g.i32 ? new Uint32Array(buf, g.i, g.n) : new Uint16Array(buf, g.i, g.n)).slice();
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  if (opts.attrs){
+    geo.setAttribute('cav', g.c !== undefined ? new THREE.BufferAttribute(new Int8Array(buf, g.c, g.v).slice(), 1, true) : new THREE.BufferAttribute(new Int8Array(g.v), 1, true));
+    geo.setAttribute('sec', g.s !== undefined ? new THREE.BufferAttribute(new Uint8Array(buf, g.s, g.v).slice(), 1, true) : new THREE.BufferAttribute(new Uint8Array(g.v), 1, true));
+  }
+  geo.computeVertexNormals();
+  if (opts.bvh) geo.computeBoundsTree();
+  return geo;
+}
+
+/* ---------- Bygg organene ---------- */
+const root = new THREE.Group(), bonesGroup = new THREE.Group(), decorGroup = new THREE.Group();
+scene.add(root, bonesGroup, decorGroup);
+const ORG = [], byId = new Map(), DEF = new Map(), DECOR = [];
+const nameOf = (d, side, lang = 'no') => { const base = lang === 'la' ? d.la : d.no; return side ? `${base}, ${SIDE[side]}` : base; };
+async function build(){
+  const upd = (txt, f) => { $('loadTxt').textContent = txt; $('loadBar').style.width = Math.round(f*100) + '%'; };
+  const data = await (await fetch('organs.json')).json();
+  const bytes = await fetchBytes('organs.b64.txt', (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
+  upd('Bygger organene …', .95); await new Promise(r => setTimeout(r, 20));
+  const buf = await gunzipIfNeeded(fromBase64(bytes));
+  const bm = new THREE.Mesh(geometry(buf, data.bones), boneMat); bm.renderOrder = 5; bonesGroup.add(bm);
+  for (const d of data.decor){
+    const m = new THREE.Mesh(geometry(buf, d.geo, {attrs:true}), organMat(d.kind)); m.castShadow = m.receiveShadow = true;
+    decorGroup.add(m); DECOR.push({mesh:m, region:d.region, lag:d.lag, mat:m.material});
+  }
+  for (const d of data.organs){
+    DEF.set(d.id, d);
+    const sides = d.geo.p === undefined ? ['h', 'v'] : [null];
+    for (const side of sides){
+      const geo = geometry(buf, side ? d.geo[side] : d.geo, {attrs:true, bvh:true}); geo.computeBoundingBox();
+      const mat = organMat(d.kind), mesh = new THREE.Mesh(geo, mat);
+      const id = side ? `${d.id}-${side}` : d.id;
+      mesh.userData.id = id; mesh.castShadow = mesh.receiveShadow = true; root.add(mesh);
+      const bb = geo.boundingBox;
+      const b = {id, def:d, base:d.id, side, no:d.no, la:d.la, region:d.region, sub:d.sub, lag:d.lag, group:mesh, mat,
+        center: bb.getCenter(V(0,0,0)), size: Math.max(bb.getSize(V(0,0,0)).length(), .015), name: nameOf(d, side)};
+      ORG.push(b); byId.set(id, b);
+    }
+  }
+}
+
+/* ---------- Grensesnitt ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let selected = null, focusRegion = null, hovered = null, isolate = false, peel = 1; const hiddenSet = new Set();
+$('regions').innerHTML = `<button class="chip" data-r="" aria-pressed="true">Hele kroppen</button>` +
+  REGIONS.map(r => `<button class="chip" data-r="${r.id}" aria-pressed="false">${r.navn}</button>`).join('');
+$('regions').addEventListener('click', e => { const btn = e.target.closest('button'); if (btn) setRegion(btn.dataset.r || null, true); });
+
+const openRegions = new Set();
+function renderList(){
+  const q = $('q').value.trim().toLowerCase();
+  const html = REGIONS.map(r => {
+    const all = ORG.filter(b => b.region === r.id);
+    const items = all.filter(b => !q || `${b.name} ${b.la} ${b.sub} ${b.def.alt.join(' ')}`.toLowerCase().includes(q));
+    if (!items.length) return '';
+    const subs = [...new Set(items.map(b => b.sub))];
+    const open = q || openRegions.has(r.id) || (selected && selected.region === r.id);
+    const count = new Set(all.map(b => b.base)).size;
+    return `<details data-r="${r.id}" ${open?'open':''}><summary>${r.navn}<span>${q ? items.length + ' treff' : count + ' strukturer'}</span></summary>` +
+      subs.map(s => `<h3>${esc(s)}</h3><ul>` + items.filter(b => b.sub === s).map(b =>
+        `<li><button data-id="${b.id}" ${b===selected?'aria-current="true"':''}><span>${esc(b.name)}</span><i>${esc(b.la)}</i></button></li>`).join('') + '</ul>').join('') + '</details>';
+  }).join('');
+  $('list').innerHTML = html || `<p class="empty">Ingen organer passer søket.</p>`;
+}
+$('q').addEventListener('input', renderList);
+$('list').addEventListener('click', e => { const btn = e.target.closest('button[data-id]'); if (btn) select(byId.get(btn.dataset.id), true); });
+$('list').addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.r){ d.open ? openRegions.add(d.dataset.r) : openRegions.delete(d.dataset.r); } }, true);
+
+function renderInfo(){
+  const b = selected;
+  if (!b){
+    const n = DEF.size || 88;
+    $('info').innerHTML = `<h1>Organene</h1><p class="latin">Viscera</p>
+      <p>Organene gjør jobben som holder kroppen i live: hjernen styrer, hjertet pumper, lungene puster, fordøyelsesorganene henter næring og nyrene renser blodet. Klikk på et organ i modellen eller i listen for å se hva det heter, hva det gjør og hvor det ligger. Bruk lagene nederst for å ta bort lungene, det store nettet og hjernebarken og se det som ligger innenfor.</p>
+      <div class="stats"><div><b>${n}</b><span>organer og strukturer</span></div><div><b>5</b><span>områder fra hjernen til bekkenet</span></div><div><b>3</b><span>lag fra ytterst til dypt</span></div></div>`;
+    return;
+  }
+  const d = b.def, reg = REGIONS.find(r => r.id === b.region).navn;
+  $('info').innerHTML = `<h1>${esc(b.no)}</h1><p class="latin">${esc(b.la)}</p>
+    <div class="meta"><span class="tag on">${esc(reg)}</span><span class="tag">${esc(b.sub)}</span>${b.side?`<span class="tag">${SIDE[b.side]} side</span>`:''}<span class="tag">${LAG[b.lag]}</span></div>
+    <p>${esc(d.f)}</p>
+    <dl class="facts"><dt>Plassering</dt><dd>${esc(d.p)}</dd>${d.x ? `<dt>Verdt å vite</dt><dd>${esc(d.x)}</dd>` : ''}</dl>`;
+}
+
+/* ---------- Utseende ---------- */
+const SEL = new THREE.Color('#ffc533'), HOV = new THREE.Color('#00a8ff'), OK = new THREE.Color('#1fbf5b'), NO = new THREE.Color('#ff2a1a'), BLACK = new THREE.Color(0);
+const flashes = new Map();
+function isHidden(b){
+  if (isolate && selected) return b !== selected;
+  return hiddenSet.has(b.id) || b.lag < peel;
+}
+function ghostMat(mat, ghost){
+  if (mat.transparent !== !!ghost){ mat.transparent = !!ghost; mat.needsUpdate = true; } mat.opacity = ghost ? .06 : 1; mat.depthWrite = !ghost; mat.stencilWrite = !ghost;
+}
+function paint(){
+  ORG.forEach(b => {
+    const hidden = isHidden(b);
+    const ghost = !hidden && focusRegion && b.region !== focusRegion;
+    b.group.visible = !hidden; ghostMat(b.mat, ghost);
+    const fl = flashes.get(b.id) || flashes.get(b.base), qt = Q && Q.target === b && Q.mode === 'write';
+    const strong = fl ? fl.c : b === hovered ? HOV : (b === selected || qt) ? SEL : null;
+    b.mat.userData.tint.value.copy(strong || BLACK); b.mat.userData.amt.value = strong ? (strong === SEL ? .55 : .7) : 0;
+    b.mat.emissive.copy(strong || BLACK); b.mat.emissiveIntensity = strong ? .18 : 0;
+    b.ghost = !!(ghost || hidden);
+  });
+  DECOR.forEach(d => {
+    const hidden = (isolate && selected) || d.lag < peel;
+    d.mesh.visible = !hidden; ghostMat(d.mat, !hidden && focusRegion && d.region !== focusRegion);
+  });
+  bonesGroup.visible = $('bBones').getAttribute('aria-pressed') === 'true';
+  $('bUnhide').hidden = !hiddenSet.size; $('bUnhide').textContent = `Vis skjulte (${hiddenSet.size})`;
+  renderer.shadowMap.needsUpdate = true; invalidate();
+}
+function setPeel(l){
+  peel = l; $('layers').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String(+btn.dataset.l === l)));
+  if (selected && selected.lag < l && !isolate) select(null);
+  paint();
+}
+$('layers').addEventListener('click', e => { const btn = e.target.closest('button[data-l]'); if (btn) setPeel(+btn.dataset.l); });
+function setRegion(r, frame){
+  focusRegion = r;
+  $('regions').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.r||null) === r)));
+  if (selected && r && selected.region !== r) select(null);
+  paint();
+  if (frame){ if (r) frameRegion(r); else resetView(); }
+}
+function regionBox(r){ const bb = new THREE.Box3(); ORG.filter(b => b.region === r).forEach(b => bb.expandByObject(b.group)); return bb; }
+function frameRegion(r){ const bb = regionBox(r); flyTo(bb.getCenter(V(0,0,0)), Math.max(bb.getSize(V(0,0,0)).length()*1.6, .25)); }
+const centerOf = b => b.center.clone();
+function select(b, frame){
+  selected = b || null;
+  if (b && focusRegion && b.region !== focusRegion) setRegion(null, false);
+  if (b && isHidden(b) && !isolate){ hiddenSet.delete(b.id); if (b.lag < peel) setPeel(b.lag); }
+  $('bIso').disabled = !b; $('bHide').disabled = !b; if (!b && isolate){ isolate = false; $('bIso').setAttribute('aria-pressed', 'false'); }
+  paint(); renderInfo(); renderList();
+  if (b && frame) flyTo(centerOf(b), Math.max(b.size*(isolate ? 2.2 : 2.6), isolate ? .04 : .09));
+  if (b){ try { localStorage.setItem('kroppen-sist', JSON.stringify({id: b.id, name: b.name, page: 'organer.html'})); } catch {} }
+  const h = b ? b.id : '';
+  if (location.hash.slice(1) !== h) history.replaceState(null, '', h ? '#'+h : location.pathname + location.search);
+  if (b){ const el = $('list').querySelector(`[data-id="${b.id}"]`), L = document.querySelector('.list');
+    if (el && L.scrollHeight > L.clientHeight + 4) L.scrollTop = el.offsetTop - L.clientHeight/2; }
+}
+
+/* ---------- Kamera ---------- */
+let fly = null;
+function flyTo(target, dist){
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  fly = {t0:performance.now(), fromP:camera.position.clone(), fromT:controls.target.clone(), toT:target.clone(), toP:target.clone().add(dir.multiplyScalar(dist))};
+}
+function homeDistance(){ const f = Math.tan(THREE.MathUtils.degToRad(camera.fov/2)); return Math.max(.52/f, .2/(f*camera.aspect)) * 1.08; }
+function homePose(){ const t = V(0,1.19,0); return {t, p: t.clone().add(V(.3,.08,1).normalize().multiplyScalar(homeDistance()))}; }
+function resetView(){ const h = homePose(); fly = {t0:performance.now(), fromP:camera.position.clone(), fromT:controls.target.clone(), toT:h.t, toP:h.p}; }
+
+/* ---------- Klikk i modellen: fly til organgruppen først, deretter til organet ---------- */
+const areaOf = b => b.sub;
+function areaView(k){
+  const bb = new THREE.Box3(); ORG.filter(o => areaOf(o) === k && !o.ghost).forEach(o => bb.expandByObject(o.group));
+  if (bb.isEmpty()) return null;
+  return {c: bb.getCenter(V(0,0,0)), d: Math.max(bb.getSize(V(0,0,0)).length() * 1.5, .14)};
+}
+function focusClick(b){
+  const a = areaView(areaOf(b)), dist = camera.position.distanceTo(controls.target);
+  if (a && (dist > a.d * 1.35 || controls.target.distanceTo(a.c) > a.d * .6)) flyTo(a.c, a.d);
+  else flyTo(centerOf(b), Math.max(b.size * 2.6, .09));
+}
+
+/* ---------- Peking og klikk ---------- */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); ray.firstHitOnly = true; let down = null, lastMove = null;
+const canvas = renderer.domElement, tip = $('tip');
+function pick(e){
+  const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ptr, camera);
+  const vis = ORG.filter(b => !b.ghost).map(b => b.group);
+  const hit = ray.intersectObjects(vis, false)[0];
+  return hit ? byId.get(hit.object.userData.id) : null;
+}
+canvas.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-down.x, e.clientY-down.y) < 6){ const b = pick(e); if (Q){ if (b) quiz.click(b); } else { select(b, false); if (b) focusClick(b); } } down = null; });
+canvas.addEventListener('pointermove', e => { lastMove = e; });
+canvas.addEventListener('pointerleave', () => { lastMove = null; if (hovered){ hovered = null; paint(); } tip.style.display = 'none'; });
+let hoverT = 0;
+function hoverStep(now){
+  if (!lastMove || lastMove.pointerType === 'touch' || down || now - hoverT < 50) return;
+  hoverT = now; const e = lastMove; lastMove = null; const b = pick(e);
+  if (b !== hovered){ hovered = b; paint(); }
+  if (b && !Q){ const r = stage.getBoundingClientRect(); tip.style.display = 'block'; tip.style.left = (e.clientX-r.left)+'px'; tip.style.top = (e.clientY-r.top)+'px';
+    tip.innerHTML = `${esc(b.name)}<i>${esc(b.la)}</i>`; } else tip.style.display = 'none';
+}
+
+/* ---------- Oppgaver (felles kode i oppgaver.js) ---------- */
+let Q = null;
+function flash(b, c, ms = 1100){ flashes.set(b.id, {c, until: performance.now() + ms}); paint(); }
+const quiz = new Quiz({
+  el: $('quiz'), prefix: 'kroppen-o-best', noun: ['organ', 'organer', 'organet'],
+  areas: [...REGIONS, {id:'alle', navn:'Hele kroppen', big:true}],
+  // én oppgave per organ; for organer på begge sider velges en tilfeldig side
+  items: area => [...DEF.values()].filter(d => area === 'alle' || d.region === area).map(d => byId.get(d.geo.p === undefined ? `${d.id}-${Math.random() < .5 ? 'h' : 'v'}` : d.id)),
+  count: area => [...DEF.values()].filter(d => area === 'alle' || d.region === area).length,
+  same: (a, b) => a.base === b.base, // begge sider godtas når du klikker
+  name: (b, lang, withSide) => withSide ? nameOf(b.def, b.side, lang) : (lang === 'la' ? b.la : b.no),
+  answers: (b, lang) => {
+    const d = b.def, laWords = new Set(Quiz.norm(d.la).split(' '));
+    const isLatin = a => Quiz.norm(a).split(' ').every(w => laWords.has(w));
+    return lang === 'la' ? [d.la, ...d.alt.filter(isLatin)] : [d.no, ...d.alt.filter(a => !isLatin(a))];
+  },
+  sideOf: b => b.side, sidedClick: false,
+  menuNote: (type, lang) => type === 'click'
+    ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig organ i modellen. Begge sider godtas. Ligger organet dypt, tas lagene over bort automatisk.`
+    : `Et organ blir markert i gull, og du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «hepar» eller «pancreas»' : 'på norsk, for eksempel «leveren» eller «bukspyttkjertelen»'}. Små skrivefeil er greit, og side kan du ta med eller la være.`,
+  onStart(area, type){ Q = quiz.state; select(null); hiddenSet.clear(); isolate = false; setRegion(type === 'click' && area !== 'alle' ? area : null, false);
+    if (type === 'click'){ if (area === 'alle') resetView(); else frameRegion(area); } },
+  onShow(t, mode){ setPeel(t.lag); const n = $('layerNote'); n.classList.toggle('on', t.lag > 1); n.textContent = t.lag > 1 ? `De ytre lagene er skjult. Viser ${LAG[t.lag]}.` : '';
+    paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*3, .18)); },
+  onFlash: flash, colors: {OK, NO},
+  onReveal(t, mode){ if (mode === 'click') flyTo(centerOf(t), Math.max(t.size*3.2, .2)); },
+  onDone(){ paint(); },
+  onStop(){ Q = null; flashes.clear(); setRegion(null, false); setPeel(1); $('layerNote').classList.remove('on'); paint(); resetView(); },
+});
+window.__quiz = quiz; window.__pickAt = (x, y) => { const r = canvas.getBoundingClientRect(); const b = pick({clientX:r.left+x*r.width, clientY:r.top+y*r.height}); return b && b.id; }; window.__view = (t, p) => { fly = null; controls.target.set(...t); camera.position.set(...p); controls.update(); invalidate(); }; // for testing
+function setTab(isQuiz){
+  $('tabExplore').setAttribute('aria-selected', String(!isQuiz)); $('tabQuiz').setAttribute('aria-selected', String(isQuiz));
+  $('quiz').hidden = !isQuiz; $('info').hidden = isQuiz; $('explore').hidden = isQuiz; stage.classList.toggle('quizzing', isQuiz);
+  if (isQuiz){ isolate = false; toggle($('bIso'), false); select(null); quiz.menu(); }
+  else if (Q){ quiz.stop(true); }
+  if (!isQuiz) $('quiz').innerHTML = '';
+}
+$('tabExplore').addEventListener('click', () => setTab(false));
+$('tabQuiz').addEventListener('click', () => setTab(true));
+
+/* ---------- Knapper ---------- */
+const toggle = (btn, on) => btn.setAttribute('aria-pressed', String(on));
+$('bSpin').addEventListener('click', e => { controls.autoRotate = !controls.autoRotate; toggle(e.currentTarget, controls.autoRotate); });
+$('bIso').addEventListener('click', e => { if (!selected) return; isolate = !isolate; toggle(e.currentTarget, isolate); paint(); flyTo(centerOf(selected), isolate ? Math.max(selected.size*2.2, .04) : Math.max(selected.size*2.6, .09)); });
+$('bHide').addEventListener('click', () => { if (!selected) return; const b = selected; select(null); hiddenSet.add(b.id); paint(); });
+$('bUnhide').addEventListener('click', () => { hiddenSet.clear(); paint(); });
+$('bBones').addEventListener('click', e => { toggle(e.currentTarget, e.currentTarget.getAttribute('aria-pressed') !== 'true'); paint(); });
+$('bReset').addEventListener('click', () => { select(null); hiddenSet.clear(); setPeel(1); setRegion(null, false); resetView(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !Q) select(null); });
+addEventListener('hashchange', () => { if (location.hash === '#oppgaver'){ setTab(true); return; } const b = byId.get(location.hash.slice(1)); if (b && b !== selected) select(b, true); });
+
+/* ---------- Størrelse og løkke ---------- */
+let dirty = true; function invalidate(){ dirty = true; }
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, stencilBuffer:true}));
+composer.addPass(new RenderPass(scene, camera));
+const ao = new GTAOPass(scene, camera, 1, 1); ao.updateGtaoMaterial({radius:.02, distanceExponent:1.4, thickness:1, scale:1.2, samples:12}); ao.blendIntensity = .85;
+{ const r0 = ao.render.bind(ao); ao.render = (...a) => { const v = bonesGroup.visible; bonesGroup.visible = false; r0(...a); bonesGroup.visible = v; }; } // skjelettet skal ikke gi skygge i AO
+composer.addPass(ao); composer.addPass(new OutputPass());
+const useAO = !matchMedia('(pointer: coarse)').matches;
+function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+{ const h = homePose(); controls.target.copy(h.t); camera.position.copy(h.p); }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastMotion = 0, aoDone = false;
+controls.addEventListener('change', () => { lastMotion = performance.now(); aoDone = false; });
+function loop(){
+  const now = performance.now(); let moving = !!fly;
+  if (fly){ const k = reduce ? 1 : Math.min((now - fly.t0)/700, 1), s = k<.5 ? 4*k*k*k : 1-((-2*k+2)**3)/2;
+    camera.position.lerpVectors(fly.fromP, fly.toP, s); controls.target.lerpVectors(fly.fromT, fly.toT, s); if (k >= 1) fly = null; }
+  if (flashes.size){ let ch = false; for (const [k, f] of flashes) if (now > f.until){ flashes.delete(k); ch = true; } if (ch) paint(); }
+  hoverStep(now); if (controls.update()) moving = true;
+  if (moving){ lastMotion = now; aoDone = false; }
+  const wantAO = useAO && !focusRegion, settle = !aoDone && now - lastMotion > 220;
+  if (moving || dirty || settle){
+    ao.enabled = wantAO && !moving && !!(dirty || settle); composer.render(); dirty = false; if (!moving) aoDone = true;
+  }
+  requestAnimationFrame(loop);
+}
+renderInfo(); requestAnimationFrame(loop);
+build().then(() => {
+  renderList(); renderInfo(); paint(); $('loading').remove(); window.__ready = true;
+  if (location.hash === '#oppgaver') setTab(true);
+  const start = byId.get(location.hash.slice(1)); if (start) select(start, true);
+}).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
+</script>
+</body>
+</html>
