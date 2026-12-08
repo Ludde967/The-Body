@@ -40,6 +40,7 @@ header.top{background:var(--hero);color:var(--heroInk)}
 .sc.main{background:var(--acc);border-color:var(--acc);color:#2a0d05}
 .sc.main small{color:#5a2213}
 .sc.main:hover{background:#ff7f62}
+.sc.wide{grid-column:1/-1}
 .body-map{--h:min(560px,72vh);position:relative;margin:0;height:var(--h);display:grid;place-items:center;isolation:isolate}
 .body-map::before{content:"";position:absolute;z-index:-1;width:min(430px,92%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1d6b6c 0,#145457 45%,#11494d 70%,transparent 71%)}
 .body-map img{height:var(--h);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(2,22,24,.55))}
@@ -97,7 +98,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     <a class="logo" href="./">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff6b4a"/><circle cx="20" cy="13" r="5.5" fill="#fff3e6"/><path d="M12 33c0-7 3.6-12 8-12s8 5 8 12" fill="#fff3e6"/><path d="M20 21v12M16 25h8M16.5 28.5h7" stroke="#ff6b4a" stroke-width="1.6" stroke-linecap="round"/></svg>
       Kroppens Oppbygning og Funksjon</a>
-    <nav aria-label="Hovedmeny"><a href="#temaer">Temaer</a><a href="skjelett.html#oppgaver">Oppgaver</a><a href="#fremgang">Fremgang</a></nav>
+    <nav aria-label="Hovedmeny"><a href="#temaer">Temaer</a><a href="skjelett.html#oppgaver">Oppgaver</a><a href="flashkort.html">Flashkort</a><a href="#fremgang">Fremgang</a></nav>
   </div>
   <div class="wrap hero">
     <div>
@@ -106,6 +107,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <div class="short">
         <a class="sc main" id="continue" href="skjelett.html"><small>Start her</small><b>Utforsk skjelettet</b></a>
         <a class="sc" href="organer.html"><small>Nytt</small><b>Utforsk organene</b></a>
+        <a class="sc wide" id="kortSc" href="flashkort.html"><small>Repeter med flashkort</small><b>Bein, muskler og organer, med repetisjon av det du bommer på</b></a>
       </div>
     </div>
     <figure class="body-map">
@@ -277,7 +279,7 @@ footer p{margin:0 0 4px;max-width:110ch}
   const art = id => document.getElementById('art-' + id).innerHTML;
   document.getElementById('cards').innerHTML = TOPICS.map(t => {
     const inner = `<div class="art">${art(t.id)}</div><div class="cbody"><h3>${t.navn}<span class="pill ${t.open?'open':'soon'}">${t.open?'Åpen':'Kommer snart'}</span></h3><p>${t.tekst}</p>
-      ${t.open ? `<div class="cta"><a href="${t.id}.html">Utforsk i 3D</a><a class="alt" href="${t.id}.html#oppgaver">Oppgaver</a></div>` : ''}</div>`;
+      ${t.open ? `<div class="cta"><a href="${t.id}.html">Utforsk i 3D</a><a class="alt" href="${t.id}.html#oppgaver">Oppgaver</a><a class="alt" href="flashkort.html#${t.id}">Flashkort</a></div>` : ''}</div>`;
     return t.open ? `<article class="card" style="--c:${t.c};--ci:${t.ci}">${inner}</article>` : `<article class="card soon-card" style="--c:${t.c};--ci:${t.ci}" aria-label="${t.navn}, kommer snart">${inner}</article>`;
   }).join('');
 
@@ -302,9 +304,25 @@ footer p{margin:0 0 4px;max-width:110ch}
       if (m){ taken++; pct = Math.round(+m[1] / +m[2] * 100); pctSum += pct; }
       return `<span class="cell" title="${label}"><span class="bar" role="img" aria-label="${label}: ${m ? pct + ' prosent' : 'ikke tatt'}"><i style="width:${pct}%;--pc:${col}"></i></span><small>${m ? m[1] + '/' + m[2] : '–'}</small></span>`;
     }).join('') + `</div>`).join('') + `<p class="cta"><a class="alt" href="${topic}.html#oppgaver">Ta en oppgave</a></p></div>`;
-  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d') + box('organer', 'kroppen-o-best', 'Organene', '#e05c8a');
+  // Flashkort: boksene og forfallsdatoene lagres av flashkort.html (kroppen-kort: {kortnøkkel: [boks, forfall, bom, repetisjoner]})
+  const K = {seen:0, kan:0, due:0, deck:{}};
+  {
+    let S = {}, N = {}; try { S = JSON.parse(get('kroppen-kort') || '{}') || {}; N = JSON.parse(get('kroppen-kort-tall') || '{}') || {}; } catch {}
+    const now = Date.now();
+    for (const [id, fall] of [['skjelett', 120], ['muskler', 186], ['organer', 88]]) K.deck[id] = {total: +N[id] || fall, seen:0, kan:0, due:0};
+    for (const [k, v] of Object.entries(S)){ const d = K.deck[k.split(':')[0]]; if (!d || !Array.isArray(v)) continue;
+      d.seen++; K.seen++; if (v[0] >= 3){ d.kan++; K.kan++; } if (v[1] <= now){ d.due++; K.due++; } }
+    const sc = document.getElementById('kortSc');
+    if (K.seen) sc.querySelector('b').textContent = K.due ? `${K.due} kort å repetere i dag` : `Ingen kort å repetere nå. ${K.kan} kort kan du.`;
+  }
+  const kortBox = () => `<div class="pbox"><h3>Flashkort</h3><p class="sub">Kort du kan (repetert riktig minst tre ganger på rad), og kort som venter på repetisjon.</p>
+    <div class="prow phead" style="grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr)"><span></span><span>Kan</span><span>Å repetere</span></div>` +
+    [['skjelett','Skjelettet','#1d9a8c'],['muskler','Musklene','#e5484d'],['organer','Organene','#e05c8a']].map(([id, navn, col]) => { const d = K.deck[id], pct = Math.round(d.kan / d.total * 100);
+      return `<div class="prow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr)"><span>${navn}</span><span class="cell"><span class="bar" role="img" aria-label="${d.kan} av ${d.total} kort"><i style="width:${pct}%;--pc:${col}"></i></span><small>${d.kan} av ${d.total}</small></span><span class="cell"><small>${d.seen ? d.due : '–'}</small></span></div>`; }).join('') +
+    `<p class="cta"><a class="alt" href="flashkort.html">${K.due ? 'Repeter nå' : 'Øv med flashkort'}</a></p></div>`;
+  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d') + box('organer', 'kroppen-o-best', 'Organene', '#e05c8a') + kortBox();
   document.getElementById('sum').innerHTML = taken
-    ? `<div><b>${taken} av ${total}</b><span>oppgaver tatt</span></div><div><b>${Math.round(pctSum / taken)} %</b><span>gjennomsnitt, beste forsøk</span></div>`
+    ? `<div><b>${taken} av ${total}</b><span>oppgaver tatt</span></div><div><b>${Math.round(pctSum / taken)} %</b><span>gjennomsnitt, beste forsøk</span></div>` + (K.seen ? `<div><b>${K.kan}</b><span>flashkort du kan</span></div>` : '')
     : `<p class="empty">Du har ikke tatt noen oppgaver ennå. Ta din første i <a href="skjelett.html#oppgaver">skjelettet</a>, <a href="muskler.html#oppgaver">musklene</a> eller <a href="organer.html#oppgaver">organene</a>, så dukker resultatet opp her.</p>`;
 }
 </script>
