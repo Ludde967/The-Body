@@ -1,0 +1,112 @@
+# Bruk: python muskler_pakk.py <utmappe> 0.15 2000 0.12  (forenklingsgrad for muskler, maks trekanter per del, grad for skjelettet)
+import pickle, sys, json, gzip, base64, numpy as np, fast_simplification as fs
+from scipy.spatial import cKDTree
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from muskler_definisjoner import M, DECOR_TENDON
+X = pickle.load(open('/tmp/work/dump.pkl', 'rb')); D, INS = X['D'], X['ins']
+OUT = sys.argv[1]
+MUSCLE_RATIO, MUSCLE_MIN, MUSCLE_MAX = float(sys.argv[2]), 160, int(sys.argv[3])
+BONE_RATIO = float(sys.argv[4])
+
+def weld(v, f, tol=1e-6):
+    q = np.round(v / tol).astype(np.int64)
+    _, idx, inv = np.unique(q, axis=0, return_index=True, return_inverse=True)
+    inv = inv.reshape(-1)
+    f2 = inv[f]; ok = (f2[:,0]!=f2[:,1]) & (f2[:,1]!=f2[:,2]) & (f2[:,0]!=f2[:,2])
+    return v[idx], f2[ok], idx, ok
+
+def simplify(v, f, target):
+    v, f, idx, ok = weld(v, f)
+    if len(f) <= target: return v, f, idx, ok
+    red = 1 - target / len(f)
+    v2, f2 = fs.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=red, agg=7)
+    return v2, f2, idx, ok
+
+def tendon_attr(v_orig, f_orig, tf, v_new):
+    # vertex value: share of tendon faces around the vertex, mapped to new vertices by nearest original vertex
+    acc = np.zeros(len(v_orig)); cnt = np.zeros(len(v_orig))
+    for k in range(3): np.add.at(acc, f_orig[:,k], tf); np.add.at(cnt, f_orig[:,k], 1)
+    val = np.where(cnt > 0, acc / np.maximum(cnt, 1), 0)
+    _, nn = cKDTree(v_orig).query(v_new)
+    return np.clip(np.round(val[nn] * 255), 0, 255).astype(np.uint8)
+
+buf = bytearray()
+def align():
+    while len(buf) % 4: buf.append(0)
+def put(v, f, t=None):
+    v = np.asarray(v, np.float64); f = np.asarray(f, np.int64)
+    mn = v.min(0); mx = v.max(0); rng = np.maximum(mx - mn, 1e-9)
+    q = np.round((v - mn) / rng * 65535).astype(np.uint16)
+    align(); p = len(buf); buf.extend(q.tobytes())
+    i32 = len(v) > 65535
+    align(); i = len(buf); buf.extend(f.astype(np.uint32 if i32 else np.uint16).tobytes())
+    g = dict(p=p, i=i, v=len(v), n=int(f.size), i32=i32, mn=[round(float(x), 6) for x in mn], mx=[round(float(x), 6) for x in mx])
+    if t is not None: g['t'] = len(buf); buf.extend(t.tobytes())
+    return g
+
+def gather(names, ratio, lo, hi, tendon=True):
+    vs, fs_, ts = [], [], []; off = 0; tris = 0
+    for n in names:
+        v, f, tf = D[n]
+        target = int(min(len(f), max(lo, min(hi, len(f) * ratio))))
+        vo, fo, idx, ok = weld(v.astype(np.float64), f)
+        tfo = tf[ok]
+        v2, f2, _, _ = simplify(vo, fo, target) if len(fo) > target else (vo, fo, None, None)
+        t = tendon_attr(vo, fo, tfo.astype(float), v2) if tendon else None
+        vs.append(v2); fs_.append(f2 + off); ts.append(t); off += len(v2); tris += len(f2)
+    v = np.concatenate(vs); f = np.concatenate(fs_); t = np.concatenate(ts) if tendon else None
+    return v, f, t
+
+muscles = []; tot = 0
+for m in M:
+    names = [p + ('.r' if m['paired'] else '') for p in m['parts']]
+    names = [n for n in names if n in D]
+    if not names: print('SKIP', m['id']); continue
+    v, f, t = gather(names, MUSCLE_RATIO, MUSCLE_MIN, MUSCLE_MAX)
+    tot += len(f) * (2 if m['paired'] else 1)
+    e = {k: m[k] for k in ('id','no','la','region','sub','lag','o','e','f','n','alt','paired')}
+    e['geo'] = put(v, f, t); muscles.append(e)
+
+# Utspring og feste
+MAP = {'Biceps brachii muscle':['biceps-brachii'],'Biceps femoris muscle':['biceps-femoris'],'Deltoid muscle':['deltoideus'],
+  'Erector spinae':['iliocostalis','longissimus','spinalis'],'Flexor carpi ulnaris':['flexor-carpi-ulnaris'],'Extensor carpi ulnaris':['ecu'],
+  'Flexor digitorum superficialis':['fds'],'Iliopsoas muscle':['iliacus','psoas-major'],'Lateral pterygoid muscle':['pterygoideus-lateralis'],
+  'Levator ani':['levator-ani'],'Masseter':['masseter'],'Pectoralis major muscle':['pectoralis-major'],'Pronator teres':['pronator-teres'],
+  'Quadriceps femoris muscle':['rectus-femoris','vastus-lateralis','vastus-medialis','vastus-intermedius'],
+  'Patellar ligament':['rectus-femoris','vastus-lateralis','vastus-medialis','vastus-intermedius'],
+  'Triceps brachii muscle':['triceps-brachii'],'Triceps surae muscle':['gastrocnemius','soleus','akillessenen'],'Adductor pollicis':['adductor-pollicis'],
+  'Common extensor tendon':['extensor-digitorum','ecrb','edm','ecu'],'Common flexor tendon':['flexor-carpi-radialis','palmaris-longus','flexor-carpi-ulnaris','fds','pronator-teres'],
+  'Trochanteric insertion':['obturator-internus','gemellus-superior','gemellus-inferior']}
+part2id = {}
+for m in M:
+    for p in m['parts']: part2id[p] = m['id']
+by = {}
+for base, lst in INS.items():
+    ids = MAP.get(base) or ([part2id[base]] if base in part2id else [])
+    if not ids: print('INS unmapped', base); continue
+    for k, name in lst:
+        for i in ids: by.setdefault((i, k), []).append('INS:' + name)
+for e in muscles:
+    e['ins'] = {}
+    for k in 'oe':
+        names = by.get((e['id'], k))
+        if names:
+            v, f, _ = gather(names, 1.0, 10, 100000, tendon=False)
+            e['ins'][k] = put(v, f)
+
+for n in DECOR_TENDON: pass
+decor = []
+for n in DECOR_TENDON:
+    key = n + '.r' if n + '.r' in D else n
+    v, f, t = gather([key], MUSCLE_RATIO, MUSCLE_MIN, MUSCLE_MAX, tendon=False)
+    decor.append(dict(kind='tendon', mirror=key.endswith('.r'), geo=put(v, f)))
+    tot += len(f) * (2 if key.endswith('.r') else 1)
+
+# Skjelett som bakgrunn: ett sammenslått nett
+bn = [k for k in D if k.startswith('BONE:')]
+v, f, _ = gather(bn, BONE_RATIO, 40, 5000, tendon=False)
+bones = put(v, f); print('bone tris', len(f))
+
+raw = gzip.compress(bytes(buf), 9)
+open(OUT + '/muscles.b64.txt', 'w').write(base64.b64encode(raw).decode())
+json.dump({'muscles': muscles, 'decor': decor, 'bones': bones}, open(OUT + '/muscles.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print('muscle tris drawn', tot, 'bytes', len(buf), 'gz', len(raw), 'count', len(muscles), 'with ins', sum(1 for e in muscles if e['ins']))

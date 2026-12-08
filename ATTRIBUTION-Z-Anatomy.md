@@ -1,0 +1,24 @@
+# Attribution: muskelmodellen
+
+## Z-Anatomy
+
+3D-modellene av musklene, senene, utspring/feste-flekkene og bakgrunnsskjelettet på muskelsiden kommer fra
+[Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) (Gauthier Kervyn og Marcin Zielinski),
+«Z-Anatomy – The libre 3D atlas of anatomy», lisensiert under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- Kilde: `Z-Anatomy.zip` (Blender-mal, `Startup.blend`), repositoriets standardgren hentet desember 2026.
+- Z-Anatomy bygger på BodyParts3D, © The Database Center for Life Science, nå lisensiert under
+  [CC BY 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
+
+## Endringer gjort i dette prosjektet
+
+- Valgt ut 186 muskler og sener og slått sammen deler av samme muskel (for eksempel de tre delene av deltamuskelen).
+- Bare høyre side er lagret; venstre side speiles i nettleseren.
+- Nettene er forenklet (kvadratisk forenkling) og koordinatene kvantisert til 16 bit, pakket med gzip og base64.
+- Akser er gjort om fra Z opp til Y opp. Senedelen av hver muskel er lagret som en verdi per punkt.
+- Norske navn, latinske navn, regioner, lag og alle forklaringer er skrevet for dette prosjektet.
+
+## Lisens for de tilpassede filene
+
+`muscles.json` og `muscles.b64.txt` er en bearbeidelse av Z-Anatomy og deles derfor under samme lisens,
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
