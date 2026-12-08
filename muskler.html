@@ -600,16 +600,16 @@ addEventListener('hashchange', () => { if (location.hash === '#oppgaver'){ setTa
 
 /* ---------- Størrelse og løkke ---------- */
 let dirty = true; function invalidate(){ dirty = true; }
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, samples:4})); // kantutjevning (MSAA)
 composer.addPass(new RenderPass(scene, camera));
 const ao = new GTAOPass(scene, camera, 1, 1); ao.updateGtaoMaterial({radius:.03, distanceExponent:1.4, thickness:1, scale:1.2, samples:12}); ao.blendIntensity = .8;
 composer.addPass(ao); composer.addPass(new OutputPass());
 const useAO = !matchMedia('(pointer: coarse)').matches;
 const allMeshes = () => [...root.children, ...decorGroup.children, ...bonesGroup.children];
 const updateControls = dampedUpdate(controls, camera);
-const fastComposer = new EffectComposer(renderer);
+const fastComposer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, samples:4}));
 fastComposer.addPass(new RenderPass(scene, camera)); fastComposer.addPass(new OutputPass());
-const fast = new MotionQuality(fastComposer, {meshes: allMeshes, basePR: BASE_PR});
+const fast = new MotionQuality(fastComposer, {meshes: allMeshes, basePR: BASE_PR, key: 'kvalitet-muskler'});
 function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(BASE_PR); composer.setSize(w, h); fast.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
 const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 { const h = homePose(); controls.target.copy(h.t); camera.position.copy(h.p); }
@@ -625,7 +625,7 @@ function loop(){
   if (moving){ lastMotion = now; aoDone = false; }
   const wantAO = useAO && !focusRegion, settle = !aoDone && now - lastMotion > 220;
   if (moving || dirty || settle){
-    if (moving) fast.render(now);                                   // lett bilde mens det beveger seg
+    if (moving) fast.render(now);                                   // samme bilde uten dybdeskygge mens det beveger seg
     else { fast.end(); ao.enabled = wantAO; composer.render(); aoDone = true; } // stillbilde i full kvalitet
     dirty = false; placeMarks();
   }

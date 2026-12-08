@@ -319,7 +319,7 @@ function landmarks(b){
 
 /* ---------- 3D-oppsett ---------- */
 const stage = $('stage');
-const renderer = new THREE.WebGLRenderer({antialias:true});
+const renderer = new THREE.WebGLRenderer({antialias:false}) /* kantutjevning skjer i composer-bildet */;
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 stage.prepend(renderer.domElement);
@@ -650,7 +650,7 @@ addEventListener('hashchange', () => { if (location.hash === '#oppgaver'){ setTa
 
 /* ---------- Størrelse og løkke ---------- */
 let dirty = true; function invalidate(){ dirty = true; }
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, samples:4})); // kantutjevning (MSAA)
 composer.addPass(new RenderPass(scene, camera));
 const ao = new GTAOPass(scene, camera, 1, 1); ao.updateGtaoMaterial({radius:.03, distanceExponent:1.4, thickness:1, scale:1.2, samples:12}); ao.blendIntensity = .9;
 composer.addPass(ao); composer.addPass(new OutputPass());

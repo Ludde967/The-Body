@@ -1,10 +1,7 @@
-/* Felles hjelpere som gjør 3D-sidene raskere uten å endre stillbildet.
-   Mens modellen beveger seg (rotasjon, zoom, kameraflyging) tegnes et lettere bilde:
-   - forenklede 3D-nett (laget i ledig tid etter at siden har lastet, med meshoptimizer),
-   - uten selvskygge på vevet (gulvskyggen blir),
-   - litt lavere oppløsning hvis maskinen ikke klarer full fart (justeres automatisk),
-   - lettere vevsmønster i skyggeprogrammet (uniformen LITE).
-   Så snart bildet står stille, tegnes ett bilde i full kvalitet som før. */
+/* Felles hjelpere for 3D-sidene.
+   Mens modellen beveger seg tegnes samme bilde som når den står stille, bare uten dybdeskygge (AO).
+   Bare hvis maskinen ikke henger med, slås lettelser på gradvis (se MotionQuality).
+   Så snart bildet står stille, tegnes ett bilde med dybdeskygge. */
 import * as THREE from 'three';
 
 const SIMPLIFIER = 'https://cdn.jsdelivr.net/npm/meshoptimizer@1.3.0/meshopt_simplifier.js';
@@ -69,22 +66,28 @@ export function buildBvhs(meshes){
   return inChunks(meshes, m => { if (!m.geometry.boundsTree) m.geometry.computeBoundsTree(); }, 10);
 }
 
-/** Bytter mellom lett tegning (under bevegelse) og full kvalitet.
-    Det lette bildet tegnes gjennom en egen, enkel etterbehandling (uten dybdeskygge) til et mindre bilde som skaleres opp,
-    så fargene og gjennomsiktigheten blir de samme som i stillbildet. */
+/** Tegning under bevegelse (rotasjon, zoom, kameraflyging).
+    Utgangspunktet er samme bilde som stillbildet, bare uten dybdeskygge (AO): full oppløsning, fulle 3D-nett og fullt vevsmønster.
+    Bare hvis maskinen ikke klarer jevn fart, slås lettelser på én om gangen, i denne rekkefølgen:
+      1. forenklede 3D-nett og uten selvskygge,  2. lettere vevsmønster (LITE),  3-4. litt lavere oppløsning (aldri under 80 %).
+    Nivået huskes mellom besøk, så en treg maskin finner riktig nivå med en gang neste gang. */
+const STEPS = [{lod:0, lite:0, scale:1}, {lod:1, lite:0, scale:1}, {lod:1, lite:1, scale:1}, {lod:1, lite:1, scale:.9}, {lod:1, lite:1, scale:.8}];
 export class MotionQuality {
-  constructor(composer, {meshes, basePR, minScale = .55}){
-    Object.assign(this, {composer, meshes, basePR, minScale});
-    this.scale = 1; this.on = false; this.swapped = []; this.ema = 0; this.n = 0; this.last = 0;
-    composer.setPixelRatio(basePR);
+  constructor(composer, {meshes, basePR, key = 'kvalitet'}){
+    Object.assign(this, {composer, meshes, basePR, key});
+    this.level = Math.min(STEPS.length - 1, Math.max(0, +(localStorage.getItem(key) || 0) || 0));
+    this.on = false; this.swapped = []; this.ema = 0; this.n = 0; this.last = 0;
+    composer.setPixelRatio(basePR * STEPS[this.level].scale);
   }
   setSize(w, h){ this.composer.setSize(w, h); }
-  /** Tegn ett lett bilde. */
+  get step(){ return STEPS[this.level]; }
+  /** Tegn ett bilde under bevegelse. */
   render(now){
-    if (!this.on){ this.on = true; LITE.value = 1; this.last = 0; this.n = 0; this.ema = 0; }
+    if (!this.on){ this.on = true; this.last = 0; this.n = 0; this.ema = 0; }
     else this.adapt(now);
-    const list = this.meshes(), sw = this.swapped; sw.length = 0;
-    for (const m of list){
+    const st = this.step; LITE.value = st.lite;
+    const sw = this.swapped; sw.length = 0;
+    if (st.lod) for (const m of this.meshes()){
       if (!m.visible) continue;
       const lod = m.userData.lod, rs = m.receiveShadow;
       if (lod || rs){ sw.push(m, m.geometry, rs); if (lod) m.geometry = lod; m.receiveShadow = false; }
@@ -93,19 +96,23 @@ export class MotionQuality {
     for (let i = 0; i < sw.length; i += 3){ sw[i].geometry = sw[i+1]; sw[i].receiveShadow = sw[i+2]; }
     sw.length = 0;
   }
-  /** Juster oppløsningen etter hvor lang tid hvert bilde tar. */
+  /** Gå et hakk ned i kvalitet hvis bildene kommer for sjelden, og opp igjen når det er god margin. */
   adapt(now){
     if (this.last){ const dt = Math.min(now - this.last, 100); this.ema = this.ema ? this.ema * .8 + dt * .2 : dt; this.n++; }
     this.last = now;
-    if (this.n < 10) return;
-    let s = this.scale;
-    if (this.ema > 24 && s > this.minScale) s = Math.max(this.minScale, s * .85);
-    else if (this.ema < 17.5 && s < 1) s = Math.min(1, s * 1.08);
-    if (s !== this.scale){ this.scale = s; this.composer.setPixelRatio(this.basePR * s); this.n = 0; }
+    if (this.n < 12) return;
+    let l = this.level;
+    if (this.ema > 26 && l < STEPS.length - 1) l++;
+    else if (this.ema < 17.5 && l > 0 && this.n > 40) l--;
+    if (l !== this.level){
+      this.level = l; this.n = 0; this.ema = 0;
+      this.composer.setPixelRatio(this.basePR * STEPS[l].scale);
+      try { localStorage.setItem(this.key, l); } catch {}
+    }
   }
   /** Tilbake til full kvalitet (kalles før stillbildet tegnes). */
   end(){ if (this.on){ this.on = false; LITE.value = 0; } }
-  /** Kompiler de lette skyggeprogrammene på forhånd, så første rotasjon ikke hakker. */
+  /** Kompiler skyggeprogrammene uten selvskygge på forhånd, så en eventuell lettelse ikke hakker første gang. */
   async warm(renderer, scene, camera){
     const list = this.meshes().filter(m => m.receiveShadow);
     list.forEach(m => m.receiveShadow = false);
