@@ -8,6 +8,7 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 
 ## Filer
 - `index.html` – forsiden med temaer, snarveier og fremgang
+- `bilder/kropp-forside.webp` – forsidebildet, et opptak av de ekte 3D-modellene (musklene til venstre, skjelettet og organene til høyre)
 - `skjelett.html` – 3D-skjelettet med oppgaver (Three.js lastes fra jsDelivr)
 - `bones.json` – navn, regioner og plassering av hvert bein i datafilen
 - `skeleton.b64.txt` – 3D-geometrien (gzip, base64-kodet)
