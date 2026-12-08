@@ -66,6 +66,9 @@ export function buildBvhs(meshes){
   return inChunks(meshes, m => { if (!m.geometry.boundsTree) m.geometry.computeBoundsTree(); }, 10);
 }
 
+/** Telefon eller nettbrett: start ett hakk lettere (uten kantutjevning under bevegelse), så første rotasjon ikke hakker. */
+const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 900;
+
 /** Tegning under bevegelse (rotasjon, zoom, kameraflyging).
     Utgangspunktet er nesten samme bilde som stillbildet: full oppløsning og kantutjevning, uten dybdeskygge (AO).
     Hvis maskinen ikke henger med, slås lettelser på trinnvis (raskt ned, sakte opp igjen):
@@ -80,7 +83,7 @@ export class MotionQuality {
   constructor(composer, {meshes, basePR, key = 'kvalitet'}){
     Object.assign(this, {composer, meshes, basePR, key});
     const saved = localStorage.getItem(key);
-    this.level = saved == null ? 1 : Math.min(STEPS.length - 1, Math.max(0, +saved || 0));
+    this.level = saved == null ? (PHONE ? 2 : 1) : Math.min(STEPS.length - 1, Math.max(0, +saved || 0));
     this.on = false; this.swapped = []; this.ema = 0; this.n = 0; this.last = 0; this.good = 0;
     this.apply();
   }
