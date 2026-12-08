@@ -7,7 +7,8 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 (Å åpne index.html direkte som fil fungerer ikke, fordi siden laster datafiler.)
 
 ## Filer
-- `index.html` – hele appen (Three.js lastes fra jsDelivr)
+- `index.html` – forsiden med temaer, snarveier og fremgang
+- `skjelett.html` – 3D-skjelettet med oppgaver (Three.js lastes fra jsDelivr)
 - `bones.json` – navn, regioner og plassering av hvert bein i datafilen
 - `skeleton.b64.txt` – 3D-geometrien (gzip, base64-kodet)
 
