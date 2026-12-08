@@ -32,7 +32,7 @@ def tendon_attr(v_orig, f_orig, tf, v_new):
 buf = bytearray()
 def align():
     while len(buf) % 4: buf.append(0)
-def put(v, f, t=None, fib=None):
+def put(v, f, t=None, fib=None, acr=None):
     v = np.asarray(v, np.float64); f = np.asarray(f, np.int64)
     mn = v.min(0); mx = v.max(0); rng = np.maximum(mx - mn, 1e-9)
     q = np.round((v - mn) / rng * 65535).astype(np.uint16)
@@ -41,6 +41,7 @@ def put(v, f, t=None, fib=None):
     align(); i = len(buf); buf.extend(f.astype(np.uint32 if i32 else np.uint16).tobytes())
     g = dict(p=p, i=i, v=len(v), n=int(f.size), i32=i32, mn=[round(float(x), 6) for x in mn], mx=[round(float(x), 6) for x in mx])
     if t is not None: g['t'] = len(buf); buf.extend(t.tobytes())
+    if acr is not None: align(); g['a'] = len(buf); buf.extend(np.clip(np.round(acr / 1e-5), -32767, 32767).astype(np.int16).tobytes())
     if fib is not None: align(); g['d'] = len(buf); buf.extend(np.clip(np.round(fib * 127), -127, 127).astype(np.int8).tobytes())
     return g
 
@@ -57,6 +58,29 @@ def gather(names, ratio, lo, hi, tendon=True):
     v = np.concatenate(vs); f = np.concatenate(fs_); t = np.concatenate(ts) if tendon else None
     gather.parts = vs
     return v, f, t
+
+def across_field(parts, target=None):
+    # Koordinat på tvers av fibrene, i meter. Fibrene blir linjer der denne er konstant.
+    # Med kjent feste: vinkelen rundt festet ganget med avstanden, så fibrene stråler ut fra festet
+    # (vifteformede muskler). Ellers: avstand langs muskelens bredderetning.
+    out = []
+    for v in parts:
+        c = v.mean(0); w, U = np.linalg.eigh(np.cov((v - c).T)); ax, wd = U[:, -1], U[:, -2]
+        if target is not None and np.linalg.norm(target - c) > 1e-3:
+            if np.dot(c - target, ax) < 0: ax = -ax
+            r = v - target; R = np.linalg.norm(c - target)
+            out.append(R * np.arctan2(r @ wd, np.maximum(r @ ax, 1e-4)))
+        else:
+            out.append((v - c) @ wd)
+    return np.concatenate(out)
+
+def smooth_dirs(d, f, it=12):
+    # jevner ut fiberretningen over nabopunkter, så fibrene blir rette og parallelle
+    n = len(d); e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]])
+    for _ in range(it):
+        acc = d.copy(); np.add.at(acc, e[:, 0], d[e[:, 1]])
+        d = acc / np.maximum(np.linalg.norm(acc, axis=1, keepdims=True), 1e-9)
+    return d
 
 def fibers(parts, target=None):
     # Fiberretning per punkt: hovedaksen til hver del (PCA). Har muskelen et kjent feste,
@@ -101,10 +125,10 @@ for m in M:
     if not names: print('SKIP', m['id']); continue
     v, f, t = gather(names, MUSCLE_RATIO, MUSCLE_MIN, MUSCLE_MAX); parts = gather.parts
     en = by.get((m['id'], 'e')); target = np.concatenate([D[n][0] for n in en]).mean(0) if en else None
-    fib = fibers(parts, target)
+    fib = smooth_dirs(fibers(parts, target), f); acr = across_field(parts, target)
     tot += len(f) * (2 if m['paired'] else 1)
     e = {k: m[k] for k in ('id','no','la','region','sub','lag','o','e','f','n','alt','paired')}
-    e['geo'] = put(v, f, t, fib); muscles.append(e)
+    e['geo'] = put(v, f, t, fib, acr); muscles.append(e)
 
 for e in muscles:
     e['ins'] = {}
