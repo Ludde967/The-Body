@@ -1,5 +1,7 @@
 # Kjør med Blenders Python (pip install bpy): python organer_hent_fra_blender.py <Startup.blend> <dump.pkl>
 # Leser organene fra Z-Anatomy med alle modifikatorer brukt (glatting, tykkelse, kurver som rør) og skriver dem til en pickle.
+# Deretter: organer_kvinne.py (endetarmen og de kvinnelige kjønnsorganene), så organer_pakk.py.
+# Objektene i Z-Anatomy som brukes til endetarmen og tykktarmen (Sigmoid colon, Descending colon) hentes alltid med.
 import bpy, sys, os, re, pickle, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from organer_definisjoner import O, DECOR
@@ -31,9 +33,12 @@ D = {}
 for org in O:
     names = org['parts'] if isinstance(org['parts'], list) else sum(org['parts'].values(), [])
     for n in names:
+        if n.startswith('GEN'): continue   # lages av organer_kvinne.py
         ob = bpy.data.objects.get(n)
         if not ob: print('MISSING', n); continue
         D[n] = grab(ob, org['sec'])
+for n in ['Sigmoid colon', 'Descending colon']:
+    D[n] = grab(bpy.data.objects[n])
 for n, *_ in DECOR:
     ob = bpy.data.objects.get(n)
     if ob: D[n] = grab(ob)

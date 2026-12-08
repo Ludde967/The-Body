@@ -50,6 +50,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100v
 .layers b{font-size:13px;color:#a9adb3;font-weight:500;padding:0 6px 0 10px}
 .layers button{border:0;background:transparent;color:#e8e5dc;border-radius:999px;padding:7px 12px;min-height:38px;font-size:13px;cursor:pointer}
 .layers button[aria-pressed=true]{background:var(--bone);color:#16181b;font-weight:600}
+.layers button:disabled{opacity:.5;cursor:default}
 .regions{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
 .regions .chip{pointer-events:auto;min-height:38px;padding:7px 12px;font-size:13px}
 .tip{position:absolute;pointer-events:none;background:#0d0f12;color:#f2efe6;border:1px solid #3a3f47;border-radius:8px;padding:5px 9px;font-size:13px;white-space:nowrap;transform:translate(12px,12px);display:none}
@@ -94,6 +95,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100v
 .wrongs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:2px;font-size:14px}
 .wrongs i{font-family:"Source Serif 4",Georgia,serif;color:var(--mute);margin-left:6px}
 .stage.quizzing .hint,.stage.quizzing .regions,.stage.quizzing #bIso,.stage.quizzing #bHide,.stage.quizzing #bUnhide,.stage.quizzing .layers{display:none}
+.stage.quizzing #sexSel{display:flex}
 .hint{position:absolute;right:16px;top:60px;color:#8d9097;font-size:13px;text-align:right;pointer-events:none;max-width:300px}
 aside{border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:calc(100vh - 70px);position:sticky;top:0}
 .info{padding:22px 22px 18px;border-bottom:1px solid var(--line);overflow-y:auto;max-height:58vh}
@@ -149,6 +151,8 @@ footer a{color:inherit}
     <div class="hint">Klikk på et organ for å zoome inn, klikk igjen for å gå nærmere · dra for å rotere · rull for å zoome · bruk lagene for å se det som ligger dypere</div>
     <div class="layernote" id="layerNote"></div>
     <div class="tools">
+      <div class="layers" id="sexSel" role="group" aria-label="Kropp"><b>Kropp</b>
+        <button data-s="m" aria-pressed="true">Mann</button><button data-s="f" aria-pressed="false">Kvinne</button></div>
       <div class="layers" id="layers" role="group" aria-label="Lag"><b>Lag</b>
         <button data-l="1" aria-pressed="true">Alle</button><button data-l="2" aria-pressed="false">Uten ytterste</button><button data-l="3" aria-pressed="false">Bare dype</button></div>
       <button class="chip" id="bIso" aria-pressed="false" disabled>Vis bare valgt organ</button>
@@ -175,7 +179,7 @@ footer a{color:inherit}
 </main>
 <footer>
   <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut organene, forenklet og komprimert modellene, laget vevsutseendet og skrevet norske navn og forklaringer. Den tilpassede modellen (<code>organs.json</code> og <code>organs.b64.txt</code>) deles under CC BY-SA 4.0.</p>
-  <p>Modellen er en mannskropp, så de kvinnelige kjønnsorganene mangler, og det samme gjør endetarmen. Fargene følger atlasets skikk: arterier og lungevener røde, vener og lungearterien blå. Vevsutseendet er tegnet i nettleseren og er en tilnærming. 3D-motoren er <a href="https://threejs.org">Three.js</a> (MIT-lisens). Til læring, ikke klinisk bruk.</p>
+  <p>Z-Anatomy-modellen er en mannskropp. De kvinnelige kjønnsorganene er modellert for denne siden etter vanlige mål i anatomiatlas og lagt inn i det samme bekkenet, så formene er forenklet og bekkenet er en manns. Endetarmen og analkanalen er skilt ut fra den nederste delen av tykktarmen i Z-Anatomy. Fargene følger atlasets skikk: arterier og lungevener røde, vener og lungearterien blå. Vevsutseendet er tegnet i nettleseren og er en tilnærming. 3D-motoren er <a href="https://threejs.org">Three.js</a> (MIT-lisens). Til læring, ikke klinisk bruk.</p>
 </footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
@@ -206,6 +210,9 @@ const REGIONS = [
   {id:'buk', navn:'Bukhulen'}, {id:'bekken', navn:'Bekkenet'},
 ];
 const SIDE = {v:'venstre', h:'høyre'};
+// Kropp: mann eller kvinne. Organer med sex vises bare i den ene modellen.
+let SEX = (() => { try { return localStorage.getItem('kroppen-kjonn') === 'f' ? 'f' : 'm'; } catch { return 'm'; } })();
+const inBody = d => !d.sex || d.sex === SEX;
 const LAG = {1:'ytterste lag', 2:'organlaget', 3:'dypt'};
 
 /* ---------- 3D-oppsett ---------- */
@@ -330,6 +337,15 @@ const KINDS = {
   penis:       ['#cc8b7b', '#b77767', '#7c3a4a', '#86574a', [0,0,.35,.3],   [.15,.36,.5,0],    [0,50,.4,.7]],
   sulcus:      ['#5e3730', '#4e2c26', '#3a1a16', '#3a1f1a', [0,0,.3,0],     [.1,.5,0,0],       [0,0,.3,.3]],
   taenia:      ['#ead9c0', '#dcc6a8', '#b8a080', '#a89070', [0,0,.2,0],     [.1,.34,.3,0],     [0,0,.3,.8]],
+  // kvinnelige kjønnsorganer
+  livmor:      ['#d9a196', '#c98c82', '#9a3a46', '#9c6a60', [0,0,.3,.45],   [.15,.3,.5,0],     [0,45,.35,.85]],
+  livmorhals:  ['#e2b2a6', '#d49b8f', '#a04a52', '#a47468', [0,0,.3,.3],    [.12,.3,.5,0],     [0,55,.3,.85]],
+  eggstokk:    ['#e6d3cb', '#d6bdb2', '#b5838a', '#a89089', [900,.35,.5,.15],[.6,.4,.6,0],     [0,60,.5,.6]],
+  eggleder:    ['#d9988e', '#c7827a', '#94303e', '#9a5e58', [0,0,.35,.5],   [.2,.3,.5,0],      [0,70,.35,.85]],
+  skjede:      ['#cf8a86', '#bb726f', '#8e3440', '#8c4c4a', [0,0,.35,.35],  [.35,.36,.6,1500], [.22,60,.4,.75]],
+  baand:       ['#d9b8a4', '#c9a28c', '#a0705e', '#9a7462', [0,0,.25,.15],  [.1,.34,.3,0],     [0,60,.3,.75]],
+  hud:         ['#d7a68c', '#c69077', '#a0605a', '#93644f', [0,0,.35,.1],   [.25,.5,.5,0],     [0,40,.6,.25]],
+  labia:       ['#c98583', '#b56f6e', '#8a3a48', '#86504c', [0,0,.35,.25],  [.2,.38,.5,0],     [0,55,.45,.6]],
 };
 const SEC_COLOR = new THREE.Color('#ece7dc');
 const lin = h => new THREE.Color(h);
@@ -415,13 +431,14 @@ async function build(){
     DEF.set(d.id, d);
     const sides = d.geo.p === undefined ? ['h', 'v'] : [null];
     for (const side of sides){
-      const geo = geometry(buf, side ? d.geo[side] : d.geo, {attrs:true}); geo.computeBoundingBox();
-      const mat = organMat(d.kind), mesh = new THREE.Mesh(geo, mat);
-      const id = side ? `${d.id}-${side}` : d.id;
-      mesh.userData.id = id; mesh.castShadow = mesh.receiveShadow = true; root.add(mesh);
-      const bb = geo.boundingBox;
+      const mat = organMat(d.kind), id = side ? `${d.id}-${side}` : d.id;
+      const make = g => { const geo = geometry(buf, g, {attrs:true}); geo.computeBoundingBox(); const mesh = new THREE.Mesh(geo, mat);
+        mesh.userData.id = id; mesh.castShadow = mesh.receiveShadow = true; root.add(mesh);
+        const bb = geo.boundingBox; mesh.userData.center = bb.getCenter(V(0,0,0)); mesh.userData.size = Math.max(bb.getSize(V(0,0,0)).length(), .015); return mesh; };
+      const mesh = make(side ? d.geo[side] : d.geo);
       const b = {id, def:d, base:d.id, side, no:d.no, la:d.la, region:d.region, sub:d.sub, lag:d.lag, group:mesh, mat,
-        center: bb.getCenter(V(0,0,0)), size: Math.max(bb.getSize(V(0,0,0)).length(), .015), name: nameOf(d, side)};
+        center: mesh.userData.center, size: mesh.userData.size, name: nameOf(d, side)};
+      if (d.geoF) b.alt = {m: mesh, f: make(d.geoF)};   // egen form i kvinnemodellen (presset til side av livmoren og skjeden)
       ORG.push(b); byId.set(id, b);
     }
   }
@@ -438,7 +455,7 @@ const openRegions = new Set();
 function renderList(){
   const q = $('q').value.trim().toLowerCase();
   const html = REGIONS.map(r => {
-    const all = ORG.filter(b => b.region === r.id);
+    const all = ORG.filter(b => b.region === r.id && inBody(b.def));
     const items = all.filter(b => !q || `${b.name} ${b.la} ${b.sub} ${b.def.alt.join(' ')}`.toLowerCase().includes(q));
     if (!items.length) return '';
     const subs = [...new Set(items.map(b => b.sub))];
@@ -457,9 +474,9 @@ $('list').addEventListener('toggle', e => { const d = e.target; if (d.dataset &&
 function renderInfo(){
   const b = selected;
   if (!b){
-    const n = DEF.size || 88;
+    const n = [...DEF.values()].filter(inBody).length || 88;
     $('info').innerHTML = `<h1>Organene</h1><p class="latin">Viscera</p>
-      <p>Organene gjør jobben som holder kroppen i live: hjernen styrer, hjertet pumper, lungene puster, fordøyelsesorganene henter næring og nyrene renser blodet. Klikk på et organ i modellen eller i listen for å se hva det heter, hva det gjør og hvor det ligger. Bruk lagene nederst for å ta bort lungene, det store nettet og hjernebarken og se det som ligger innenfor.</p>
+      <p>Organene gjør jobben som holder kroppen i live: hjernen styrer, hjertet pumper, lungene puster, fordøyelsesorganene henter næring og nyrene renser blodet. Klikk på et organ i modellen eller i listen for å se hva det heter, hva det gjør og hvor det ligger. Bruk lagene nederst for å ta bort lungene, det store nettet og hjernebarken og se det som ligger innenfor. Velg mann eller kvinne for å se kjønnsorganene til hver.</p>
       <div class="stats"><div><b>${n}</b><span>organer og strukturer</span></div><div><b>5</b><span>områder fra hjernen til bekkenet</span></div><div><b>3</b><span>lag fra ytterst til dypt</span></div></div>`;
     return;
   }
@@ -474,6 +491,7 @@ function renderInfo(){
 const SEL = new THREE.Color('#ffc533'), HOV = new THREE.Color('#00a8ff'), OK = new THREE.Color('#1fbf5b'), NO = new THREE.Color('#ff2a1a'), BLACK = new THREE.Color(0);
 const flashes = new Map(); let shadowKey = '';
 function isHidden(b){
+  if (!inBody(b.def)) return true;
   if (isolate && selected) return b !== selected;
   return hiddenSet.has(b.id) || b.lag < peel;
 }
@@ -482,6 +500,7 @@ function ghostMat(mat, ghost){
 }
 function paint(){
   ORG.forEach(b => {
+    if (b.alt) (b.group === b.alt.m ? b.alt.f : b.alt.m).visible = false;
     const hidden = isHidden(b);
     const ghost = !hidden && focusRegion && b.region !== focusRegion;
     b.group.visible = !hidden; ghostMat(b.mat, ghost);
@@ -496,6 +515,7 @@ function paint(){
     d.mesh.visible = !hidden; ghostMat(d.mat, !hidden && focusRegion && d.region !== focusRegion);
   });
   bonesGroup.visible = $('bBones').getAttribute('aria-pressed') === 'true';
+  $('sexSel').querySelectorAll('button').forEach(btn => { btn.disabled = !!Q; });
   $('bUnhide').hidden = !hiddenSet.size; $('bUnhide').textContent = `Vis skjulte (${hiddenSet.size})`;
   // skyggene tegnes på nytt bare når noe blir synlig eller usynlig (ikke ved hover og markering)
   const sk = [...ORG.map(b => b.group), ...DECOR.map(d => d.mesh)].map(m => m.visible ? (m.material.transparent ? 2 : 1) : 0).join('');
@@ -508,6 +528,16 @@ function setPeel(l){
   paint();
 }
 $('layers').addEventListener('click', e => { const btn = e.target.closest('button[data-l]'); if (btn) setPeel(+btn.dataset.l); });
+function setSex(x){
+  SEX = x === 'f' ? 'f' : 'm'; try { localStorage.setItem('kroppen-kjonn', SEX); } catch {}
+  $('sexSel').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.s === SEX)));
+  ORG.forEach(b => { if (b.alt){ b.group = b.alt[SEX]; b.center = b.group.userData.center; b.size = b.group.userData.size; } });
+  if (selected && !inBody(selected.def)) select(null);
+  if (hovered && !inBody(hovered.def)) hovered = null;
+  paint(); renderList(); renderInfo();
+  if ($('tabQuiz').getAttribute('aria-selected') === 'true' && !Q) quiz.menu();
+}
+$('sexSel').addEventListener('click', e => { const btn = e.target.closest('button[data-s]'); if (btn && !btn.disabled) setSex(btn.dataset.s); });
 function setRegion(r, frame){
   focusRegion = r;
   $('regions').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.r||null) === r)));
@@ -515,7 +545,7 @@ function setRegion(r, frame){
   paint();
   if (frame){ if (r) frameRegion(r); else resetView(); }
 }
-function regionBox(r){ const bb = new THREE.Box3(); ORG.filter(b => b.region === r).forEach(b => bb.expandByObject(b.group)); return bb; }
+function regionBox(r){ const bb = new THREE.Box3(); ORG.filter(b => b.region === r && inBody(b.def)).forEach(b => bb.expandByObject(b.group)); return bb; }
 function frameRegion(r){ const bb = regionBox(r); flyTo(bb.getCenter(V(0,0,0)), Math.max(bb.getSize(V(0,0,0)).length()*1.6, .25)); }
 const centerOf = b => b.center.clone();
 function select(b, frame){
@@ -586,8 +616,8 @@ const quiz = new Quiz({
   el: $('quiz'), prefix: 'kroppen-o-best', noun: ['organ', 'organer', 'organet'],
   areas: [...REGIONS, {id:'alle', navn:'Hele kroppen', big:true}],
   // én oppgave per organ; for organer på begge sider velges en tilfeldig side
-  items: area => [...DEF.values()].filter(d => area === 'alle' || d.region === area).map(d => byId.get(d.geo.p === undefined ? `${d.id}-${Math.random() < .5 ? 'h' : 'v'}` : d.id)),
-  count: area => [...DEF.values()].filter(d => area === 'alle' || d.region === area).length,
+  items: area => [...DEF.values()].filter(d => inBody(d) && (area === 'alle' || d.region === area)).map(d => byId.get(d.geo.p === undefined ? `${d.id}-${Math.random() < .5 ? 'h' : 'v'}` : d.id)),
+  count: area => [...DEF.values()].filter(d => inBody(d) && (area === 'alle' || d.region === area)).length,
   same: (a, b) => a.base === b.base, // begge sider godtas når du klikker
   name: (b, lang, withSide) => withSide ? nameOf(b.def, b.side, lang) : (lang === 'la' ? b.la : b.no),
   answers: (b, lang) => {
@@ -596,9 +626,10 @@ const quiz = new Quiz({
     return lang === 'la' ? [d.la, ...d.alt.filter(isLatin)] : [d.no, ...d.alt.filter(a => !isLatin(a))];
   },
   sideOf: b => b.side, sidedClick: false,
-  menuNote: (type, lang) => type === 'click'
+  menuNote: (type, lang) => (type === 'click'
     ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig organ i modellen. Begge sider godtas. Ligger organet dypt, tas lagene over bort automatisk.`
-    : `Et organ blir markert i gull, og du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «hepar» eller «pancreas»' : 'på norsk, for eksempel «leveren» eller «bukspyttkjertelen»'}. Små skrivefeil er greit, og side kan du ta med eller la være.`,
+    : `Et organ blir markert i gull, og du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «hepar» eller «pancreas»' : 'på norsk, for eksempel «leveren» eller «bukspyttkjertelen»'}. Små skrivefeil er greit, og side kan du ta med eller la være.`)
+    + ` Oppgavene følger ${SEX === 'f' ? 'kvinnekroppen' : 'mannskroppen'}, med ${SEX === 'f' ? 'de kvinnelige' : 'de mannlige'} kjønnsorganene. Bytt med «Kropp» nederst i modellen.`,
   onStart(area, type){ Q = quiz.state; select(null); hiddenSet.clear(); isolate = false; setRegion(type === 'click' && area !== 'alle' ? area : null, false);
     if (type === 'click'){ if (area === 'alle') resetView(); else frameRegion(area); } },
   onShow(t, mode){ setPeel(t.lag); const n = $('layerNote'); n.classList.toggle('on', t.lag > 1); n.textContent = t.lag > 1 ? `De ytre lagene er skjult. Viser ${LAG[t.lag]}.` : '';
@@ -628,7 +659,7 @@ $('bUnhide').addEventListener('click', () => { hiddenSet.clear(); paint(); });
 $('bBones').addEventListener('click', e => { toggle(e.currentTarget, e.currentTarget.getAttribute('aria-pressed') !== 'true'); paint(); });
 $('bReset').addEventListener('click', () => { select(null); hiddenSet.clear(); setPeel(1); setRegion(null, false); resetView(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !Q) select(null); });
-addEventListener('hashchange', () => { if (location.hash === '#oppgaver'){ setTab(true); return; } const b = byId.get(location.hash.slice(1)); if (b && b !== selected) select(b, true); });
+addEventListener('hashchange', () => { if (location.hash === '#oppgaver'){ setTab(true); return; } const b = byId.get(location.hash.slice(1)); if (b && b !== selected){ if (!inBody(b.def)) setSex(b.def.sex); select(b, true); } });
 
 /* ---------- Størrelse og løkke ---------- */
 let dirty = true; function invalidate(){ dirty = true; }
@@ -666,9 +697,10 @@ function loop(){
 }
 renderInfo(); requestAnimationFrame(loop);
 build().then(async () => {
+  setSex(SEX);
   renderList(); renderInfo(); paint(); $('loading').remove(); window.__ready = true;
   if (location.hash === '#oppgaver') setTab(true);
-  const start = byId.get(location.hash.slice(1)); if (start) select(start, true);
+  const start = byId.get(location.hash.slice(1)); if (start){ if (!inBody(start.def)) setSex(start.def.sex); select(start, true); }
   // etter første bilde: forbered det lette bildet og treffsjekken i ledig tid
   await new Promise(r => setTimeout(r, 300));
   await fast.warm(renderer, scene, camera); await buildBvhs(root.children); bvhReady = true; await buildLods(allMeshes(), {attrs: [['sec', 1], ['cav', .5]]}); window.__fastReady = true;

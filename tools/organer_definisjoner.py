@@ -3,9 +3,12 @@
 # region: hjerne, hals, bryst, buk, bekken. lag: 1 = ytterst, 2 = organene, 3 = dypt (innerst eller bak).
 # kind = vevstype som bestemmer utseendet i nettleseren. sec = materialnavn i Z-Anatomy som skal tegnes som bindevev (lysere).
 # Tekstfelt: f = hva organet gjør, p = hvor det ligger, x = verdt å vite.
+# sex = 'm' eller 'f' for organer som bare finnes hos menn eller kvinner (resten vises for begge).
+# partsF = egen geometri i kvinnemodellen (naboorganer som er presset litt til side av livmoren og skjeden).
+# Navn som begynner med GEN: eller GENF: lages av organer_kvinne.py (finnes ikke i Z-Anatomy).
 O = []
-def o(id, no, la, region, sub, lag, kind, parts, f, p, x='', alt=(), sec=()):
-    O.append(dict(id=id, no=no, la=la, region=region, sub=sub, lag=lag, kind=kind, parts=parts, f=f, p=p, x=x, alt=list(alt), sec=list(sec)))
+def o(id, no, la, region, sub, lag, kind, parts, f, p, x='', alt=(), sec=(), sex=None, partsF=None):
+    O.append(dict(id=id, no=no, la=la, region=region, sub=sub, lag=lag, kind=kind, parts=parts, f=f, p=p, x=x, alt=list(alt), sec=list(sec), sex=sex, partsF=partsF))
 def both(*names): return {'h': [n + '.r' for n in names], 'v': [n + '.l' for n in names]}
 def merged(*names): return [n + s for n in names for s in ('.r', '.l')]
 
@@ -329,11 +332,12 @@ o('oppadstigende-kolon', 'Oppadstigende tykktarm', 'Colon ascendens', 'buk', S, 
 o('tverrgaende-kolon', 'Tverrgående tykktarm', 'Colon transversum', 'buk', S, 2, 'kolon', ['Transverse colon'],
   COLON_F, 'På tvers av buken, fra leveren til milten, under magesekken.', 'Det store nettet henger ned fra den tverrgående tykktarmen.',
   alt=['colon transversum', 'tverrgaende kolon'])
-o('nedadstigende-kolon', 'Nedadstigende tykktarm', 'Colon descendens', 'buk', S, 2, 'kolon', ['Descending colon'],
-  COLON_F, 'Langs venstre side av buken, fra milten ned til bekkenet.', '', alt=['colon descendens', 'nedadstigende kolon'])
-o('sigmoideum', 'Sigmoideum', 'Colon sigmoideum', 'buk', S, 2, 'kolon', ['Sigmoid colon'],
-  'S-formet siste del av tykktarmen, som lagrer avføringen før den går videre til endetarmen.', 'Nederst til venstre i buken, ned i bekkenet til endetarmen.',
-  'Endetarmen (rectum) fortsetter herfra, men mangler i modellen.', alt=['colon sigmoideum', 'sigmoid', 'sigmoideum'])
+o('nedadstigende-kolon', 'Nedadstigende tykktarm', 'Colon descendens', 'buk', S, 2, 'kolon', ['GEN:Descending colon'],
+  COLON_F, 'Langs venstre side av buken, fra milten ned til venstre hoftekam og bekkeninngangen.', '', alt=['colon descendens', 'nedadstigende kolon'])
+o('sigmoideum', 'Sigmoideum', 'Colon sigmoideum', 'buk', S, 2, 'kolon', ['GEN:Sigmoid colon'],
+  'S-formet siste del av tykktarmen, som lagrer avføringen før den går videre til endetarmen.', 'Fra bekkeninngangen til venstre, i en slynge inn mot midten og ned i bekkenet, der den går over i endetarmen foran 3. korsvirvel.',
+  'Sigmoideum henger i en egen tarmkrøs (mesocolon sigmoideum) og kan derfor vri seg (volvulus).', alt=['colon sigmoideum', 'sigmoid', 'sigmoideum'],
+  partsF=['GENF:Sigmoid colon'])
 o('store-nettet', 'Det store nettet', 'Omentum majus', 'buk', S, 1, 'nett', ['Greater omentum'],
   'Et forkle av bukhinne og fett som henger over tarmene. Lagrer fett, inneholder immunceller og kan kapsle inn betennelser.',
   'Henger ned fra magesekken og den tverrgående tykktarmen, foran tynntarmen.',
@@ -391,37 +395,120 @@ S = 'Urinveiene'
 o('urinblaeren', 'Urinblæren', 'Vesica urinaria', 'bekken', S, 2, 'blaere', ['Urinary bladder'],
   'Lagrer urinen til den tømmes. Veggen er en kraftig muskel (m. detrusor) som trekker seg sammen når du tisser.',
   'Bak skambeinet, nederst i bekkenet.',
-  'Blæren rommer rundt 400 til 600 ml. Du kjenner trang til å tisse når den har rundt 200 til 300 ml.', alt=['vesica urinaria', 'blaeren', 'urinblaere'])
-o('urinroret', 'Urinrøret', 'Urethra', 'bekken', S, 2, 'urinvei', ['Urethra'],
+  'Blæren rommer rundt 400 til 600 ml. Du kjenner trang til å tisse når den har rundt 200 til 300 ml.', alt=['vesica urinaria', 'blaeren', 'urinblaere'],
+  partsF=['GENF:Urinary bladder'])
+o('urinroret', 'Urinrøret', 'Urethra masculina', 'bekken', S, 2, 'urinvei', ['Urethra'],
   'Fører urinen ut av kroppen fra blæren. Hos menn går også sæden gjennom urinrøret.',
-  'Fra blærehalsen gjennom prostata og penis.',
-  'Hos menn er urinrøret rundt 20 cm, hos kvinner bare rundt 4 cm.', alt=['urethra', 'urinror'])
+  'Fra blærehalsen gjennom prostata, bekkenbunnen og penis.',
+  'Hos menn er urinrøret rundt 20 cm, hos kvinner bare rundt 4 cm.', alt=['urethra', 'urethra masculina', 'urinror'], sex='m')
+o('urinroret-k', 'Urinrøret', 'Urethra feminina', 'bekken', S, 2, 'urinvei', ['GEN:Urethra feminina'],
+  'Fører urinen fra blæren og ut. Hos kvinner er det bare rundt 4 cm langt og går nesten rett ned og fram, tett inntil forveggen av skjeden.',
+  'Fra blærehalsen bak skambeinsfugen til urinrørsåpningen i forgården, mellom klitoris og skjedeåpningen.',
+  'Fordi urinrøret er så kort, får kvinner oftere urinveisinfeksjon enn menn.', alt=['urethra', 'urethra feminina', 'urinror'], sex='f')
+
+S = 'Endetarmen og analkanalen'
+o('endetarmen', 'Endetarmen', 'Rectum', 'bekken', S, 2, 'kolon', ['GEN:Rectum'],
+  'Den siste delen av tykktarmen. Den vide nedre delen (ampulla recti) lagrer avføringen til det passer å tømme tarmen. Når den fylles, sender strekkreseptorer i veggen signal om at du må på do.',
+  'Foran korsbeinet og halebeinet i det lille bekkenet, fra sigmoideum ned til bekkenbunnen. Foran ligger urinblæren og prostata hos menn, og livmoren og skjeden hos kvinner.',
+  'Endetarmen er 12 til 15 cm lang. Til forskjell fra resten av tykktarmen har den ingen taeniae, haustra eller fettvedheng.', alt=['rectum', 'endetarm', 'rektum'],
+  partsF=['GENF:Rectum'])
+o('analkanalen', 'Analkanalen', 'Canalis analis', 'bekken', S, 2, 'kolon', ['GEN:Anal canal'],
+  'Den aller siste delen av tarmen. Den holdes lukket av en indre og en ytre lukkemuskel til du bestemmer deg for å tømme tarmen.',
+  'Fra bekkenbunnen, der m. puborectalis slynger seg rundt tarmen, ned til endetarmsåpningen (anus).',
+  'Analkanalen er 3 til 4 cm lang. Linea pectinata deler den i en øvre del med autonome nerver og en nedre del med vanlige hudnerver. Derfor gjør indre hemoroider over linjen ikke vondt, mens ytre gjør det.',
+  alt=['canalis analis', 'analkanal'])
+o('ytre-lukkemuskel', 'Den ytre lukkemuskelen', 'Musculus sphincter ani externus', 'bekken', S, 1, 'diafragma', merged('External anal sphincter'),
+  'En viljestyrt ringmuskel rundt analkanalen. Sammen med den ufrivillige indre lukkemuskelen holder den tarmen tett.',
+  'Rundt den nedre delen av analkanalen, rett under huden rundt endetarmsåpningen.',
+  'Den styres av n. pudendus. Den indre lukkemuskelen (m. sphincter ani internus) er en fortykkelse av tarmens egen glatte muskulatur og vises ikke i modellen.',
+  alt=['sphincter ani externus', 'musculus sphincter ani externus', 'ytre lukkemuskel', 'ytre analsfinkter', 'ytre sfinkter'])
 
 S = 'Kjønnsorganene (mann)'
 o('prostata', 'Prostata (blærehalskjertelen)', 'Prostata', 'bekken', S, 3, 'prostata', ['Prostate'],
   'Lager en tynn, melkeaktig væske som utgjør en del av sædvæsken og hjelper sædcellene med å bevege seg.',
   'Under urinblæren, rundt den første delen av urinrøret.',
-  'Prostata vokser ofte med alderen og kan da klemme på urinrøret.', alt=['blaerehalskjertelen', 'prostata', 'prostatakjertelen'])
+  'Prostata vokser ofte med alderen og kan da klemme på urinrøret.', alt=['blaerehalskjertelen', 'prostata', 'prostatakjertelen'], sex='m')
 o('saedblaeren', 'Sædblæren', 'Glandula vesiculosa', 'bekken', S, 3, 'kjertel', {'h': ['Seminal gland.r'], 'v': ['Seminal gland.l']},
   'Lager det meste av sædvæsken, med fruktose som gir energi til sædcellene.',
   'Bak urinblæren, over prostata.',
-  'Navnet er misvisende: sædblærene lagrer ikke sæd, de er kjertler.', alt=['glandula vesiculosa', 'vesicula seminalis', 'saedblaerene'])
+  'Navnet er misvisende: sædblærene lagrer ikke sæd, de er kjertler.', alt=['glandula vesiculosa', 'vesicula seminalis', 'saedblaerene'], sex='m')
 o('saedlederen', 'Sædlederen', 'Ductus deferens', 'bekken', S, 2, 'urinvei', {'h': ['Ductus deferens.r', 'Ejaculatory duct.r'], 'v': ['Ductus deferens.l', 'Ejaculatory duct.l']},
   'Fører sædcellene fra bitestikkelen opp gjennom lyskekanalen og inn i urinrøret.',
   'Fra bitestikkelen gjennom lyskekanalen, over urinlederen og bak blæren til prostata.',
-  'Ved sterilisering av menn (vasektomi) kuttes sædlederne.', alt=['ductus deferens', 'vas deferens', 'saedledere'])
+  'Ved sterilisering av menn (vasektomi) kuttes sædlederne.', alt=['ductus deferens', 'vas deferens', 'saedledere'], sex='m')
 o('testikkelen', 'Testikkelen', 'Testis', 'bekken', S, 2, 'testis', {'h': ['Testis.r'], 'v': ['Testis.l']},
   'Lager sædceller og hormonet testosteron.',
   'I pungen, utenfor bukhulen.',
-  'Testiklene ligger utenfor kroppen fordi sædcellene trives best rundt 2 til 3 grader under kroppstemperatur.', alt=['testis', 'testiklene', 'testikkel'])
+  'Testiklene ligger utenfor kroppen fordi sædcellene trives best rundt 2 til 3 grader under kroppstemperatur.', alt=['testis', 'testiklene', 'testikkel'], sex='m')
 o('bitestikkelen', 'Bitestikkelen', 'Epididymis', 'bekken', S, 2, 'kjertel-rod', {'h': ['Epididymis.r'], 'v': ['Epididymis.l']},
   'Sædcellene modnes og lagres her, i en tett sammenkveilet gang som er rundt 6 meter lang.',
   'Som en kam langs baksiden av testikkelen.',
-  'Det tar sædcellene rundt to uker å vandre gjennom bitestikkelen.', alt=['epididymis', 'bitestikler'])
+  'Det tar sædcellene rundt to uker å vandre gjennom bitestikkelen.', alt=['epididymis', 'bitestikler'], sex='m')
 o('penis', 'Penis', 'Penis', 'bekken', S, 1, 'penis', ['Corpus cavernosum of penis', 'Corpus spongiosum of penis', 'Glans penis'],
   'Inneholder svamplegemer som fylles med blod ved ereksjon. Urinrøret går gjennom det nederste svamplegemet.',
   'Foran bekkenet, under skambeinet.',
-  'Penis har tre svamplegemer: to corpora cavernosa oppe og corpus spongiosum nede, som ender i glans.', alt=['penis'])
+  'Penis har tre svamplegemer: to corpora cavernosa oppe og corpus spongiosum nede, som ender i glans.', alt=['penis'], sex='m')
+
+S = 'Indre kjønnsorganer (kvinne)'
+F = dict(sex='f')
+o('livmoren', 'Livmoren', 'Uterus', 'bekken', S, 3, 'livmor', ['GEN:Corpus uteri'],
+  'Her fester et befruktet egg seg og vokser til et foster. Veggen er en tykk, glatt muskel (myometrium) som trekker seg sammen under fødselen. Slimhinnen innerst (endometrium) bygges opp og støtes av i hver menstruasjonssyklus.',
+  'Midt i det lille bekkenet, mellom urinblæren foran og endetarmen bak. Hos de fleste er den bøyd fram over blæren (antevertert og antefleksjonert).',
+  'Livmoren er 7 til 8 cm lang og veier 50 til 70 gram, men vokser til over 1 kg i et svangerskap. Den avrundede toppen kalles fundus, og den smale overgangen til livmorhalsen kalles isthmus.',
+  alt=['uterus', 'corpus uteri', 'livmor', 'livmorlegemet', 'metra'], **F)
+o('livmorhalsen', 'Livmorhalsen', 'Cervix uteri', 'bekken', S, 3, 'livmorhals', ['GEN:Cervix uteri'],
+  'Den nedre, smale delen av livmoren. Kanalen gjennom den (canalis cervicis) holdes lukket av seig slim, særlig i svangerskapet, og åpner seg under fødselen.',
+  'Nederst på livmoren. Den nedre delen stikker ned i toppen av skjeden og ender i den ytre mormunnen (ostium uteri).',
+  'Livmorhalskreft skyldes nesten alltid HPV. Celleprøven tas fra overgangssonen ved den ytre mormunnen.', alt=['cervix uteri', 'cervix', 'collum uteri', 'livmorhals'], **F)
+o('eggstokken', 'Eggstokken', 'Ovarium', 'bekken', S, 3, 'eggstokk', {'h': ['GEN:Ovary.r'], 'v': ['GEN:Ovary.l']},
+  'Modner eggceller og slipper ut omtrent ett egg i måneden (eggløsning). Lager kjønnshormonene østrogen og progesteron.',
+  'På sideveggen av det lille bekkenet, i en grop (fossa ovarica) mellom de ytre og indre hoftekarene, under egglederen.',
+  'En jente har én til to millioner umodne eggceller ved fødselen, men bare rundt 400 modnes til eggløsning i løpet av livet.', alt=['ovarium', 'ovariet', 'ovarie', 'eggstokk', 'oophoron'], **F)
+o('egglederen', 'Egglederen', 'Tuba uterina', 'bekken', S, 3, 'eggleder', {'h': ['GEN:Uterine tube.r'], 'v': ['GEN:Uterine tube.l']},
+  'Fanger egget med frynsene (fimbriae) og fører det mot livmoren med flimmerhår og muskelbevegelser. Befruktningen skjer vanligvis i den vide delen, ampulla.',
+  'Fra livmorhornet ut til siden og i en bue over eggstokken, i øvre kant av det brede livmorbåndet (lig. latum uteri, vises ikke).',
+  'Egglederen har fire deler: pars uterina, isthmus, ampulla og infundibulum. Fester et befruktet egg seg her, blir det et svangerskap utenfor livmoren (ekstrauterint svangerskap).',
+  alt=['tuba uterina', 'salpinx', 'eggleder', 'tuba fallopii', 'tuba'], **F)
+o('eggstokkbandet', 'Eggstokkens eget bånd', 'Ligamentum ovarii proprium', 'bekken', S, 3, 'baand', {'h': ['GEN:Ovarian ligament.r'], 'v': ['GEN:Ovarian ligament.l']},
+  'Et bindevevsbånd som holder eggstokken fast til livmoren.',
+  'Fra den nedre polen av eggstokken til siden av livmoren, like under egglederen.',
+  'Eggstokken henger også fast i bekkenveggen med lig. suspensorium ovarii, der blodårene til eggstokken går (vises ikke).',
+  alt=['ligamentum ovarii proprium', 'lig ovarii proprium', 'eggstokkbandet'], **F)
+o('runde-livmorband', 'Det runde livmorbåndet', 'Ligamentum teres uteri', 'bekken', S, 3, 'baand', {'h': ['GEN:Round ligament.r'], 'v': ['GEN:Round ligament.l']},
+  'Holder livmoren bøyd fram. Det er en rest av det samme fosterbåndet (gubernaculum) som hos menn drar testiklene ned i pungen.',
+  'Fra livmorhornet fram og ut mot siden, gjennom lyskekanalen og ned i fettvevet i de store kjønnsleppene.',
+  'Når livmoren vokser i svangerskapet strekkes båndene, og det kan gi stikkende smerter i lysken.',
+  alt=['ligamentum teres uteri', 'lig teres uteri', 'runde livmorband'], **F)
+o('skjeden', 'Skjeden', 'Vagina', 'bekken', S, 3, 'skjede', ['GEN:Vagina'],
+  'Et elastisk muskelrør fra livmorhalsen til forgården. Tar imot penis ved samleie, slipper ut menstruasjonsblodet og er fødselskanalen.',
+  'Mellom urinblæren og urinrøret foran og endetarmen bak, på skrå opp og bakover fra skjedeåpningen.',
+  'Rundt livmorhalsen danner skjeden en hvelving (fornix). Den bakre fornix ligger rett under Douglas\u2019 rom (excavatio rectouterina), det laveste punktet i bukhulen hos kvinner.',
+  alt=['vagina', 'skjede', 'kolpos'], **F)
+
+S = 'Ytre kjønnsorganer (kvinne)'
+o('klitoris', 'Klitoris', 'Clitoris', 'bekken', S, 1, 'penis', ['GEN:Clitoris'],
+  'Et erektilt organ med svært mange følenerver, med seksuell nytelse som eneste kjente funksjon. Svamplegemene fylles med blod ved opphisselse, som i penis.',
+  'Den synlige delen (glans clitoridis) ligger fremst i forgården under forhuden. Kroppen (corpus) og de to bena (crura) ligger inne i kroppen, under skambeinsfugen og langs de nedre skambeinsgrenene.',
+  'Med de indre delene er klitoris 9 til 11 cm lang. Den utvikles fra det samme fosteranlegget som penis.', alt=['clitoris', 'klitoris', 'glans clitoridis'], **F)
+o('vestibulaerloken', 'Vestibulærløken', 'Bulbus vestibuli', 'bekken', S, 2, 'penis', {'h': ['GEN:Bulb of vestibule.r'], 'v': ['GEN:Bulb of vestibule.l']},
+  'Svamplegemer som fylles med blod ved opphisselse og gjør skjedeåpningen trangere og fastere.',
+  'På hver side av skjedeåpningen, under de små kjønnsleppene, dekket av m. bulbospongiosus.',
+  'Tilsvarer bulbus penis, den bakre delen av corpus spongiosum, hos menn.', alt=['bulbus vestibuli', 'vestibulaerlok', 'vestibularlok'], **F)
+o('bartholins-kjertel', 'Bartholins kjertel', 'Glandula vestibularis major', 'bekken', S, 2, 'kjertel',
+  {'h': ['GEN:Greater vestibular gland.r'], 'v': ['GEN:Greater vestibular gland.l']},
+  'Lager slim som fukter forgården ved seksuell opphisselse.',
+  'Bak vestibulærløken på hver side. Utførselsgangen munner ut ved skjedeåpningen, omtrent klokken 4 og 8.',
+  'Hvis utførselsgangen tettes, kan kjertelen fylles og bli en Bartholin-cyste eller en byll.', alt=['glandula vestibularis major', 'bartholin', 'bartholins kjertler'], **F)
+o('sma-kjonnslepper', 'De små kjønnsleppene', 'Labia minora pudendi', 'bekken', S, 1, 'labia', ['GEN:Labium minus.r', 'GEN:Labium minus.l'],
+  'Tynne hudfolder uten fett og hår som omgir forgården. Foran deler de seg rundt klitoris og danner forhuden (preputium clitoridis) og frenulum.',
+  'Innenfor de store kjønnsleppene, på hver side av forgården (vestibulum vaginae) med urinrørsåpningen og skjedeåpningen.',
+  'Formen og størrelsen varierer svært mye fra person til person, og det er vanlig at de er ulike på hver side.',
+  alt=['labia minora pudendi', 'labia minora', 'labium minus', 'indre kjonnslepper', 'sma kjonnslepper'], **F)
+o('store-kjonnslepper', 'De store kjønnsleppene', 'Labia majora pudendi', 'bekken', S, 1, 'hud', ['GEN:Labium majus.r', 'GEN:Labium majus.l'],
+  'Hudfolder med fett, svettekjertler og (etter puberteten) hår, som beskytter de indre delene av kjønnsorganet.',
+  'Fra venusberget og bakover på hver side av kjønnsspalten (rima pudendi), mot mellomkjøttet (perineum).',
+  'Tilsvarer pungen hos menn. Foran går de over i venusberget (mons pubis), en fettpute foran skambeinsfugen. Det runde livmorbåndet ender i fettvevet her.',
+  alt=['labia majora pudendi', 'labia majora', 'labium majus', 'ytre kjonnslepper', 'store kjonnslepper'], **F)
 
 # Pynt som ikke er klikkbar: tegnes med vevstypen, følger lag og region
 DECOR = [
