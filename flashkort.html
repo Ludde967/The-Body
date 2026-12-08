@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flashkort · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Flashkort på norsk for anatomi: bein, muskler og organer med norske og latinske navn, utspring, feste, funksjon, nerve og forklaringer. Smart repetisjon som tar opp igjen kortene du bommer på oftest, og lagrer fremgangen i nettleseren.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rolig og oppmuntrende, som en studiekamerat som hører deg i pensum.
+   IDEA: en kortstokk på pulten: ett kort om gangen, snu det, vær ærlig med deg selv.
+   PICTURE: selve kortet, stort og luftig, med fargekant etter tema (skjelett, muskler, organer).
+   COLOUR and TYPE: samme palett som resten av siden; Inter Tight, latin i Source Serif kursiv.
+   LAYOUT: valg av kortstokk øverst, så kortet i midten; på mobil ligger svarknappene nederst ved tommelen. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f4ef,#0f1214);--ink:light-dark(#15191c,#ecebe6);--mute:light-dark(#596068,#a0a6ac);
+  --card:light-dark(#ffffff,#171b1f);--line:light-dark(#e2ded5,#272c31);--acc:#ff6b4a;--accInk:light-dark(#b8391c,#ff8f75);
+  --again:light-dark(#c62f35,#ff7b7f);--hard:light-dark(#a86a00,#ffc04d);--good:light-dark(#18804a,#4fd28b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
+.brand:hover span{color:var(--accInk)}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand span{color:var(--mute);font-size:14px}
+nav.mods{display:flex;flex-wrap:wrap;gap:6px}
+nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+nav.mods a:hover{border-color:var(--ink)}
+nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+nav.mods span{color:var(--mute)}
+nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
+main{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,16px) 40px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 24px;max-width:62ch}
+.la{font-family:"Source Serif 4",Georgia,serif;font-style:italic}
+.loading{color:var(--mute);padding:40px 0}
+
+/* Oppsett */
+.decks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.deck{position:relative;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px 14px 20px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.deck::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 4px 4px 0;background:var(--c)}
+.deck[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.deck b{font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.deck b i{font-style:normal;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:14px;line-height:1}
+.deck[aria-pressed=true] b i{background:var(--c);border-color:var(--c);color:#fff}
+.deck small{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);margin-top:auto}
+.stack i{display:block;height:100%}
+.stack .s-kan{background:var(--c)}.stack .s-lar{background:var(--c);opacity:.45}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;margin-bottom:18px}
+.seglabel{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 8px;min-height:44px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.regs{margin-bottom:22px}
+.reggrp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.reggrp>span{font-size:13px;color:var(--mute);margin-right:4px;min-width:6.5em}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 13px;min-height:40px;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff;font-weight:600}
+.start{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 18px;min-height:48px;font-weight:600;cursor:pointer;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#2a0d05}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.note{color:var(--mute);font-size:14px;margin:14px 0 0;max-width:68ch}
+.status{font-size:15px;margin:0 0 12px}
+.status b{font-variant-numeric:tabular-nums}
+
+/* Økten */
+.shead{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.pbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.pbar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.fc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);min-height:min(58vh,460px);display:flex;flex-direction:column;cursor:pointer;
+  box-shadow:0 18px 40px -28px rgba(0,0,0,.45);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .14s ease-in,opacity .14s}
+.fc::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fc.flip{transform:perspective(900px) rotateY(90deg)}
+.fc.fly-l{transform:translateX(-110%) rotate(-8deg);opacity:0}
+.fc.fly-r{transform:translateX(110%) rotate(8deg);opacity:0}
+.fc.drag{transition:none}
+.fc .tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fc .tag b{color:var(--c);font-weight:600}
+.fc .front{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:18px 0}
+.fc .q{font-size:clamp(28px,6.5vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.fc .q.la{font-weight:600}
+.fc .ask{color:var(--mute);margin:0 0 10px;font-size:15px}
+.fc .clue{text-align:left;margin:0 auto;max-width:56ch}
+.fc .clue p{margin:0 0 10px}
+.fc .hint{color:var(--mute);font-size:14px;text-align:center;margin:auto 0 0}
+.mask{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--mute);color:transparent}
+.back h2{font-size:clamp(24px,5.5vw,34px);line-height:1.1;letter-spacing:-.02em;margin:12px 0 2px;text-wrap:balance;overflow-wrap:anywhere}
+.back .lat{font-size:clamp(18px,4vw,22px);color:var(--mute);margin:0 0 16px;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 14px;margin:0}
+.facts dt{font-size:13px;font-weight:600;color:var(--mute);padding-top:2px}
+.facts dd{margin:0}
+.back .more{margin-top:14px;font-size:14px}
+.back .more a{color:var(--accInk)}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.rate button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 6px;min-height:60px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.2}
+.rate button b{font-size:16px}
+.rate button small{font-size:12px;color:var(--mute)}
+.rate .r1{border-color:var(--again)}.rate .r1 b{color:var(--again)}
+.rate .r2{border-color:var(--hard)}.rate .r2 b{color:var(--hard)}
+.rate .r3{border-color:var(--good)}.rate .r3 b{color:var(--good)}
+.rate .show{grid-column:1/-1;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;font-size:17px}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mute)}
+.bar2 button{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:40px}
+.keys{display:inline}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.res b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.res span{font-size:13px;color:var(--mute)}
+.misslist{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}
+.misslist li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 12px}
+.misslist li i{color:var(--mute);margin-left:6px}
+footer{padding:16px max(3vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer p{margin:0 auto 4px;max-width:860px}
+@media(max-width:700px){
+  header{gap:8px 16px;padding:10px 14px}
+  .brand b{font-size:17px}
+  nav.mods{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;width:calc(100% + 28px)}
+  nav.mods::-webkit-scrollbar{display:none}
+  nav.mods a,nav.mods span{flex:none;min-height:38px;padding:6px 12px}
+  .decks{grid-template-columns:minmax(0,1fr);gap:8px}
+  .deck{min-height:0;padding:12px 14px 12px 18px}
+  .opts{grid-template-columns:minmax(0,1fr);gap:12px}
+  .reggrp>span{min-width:0;width:100%}
+  .start .btn{flex:1 1 100%}
+  .keys{display:none}
+  main.session{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .rate{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:5}
+  .fc{min-height:calc(100svh - 300px)}
+  .facts{grid-template-columns:minmax(0,1fr);gap:2px}
+  .facts dd{margin-bottom:8px}
+  .res b{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}.fc.flip{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
+  <nav class="mods" id="mods" aria-label="Emner"></nav>
+</header>
+<main id="app"><p class="loading">Laster kortene …</p></main>
+<footer>
+  <p>Navn og forklaringer kommer fra skjelett-, muskel- og organdelen av nettstedet. Fremgangen lagres bare i denne nettleseren.</p>
+</footer>
+
+<script type="module">
+const MODULES = [
+  {navn:'Skjelett', href:'skjelett.html'}, {navn:'Muskler', href:'muskler.html'}, {navn:'Organer', href:'organer.html'},
+  {navn:'Flashkort', href:'flashkort.html', her:true},
+  {navn:'Fysiologi'}, {navn:'Farmakologi'}, {navn:'Sykdomslære'},
+];
+const $ = id => document.getElementById(id);
+$('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her?'aria-current="page"':''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch {} },
+  json(k, d){ try { return JSON.parse(this.get(k)) ?? d; } catch { return d; } },
+};
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Kortstokkene ---------- */
+const DECKS = {
+  skjelett: {navn:'Skjelettet', ent:'bein', file:'bones.json', page:'skjelett.html', c:'#1d9a8c',
+    regions:[['hode','Hode og hals'],['rygg','Ryggsøyle'],['bryst','Brystkasse'],['arm','Skulder, arm og hånd'],['bein','Bekken, bein og fot']]},
+  muskler: {navn:'Musklene', ent:'muskler', file:'muscles.json', page:'muskler.html', c:'#e5484d',
+    regions:[['hode','Hode og hals'],['rygg','Rygg og nakke'],['bryst','Bryst, mage og bekkenbunn'],['arm','Skulder, arm og hånd'],['bein','Hofte, bein og fot']]},
+  organer: {navn:'Organene', ent:'organer', file:'organs.json', page:'organer.html', c:'#e05c8a',
+    regions:[['hjerne','Hjernen'],['hals','Munn og hals'],['bryst','Brysthulen'],['buk','Bukhulen'],['bekken','Bekkenet']]},
+};
+const DECK_IDS = Object.keys(DECKS);
+const LAG_M = {1:'ytterste lag', 2:'midtre lag', 3:'dypeste lag'};
+
+// Forklaringene til beina står i skjelett.html. De hentes derfra, så det bare finnes ett sted å rette dem.
+function jsObject(src, name){
+  const m = new RegExp(`const ${name} = \\{([\\s\\S]*?)\\n\\};`).exec(src), out = {};
+  if (!m) return out;
+  for (const e of m[1].matchAll(/(?:'([^']+)'|([A-Za-z_][\w]*))\s*:\s*'((?:[^'\\]|\\.)*)'/g)) out[e[1] || e[2]] = e[3].replace(/\\'/g, "'");
+  return out;
+}
+
+function buildCards(data, boneSrc){
+  const cards = [];
+  // Bein: ett kort per bein, venstre og høyre side slås sammen
+  const T = jsObject(boneSrc, 'T'), EXTRA = jsObject(boneSrc, 'EXTRA'), seen = new Map();
+  for (const b of data.skjelett.bones){
+    const base = b.id.replace(/-[vh]$/, ''), k = b.no + '|' + b.la;
+    if (seen.has(k)) continue;
+    seen.set(k, true);
+    const about = [T[b.type], EXTRA[base]].filter(Boolean).join(' ');
+    cards.push({key:'skjelett:' + base, deck:'skjelett', region:b.region, sub:b.sub, no:b.no, la:b.la, alt:[],
+      link:'skjelett.html#' + b.id, paired: !!b.side,
+      facts: [['Område', b.sub], ['Om beinet', about]].filter(f => f[1]),
+      clue: [['Område', b.sub], ['Om beinet', about]].filter(f => f[1])});
+  }
+  for (const m of data.muskler.muscles){
+    const facts = [['Utspring', m.o], ['Feste', m.e], ['Funksjon', m.f], ['Nerve', m.n]].filter(f => f[1]);
+    cards.push({key:'muskler:' + m.id, deck:'muskler', region:m.region, sub:m.sub, no:m.no, la:m.la, alt:m.alt || [],
+      link:'muskler.html#' + m.id + (m.paired ? '-h' : ''), paired: !!m.paired, lag: LAG_M[m.lag],
+      facts, clue:[['Område', m.sub], ...facts]});
+  }
+  for (const o of data.organer.organs){
+    const facts = [['Hva det gjør', o.f], ['Hvor', o.p], ['Visste du', o.x]].filter(f => f[1]);
+    cards.push({key:'organer:' + o.id, deck:'organer', region:o.region, sub:o.sub, no:o.no, la:o.la, alt:o.alt || [],
+      link:'organer.html#' + o.id + (o.geo && o.geo.p === undefined ? '-h' : ''),
+      facts, clue:[['Område', o.sub], ['Hva det gjør', o.f], ['Hvor', o.p]].filter(f => f[1])});
+  }
+  return cards;
+}
+
+// Skjuler navnet når beskrivelsen vises først, så kortet ikke røper svaret
+function masker(card){
+  const terms = new Set();
+  const add = t => { t = String(t || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/^(m|mm|os|ossa|musculus)\.?\s+/i, '').trim(); if (t.length >= 4) terms.add(t); };
+  [card.no, card.la, ...card.alt].forEach(add);
+  for (const t of [...terms]){ // stammen av norske navn, slik at «pannelappen» også skjuler «pannelapp»
+    if (!/\s/.test(t) && t.length >= 7) terms.add(t.replace(/(ene|en|et|a|n)$/i, ''));
+  }
+  const pats = [...terms].sort((a, b) => b.length - a.length).map(t => new RegExp(`(?<!\\p{L})${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\p{L}*`, 'giu'));
+  return s => { let out = esc(s); for (const p of pats) out = out.replace(p, '\u0000'); return out.replace(/\u0000/g, '<span class="mask" aria-label="skjult navn">___</span>'); };
+}
+
+/* ---------- Repetisjon ----------
+   Hvert kort ligger i en boks 0–6. «Kunne» flytter det en boks opp, og neste repetisjon kommer etter 1, 3, 7, 14, 30 og 60 dager.
+   «Igjen» sender det tilbake til start og tar det opp igjen i samme økt. Antall bom huskes, og kort du ofte bommer på kommer først. */
+const DAY = 864e5, MIN = 6e4, INT = [0, 1, 3, 7, 14, 30, 60];
+const SKEY = 'kroppen-kort', LANG_KEY = 'kroppen-sprak', OKEY = 'kroppen-kort-valg';
+let S = store.json(SKEY, {});
+const st = k => { const v = S[k]; return v ? {box:v[0], due:v[1], miss:v[2], reps:v[3]} : null; };
+function grade(k, r, now = Date.now()){
+  const o = st(k) || {box:0, due:now, miss:0, reps:0}, n = {...o, reps:o.reps + 1};
+  if (r === 1){ n.box = 0; n.due = now; n.miss++; }
+  else if (r === 2){ n.box = Math.max(1, o.box); n.due = now + (o.box === 0 ? 10 * MIN : INT[n.box] * DAY / 2); }
+  else { n.box = Math.min(6, o.box + 1); n.due = now + INT[n.box] * DAY; }
+  return n;
+}
+function save(k, n){ S[k] = [n.box, n.due, n.miss, n.reps]; store.set(SKEY, JSON.stringify(S)); }
+const when = ms => ms < MIN ? 'nå' : ms < 60 * MIN ? Math.round(ms / MIN) + ' min' : ms < DAY ? Math.round(ms / 36e5) + ' t' : Math.round(ms / DAY) + ' d';
+
+/* ---------- Tilstand ---------- */
+let CARDS = [];
+const opt = Object.assign({decks:['skjelett'], regs:[], dir:'navn', n:20}, store.json(OKEY, {}));
+opt.lang = store.get(LANG_KEY) === 'la' ? 'la' : 'no';
+const fromHash = location.hash.slice(1);
+if (DECKS[fromHash]){ opt.decks = [fromHash]; opt.regs = []; }
+if (fromHash === 'alle'){ opt.decks = DECK_IDS.slice(); opt.regs = []; }
+const saveOpt = () => store.set(OKEY, JSON.stringify({decks:opt.decks, regs:opt.regs, dir:opt.dir, n:opt.n}));
+let sess = null;
+
+function selection(){
+  return CARDS.filter(c => opt.decks.includes(c.deck)
+    && (!opt.regs.some(r => r.startsWith(c.deck + ':')) || opt.regs.includes(c.deck + ':' + c.region)));
+}
+function counts(list, now = Date.now()){
+  const r = {total:list.length, ny:0, due:0, lar:0, kan:0, miss:0};
+  for (const c of list){ const s = st(c.key);
+    if (!s){ r.ny++; continue; }
+    if (s.due <= now) r.due++;
+    if (s.box >= 3) r.kan++; else r.lar++;
+    if (s.miss) r.miss++; }
+  return r;
+}
+
+/* ---------- Oppsett ---------- */
+function setup(){
+  if (sess) scrollTo({top:0});
+  sess = null; document.querySelector('main').classList.remove('session');
+  const sel = selection(), c = counts(sel), plan = Math.min(opt.n, c.due + c.ny);
+  const deckBtn = id => { const d = DECKS[id], k = counts(CARDS.filter(x => x.deck === id)), on = opt.decks.includes(id);
+    return `<button class="deck" style="--c:${d.c}" data-deck="${id}" aria-pressed="${on}">
+      <b>${d.navn}<i aria-hidden="true">${on ? '✓' : ''}</i></b>
+      <small>${k.total} kort · ${k.kan} kan · ${k.due} å repetere · ${k.ny} nye</small>
+      <span class="stack" role="img" aria-label="${k.kan} av ${k.total} kan du, ${k.lar} holder du på å lære"><i class="s-kan" style="width:${k.kan / k.total * 100}%"></i><i class="s-lar" style="width:${k.lar / k.total * 100}%"></i></span></button>`; };
+  const regs = opt.decks.map(id => { const d = DECKS[id];
+    return `<div class="reggrp" style="--c:${d.c}"><span>${d.navn}</span>${d.regions.map(([r, n]) =>
+      `<button class="chip" data-reg="${id}:${r}" aria-pressed="${opt.regs.includes(id + ':' + r)}">${n}</button>`).join('')}</div>`; }).join('');
+  const seg = (name, key, items) => `<div><p class="seglabel">${name}</p><div class="seg" role="group" aria-label="${name}">${items.map(([v, t]) =>
+    `<button data-${key}="${v}" aria-pressed="${String(opt[key]) === String(v)}">${t}</button>`).join('')}</div></div>`;
+  $('app').innerHTML = `<h1>Flashkort</h1>
+    <p class="lead">Se navnet, tenk gjennom svaret, snu kortet og vær ærlig med deg selv. Kortene du bommer på kommer igjen snart, og de du kan kommer sjeldnere.</p>
+    <div class="decks" role="group" aria-label="Kortstokker">${DECK_IDS.map(deckBtn).join('')}</div>
+    ${opt.decks.length ? `<div class="regs"><p class="seglabel">Område (velg ingen for alle)</p>${regs}</div>` : ''}
+    <div class="opts">
+      ${seg('Språk på kortet', 'lang', [['no', 'Norsk'], ['la', 'Latin']])}
+      ${seg('Forsiden viser', 'dir', [['navn', 'Navnet'], ['fakta', 'Beskrivelsen']])}
+      ${seg('Kort per økt', 'n', [[10, '10'], [20, '20'], [40, '40']])}
+    </div>
+    <p class="status">${sel.length ? `I utvalget: <b>${sel.length}</b> kort, <b>${c.due}</b> å repetere nå og <b>${c.ny}</b> nye.` : 'Velg minst én kortstokk.'}</p>
+    <div class="start">
+      <button class="btn main" data-go="smart" ${plan ? '' : 'disabled'}>${plan ? `Start økten (${plan} kort)` : 'Ingen kort å repetere nå'}</button>
+      <button class="btn ghost" data-go="miss" ${c.miss ? '' : 'disabled'}>Øv på dem jeg bommer mest på${c.miss ? ` (${Math.min(c.miss, opt.n)})` : ''}</button>
+      <button class="btn ghost" data-go="fri" ${sel.length ? '' : 'disabled'}>Bland fritt</button>
+    </div>
+    <p class="note">${sel.length && !plan ? 'Du har repetert alt som er klart i dette utvalget. Kom tilbake i morgen, eller øv fritt i mellomtiden. ' : ''}Økten tar først kortene som skal repeteres, de du har bommet mest på først, og fyller opp med nye kort.
+      <span class="keys">Tastatur: mellomrom snur kortet, 1, 2 og 3 gir svar.</span> På mobil kan du sveipe kortet til venstre for «Igjen» og til høyre for «Kunne».</p>`;
+}
+
+function startSession(kind){
+  const sel = selection(), now = Date.now();
+  let list;
+  if (kind === 'smart'){
+    const due = sel.filter(c => { const s = st(c.key); return s && s.due <= now; })
+      .sort((a, b) => st(b.key).miss - st(a.key).miss || st(a.key).due - st(b.key).due);
+    const ny = shuffle(sel.filter(c => !st(c.key)));
+    list = [...due, ...ny].slice(0, opt.n);
+  } else if (kind === 'miss'){
+    list = sel.filter(c => st(c.key)?.miss).sort((a, b) => { const x = st(a.key), y = st(b.key); return y.miss / y.reps - x.miss / x.reps || y.miss - x.miss; }).slice(0, opt.n);
+    shuffle(list);
+  } else list = shuffle(sel.slice()).slice(0, opt.n);
+  if (!list.length) return;
+  runSession(list);
+}
+function runSession(list){
+  sess = {queue:list.slice(), i:0, total:list.length, done:0, res:new Map(), flipped:false};
+  document.querySelector('main').classList.add('session');
+  show(); scrollTo({top:0});
+}
+
+/* ---------- Kortet ---------- */
+function show(){
+  const Q = sess, c = Q.queue[Q.i], d = DECKS[c.deck], la = opt.lang === 'la';
+  Q.flipped = false;
+  const name = la ? c.la : c.no, other = la ? c.no : c.la;
+  const reg = d.regions.find(r => r[0] === c.region)?.[1] || '';
+  const tag = `<div class="tag"><span><b>${d.navn}</b> · ${esc(reg)}</span><span>${Q.res.has(c.key) ? 'igjen' : st(c.key) ? 'repetisjon' : 'nytt kort'}</span></div>`;
+  const m = masker(c);
+  const front = opt.dir === 'navn'
+    ? `<div class="front"><p class="ask">${c.deck === 'skjelett' ? 'Hva vet du om dette beinet?' : c.deck === 'muskler' ? 'Utspring, feste, funksjon og nerve?' : 'Hva gjør det, og hvor ligger det?'}</p>
+        <p class="q${la ? ' la' : ''}" lang="${la ? 'la' : 'nb'}">${esc(name)}</p></div>`
+    : `<div class="front"><p class="ask">Hva heter ${c.deck === 'skjelett' ? 'beinet' : c.deck === 'muskler' ? 'muskelen' : 'strukturen'}? Svar på ${la ? 'latin' : 'norsk'}.</p>
+        <div class="clue">${c.clue.map(([k, v]) => `<p><b>${k}:</b> ${m(v)}</p>`).join('')}</div></div>`;
+  const back = `<div class="back"><h2 class="${la ? 'la' : ''}" lang="${la ? 'la' : 'nb'}">${esc(name)}</h2><p class="lat ${la ? '' : 'la'}" lang="${la ? 'nb' : 'la'}">${esc(other)}</p>
+      <dl class="facts">${c.facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}${c.lag ? `<dt>Lag</dt><dd>${c.lag[0].toUpperCase() + c.lag.slice(1)}</dd>` : ''}</dl>
+      <p class="more"><a href="${esc(c.link)}">Se ${c.deck === 'skjelett' ? 'beinet' : c.deck === 'muskler' ? 'muskelen' : 'organet'} i 3D</a></p></div>`;
+  Q.front = front; Q.back = back; Q.tag = tag;
+  $('app').innerHTML = `<div class="shead"><span>${d.navn}${opt.decks.length > 1 ? ' og mer' : ''}</span><span>${Q.done} av ${Q.total} ferdig</span></div>
+    <div class="pbar"><i style="width:${Q.done / Q.total * 100}%"></i></div>
+    <article class="fc" id="fc" style="--c:${d.c}" tabindex="0" aria-live="polite" aria-label="Flashkort, trykk for å snu">${tag}${front}<p class="hint">Trykk på kortet for å snu det</p></article>
+    <div class="rate" id="rate"><button class="show" data-act="flip">Vis svaret<span class="keys"> (mellomrom)</span></button></div>
+    <div class="bar2"><button data-act="stop">Avslutt økten</button><span>${Q.queue.length - Q.i - 1} kort igjen i køen</span></div>`;
+  bindSwipe();
+}
+function flip(){
+  const Q = sess; if (!Q || Q.flipped) return;
+  Q.flipped = true;
+  const fc = $('fc'), c = Q.queue[Q.i], now = Date.now();
+  const swap = () => {
+    fc.innerHTML = Q.tag + Q.back; fc.setAttribute('aria-label', 'Svaret'); fc.classList.remove('flip');
+    $('rate').innerHTML = [[1, 'Igjen'], [2, 'Vanskelig'], [3, 'Kunne']].map(([r, t]) =>
+      `<button class="r${r}" data-rate="${r}"><b>${t}</b><small>${when(grade(c.key, r, now).due - now)}<span class="keys"> · ${r}</span></small></button>`).join('');
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+  fc.classList.add('flip'); setTimeout(swap, 140);
+}
+function rate(r){
+  const Q = sess; if (!Q || !Q.flipped) return;
+  const c = Q.queue[Q.i];
+  save(c.key, grade(c.key, r));
+  if (!Q.res.has(c.key)) Q.res.set(c.key, r);
+  if (r === 1){ Q.queue.splice(Math.min(Q.i + 4, Q.queue.length), 0, c); } else Q.done++;
+  Q.flipped = false; // hindrer dobbelttrykk under animasjonen
+  const fc = $('fc'), next = () => { Q.i++; Q.i < Q.queue.length ? show() : summary(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return next();
+  fc.classList.remove('drag'); fc.style.transform = '';
+  fc.classList.add(r === 1 ? 'fly-l' : 'fly-r'); setTimeout(next, 150);
+}
+function bindSwipe(){
+  const fc = $('fc'); let x0 = null, y0 = 0, dx = 0;
+  fc.addEventListener('pointerdown', e => { if (!sess.flipped || e.pointerType === 'mouse') return; x0 = e.clientX; y0 = e.clientY; dx = 0; });
+  fc.addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0;
+    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(e.clientY - y0)){ fc.classList.add('drag'); fc.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`; } });
+  const end = () => { if (x0 === null) return; x0 = null; fc.classList.remove('drag');
+    if (Math.abs(dx) > 90){ fc.dataset.swiped = '1'; rate(dx < 0 ? 1 : 3); } else fc.style.transform = ''; };
+  fc.addEventListener('pointerup', end); fc.addEventListener('pointercancel', end);
+}
+
+function summary(){
+  const Q = sess, vals = [...Q.res.values()], n = r => vals.filter(v => v === r).length;
+  const missed = [...Q.res].filter(([, r]) => r === 1).map(([k]) => CARDS.find(c => c.key === k));
+  const la = opt.lang === 'la';
+  sess = null; document.querySelector('main').classList.remove('session');
+  $('app').innerHTML = `<h1>Bra jobba!</h1><p class="lead">Du gikk gjennom ${Q.res.size} kort. Neste repetisjon er lagt inn automatisk.</p>
+    <div class="res"><div><b style="color:var(--good)">${n(3)}</b><span>kunne med en gang</span></div><div><b style="color:var(--hard)">${n(2)}</b><span>vanskelige</span></div><div><b style="color:var(--again)">${n(1)}</b><span>måtte ta igjen</span></div></div>
+    ${missed.length ? `<p class="seglabel">Disse bommet du på</p><ul class="misslist">${missed.map(c => `<li style="--c:${DECKS[c.deck].c}"><span${la ? ' class="la"' : ''}>${esc(la ? c.la : c.no)}</span><i${la ? '' : ' class="la"'}>${esc(la ? c.no : c.la)}</i></li>`).join('')}</ul>` : ''}
+    <div class="start">${missed.length ? `<button class="btn main" data-act="again">Øv på disse igjen</button>` : ''}<button class="btn ${missed.length ? 'ghost' : 'main'}" data-act="menu">Tilbake til kortstokkene</button><a class="btn ghost" href="./#fremgang">Se fremgangen</a></div>`;
+  scrollTo({top:0});
+  $('app').dataset.missed = missed.map(c => c.key).join(',');
+}
+
+/* ---------- Hendelser ---------- */
+$('app').addEventListener('click', e => {
+  const t = e.target.closest('button,[data-act],.fc'); if (!t) return;
+  if (t.id === 'fc'){ if (t.dataset.swiped){ delete t.dataset.swiped; return; } if (!sess.flipped) flip(); return; }
+  if (t.dataset.deck){ const id = t.dataset.deck; opt.decks = opt.decks.includes(id) ? opt.decks.filter(x => x !== id) : DECK_IDS.filter(x => x === id || opt.decks.includes(x)); saveOpt(); return setup(); }
+  if (t.dataset.reg){ const r = t.dataset.reg; opt.regs = opt.regs.includes(r) ? opt.regs.filter(x => x !== r) : [...opt.regs, r]; saveOpt(); return setup(); }
+  if (t.dataset.lang){ opt.lang = t.dataset.lang; store.set(LANG_KEY, opt.lang); return setup(); }
+  if (t.dataset.dir){ opt.dir = t.dataset.dir; saveOpt(); return setup(); }
+  if (t.dataset.n){ opt.n = +t.dataset.n; saveOpt(); return setup(); }
+  if (t.dataset.go) return startSession(t.dataset.go);
+  if (t.dataset.rate) return rate(+t.dataset.rate);
+  const a = t.dataset.act;
+  if (a === 'flip') flip();
+  if (a === 'stop' || a === 'menu') setup();
+  if (a === 'again'){ const keys = ($('app').dataset.missed || '').split(','); runSession(shuffle(CARDS.filter(c => keys.includes(c.key)))); }
+});
+addEventListener('keydown', e => {
+  if (!sess || e.ctrlKey || e.metaKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
+  if ((e.key === ' ' || e.key === 'Enter') && !sess.flipped && !e.target.closest('.bar2')){ e.preventDefault(); flip(); }
+  else if (sess.flipped && ['1', '2', '3'].includes(e.key)){ e.preventDefault(); rate(+e.key); }
+  else if (e.key === 'Escape') setup();
+});
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (!CARDS.length) return;
+  if (DECKS[h]){ opt.decks = [h]; opt.regs = []; saveOpt(); setup(); } else if (h === 'alle'){ opt.decks = DECK_IDS.slice(); opt.regs = []; saveOpt(); setup(); } });
+
+/* ---------- Last inn ---------- */
+try {
+  const [skjelett, muskler, organer, boneSrc] = await Promise.all([
+    ...DECK_IDS.map(id => fetch(DECKS[id].file).then(r => { if (!r.ok) throw new Error(DECKS[id].file); return r.json(); })),
+    fetch('skjelett.html').then(r => r.ok ? r.text() : '').catch(() => ''),
+  ]);
+  CARDS = buildCards({skjelett, muskler, organer}, boneSrc);
+  const tall = {}; for (const id of DECK_IDS) tall[id] = CARDS.filter(c => c.deck === id).length;
+  store.set('kroppen-kort-tall', JSON.stringify(tall)); // forsiden bruker dette til fremgangen
+  setup();
+  window.__kort = {CARDS, grade, st}; // for testing
+} catch (err) {
+  $('app').innerHTML = `<h1>Flashkort</h1><p class="lead">Kortene kunne ikke lastes. Siden må åpnes fra en webserver, ikke direkte som fil. (${esc(err.message)})</p>`;
+}
+</script>
+</body>
+</html>
