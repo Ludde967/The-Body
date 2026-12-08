@@ -105,9 +105,10 @@ def lerp(*pts):
 def put(name, m):
     v, f = m; D[name] = (v.astype(np.float32), f.astype(np.int32), np.zeros(len(f), np.uint8))
 
-def split(src, below, name_lo, name_hi):
-    v, f, tf = D[src]; cy = v[f].mean(1)[:, 1]; lo = cy < below
-    for name, m in ((name_lo, lo), (name_hi, ~lo)):
+def split(src, below, name_lo, name_hi, overlap=.003):
+    # Delene overlapper litt, så den taggete snittkanten ikke viser et hull mellom dem
+    v, f, tf = D[src]; y = v[f][:, :, 1]; lo = y.min(1) < below + overlap; hi = y.max(1) > below - overlap
+    for name, m in ((name_lo, lo), (name_hi, hi)):
         used = np.unique(f[m]); remap = -np.ones(len(v), np.int64); remap[used] = np.arange(len(used))
         D[name] = (v[used], remap[f[m]].astype(np.int32), tf[m])
 
