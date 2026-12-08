@@ -189,6 +189,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz } from './oppgaver.js';
+import { LITE, MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js';
 
 /* ---------- Emner i appen ---------- */
 const MODULES = [
@@ -207,8 +208,8 @@ const LAG = {1:'ytterste lag', 2:'organlaget', 3:'dypt'};
 
 /* ---------- 3D-oppsett ---------- */
 const stage = $('stage');
-const renderer = new THREE.WebGLRenderer({antialias:true, stencil:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+const renderer = new THREE.WebGLRenderer({antialias:false, stencil:true});
+const BASE_PR = Math.min(devicePixelRatio, 1.5); renderer.setPixelRatio(BASE_PR);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 stage.prepend(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#1a1d22');
@@ -233,7 +234,7 @@ const V = (x,y,z) => new THREE.Vector3(x,y,z);
    Furene kommer fra datafilen (hvor innhul overflaten er per punkt). */
 const ORGAN_GLSL = `
 varying float vCav; varying float vSec; varying vec3 vObj; uniform vec3 uTint; uniform float uTintAmt;
-uniform vec3 uC1, uC2, uC3, uCav, uSecC; uniform vec4 uP, uQ, uR;
+uniform vec3 uC1, uC2, uC3, uCav, uSecC; uniform vec4 uP, uQ, uR; uniform float uLite;
 float hBump = 0.0, rMod = 0.0, wet = 0.0;
 float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 vec3 h33(vec3 p){ return vec3(h3(p), h3(p+vec3(19.1,7.3,3.7)), h3(p+vec3(5.9,31.7,13.3))); }
@@ -241,10 +242,12 @@ float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
   return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*.55 + vn(p*2.03+3.1)*.3 + vn(p*4.1+7.7)*.15; }
+void wc(vec3 g, vec3 i, vec3 f, inout float d1, inout float d2){ vec3 r = g + h33(i+g)*.85 - f; float d = dot(r,r);
+  if (d < d1){ d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
 vec2 wor(vec3 p){ vec3 i = floor(p), f = fract(p); float d1 = 8.0, d2 = 8.0;
-  for (int z=-1; z<=1; z++) for (int y=-1; y<=1; y++) for (int x=-1; x<=1; x++){
-    vec3 g = vec3(float(x),float(y),float(z)), r = g + h33(i+g)*.85 - f; float d = dot(r,r);
-    if (d < d1){ d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
+  if (uLite > .5){ vec3 o = step(.5, f) - 1.0;                    // under bevegelse: bare de 8 nærmeste cellene
+    for (int z=0; z<=1; z++) for (int y=0; y<=1; y++) for (int x=0; x<=1; x++) wc(o + vec3(float(x),float(y),float(z)), i, f, d1, d2); }
+  else for (int z=-1; z<=1; z++) for (int y=-1; y<=1; y++) for (int x=-1; x<=1; x++) wc(vec3(float(x),float(y),float(z)), i, f, d1, d2);
   return sqrt(vec2(d1, d2)); }
 vec3 bumpN(vec3 pos, vec3 n, vec2 dH, float fd){
   vec3 sx = normalize(dFdx(pos)), sy = normalize(dFdy(pos)), r1 = cross(sy, n), r2 = cross(n, sx);
@@ -267,8 +270,8 @@ vec3 tissue(vec3 p){
   }
   if (uP.w > 0.0){                                                                // blodårer i overflaten
     float f = uR.y; vec3 q = p*f + vec3(fbm(p*f*.5))*1.3;
-    float r1 = 1.0 - abs(2.0*vn(q) - 1.0), r2 = 1.0 - abs(2.0*vn(q*2.3+5.0) - 1.0);
-    float fadeV = 1.0 - smoothstep(.2, .6, px*f*2.3);
+    float fadeV = uLite > .5 ? 0.0 : 1.0 - smoothstep(.2, .6, px*f*2.3);   // de tynneste årene hoppes over under bevegelse
+    float r1 = 1.0 - abs(2.0*vn(q) - 1.0), r2 = fadeV > 0.0 ? 1.0 - abs(2.0*vn(q*2.3+5.0) - 1.0) : 0.0;
     float v = smoothstep(.87, .98, r1) + smoothstep(.92, .99, r2) * .65 * fadeV;
     v *= smoothstep(.35, .6, vn(p*f*.25+11.0));                                    // årene finnes i noen områder, ikke overalt
     c = mix(c, uC3, clamp(v,0.0,1.0) * uP.w); hBump += v * uP.w * .6;
@@ -279,7 +282,7 @@ vec3 tissue(vec3 p){
     float ridge = smoothstep(-.2, .9, s);
     c *= mix(1.0, mix(.72, 1.06, ridge), uR.x * fade); hBump += ridge * uR.x * fade * 1.2;
   }
-  hBump += (fbm(p*160.0) - .5) * uQ.x;
+  if (uLite < .5 && uQ.x > 0.0) hBump += (fbm(p*160.0) - .5) * uQ.x;
   return c;
 }`;
 const KINDS = {
@@ -337,7 +340,7 @@ function organMat(kind){
   const uni = {uC1:{value:lin(k[0])}, uC2:{value:lin(k[1])}, uC3:{value:lin(k[2])}, uCav:{value:lin(k[3])}, uSecC:{value:SEC_COLOR},
     uP:{value:new THREE.Vector4(...k[4])}, uQ:{value:new THREE.Vector4(...k[5])}, uR:{value:new THREE.Vector4(...k[6])}};
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, uni); sh.uniforms.uTint = u.tint; sh.uniforms.uTintAmt = u.amt;
+    Object.assign(sh.uniforms, uni); sh.uniforms.uLite = LITE; sh.uniforms.uTint = u.tint; sh.uniforms.uTintAmt = u.amt;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float cav; attribute float sec; varying float vCav; varying float vSec; varying vec3 vObj;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCav = cav; vSec = sec; vObj = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + ORGAN_GLSL)
@@ -358,7 +361,7 @@ function organMat(kind){
         { float ndv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);   // litt lys som slipper gjennom kantene (vått, levende vev)
           totalEmissiveRadiance += diffuseColor.rgb * pow(1.0 - ndv, 3.0) * .15 * (1.0 - uTintAmt); }`);
   };
-  m.customProgramCacheKey = () => 'organ-v3';
+  m.customProgramCacheKey = () => 'organ-v4';
   return m;
 }
 // Skjelettet vises bare der det ikke ligger et organ foran eller bak (stensil), så det aldri legger et slør over vevet
@@ -372,7 +375,6 @@ async function fetchBytes(url, onProgress){
   for (;;){ const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, total); }
   const out = new Uint8Array(got); let o = 0; for (const p of parts){ out.set(p, o); o += p.length; } return out;
 }
-function fromBase64(u8){ const bin = atob(new TextDecoder().decode(u8).trim()), out = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i); return out; }
 async function gunzipIfNeeded(u8){
   if (u8[0] !== 0x1f || u8[1] !== 0x8b) return u8.buffer;
   return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -399,9 +401,9 @@ const nameOf = (d, side, lang = 'no') => { const base = lang === 'la' ? d.la : d
 async function build(){
   const upd = (txt, f) => { $('loadTxt').textContent = txt; $('loadBar').style.width = Math.round(f*100) + '%'; };
   const data = await (await fetch('organs.json')).json();
-  const bytes = await fetchBytes('organs.b64.txt', (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
+  const bytes = await fetchBytes('organs.bin', (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
   upd('Bygger organene …', .95); await new Promise(r => setTimeout(r, 20));
-  const buf = await gunzipIfNeeded(fromBase64(bytes));
+  const buf = await gunzipIfNeeded(bytes);
   const bm = new THREE.Mesh(geometry(buf, data.bones), boneMat); bm.renderOrder = 5; bonesGroup.add(bm);
   for (const d of data.decor){
     const m = new THREE.Mesh(geometry(buf, d.geo, {attrs:true}), organMat(d.kind)); m.castShadow = m.receiveShadow = true;
@@ -411,7 +413,7 @@ async function build(){
     DEF.set(d.id, d);
     const sides = d.geo.p === undefined ? ['h', 'v'] : [null];
     for (const side of sides){
-      const geo = geometry(buf, side ? d.geo[side] : d.geo, {attrs:true, bvh:true}); geo.computeBoundingBox();
+      const geo = geometry(buf, side ? d.geo[side] : d.geo, {attrs:true}); geo.computeBoundingBox();
       const mat = organMat(d.kind), mesh = new THREE.Mesh(geo, mat);
       const id = side ? `${d.id}-${side}` : d.id;
       mesh.userData.id = id; mesh.castShadow = mesh.receiveShadow = true; root.add(mesh);
@@ -468,7 +470,7 @@ function renderInfo(){
 
 /* ---------- Utseende ---------- */
 const SEL = new THREE.Color('#ffc533'), HOV = new THREE.Color('#00a8ff'), OK = new THREE.Color('#1fbf5b'), NO = new THREE.Color('#ff2a1a'), BLACK = new THREE.Color(0);
-const flashes = new Map();
+const flashes = new Map(); let shadowKey = '';
 function isHidden(b){
   if (isolate && selected) return b !== selected;
   return hiddenSet.has(b.id) || b.lag < peel;
@@ -493,7 +495,10 @@ function paint(){
   });
   bonesGroup.visible = $('bBones').getAttribute('aria-pressed') === 'true';
   $('bUnhide').hidden = !hiddenSet.size; $('bUnhide').textContent = `Vis skjulte (${hiddenSet.size})`;
-  renderer.shadowMap.needsUpdate = true; invalidate();
+  // skyggene tegnes på nytt bare når noe blir synlig eller usynlig (ikke ved hover og markering)
+  const sk = [...ORG.map(b => b.group), ...DECOR.map(d => d.mesh)].map(m => m.visible ? (m.material.transparent ? 2 : 1) : 0).join('');
+  if (sk !== shadowKey){ shadowKey = sk; renderer.shadowMap.needsUpdate = true; }
+  invalidate();
 }
 function setPeel(l){
   peel = l; $('layers').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String(+btn.dataset.l === l)));
@@ -563,8 +568,9 @@ canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-dow
 canvas.addEventListener('pointermove', e => { lastMove = e; });
 canvas.addEventListener('pointerleave', () => { lastMove = null; if (hovered){ hovered = null; paint(); } tip.style.display = 'none'; });
 let hoverT = 0;
+let bvhReady = false;
 function hoverStep(now){
-  if (!lastMove || lastMove.pointerType === 'touch' || down || now - hoverT < 50) return;
+  if (!bvhReady || !lastMove || lastMove.pointerType === 'touch' || down || now - hoverT < 50) return;
   hoverT = now; const e = lastMove; lastMove = null; const b = pick(e);
   if (b !== hovered){ hovered = b; paint(); }
   if (b && !Q){ const r = stage.getBoundingClientRect(); tip.style.display = 'block'; tip.style.left = (e.clientX-r.left)+'px'; tip.style.top = (e.clientY-r.top)+'px';
@@ -630,7 +636,12 @@ const ao = new GTAOPass(scene, camera, 1, 1); ao.updateGtaoMaterial({radius:.02,
 { const r0 = ao.render.bind(ao); ao.render = (...a) => { const v = bonesGroup.visible; bonesGroup.visible = false; r0(...a); bonesGroup.visible = v; }; } // skjelettet skal ikke gi skygge i AO
 composer.addPass(ao); composer.addPass(new OutputPass());
 const useAO = !matchMedia('(pointer: coarse)').matches;
-function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+const allMeshes = () => [...root.children, ...decorGroup.children, ...bonesGroup.children];
+const updateControls = dampedUpdate(controls, camera);
+const fastComposer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, stencilBuffer:true}));
+fastComposer.addPass(new RenderPass(scene, camera)); fastComposer.addPass(new OutputPass());
+const fast = new MotionQuality(fastComposer, {meshes: allMeshes, basePR: BASE_PR});
+function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(BASE_PR); composer.setSize(w, h); fast.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
 const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 { const h = homePose(); controls.target.copy(h.t); camera.position.copy(h.p); }
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -641,19 +652,24 @@ function loop(){
   if (fly){ const k = reduce ? 1 : Math.min((now - fly.t0)/700, 1), s = k<.5 ? 4*k*k*k : 1-((-2*k+2)**3)/2;
     camera.position.lerpVectors(fly.fromP, fly.toP, s); controls.target.lerpVectors(fly.fromT, fly.toT, s); if (k >= 1) fly = null; }
   if (flashes.size){ let ch = false; for (const [k, f] of flashes) if (now > f.until){ flashes.delete(k); ch = true; } if (ch) paint(); }
-  hoverStep(now); if (controls.update()) moving = true;
+  hoverStep(now); if (updateControls(now)) moving = true;
   if (moving){ lastMotion = now; aoDone = false; }
   const wantAO = useAO && !focusRegion, settle = !aoDone && now - lastMotion > 220;
   if (moving || dirty || settle){
-    ao.enabled = wantAO && !moving && !!(dirty || settle); composer.render(); dirty = false; if (!moving) aoDone = true;
+    if (moving) fast.render(now);                                   // lett bilde mens det beveger seg
+    else { fast.end(); ao.enabled = wantAO; composer.render(); aoDone = true; } // stillbilde i full kvalitet
+    dirty = false;
   }
   requestAnimationFrame(loop);
 }
 renderInfo(); requestAnimationFrame(loop);
-build().then(() => {
+build().then(async () => {
   renderList(); renderInfo(); paint(); $('loading').remove(); window.__ready = true;
   if (location.hash === '#oppgaver') setTab(true);
   const start = byId.get(location.hash.slice(1)); if (start) select(start, true);
+  // etter første bilde: forbered det lette bildet og treffsjekken i ledig tid
+  await new Promise(r => setTimeout(r, 300));
+  await fast.warm(renderer, scene, camera); await buildBvhs(root.children); bvhReady = true; await buildLods(allMeshes(), {attrs: [['sec', 1], ['cav', .5]]}); window.__fastReady = true;
 }).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
 </script>
 </body>

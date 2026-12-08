@@ -12,10 +12,11 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `bones.json` – navn, regioner og plassering av hvert bein i datafilen
 - `skeleton.b64.txt` – 3D-geometrien (gzip, base64-kodet)
 - `muskler.html` – 3D-musklene med oppgaver
-- `muscles.json` og `muscles.b64.txt` – navn, forklaringer og geometri for musklene
+- `muscles.json` og `muscles.bin` – navn, forklaringer og geometri for musklene (gzip)
 - `organer.html` – 3D-organene med oppgaver
-- `organs.json` og `organs.b64.txt` – navn, forklaringer og geometri for organene
+- `organs.json` og `organs.bin` – navn, forklaringer og geometri for organene (gzip)
 - `tools/organer_*.py` – skriptene som henter organene fra Z-Anatomy og pakker dem
+- `rask.js` – felles ytelseshjelp for muskel- og organsidene: lett bilde mens modellen beveger seg (forenklede nett, tilpasset oppløsning), full kvalitet når den står stille
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
 
 ## Lisens og kilder
