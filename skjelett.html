@@ -182,6 +182,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz } from './oppgaver.js';
+import { MotionQuality } from './rask.js';
 
 /* ---------- Emner i appen (nye moduler legges til her) ---------- */
 const MODULES = [
@@ -563,7 +564,7 @@ function pick(e){
   const hit = ray.intersectObjects(root.children, true).find(h => !byId.get(h.object.userData.id)?.ghost);
   return hit ? byId.get(hit.object.userData.id) : null;
 }
-canvas.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; });
+canvas.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; }); canvas.addEventListener('pointercancel', () => { down = null; });
 canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-down.x, e.clientY-down.y) < 6){ const b = pick(e); if (Q){ if (b) quiz.click(b); } else { select(b, false); if (b) focusClick(b); } } down = null; });
 canvas.addEventListener('pointermove', e => { lastMove = e; });
 canvas.addEventListener('pointerleave', () => { lastMove = null; hovered = null; tip.style.display = 'none'; paint(); });
@@ -655,7 +656,10 @@ composer.addPass(new RenderPass(scene, camera));
 const ao = new GTAOPass(scene, camera, 1, 1); ao.updateGtaoMaterial({radius:.03, distanceExponent:1.4, thickness:1, scale:1.2, samples:12}); ao.blendIntensity = .9;
 composer.addPass(ao); composer.addPass(new OutputPass());
 const useAO = !matchMedia('(pointer: coarse)').matches;
-function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+const fastComposer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, samples:4}));
+fastComposer.addPass(new RenderPass(scene, camera)); fastComposer.addPass(new OutputPass());
+const fast = new MotionQuality(fastComposer, {meshes: () => [], basePR: renderer.getPixelRatio(), key: 'kvalitet-skjelett'}); // under bevegelse: senker kantutjevning/oppløsning hvis maskinen er treg
+function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); fast.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
 const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 { const h = homePose(); controls.target.copy(h.t); camera.position.copy(h.p); }
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -668,10 +672,12 @@ function loop(){
   if (explode !== explodeTarget){ explode += (explodeTarget - explode) * (reduce ? 1 : .08); if (Math.abs(explode - explodeTarget) <= .001) explode = explodeTarget; applyExplode(); }
   hoverStep(now); if (controls.update()) moving = true;
   if (moving){ lastMotion = now; aoDone = false; }
-  const wantAO = useAO && !focusRegion, settle = !aoDone && now - lastMotion > 220;
+  const wantAO = useAO && !focusRegion, settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
   if (moving || dirty || settle){
     // under bevegelse: uten dybdeskygge (raskt); når bildet står stille: ett bilde med dybdeskygge
-    ao.enabled = wantAO && !moving && !!(dirty || settle); composer.render(); dirty = false; if (!moving) aoDone = true;
+    if (moving) fast.render(now);
+    else { fast.end(); ao.enabled = wantAO && !!(dirty || settle); composer.render(); aoDone = true; }
+    dirty = false;
     placeMarks(now);
   } else if (selected || flashes.size) placeMarks(now);
   requestAnimationFrame(loop);

@@ -67,17 +67,27 @@ export function buildBvhs(meshes){
 }
 
 /** Tegning under bevegelse (rotasjon, zoom, kameraflyging).
-    Utgangspunktet er samme bilde som stillbildet, bare uten dybdeskygge (AO): full oppløsning, fulle 3D-nett og fullt vevsmønster.
-    Bare hvis maskinen ikke klarer jevn fart, slås lettelser på én om gangen, i denne rekkefølgen:
-      1. forenklede 3D-nett og uten selvskygge,  2. lettere vevsmønster (LITE),  3-4. litt lavere oppløsning (aldri under 80 %).
-    Nivået huskes mellom besøk, så en treg maskin finner riktig nivå med en gang neste gang. */
-const STEPS = [{lod:0, lite:0, scale:1}, {lod:1, lite:0, scale:1}, {lod:1, lite:1, scale:1}, {lod:1, lite:1, scale:.9}, {lod:1, lite:1, scale:.8}];
+    Utgangspunktet er nesten samme bilde som stillbildet: full oppløsning og kantutjevning, uten dybdeskygge (AO).
+    Hvis maskinen ikke henger med, slås lettelser på trinnvis (raskt ned, sakte opp igjen):
+      0. alt fullt,  1. forenklede nett + lettere vevsmønster (nesten ikke synlig),  2. uten kantutjevning,
+      3-4. lavere oppløsning (85 % / 70 %).
+    Nivået huskes mellom besøk, så en treg maskin starter på riktig nivå neste gang. */
+const STEPS = [
+  {lod:0, lite:0, msaa:4, scale:1}, {lod:1, lite:1, msaa:4, scale:1}, {lod:1, lite:1, msaa:0, scale:1},
+  {lod:1, lite:1, msaa:0, scale:.85}, {lod:1, lite:1, msaa:0, scale:.7},
+];
 export class MotionQuality {
   constructor(composer, {meshes, basePR, key = 'kvalitet'}){
     Object.assign(this, {composer, meshes, basePR, key});
-    this.level = Math.min(STEPS.length - 1, Math.max(0, +(localStorage.getItem(key) || 0) || 0));
-    this.on = false; this.swapped = []; this.ema = 0; this.n = 0; this.last = 0;
-    composer.setPixelRatio(basePR * STEPS[this.level].scale);
+    const saved = localStorage.getItem(key);
+    this.level = saved == null ? 1 : Math.min(STEPS.length - 1, Math.max(0, +saved || 0));
+    this.on = false; this.swapped = []; this.ema = 0; this.n = 0; this.last = 0; this.good = 0;
+    this.apply();
+  }
+  apply(){
+    const st = STEPS[this.level], c = this.composer;
+    for (const rt of [c.renderTarget1, c.renderTarget2]) if (rt.samples !== st.msaa){ rt.samples = st.msaa; rt.dispose(); }
+    c.setPixelRatio(this.basePR * st.scale);
   }
   setSize(w, h){ this.composer.setSize(w, h); }
   get step(){ return STEPS[this.level]; }
@@ -96,17 +106,18 @@ export class MotionQuality {
     for (let i = 0; i < sw.length; i += 3){ sw[i].geometry = sw[i+1]; sw[i].receiveShadow = sw[i+2]; }
     sw.length = 0;
   }
-  /** Gå et hakk ned i kvalitet hvis bildene kommer for sjelden, og opp igjen når det er god margin. */
+  /** Gå ned i kvalitet så snart bildene kommer for sjelden (to hakk hvis det er svært tregt),
+      og bare opp igjen etter et par sekunder med god margin. */
   adapt(now){
-    if (this.last){ const dt = Math.min(now - this.last, 100); this.ema = this.ema ? this.ema * .8 + dt * .2 : dt; this.n++; }
+    if (this.last){ const dt = Math.min(now - this.last, 150); this.ema = this.ema ? this.ema * .7 + dt * .3 : dt; this.n++; }
     this.last = now;
-    if (this.n < 12) return;
+    if (this.n < 6) return;
     let l = this.level;
-    if (this.ema > 26 && l < STEPS.length - 1) l++;
-    else if (this.ema < 17.5 && l > 0 && this.n > 40) l--;
+    if (this.ema > 22 && l < STEPS.length - 1){ l = Math.min(STEPS.length - 1, l + (this.ema > 34 ? 2 : 1)); }
+    else if (this.ema < 16.9){ if (++this.good > 120 && l > 0){ l--; } }
+    else this.good = 0;
     if (l !== this.level){
-      this.level = l; this.n = 0; this.ema = 0;
-      this.composer.setPixelRatio(this.basePR * STEPS[l].scale);
+      this.level = l; this.n = 0; this.ema = 0; this.good = 0; this.apply();
       try { localStorage.setItem(this.key, l); } catch {}
     }
   }

@@ -563,7 +563,7 @@ function pick(e){
   const hit = ray.intersectObjects(vis, false)[0];
   return hit ? byId.get(hit.object.userData.id) : null;
 }
-canvas.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; });
+canvas.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; }); canvas.addEventListener('pointercancel', () => { down = null; });
 canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-down.x, e.clientY-down.y) < 6){ const b = pick(e); if (Q){ if (b) quiz.click(b); } else { select(b, false); if (b) focusClick(b); } } down = null; });
 canvas.addEventListener('pointermove', e => { lastMove = e; });
 canvas.addEventListener('pointerleave', () => { lastMove = null; if (hovered){ hovered = null; paint(); } tip.style.display = 'none'; });
@@ -654,7 +654,7 @@ function loop(){
   if (flashes.size){ let ch = false; for (const [k, f] of flashes) if (now > f.until){ flashes.delete(k); ch = true; } if (ch) paint(); }
   hoverStep(now); if (updateControls(now)) moving = true;
   if (moving){ lastMotion = now; aoDone = false; }
-  const wantAO = useAO && !focusRegion, settle = !aoDone && now - lastMotion > 220;
+  const wantAO = useAO && !focusRegion, settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
   if (moving || dirty || settle){
     if (moving) fast.render(now);                                   // samme bilde uten dybdeskygge mens det beveger seg
     else { fast.end(); ao.enabled = wantAO; composer.render(); aoDone = true; } // stillbilde i full kvalitet
