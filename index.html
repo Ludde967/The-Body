@@ -40,7 +40,13 @@ header.top{background:var(--hero);color:var(--heroInk)}
 .sc.main{background:var(--acc);border-color:var(--acc);color:#2a0d05}
 .sc.main small{color:#5a2213}
 .sc.main:hover{background:#ff7f62}
-.body-map{width:100%;max-height:460px;display:block}
+.sc.wide{grid-column:1/-1}
+.body-map{--h:min(560px,72vh);position:relative;margin:0;height:var(--h);display:grid;place-items:center;isolation:isolate}
+.body-map::before{content:"";position:absolute;z-index:-1;width:min(430px,92%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1d6b6c 0,#145457 45%,#11494d 70%,transparent 71%)}
+.body-map img{height:var(--h);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(2,22,24,.55))}
+.body-map .tag{position:absolute;font-size:13px;font-weight:600;color:var(--heroInk);text-decoration:none;background:rgba(9,40,43,.82);border:1px solid #2c6d6d;border-radius:999px;padding:6px 12px;backdrop-filter:blur(4px)}
+.body-map .tag:hover{border-color:var(--acc)}
+.body-map .tl{left:6%;top:30%}.body-map .tr{right:6%;top:22%}.body-map .br{right:4%;top:48%}
 section.band{padding-block:clamp(36px,5vw,64px)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:22px}
 .head h2{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.02em}
@@ -82,7 +88,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(0,0,0,
 footer{border-top:1px solid var(--line);padding-block:22px;color:var(--mute);font-size:13px}
 footer p{margin:0 0 4px;max-width:110ch}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:8px}.body-map{max-height:300px;order:-1}.prog{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:8px}.body-map{--h:360px;order:-1}.prog{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.short{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr));font-size:13px;gap:6px}.nav nav a{padding:8px}}
 </style>
 </head>
@@ -92,7 +98,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     <a class="logo" href="./">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff6b4a"/><circle cx="20" cy="13" r="5.5" fill="#fff3e6"/><path d="M12 33c0-7 3.6-12 8-12s8 5 8 12" fill="#fff3e6"/><path d="M20 21v12M16 25h8M16.5 28.5h7" stroke="#ff6b4a" stroke-width="1.6" stroke-linecap="round"/></svg>
       Kroppens Oppbygning og Funksjon</a>
-    <nav aria-label="Hovedmeny"><a href="#temaer">Temaer</a><a href="skjelett.html#oppgaver">Oppgaver</a><a href="#fremgang">Fremgang</a></nav>
+    <nav aria-label="Hovedmeny"><a href="#temaer">Temaer</a><a href="skjelett.html#oppgaver">Oppgaver</a><a href="flashkort.html">Flashkort</a><a href="#fremgang">Fremgang</a></nav>
   </div>
   <div class="wrap hero">
     <div>
@@ -101,52 +107,19 @@ footer p{margin:0 0 4px;max-width:110ch}
       <div class="short">
         <a class="sc main" id="continue" href="skjelett.html"><small>Start her</small><b>Utforsk skjelettet</b></a>
         <a class="sc" href="organer.html"><small>Nytt</small><b>Utforsk organene</b></a>
+        <a class="sc wide" id="kortSc" href="flashkort.html"><small>Repeter med flashkort</small><b>Bein, muskler og organer, med repetisjon av det du bommer på</b></a>
       </div>
     </div>
-    <svg class="body-map" viewBox="0 0 360 440" role="img" aria-label="Illustrasjon av kroppen med skjelett og organer">
-      <defs>
-        <radialGradient id="hSkin" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#2f8f8a"/><stop offset="1" stop-color="#145a5c"/></radialGradient>
-        <radialGradient id="hBrain" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffc4cf"/><stop offset="1" stop-color="#e0738b"/></radialGradient>
-        <radialGradient id="hLung" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffb3b8"/><stop offset="1" stop-color="#d9566a"/></radialGradient>
-        <radialGradient id="hHeart" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#b3182f"/></radialGradient>
-        <radialGradient id="hLiver" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#c46a4a"/><stop offset="1" stop-color="#7a2f21"/></radialGradient>
-        <radialGradient id="hStom" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffd08a"/><stop offset="1" stop-color="#e08a3c"/></radialGradient>
-        <linearGradient id="hGut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc58f"/><stop offset="1" stop-color="#e5955a"/></linearGradient>
-        <linearGradient id="hBone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9ccae"/></linearGradient>
-        <filter id="hSoft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#04201f" flood-opacity=".45"/></filter>
-      </defs>
-      <circle cx="180" cy="215" r="196" fill="#11494d"/>
-      <circle cx="180" cy="215" r="150" fill="#145457"/>
-      <g filter="url(#hSoft)">
-        <path d="M180 22c26 0 42 20 42 46 0 20-10 34-22 40v10c30 6 56 14 64 40l14 92c3 16-14 20-18 6l-14-74-4 40 6 120c1 16-22 18-24 2l-14-106h-20l-14 106c-2 16-25 14-24-2l6-120-4-40-14 74c-4 14-21 10-18-6l14-92c8-26 34-34 64-40v-10c-12-6-22-20-22-40 0-26 16-46 42-46z" fill="url(#hSkin)"/>
-      </g>
-      <path d="M157 42c6-12 40-12 46 0 10 18 4 40-22 44-28-4-34-26-24-44z" fill="url(#hBrain)"/>
-      <path d="M163 52c8-4 12 4 20 0s12 4 18 0M162 64c9-3 13 3 20 0s12 3 18 0" fill="none" stroke="#c2506a" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-      <g fill="none" stroke="url(#hBone)" stroke-width="4" stroke-linecap="round" opacity=".9">
-        <path d="M180 112v190"/>
-        <path d="M178 140c-22 0-40 8-46 24M182 140c22 0 40 8 46 24M178 156c-20 0-36 8-42 24M182 156c20 0 36 8 42 24M178 172c-18 0-32 8-36 24M182 172c18 0 32 8 36 24"/>
-      </g>
-      <path d="M176 140c-18-2-34 12-36 38-2 22 4 40 16 42 12 2 20-10 22-26z" fill="url(#hLung)" opacity=".95"/>
-      <path d="M184 140c18-2 34 12 36 38 2 22-4 40-16 42-12 2-20-10-22-26z" fill="url(#hLung)" opacity=".95"/>
-      <path d="M150 170l10 6M152 186l9 2M210 170l-10 6M208 186l-9 2" stroke="#a83a50" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
-      <path d="M190 178c10-10 26-4 22 12-3 14-20 24-28 30-8-6-22-18-22-30 0-14 16-18 24-6z" fill="url(#hHeart)"/>
-      <path d="M186 168c2-10 8-14 14-12" fill="none" stroke="#e6455a" stroke-width="5" stroke-linecap="round"/>
-      <path d="M150 228c10-10 34-10 40-2 4 8-6 18-22 20-16 2-24-8-18-18z" fill="url(#hLiver)"/>
-      <path d="M196 226c14-6 28 0 26 14-2 12-16 16-26 12-6-4-8-20 0-26z" fill="url(#hStom)"/>
-      <path d="M156 262c10-8 38-8 48 0 6 10 4 34-6 42-12 8-30 8-38 0-10-10-10-32-4-42z" fill="url(#hGut)"/>
-      <path d="M164 272c8-4 14 4 20 0s14 2 16 6M162 286c8-4 16 4 22 0s12 2 14 6M166 298c6-3 12 3 18 0" fill="none" stroke="#c8723c" stroke-width="2" stroke-linecap="round"/>
-      <g fill="url(#hBone)">
-        <path d="M150 312c10-6 50-6 60 0l-6 14c-14 6-34 6-48 0z"/>
-        <rect x="160" y="336" width="9" height="78" rx="4.5"/><rect x="191" y="336" width="9" height="78" rx="4.5"/>
-      </g>
-      <g fill="#ffd56b"><circle cx="70" cy="110" r="4"/><circle cx="296" cy="96" r="3"/><circle cx="300" cy="330" r="4"/><circle cx="58" cy="318" r="3"/></g>
-    </svg>
+    <figure class="body-map">
+      <img src="bilder/kropp-forside.webp" width="442" height="1100" alt="3D-modell av kroppen: venstre halvdel viser musklene, høyre halvdel viser skjelettet og organene" fetchpriority="high">
+      <figcaption><a class="tag tl" href="muskler.html">Muskler</a><a class="tag tr" href="skjelett.html">Skjelett</a><a class="tag br" href="organer.html">Organer</a></figcaption>
+    </figure>
   </div>
 </header>
 
 <main>
   <section class="band wrap" id="temaer" aria-labelledby="tTitle">
-    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet, musklene og organene er klare. De andre kommer etter hvert, i samme stil.</p></div>
+    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet, musklene, organene og den første fysiologileksjonen er klare. De andre kommer etter hvert, i samme stil.</p></div>
     <div class="grid" id="cards"></div>
   </section>
 
@@ -299,14 +272,14 @@ footer p{margin:0 0 4px;max-width:110ch}
     {id:'skjelett', navn:'Anatomi: skjelettet', tekst:'Alle 206 bein i 3D med norske og latinske navn, landemerker og oppgaver.', c:'#1d9a8c', ci:'#fff', open:true},
     {id:'muskler', navn:'Anatomi: musklene', tekst:'186 muskler og sener i 3D i lag fra ytterst til dypt, med utspring, feste, funksjon, nerve og oppgaver.', c:'#e5484d', ci:'#fff', open:true},
     {id:'organer', navn:'Anatomi: organene', tekst:'88 organer og strukturer i 3D, fra hjernen til bekkenet, med realistisk vev, hva de gjør, hvor de ligger og oppgaver.', c:'#e05c8a', ci:'#fff', open:true},
-    {id:'fysiologi', navn:'Fysiologi', tekst:'Hvordan kroppen virker: nerver, sirkulasjon, pust og regulering.', c:'#3b82d6', ci:'#fff'},
+    {id:'fysiologi', navn:'Fysiologi', tekst:'Hvordan kroppen virker, forklart med animasjoner, stemme og repetisjonskort. Først ut: hjertesyklusen.', c:'#3b82d6', ci:'#fff', open:true, cta:[['Se hjertesyklusen', 'fysiologi.html#hjertesyklus'], ['Repetisjonskort', 'fysiologi.html#kort']]},
     {id:'farmakologi', navn:'Farmakologi', tekst:'Hvordan legemidler tas opp, virker og skilles ut av kroppen.', c:'#e69a1c', ci:'#2a1a00'},
     {id:'sykdom', navn:'Sykdomslære', tekst:'Hva som skjer når noe går galt: betennelse, infeksjon og vanlige sykdommer.', c:'#7a4fc9', ci:'#fff'},
   ];
   const art = id => document.getElementById('art-' + id).innerHTML;
   document.getElementById('cards').innerHTML = TOPICS.map(t => {
     const inner = `<div class="art">${art(t.id)}</div><div class="cbody"><h3>${t.navn}<span class="pill ${t.open?'open':'soon'}">${t.open?'Åpen':'Kommer snart'}</span></h3><p>${t.tekst}</p>
-      ${t.open ? `<div class="cta"><a href="${t.id}.html">Utforsk i 3D</a><a class="alt" href="${t.id}.html#oppgaver">Oppgaver</a></div>` : ''}</div>`;
+      ${t.open ? `<div class="cta">${(t.cta || [['Utforsk i 3D', t.id + '.html'], ['Oppgaver', t.id + '.html#oppgaver'], ['Flashkort', 'flashkort.html#' + t.id]]).map((c, i) => `<a ${i ? 'class="alt" ' : ''}href="${c[1]}">${c[0]}</a>`).join('')}</div>` : ''}</div>`;
     return t.open ? `<article class="card" style="--c:${t.c};--ci:${t.ci}">${inner}</article>` : `<article class="card soon-card" style="--c:${t.c};--ci:${t.ci}" aria-label="${t.navn}, kommer snart">${inner}</article>`;
   }).join('');
 
@@ -331,9 +304,25 @@ footer p{margin:0 0 4px;max-width:110ch}
       if (m){ taken++; pct = Math.round(+m[1] / +m[2] * 100); pctSum += pct; }
       return `<span class="cell" title="${label}"><span class="bar" role="img" aria-label="${label}: ${m ? pct + ' prosent' : 'ikke tatt'}"><i style="width:${pct}%;--pc:${col}"></i></span><small>${m ? m[1] + '/' + m[2] : '–'}</small></span>`;
     }).join('') + `</div>`).join('') + `<p class="cta"><a class="alt" href="${topic}.html#oppgaver">Ta en oppgave</a></p></div>`;
-  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d') + box('organer', 'kroppen-o-best', 'Organene', '#e05c8a');
+  // Flashkort: boksene og forfallsdatoene lagres av flashkort.html (kroppen-kort: {kortnøkkel: [boks, forfall, bom, repetisjoner]})
+  const K = {seen:0, kan:0, due:0, deck:{}};
+  {
+    let S = {}, N = {}; try { S = JSON.parse(get('kroppen-kort') || '{}') || {}; N = JSON.parse(get('kroppen-kort-tall') || '{}') || {}; } catch {}
+    const now = Date.now();
+    for (const [id, fall] of [['skjelett', 120], ['muskler', 186], ['organer', 88]]) K.deck[id] = {total: +N[id] || fall, seen:0, kan:0, due:0};
+    for (const [k, v] of Object.entries(S)){ const d = K.deck[k.split(':')[0]]; if (!d || !Array.isArray(v)) continue;
+      d.seen++; K.seen++; if (v[0] >= 3){ d.kan++; K.kan++; } if (v[1] <= now){ d.due++; K.due++; } }
+    const sc = document.getElementById('kortSc');
+    if (K.seen) sc.querySelector('b').textContent = K.due ? `${K.due} kort å repetere i dag` : `Ingen kort å repetere nå. ${K.kan} kort kan du.`;
+  }
+  const kortBox = () => `<div class="pbox"><h3>Flashkort</h3><p class="sub">Kort du kan (repetert riktig minst tre ganger på rad), og kort som venter på repetisjon.</p>
+    <div class="prow phead" style="grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr)"><span></span><span>Kan</span><span>Å repetere</span></div>` +
+    [['skjelett','Skjelettet','#1d9a8c'],['muskler','Musklene','#e5484d'],['organer','Organene','#e05c8a']].map(([id, navn, col]) => { const d = K.deck[id], pct = Math.round(d.kan / d.total * 100);
+      return `<div class="prow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr)"><span>${navn}</span><span class="cell"><span class="bar" role="img" aria-label="${d.kan} av ${d.total} kort"><i style="width:${pct}%;--pc:${col}"></i></span><small>${d.kan} av ${d.total}</small></span><span class="cell"><small>${d.seen ? d.due : '–'}</small></span></div>`; }).join('') +
+    `<p class="cta"><a class="alt" href="flashkort.html">${K.due ? 'Repeter nå' : 'Øv med flashkort'}</a></p></div>`;
+  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d') + box('organer', 'kroppen-o-best', 'Organene', '#e05c8a') + kortBox();
   document.getElementById('sum').innerHTML = taken
-    ? `<div><b>${taken} av ${total}</b><span>oppgaver tatt</span></div><div><b>${Math.round(pctSum / taken)} %</b><span>gjennomsnitt, beste forsøk</span></div>`
+    ? `<div><b>${taken} av ${total}</b><span>oppgaver tatt</span></div><div><b>${Math.round(pctSum / taken)} %</b><span>gjennomsnitt, beste forsøk</span></div>` + (K.seen ? `<div><b>${K.kan}</b><span>flashkort du kan</span></div>` : '')
     : `<p class="empty">Du har ikke tatt noen oppgaver ennå. Ta din første i <a href="skjelett.html#oppgaver">skjelettet</a>, <a href="muskler.html#oppgaver">musklene</a> eller <a href="organer.html#oppgaver">organene</a>, så dukker resultatet opp her.</p>`;
 }
 </script>

@@ -135,6 +135,7 @@ footer a{color:inherit}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;max-height:none;position:static}.info{max-height:none}.stage{min-height:64vh}.hint{display:none}}
 @media(max-width:600px){.info h1{font-size:28px}.regions .chip{font-size:12px;padding:6px 10px}.chip{font-size:13px;padding:8px 12px}.layers b{display:none}}
 </style>
+<link rel="stylesheet" href="mobil.css">
 </head>
 <body>
 <header>
@@ -196,7 +197,8 @@ import { LITE, MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.
 /* ---------- Emner i appen ---------- */
 const MODULES = [
   {id:'skjelett', navn:'Skjelett', href:'skjelett.html'}, {id:'muskler', navn:'Muskler', href:'muskler.html', her:true}, {id:'organer', navn:'Organer', href:'organer.html'},
-  {id:'fysiologi', navn:'Fysiologi'}, {id:'farmakologi', navn:'Farmakologi'}, {id:'sykdom', navn:'Sykdomslære'},
+  {id:'flashkort', navn:'Flashkort', href:'flashkort.html'},
+  {id:'fysiologi', navn:'Fysiologi', href:'fysiologi.html'}, {id:'farmakologi', navn:'Farmakologi'}, {id:'sykdom', navn:'Sykdomslære'},
 ];
 const $ = id => document.getElementById(id);
 $('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her?'aria-current="page"':''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
@@ -255,41 +257,46 @@ function muscleMat(center){
       .replace('#include <color_fragment>', `#include <color_fragment>
         float t = smoothstep(.2, .7, vTen);
         vec3 fd = normalize(vFib + vec3(1e-4));
-        // vAcr (fra datafilen) er avstanden på tvers av fibrene; buntene legges som striper langs den
+        // vAcr (fra datafilen) er avstanden på tvers av fibrene; fiberbuntene (fascikler) legges som tynne striper langs den
         vec3 lp = vObj - uCenter;                                    // målt fra midten av muskelen, så stripene ikke vrir seg
         float across = vAcr, along = dot(lp, fd);
         float fw = max(length(fwidth(vObj)) * .3, fwidth(across));   // hvor fort stripene endrer seg per piksel
         float sh = 0.0, wsum = 0.0, rs = 0.0; gr = 0.0;
-        for (int k = 0; k < 3; k++){
-          float f = k == 0 ? 120.0 : k == 1 ? 340.0 : 900.0;
-          if (k == 2 && uLite > .5) break;                          // under bevegelse: de fineste fibrene hoppes over
-          float w = 1.0 - smoothstep(.08, .25, fw * f);
+        for (int k = 0; k < 4; k++){
+          // ekte fascikler er 1-3 mm brede, med enda finere fibre inni
+          float f = k == 0 ? 170.0 : k == 1 ? 450.0 : k == 2 ? 1150.0 : 2800.0;
+          if (k == 3 && uLite > .5) break;                          // under bevegelse: de fineste fibrene hoppes over
+          float w = 1.0 - smoothstep(.12, .35, fw * f);
           if (w <= 0.0) continue;                                   // for fine til å synes her: spar regningen
-          float u = across * f + (vn(lp * f * .03 + float(k) * 7.1) - .5) * .6;   // svakt bølgete bunter
+          float u = across * f + (vn(lp * f * .02 + float(k) * 7.1) - .5) * .9;   // svakt bølgete, ikke snorrette
           float id = floor(u), fu = fract(u);
           float b0 = h3(vec3(id, float(k), 3.0)), b1 = h3(vec3(id + 1.0, float(k), 3.0));
-          float b = mix(b0, b1, smoothstep(.75, 1.0, fu)) * mix(.8, 1.0, vn(vec3(along * f * .03, id, float(k)))); // hver bunt sin egen tone
-          float round_ = sin(fu * 3.14159);                                             // buntene er runde i tverrsnitt
-          sh += w * (b * .5 + round_ * .5); rs += w * round_;
-          gr += w * (1.0 - smoothstep(.0, .12, min(fu, 1.0 - fu))) * (k == 2 ? .6 : 1.0);
-          wsum += w;
+          float b = mix(b0, b1, smoothstep(k == 0 ? .4 : .8, 1.0, fu)) * mix(.85, 1.0, vn(vec3(along * f * .02, id, float(k)))); // hver bunt sin egen tone
+          float round_ = k == 0 ? .5 : sin(fu * 3.14159);                                             // buntene er runde i tverrsnitt
+          float kw = k == 0 ? .8 : k == 1 ? 1.0 : k == 2 ? .7 : .45;   // største bunter: bare tonevariasjon, ingen linje
+          sh += w * kw * (b * .6 + round_ * .4); rs += w * kw * round_;
+          gr += w * kw * (k == 0 ? .0 : 1.0) * (1.0 - smoothstep(.0, .06, min(fu, 1.0 - fu)));          // bare en hårfin skillelinje mellom buntene
+          wsum += w * kw;
         }
         float shade = wsum > 0.0 ? sh / max(wsum, 1.0) + .5 * max(1.0 - wsum, 0.0) : .5; gr = min(gr, 1.0);
-        gStr = shade - gr * .7;
-        gBump = (wsum > 0.0 ? rs / max(wsum, 1.0) : 0.0) - gr * .5;   // jevn høyde for ujevnhetene (uten tonehoppene mellom buntene)
-        float blot = vn(vObj * 45.0);
-        vec3 meat = vec3(.50,.07,.06) * mix(.72, 1.18, shade) * mix(.9, 1.06, blot);
-        meat *= 1.0 - gr * .55;                                     // mørke furer mellom buntene
-        meat = mix(meat, vec3(.72,.30,.25), smoothstep(.6, .95, shade) * .18); // lys hinne over buntene
-        vec3 sene = vec3(.93,.91,.85) * mix(.88, 1.04, shade) * (1.0 - gr * .12);
+        gStr = shade - gr * .3;
+        gBump = (wsum > 0.0 ? rs / max(wsum, 1.0) : 0.0) - gr * .25;
+        float blot = vn(vObj * 30.0) * .6 + vn(vObj * 90.0) * .4;    // myke flekker: blodfylde varierer litt over muskelen
+        vec3 meat = vec3(.46,.062,.055) * mix(.72, 1.16, shade) * mix(.88, 1.08, blot);
+        meat = mix(meat, vec3(.36,.04,.05), (1.0 - blot) * .18);      // dypere, mørkere rødt i noen partier
+        meat *= 1.0 - gr * .10;                                     // svak skygge mellom buntene, ingen svarte streker
+        meat = mix(meat, vec3(.70,.32,.28), smoothstep(.55, .9, shade) * .08); // tynn, lys hinne (perimysium) over buntene
+        vec3 sene = vec3(.92,.90,.85) * mix(.93, 1.03, shade);
+        float edge = smoothstep(.05, .35, vTen) * (1.0 - t);         // overgangen kjøtt-sene: rosa-hvit stripe, ikke brå kant
+        meat = mix(meat, vec3(.78,.55,.50), edge * .5);
         diffuseColor.rgb *= mix(meat, sene, t);
         diffuseColor.rgb = mix(diffuseColor.rgb, uTint, uTintAmt);`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(.46 + gr * .25, .26, t);')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(.36 + gr * .08 + (1.0 - shade) * .06, .28, t);  // fuktig, svakt blank overflate')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        { float hh = gBump * mix(.0009, .0004, t);
+        { float hh = gBump * mix(.00035, .0002, t);
           normal = bumpN(-vViewPosition, normal, vec2(dFdx(hh), dFdy(hh)) * 900.0, faceDirection); }`);
   };
-  m.customProgramCacheKey = () => 'muscle-v11';
+  m.customProgramCacheKey = () => 'muscle-v12';
   return m;
 }
 const boneMat = new THREE.MeshStandardMaterial({color:'#e2d8bf', roughness:.65});
@@ -515,8 +522,8 @@ function pick(e){
   const hit = ray.intersectObjects(vis, false)[0];
   return hit ? byId.get(hit.object.userData.id) : null;
 }
-canvas.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; }); canvas.addEventListener('pointercancel', () => { down = null; });
-canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-down.x, e.clientY-down.y) < 6){ const b = pick(e); if (Q){ if (b) quiz.click(b); } else { select(b, false); if (b) focusClick(b); } } down = null; });
+canvas.addEventListener('pointerdown', e => { down = e.isPrimary ? {x:e.clientX, y:e.clientY, touch:e.pointerType === 'touch'} : null; }); // to fingre (klyping) er aldri et trykk canvas.addEventListener('pointercancel', () => { down = null; });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-down.x, e.clientY-down.y) < (down.touch ? 12 : 6)){ const b = pick(e); if (Q){ if (b) quiz.click(b); } else { select(b, false); if (b) focusClick(b); } } down = null; });
 canvas.addEventListener('pointermove', e => { lastMove = e; });
 canvas.addEventListener('pointerleave', () => { lastMove = null; if (hovered){ hovered = null; paint(); } tip.style.display = 'none'; });
 let hoverT = 0;
@@ -641,5 +648,6 @@ build().then(async () => {
   await fast.warm(renderer, scene, camera); await buildBvhs(root.children); bvhReady = true; await buildLods(allMeshes(), {attrs: [['tendon', 1], ['across', 40]]}); window.__fastReady = true;
 }).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
 </script>
+<script type="module" src="mobil.js"></script>
 </body>
 </html>
