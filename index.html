@@ -69,7 +69,11 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(0,0,0,
 .prow:first-of-type{border-top:0}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:5px;background:var(--pc,#1f9d5a)}
-.prow span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.prow{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr))}
+.prow.phead{font-size:12px;color:var(--mute);border-top:0;padding-bottom:0}
+.prow .cell{display:grid;gap:3px}
+.prow .cell small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pbox .cta{margin:12px 0 0}
 .sum{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 .sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:150px}
 .sum b{display:block;font-size:30px;line-height:1.1}
@@ -79,7 +83,7 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--mute);fon
 footer p{margin:0 0 4px;max-width:110ch}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:8px}.body-map{max-height:300px;order:-1}.prog{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.short{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4em;font-size:14px}.nav nav a{padding:8px}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.short{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr));font-size:13px;gap:6px}.nav nav a{padding:8px}}
 </style>
 </head>
 <body>
@@ -96,7 +100,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <p class="lead">Lær hvordan kroppen er bygd og hvordan den virker, fra skjelettet og musklene til organer, legemidler og sykdom. Utforsk i 3D, og test deg selv med oppgaver.</p>
       <div class="short">
         <a class="sc main" id="continue" href="skjelett.html"><small>Start her</small><b>Utforsk skjelettet</b></a>
-        <a class="sc" href="skjelett.html#oppgaver"><small>Test deg selv</small><b>Ta en oppgave</b></a>
+        <a class="sc" href="muskler.html"><small>Nytt</small><b>Utforsk musklene</b></a>
       </div>
     </div>
     <svg class="body-map" viewBox="0 0 360 440" role="img" aria-label="Illustrasjon av kroppen med skjelett og organer">
@@ -142,7 +146,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 
 <main>
   <section class="band wrap" id="temaer" aria-labelledby="tTitle">
-    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet er klart. De andre kommer etter hvert, i samme stil.</p></div>
+    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet og musklene er klare. De andre kommer etter hvert, i samme stil.</p></div>
     <div class="grid" id="cards"></div>
   </section>
 
@@ -154,7 +158,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 </main>
 
 <footer><div class="wrap">
-  <p>3D-modellene i skjelettdelen er fra BodyParts3D, © The Database Center for Life Science, lisensiert under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Illustrasjonene på denne siden er laget for nettstedet. Til læring, ikke klinisk bruk.</p>
+  <p>3D-modellene i skjelettdelen er fra BodyParts3D, © The Database Center for Life Science, lisensiert under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Illustrasjonene på denne siden er laget for nettstedet. Musklene er fra Z-Anatomy (CC BY-SA 4.0), som også bygger på BodyParts3D. Til læring, ikke klinisk bruk.</p>
 </div></footer>
 
 <!-- Illustrasjoner til temakortene -->
@@ -293,7 +297,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 {
   const TOPICS = [
     {id:'skjelett', navn:'Anatomi: skjelettet', tekst:'Alle 206 bein i 3D med norske og latinske navn, landemerker og oppgaver.', c:'#1d9a8c', ci:'#fff', open:true},
-    {id:'muskler', navn:'Muskler', tekst:'Hvordan musklene er bygd, hvor de fester og hvilke bevegelser de gir.', c:'#e5484d', ci:'#fff'},
+    {id:'muskler', navn:'Anatomi: musklene', tekst:'186 muskler og sener i 3D i lag fra ytterst til dypt, med utspring, feste, funksjon, nerve og oppgaver.', c:'#e5484d', ci:'#fff', open:true},
     {id:'organer', navn:'Organer', tekst:'Hjerte, lunger, fordøyelse og de andre organene, og hvordan de henger sammen.', c:'#e05c8a', ci:'#fff'},
     {id:'fysiologi', navn:'Fysiologi', tekst:'Hvordan kroppen virker: nerver, sirkulasjon, pust og regulering.', c:'#3b82d6', ci:'#fff'},
     {id:'farmakologi', navn:'Farmakologi', tekst:'Hvordan legemidler tas opp, virker og skilles ut av kroppen.', c:'#e69a1c', ci:'#2a1a00'},
@@ -302,27 +306,34 @@ footer p{margin:0 0 4px;max-width:110ch}
   const art = id => document.getElementById('art-' + id).innerHTML;
   document.getElementById('cards').innerHTML = TOPICS.map(t => {
     const inner = `<div class="art">${art(t.id)}</div><div class="cbody"><h3>${t.navn}<span class="pill ${t.open?'open':'soon'}">${t.open?'Åpen':'Kommer snart'}</span></h3><p>${t.tekst}</p>
-      ${t.open ? `<div class="cta"><a href="skjelett.html">Utforsk i 3D</a><a class="alt" href="skjelett.html#oppgaver">Oppgaver</a></div>` : ''}</div>`;
+      ${t.open ? `<div class="cta"><a href="${t.id}.html">Utforsk i 3D</a><a class="alt" href="${t.id}.html#oppgaver">Oppgaver</a></div>` : ''}</div>`;
     return t.open ? `<article class="card" style="--c:${t.c};--ci:${t.ci}">${inner}</article>` : `<article class="card soon-card" style="--c:${t.c};--ci:${t.ci}" aria-label="${t.navn}, kommer snart">${inner}</article>`;
   }).join('');
 
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   // Fortsett der du slapp
   try { const last = JSON.parse(get('kroppen-sist') || 'null');
-    if (last && /^[a-z0-9-]+$/.test(last.id)){ const a = document.getElementById('continue'); a.href = 'skjelett.html#' + last.id;
+    if (last && /^[a-z0-9-]+$/.test(last.id)){ const a = document.getElementById('continue'); a.href = (last.page === 'muskler.html' ? 'muskler.html' : 'skjelett.html') + '#' + last.id;
       a.querySelector('small').textContent = 'Fortsett der du slapp'; a.querySelector('b').textContent = last.name; } } catch {}
-  // Fremgang
-  const AREAS = [['hode','Hode og hals','#1d9a8c'],['rygg','Ryggsøyle','#3b82d6'],['bryst','Brystkasse','#e05c8a'],['arm','Skulder, arm og hånd','#e69a1c'],['bein','Bekken, bein og fot','#7a4fc9'],['alle','Hele kroppen','#e5484d']];
-  let taken = 0, pctSum = 0;
-  const box = (type, title, sub) => `<div class="pbox"><h3>${title}</h3><p class="sub">${sub}</p>` + AREAS.map(([id, navn, col]) => {
-    const v = get(`kroppen-best-${id}-${type}`); const m = v && /^(\d+)\/(\d+)$/.exec(v); let pct = 0;
-    if (m){ taken++; pct = Math.round(+m[1] / +m[2] * 100); pctSum += pct; }
-    return `<div class="prow"><span>${navn}</span><div class="bar" role="img" aria-label="${m ? pct + ' prosent' : 'ikke tatt'}"><i style="width:${pct}%;--pc:${col}"></i></div><span>${m ? m[1] + '/' + m[2] : '–'}</span></div>`;
-  }).join('') + `</div>`;
-  document.getElementById('prog').innerHTML = box('click', 'Klikk på beinet', 'Du får navnet og finner beinet i modellen.') + box('write', 'Skriv navnet', 'Et bein markeres, og du skriver navnet.');
+  // Fremgang: beste resultat per tema, område, oppgavetype og språk
+  const AREAS = {
+    skjelett: [['hode','Hode og hals'],['rygg','Ryggsøyle'],['bryst','Brystkasse'],['arm','Skulder, arm og hånd'],['bein','Bekken, bein og fot'],['alle','Hele kroppen']],
+    muskler: [['hode','Hode og hals'],['rygg','Rygg og nakke'],['bryst','Bryst, mage og bekkenbunn'],['arm','Skulder, arm og hånd'],['bein','Hofte, bein og fot'],['alle','Hele kroppen']],
+  };
+  const MODES = [['click','no','Klikk, norsk'],['click','la','Klikk, latin'],['write','no','Skriv, norsk'],['write','la','Skriv, latin']];
+  const best = (prefix, area, type, lang) => get(`${prefix}-${area}-${type}-${lang}`) || (prefix === 'kroppen-best' && lang === 'no' ? get(`${prefix}-${area}-${type}`) : null);
+  let taken = 0, pctSum = 0, total = 0;
+  const box = (topic, prefix, title, col) => `<div class="pbox"><h3>${title}</h3><p class="sub">Beste forsøk. Klikk eller skriv, på norsk eller latin.</p>
+    <div class="prow phead"><span></span>${MODES.map(m => `<span>${m[2]}</span>`).join('')}</div>` + AREAS[topic].map(([id, navn]) =>
+    `<div class="prow"><span>${navn}</span>` + MODES.map(([type, lang, label]) => {
+      total++; const v = best(prefix, id, type, lang); const m = v && /^(\d+)\/(\d+)$/.exec(v); let pct = 0;
+      if (m){ taken++; pct = Math.round(+m[1] / +m[2] * 100); pctSum += pct; }
+      return `<span class="cell" title="${label}"><span class="bar" role="img" aria-label="${label}: ${m ? pct + ' prosent' : 'ikke tatt'}"><i style="width:${pct}%;--pc:${col}"></i></span><small>${m ? m[1] + '/' + m[2] : '–'}</small></span>`;
+    }).join('') + `</div>`).join('') + `<p class="cta"><a class="alt" href="${topic}.html#oppgaver">Ta en oppgave</a></p></div>`;
+  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d');
   document.getElementById('sum').innerHTML = taken
-    ? `<div><b>${taken} av 12</b><span>oppgaver tatt</span></div><div><b>${Math.round(pctSum / taken)} %</b><span>gjennomsnitt, beste forsøk</span></div>`
-    : `<p class="empty">Du har ikke tatt noen oppgaver ennå. <a href="skjelett.html#oppgaver">Ta din første oppgave</a>, så dukker resultatet opp her.</p>`;
+    ? `<div><b>${taken} av ${total}</b><span>oppgaver tatt</span></div><div><b>${Math.round(pctSum / taken)} %</b><span>gjennomsnitt, beste forsøk</span></div>`
+    : `<p class="empty">Du har ikke tatt noen oppgaver ennå. Ta din første i <a href="skjelett.html#oppgaver">skjelettet</a> eller <a href="muskler.html#oppgaver">musklene</a>, så dukker resultatet opp her.</p>`;
 }
 </script>
 </body>

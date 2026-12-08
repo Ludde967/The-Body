@@ -27,9 +27,10 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px
 .brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
 .brand span{color:var(--mute);font-size:14px}
 nav.mods{display:flex;flex-wrap:wrap;gap:6px}
-nav.mods button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;cursor:pointer}
-nav.mods button[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-nav.mods button:disabled{cursor:default;color:var(--mute)}
+nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+nav.mods a:hover{border-color:var(--ink)}
+nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+nav.mods span{color:var(--mute)}
 nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
 main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100vh - 70px)}
 .stage{position:relative;background:var(--stage);min-height:560px;overflow:hidden}
@@ -69,6 +70,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100v
 .qopt:hover{border-color:var(--acc)}
 .qopt small{color:var(--mute);font-size:13px;white-space:nowrap}
 .qopt.big{border-width:2px;font-weight:600}
+.seglabel{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.target.la{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:600}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
 .seg button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
@@ -178,14 +181,15 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Quiz } from './oppgaver.js';
 
 /* ---------- Emner i appen (nye moduler legges til her) ---------- */
 const MODULES = [
-  {id:'skjelett', navn:'Skjelett', klar:true}, {id:'muskler', navn:'Muskler'}, {id:'organer', navn:'Organer'},
+  {id:'skjelett', navn:'Skjelett', href:'skjelett.html', her:true}, {id:'muskler', navn:'Muskler', href:'muskler.html'}, {id:'organer', navn:'Organer'},
   {id:'fysiologi', navn:'Fysiologi'}, {id:'farmakologi', navn:'Farmakologi'}, {id:'sykdom', navn:'Sykdomslære'},
 ];
 const $ = id => document.getElementById(id);
-$('mods').innerHTML = MODULES.map(m => `<button ${m.klar?'aria-current="page"':'disabled'}>${m.navn}${m.klar?'':'<small>kommer</small>'}</button>`).join('');
+$('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her?'aria-current="page"':''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
 
 const REGIONS = [
   {id:'hode', navn:'Hode og hals'}, {id:'rygg', navn:'Ryggsøyle'}, {id:'bryst', navn:'Brystkasse'},
@@ -485,7 +489,7 @@ function paint(){
     const hidden = isolate && selected && b !== selected;
     const ghost = !hidden && focusRegion && b.region !== focusRegion;
     b.group.visible = !hidden;
-    b.mat.transparent = !!ghost; b.mat.opacity = ghost ? .07 : 1; b.mat.depthWrite = !ghost;
+    if (b.mat.transparent !== !!ghost){ b.mat.transparent = !!ghost; b.mat.needsUpdate = true; } b.mat.opacity = ghost ? .07 : 1; b.mat.depthWrite = !ghost;
     const fl = flashes.get(b.id), qt = Q && Q.target === b && Q.mode === 'write';
     const strong = fl ? fl.c : b === hovered ? HOV : qt ? ACC : null;
     if (!b.base) b.base = b.mat.color.clone();
@@ -510,7 +514,7 @@ function select(b, frame){
   $('bIso').disabled = !b; if (!b && isolate){ isolate = false; $('bIso').setAttribute('aria-pressed', 'false'); }
   paint(); renderInfo(); renderList();
   if (b && frame) flyTo(centerOf(b), Math.max(b.size*(isolate ? 2.6 : 3.2), isolate ? .02 : .08));
-  if (b){ try { localStorage.setItem('kroppen-sist', JSON.stringify({id: b.id, name: b.name})); } catch {} }
+  if (b){ try { localStorage.setItem('kroppen-sist', JSON.stringify({id: b.id, name: b.name, page: 'skjelett.html'})); } catch {} }
   const h = b ? b.id : '';
   if (location.hash.slice(1) !== h) history.replaceState(null, '', h ? '#'+h : location.pathname + location.search);
   if (b){ const el = $('list').querySelector(`[data-id="${b.id}"]`), L = document.querySelector('.list');
@@ -560,7 +564,7 @@ function pick(e){
   return hit ? byId.get(hit.object.userData.id) : null;
 }
 canvas.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; });
-canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-down.x, e.clientY-down.y) < 6){ const b = pick(e); if (Q){ if (b) quizClick(b); } else { select(b, false); if (b) focusClick(b); } } down = null; });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-down.x, e.clientY-down.y) < 6){ const b = pick(e); if (Q){ if (b) quiz.click(b); } else { select(b, false); if (b) focusClick(b); } } down = null; });
 canvas.addEventListener('pointermove', e => { lastMove = e; });
 canvas.addEventListener('pointerleave', () => { lastMove = null; hovered = null; tip.style.display = 'none'; paint(); });
 let hoverT = 0;
@@ -595,112 +599,40 @@ function placeMarks(now){
 $('info').addEventListener('pointerover', e => { const li = e.target.closest('#lmList li'); hotMark = li ? +li.dataset.i : -1; });
 $('info').addEventListener('pointerleave', () => { hotMark = -1; });
 
-/* ---------- Oppgaver ---------- */
-let Q = null, quizType = 'click';
-const QAREAS = [...REGIONS.map(r => ({id:r.id, navn:r.navn})), {id:'alle', navn:'Hele kroppen', big:true}];
-const bestKey = (a, t) => `kroppen-best-${a}-${t}`;
-const getBest = (a, t) => { try { return localStorage.getItem(bestKey(a, t)); } catch { return null; } };
-const setBest = (a, t, v) => { try { const o = getBest(a, t); if (!o || +o.split('/')[0] < v.split('/')[0]) localStorage.setItem(bestKey(a, t), v); } catch {} };
-const ORD = ['første','andre','tredje','fjerde','femte','sjette','sjuende','åttende','niende','tiende','ellevte','tolvte'];
-const norm = s => { s = s.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').replace(/syvende/g,'sjuende');
-  ORD.forEach((w, i) => { s = s.replace(new RegExp('\\b' + w.replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a') + '\\b', 'g'), String(i+1)); });
-  return s.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
-function lev(a, b){ const d = Array.from({length:a.length+1}, (_, i) => [i]); for (let j=1;j<=b.length;j++) d[0][j] = j;
-  for (let i=1;i<=a.length;i++) for (let j=1;j<=b.length;j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; }
-function answers(b){
-  const out = [b.no, b.la], code = b.la.match(/\(([CTL]\d+)\)/); if (code) out.push(code[1]);
-  if (b.type === 'atlas') out.push('C1'); if (b.type === 'axis') out.push('C2');
-  out.push(b.no.replace(/\s*\(.*\)/, ''));
-  return [...new Set(out.map(norm))];
-}
-function checkAnswer(b, raw){
-  let t = norm(raw); const side = /\b(venstre|hoyre)\b/.exec(t); t = t.replace(/\b(venstre|hoyre|side)\b/g, ' ').replace(/\s+/g, ' ').trim();
-  if (!t) return {ok:false};
-  const hit = answers(b).some(a => { const tol = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0; return a === t || lev(a, t) <= tol; });
-  if (hit && side && b.side && side[1] !== (b.side === 'v' ? 'venstre' : 'hoyre')) return {ok:false, side:true};
-  return {ok: hit};
-}
-const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function quizBones(area, type){
-  return BONES.filter(b => (area === 'alle' || b.region === area) && !(type === 'click' && !b.geo && b.type !== 'coccyx'));
-}
-function renderQuizMenu(){
-  const n = a => quizBones(a, quizType).length;
-  $('quiz').innerHTML = `<h2>Oppgaver</h2><p class="sub">Velg type og område. Navnene vises ikke når du peker på beina.</p>
-    <div class="seg" role="group" aria-label="Oppgavetype">
-      <button data-t="click" aria-pressed="${quizType==='click'}">Klikk på beinet</button>
-      <button data-t="write" aria-pressed="${quizType==='write'}">Skriv navnet</button></div>
-    <div class="qgrid">${QAREAS.map(a => { const best = getBest(a.id, quizType);
-      return `<button class="qopt${a.big?' big':''}" data-a="${a.id}"><span>${a.navn}</span><small>${n(a.id)} bein${best ? ' · beste ' + best : ''}</small></button>`; }).join('')}</div>
-    <p class="note">${quizType === 'click' ? 'Du får et navn og skal klikke på riktig bein i modellen. Hammeren, ambolten og stigbøylen er bare med i skriveoppgavene, fordi de ligger skjult inne i tinningbeinet.' : 'Et bein blir markert i modellen, og du skriver navnet. Både norsk og latinsk navn godtas, og små skrivefeil er greit. Side (venstre/høyre) kan du ta med eller la være.'}</p>`;
-}
-$('quiz').addEventListener('click', e => {
-  const t = e.target.closest('[data-t]'); if (t){ quizType = t.dataset.t; renderQuizMenu(); return; }
-  const a = e.target.closest('[data-a]'); if (a){ startQuiz(a.dataset.a, quizType); return; }
-  const act = e.target.closest('[data-act]'); if (!act) return;
-  const k = act.dataset.act;
-  if (k === 'skip') revealQuiz(true); if (k === 'next') nextQ(); if (k === 'menu') stopQuiz(); if (k === 'retry') startQuiz(Q.area, Q.mode);
-  if (k === 'wrongs') startQuiz(Q.area, Q.mode, Q.wrong.slice());
-});
-$('quiz').addEventListener('submit', e => { e.preventDefault(); if (!Q || Q.done || Q.answered) return;
-  const v = $('qIn').value, r = checkAnswer(Q.target, v);
-  if (r.ok){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; flash(Q.target, OK); renderQ(`<div class="fb ok">Riktig! ${esc(Q.target.name)} <i>(${esc(Q.target.la)})</i></div>`); setTimeout(() => { if (Q && Q.answered) nextQ(); }, 1300); }
-  else { Q.tries++; if (Q.tries >= 2) return revealQuiz(false);
-    renderQ(`<div class="fb no">${r.side ? 'Riktig bein, men feil side. Prøv igjen.' : 'Ikke helt. Prøv en gang til.'}</div>`); $('qIn').value = v; $('qIn').select(); }
-});
+/* ---------- Oppgaver (felles kode i oppgaver.js) ---------- */
+let Q = null;
 function flash(b, c, ms = 1100){ flashes.set(b.id, {c, until: performance.now() + ms}); paint(); }
-function startQuiz(area, type, only){
-  const list = only ? only : shuffle(quizBones(area, type).slice());
-  Q = {area, mode:type, list, i:0, score:0, tries:0, wrong:[], answered:false, done:false};
-  select(null); setRegion(type === 'click' && area !== 'alle' ? area : null, false);
-  if (type === 'click'){ if (area === 'alle') resetView(); else { const bb = new THREE.Box3(); BONES.filter(b => b.region === area).forEach(b => bb.expandByObject(b.group)); flyTo(bb.getCenter(V(0,0,0)), Math.max(bb.getSize(V(0,0,0)).length()*1.7, .4)); } }
-  showQ();
-}
-function showQ(){
-  Q.target = Q.list[Q.i]; Q.tries = 0; Q.answered = false; paint();
-  if (Q.mode === 'write') flyTo(centerOf(Q.target), Math.max(Q.target.size*3.5, .2));
-  renderQ('');
-  if (Q.mode === 'write') setTimeout(() => $('qIn')?.focus({preventScroll:true}), 50);
-}
-function renderQ(fb){
-  const t = Q.target, n = Q.list.length, area = QAREAS.find(a => a.id === Q.area).navn;
-  const head = `<div class="qhead"><span>${esc(area)} · ${Q.mode === 'click' ? 'klikk' : 'skriv'}</span><span>${Q.i+1} av ${n} · ${Q.score} riktige</span></div><div class="qbar"><i style="width:${(Q.i/n*100).toFixed(1)}%"></i></div>`;
-  const body = Q.mode === 'click'
-    ? `<p class="ask">Klikk på</p><p class="target">${esc(t.name)}</p><p class="latin">${esc(t.la)}</p>`
-    : `<p class="ask">Hvilket bein er markert?</p><form class="qform" autocomplete="off"><input id="qIn" type="text" aria-label="Navnet på beinet" placeholder="Skriv navnet" ${Q.answered?'disabled':''}><button class="btn">Svar</button></form>`;
-  const keep = Q.mode === 'write' && $('qIn') ? $('qIn').value : '';
-  $('quiz').innerHTML = head + body + fb + `<div class="row">${Q.answered ? `<button class="btn" data-act="next">Neste</button>` : `<button class="btn ghost" data-act="skip">Vis svaret</button>`}<button class="btn ghost" data-act="menu">Avslutt</button></div>`;
-  if (keep && $('qIn')) $('qIn').value = keep;
-}
-function quizClick(b){
-  if (Q.done || Q.answered || Q.mode !== 'click') return;
-  if (b === Q.target){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; flash(b, OK); renderQ(`<div class="fb ok">Riktig!</div>`); setTimeout(() => { if (Q && Q.answered) nextQ(); }, 900); }
-  else { Q.tries++; flash(b, NO, 900);
-    if (Q.tries >= 3) return revealQuiz(false);
-    renderQ(`<div class="fb no">Det der er ${esc(b.name.toLowerCase())}. Prøv igjen (${3 - Q.tries} forsøk igjen).</div>`); }
-}
-function revealQuiz(skipped){
-  const t = Q.target; Q.answered = true; if (!Q.wrong.includes(t)) Q.wrong.push(t);
-  flash(t, OK, 2600); if (Q.mode === 'click') flyTo(centerOf(t), Math.max(t.size*4, .25));
-  renderQ(`<div class="fb no">${skipped ? 'Svaret er' : 'Ikke riktig. Svaret er'} <b>${esc(t.name)}</b> <i>(${esc(t.la)})</i>${Q.mode==='click'?', markert i grønt.':'.'}</div>`);
-}
-function nextQ(){
-  if (!Q) return; Q.i++;
-  if (Q.i < Q.list.length) return showQ();
-  Q.done = true; Q.target = null; paint(); const n = Q.list.length;
-  setBest(Q.area, Q.mode, `${Q.score}/${n}`);
-  $('quiz').innerHTML = `<h2>Ferdig!</h2><p class="sub">${esc(QAREAS.find(a => a.id === Q.area).navn)} · ${Q.mode === 'click' ? 'klikk på beinet' : 'skriv navnet'}</p>
-    <div class="score">${Q.score} / ${n}</div><p class="sub">riktige på første forsøk</p>
-    ${Q.wrong.length ? `<p class="lmh">Disse må du øve mer på</p><ul class="wrongs">${Q.wrong.map(b => `<li>${esc(b.name)}<i>${esc(b.la)}</i></li>`).join('')}</ul>` : '<p>Alt riktig. Imponerende!</p>'}
-    <div class="row"><button class="btn" data-act="retry">Prøv igjen</button>${Q.wrong.length ? '<button class="btn ghost" data-act="wrongs">Øv på feilene</button>' : ''}<button class="btn ghost" data-act="menu">Til oppgavene</button></div>`;
-}
-function stopQuiz(){ Q = null; flashes.clear(); setRegion(null, false); paint(); renderQuizMenu(); resetView(); }
-function setTab(quiz){
-  $('tabExplore').setAttribute('aria-selected', String(!quiz)); $('tabQuiz').setAttribute('aria-selected', String(quiz));
-  $('quiz').hidden = !quiz; $('info').hidden = quiz; $('explore').hidden = quiz; stage.classList.toggle('quizzing', quiz);
-  if (quiz){ isolate = false; toggle($('bIso'), false); select(null); renderQuizMenu(); }
-  else if (Q){ Q = null; flashes.clear(); setRegion(null, false); paint(); }
-  if (!quiz) $('quiz').innerHTML = '';
+const quizBones = (area, type) => BONES.filter(b => (area === 'alle' || b.region === area) && !(type === 'click' && !b.geo && b.type !== 'coccyx'));
+const frameRegion = area => { const bb = new THREE.Box3(); BONES.filter(b => b.region === area).forEach(b => bb.expandByObject(b.group)); flyTo(bb.getCenter(V(0,0,0)), Math.max(bb.getSize(V(0,0,0)).length()*1.7, .4)); };
+const quiz = new Quiz({
+  el: $('quiz'), prefix: 'kroppen-best', legacy: true, noun: ['bein', 'bein'],
+  areas: [...REGIONS, {id:'alle', navn:'Hele kroppen', big:true}],
+  items: quizBones, count: (area, type) => quizBones(area, type).length,
+  same: (a, b) => a === b, sidedClick: true, sideOf: b => b.side,
+  name: (b, lang, withSide) => { const n = lang === 'la' ? b.la : b.no; return withSide && b.side ? `${n}, ${SIDE[b.side]}` : n; },
+  answers: (b, lang) => {
+    const code = b.la.match(/\(([CTL]\d+)\)/), out = lang === 'la' ? [b.la] : [b.no, b.no.replace(/\s*\(.*\)/, '')];
+    if (code) out.push(code[1]); if (b.type === 'atlas') out.push('C1'); if (b.type === 'axis') out.push('C2');
+    return out;
+  },
+  menuNote: (type, lang) => type === 'click'
+    ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig bein i modellen. Hammeren, ambolten og stigbøylen er bare med i skriveoppgavene, fordi de ligger skjult inne i tinningbeinet.`
+    : `Et bein blir markert i modellen, og du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «os frontale» eller bare «frontale»' : 'på norsk'}. Små skrivefeil er greit. Side (venstre/høyre) kan du ta med eller la være.`,
+  onStart(area, type){ Q = quiz.state; select(null); setRegion(type === 'click' && area !== 'alle' ? area : null, false);
+    if (type === 'click'){ if (area === 'alle') resetView(); else frameRegion(area); } },
+  onShow(t, mode){ paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*3.5, .2)); },
+  onFlash: flash, colors: {OK, NO},
+  onReveal(t, mode){ if (mode === 'click') flyTo(centerOf(t), Math.max(t.size*4, .25)); },
+  onDone(){ paint(); },
+  onStop(){ Q = null; flashes.clear(); setRegion(null, false); paint(); resetView(); },
+});
+window.__quiz = quiz; // for testing
+function setTab(isQuiz){
+  $('tabExplore').setAttribute('aria-selected', String(!isQuiz)); $('tabQuiz').setAttribute('aria-selected', String(isQuiz));
+  $('quiz').hidden = !isQuiz; $('info').hidden = isQuiz; $('explore').hidden = isQuiz; stage.classList.toggle('quizzing', isQuiz);
+  if (isQuiz){ isolate = false; toggle($('bIso'), false); select(null); quiz.menu(); }
+  else if (Q) quiz.stop(true);
+  if (!isQuiz) $('quiz').innerHTML = '';
 }
 $('tabExplore').addEventListener('click', () => setTab(false));
 $('tabQuiz').addEventListener('click', () => setTab(true));
