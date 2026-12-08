@@ -18,6 +18,7 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `organs.json` og `organs.bin` – navn, forklaringer og geometri for organene (gzip)
 - `tools/organer_*.py` – skriptene som henter organene fra Z-Anatomy og pakker dem
 - `rask.js` – felles ytelseshjelp for muskel- og organsidene: lett bilde mens modellen beveger seg (forenklede nett, tilpasset oppløsning), full kvalitet når den står stille
+- `fysiologi.html` – fysiologi med fortalte animasjoner: hjertesyklusen (animert hjerte, Wiggers-diagram, stemme via nettleserens talesyntese, teksting, kapitler) og repetisjonskort, pluss emnelisten for kommende leksjoner
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
 - `flashkort.html` – flashkort for bein, muskler og organer med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
 

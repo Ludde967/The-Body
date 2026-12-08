@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fysiologi · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Fysiologi på norsk med fortalte animasjoner: hjertesyklusen forklart med en stemme, et animert hjerte med klaffer, blodstrøm og elektrisk ledning, og et Wiggers-diagram med trykk, volum og EKG som følger med. Teksting, kapitler, repetisjonskort og en emneliste etter fysiologipensumet på medisinstudiet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: en rolig forelesning der du ser det som skjer mens det blir forklart.
+   IDEA: en fortalt animasjon, delt i kapitler, med tekst som følger stemmen.
+   PICTURE: et skjematisk hjerte som slår, side om side med Wiggers-diagrammet, og en markør som binder dem sammen.
+   COLOUR and TYPE: fysiologiblått, mørk scene; rødt og blått blod, gult for elektrisk ledning; Inter Tight.
+   LAYOUT: spiller øverst (hjerte | kurver), tekst og knapper under; stables på mobil med faste knapper nederst. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f4f6,#0e1114);--ink:light-dark(#14181d,#eceae4);--mute:light-dark(#5b626b,#9ea4ab);
+  --line:light-dark(#dcdfe4,#252a30);--card:light-dark(#ffffff,#161a1f);--stage:#10161f;--acc:#3b82d6;--accInk:light-dark(#1f5fae,#8dbdff);
+  --red:#e5484d;--blue:#4f86e8;--el:#ffd23f;--ok:#1f9d5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
+.brand:hover span{color:var(--accInk)}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand span{color:var(--mute);font-size:14px}
+nav.mods{display:flex;flex-wrap:wrap;gap:6px}
+nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+nav.mods a:hover{border-color:var(--ink)}
+nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+nav.mods span{color:var(--mute)}
+nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
+.intro{padding-block:26px 14px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px}
+.intro h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.04;letter-spacing:-.025em}
+.intro p{margin:6px 0 0;color:var(--mute);max-width:64ch}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accInk)}
+/* Spilleren */
+.player{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ptitle{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ptitle h2{margin:0;font-size:24px;letter-spacing:-.015em}
+.ptitle small{color:var(--mute);font-size:14px}
+.stage{background:var(--stage);color:#e9edf2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;position:relative}
+.pane{position:relative;padding:12px}
+.pane svg{display:block;width:100%;height:auto}
+.pane.heart svg{max-height:min(64vh,540px);width:auto;max-width:100%;margin:auto}
+.pane+.pane{border-left:1px solid #222b36}
+.hud{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font-size:12.5px;border-radius:999px;padding:4px 10px;background:#1c2531;border:1px solid #2c3746;color:#cfd8e3;white-space:nowrap}
+.tag b{font-weight:600;color:#fff}
+.tag.phase{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.tag.open{border-color:#2f8f5b}.tag.shut{border-color:#8a3b3b}
+.orient{font-size:12px;color:#8e9aa8;margin-top:4px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.read div{background:#18202a;border:1px solid #253040;border-radius:10px;padding:6px 9px}
+.read span{display:block;font-size:11.5px;color:#93a0af}
+.read b{font-size:17px;font-variant-numeric:tabular-nums}
+.start{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:rgba(9,13,19,.55);backdrop-filter:blur(2px);z-index:2;padding:20px}
+.start[hidden]{display:none}
+.start button{justify-self:center;display:flex;align-items:center;gap:12px;border:0;border-radius:999px;background:var(--acc);color:#fff;padding:14px 26px 14px 20px;font-size:18px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px -10px rgba(59,130,214,.8)}
+.start button:hover{background:#4c90e0}
+.start button svg{width:26px;height:26px}
+.start p{margin:0;color:#c6d0db;font-size:14px;max-width:40ch}
+/* Teksting */
+.caption{padding:14px 18px 6px;min-height:118px}
+.caption .sc{font-size:13px;color:var(--mute);margin-bottom:4px;font-weight:600}
+.caption p{margin:0;font-size:18px;line-height:1.55;max-width:80ch}
+.caption p span{color:var(--mute);transition:color .2s}
+.caption p span.done{color:var(--ink);opacity:.75}
+.caption p span.cur{color:var(--ink);background:light-dark(#e4efff,#1b2b42);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px 14px;border-top:1px solid var(--line);background:var(--card)}
+.btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;min-width:44px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;padding-inline:18px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.controls .sp{flex:1}
+.controls select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px;max-width:220px}
+.vnote{font-size:13px;color:var(--mute);padding:0 18px 12px;margin:0}
+.chapters{position:relative;display:flex;gap:6px;overflow-x:auto;padding:12px 18px;border-top:1px solid var(--line);scrollbar-width:thin}
+.chapters button{flex:none;border:1px solid var(--line);background:transparent;border-radius:12px;padding:7px 12px;min-height:44px;font-size:14px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px}
+.chapters button i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:12px;font-weight:600}
+.chapters button[aria-current=step]{border-color:var(--acc);background:light-dark(#eaf2fd,#14243a)}
+.chapters button[aria-current=step] i{background:var(--acc);color:#fff}
+.chapters button.seen i{background:var(--ok);color:#fff}
+/* Kort */
+section.band{padding-block:34px 10px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px;margin-bottom:16px}
+.head h2{font-size:28px;line-height:1.1;margin:0;letter-spacing:-.02em}
+.head p{margin:0;color:var(--mute);max-width:62ch}
+.fc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px;align-items:start}
+.card3d{perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card3d .in{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d;display:grid}
+.card3d.flip .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.face.back{transform:rotateY(180deg);background:light-dark(#f2f7ff,#14202f);border-color:light-dark(#c9dcf6,#243a57)}
+.face small{color:var(--mute);font-size:13px;font-weight:600}
+.face p{margin:0;font-size:20px;line-height:1.45}
+.face.back p{font-size:18px}
+.face .hint{margin-top:auto;color:var(--mute);font-size:13px}
+.fcbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn.yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.no{border-color:#d08a2e}
+.fcside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.fcside h3{margin:0 0 6px;font-size:17px}
+.fcside p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.pbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.pbar i{display:block;height:100%;background:var(--ok);border-radius:5px;transition:width .3s}
+/* Emneliste */
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.tg h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+.tg h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tg ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tg li{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:5px 0;border-top:1px solid var(--line)}
+.tg li:first-child{border-top:0}
+.tg li a{font-weight:600;color:var(--accInk)}
+.tg li small{color:var(--mute);font-size:12px;white-space:nowrap;align-self:center}
+.tg li small.ok{color:#fff;background:var(--ok);border-radius:999px;padding:1px 8px}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--mute);font-size:13px;margin-top:34px}
+footer p{margin:0 0 6px;max-width:110ch}
+@media(max-width:980px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .pane+.pane{border-left:0;border-top:1px solid #222b36}
+  .pane.heart svg{max-height:46vh;margin:auto;width:auto;max-width:100%}
+  .fc{grid-template-columns:minmax(0,1fr)}
+  .controls{position:sticky;bottom:0;z-index:5;box-shadow:0 -8px 20px -12px rgba(0,0,0,.35)}
+  .caption p{font-size:17px}
+}
+@media(max-width:560px){
+  .topics{grid-template-columns:minmax(0,1fr)}
+  .player{border-radius:0;border-inline:0;margin-inline:calc(-1 * max(3vw,16px))}
+  .controls{padding:8px 10px;gap:6px}
+  .controls .lbl{display:none}
+  .controls select{max-width:140px}
+  .read b{font-size:15px}
+  .caption{padding:12px 14px 4px}
+  .chapters{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.card3d .in{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
+  <nav class="mods" id="mods" aria-label="Emner"></nav>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <div>
+      <div class="kicker">Fysiologi · fortalte animasjoner</div>
+      <h1>Hvordan kroppen virker</h1>
+      <p>Se det skje mens det blir forklart. Hver leksjon er en animasjon med stemme og tekst, delt i korte kapitler, med repetisjonskort til slutt.</p>
+    </div>
+  </div>
+
+  <section class="player" id="hjertesyklus" aria-labelledby="lTitle">
+    <div class="ptitle"><h2 id="lTitle">Hjertesyklusen</h2><small id="lMeta"></small></div>
+    <div class="stage">
+      <div class="pane heart">
+        <div class="hud" aria-live="off"><span class="tag phase" id="hPhase">Atriesystole</span><span class="tag" id="hSys">Diastole</span><span class="tag" id="hAV">AV-klaffer: åpne</span><span class="tag" id="hSL">Aorta- og pulmonalklaff: lukket</span></div>
+        <svg id="heart" viewBox="0 0 400 420" role="img" aria-label="Skjematisk hjerte sett forfra, med forkamre, hjertekamre, klaffer, blodstrøm og ledningssystemet"></svg>
+        <div class="orient">Sett forfra: kroppens høyre side er til venstre i bildet. Blått er oksygenfattig blod, rødt er oksygenrikt, gult er elektrisk ledning.</div>
+      </div>
+      <div class="pane">
+        <svg id="chart" viewBox="0 0 420 392" role="img" aria-label="Wiggers-diagram: trykk i aorta, venstre ventrikkel og venstre forkammer, volum i venstre ventrikkel, EKG og hjertetoner gjennom én hjertesyklus"></svg>
+        <div class="read"><div><span>Trykk, venstre ventrikkel</span><b id="rLV">–</b></div><div><span>Trykk i aorta</span><b id="rAO">–</b></div><div><span>Volum, venstre ventrikkel</span><b id="rV">–</b></div></div>
+      </div>
+      <div class="start" id="startBox">
+        <button id="bStart" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.18)"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></svg>Spill av forklaringen</button>
+        <p id="startNote">Med stemme og tekst, rundt 4 minutter. Du kan hoppe mellom kapitlene under.</p>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><div class="sc" id="capScene"></div><p id="capText"></p></div>
+    <div class="controls">
+      <button class="btn" id="bPrev" type="button" aria-label="Forrige kapittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button class="btn main" id="bPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" id="iPlay"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span id="tPlay">Spill av</span></button>
+      <button class="btn" id="bNext" type="button" aria-label="Neste kapittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button class="btn" id="bAnim" type="button" aria-pressed="false" title="Frys animasjonen">Frys bildet</button>
+      <span class="sp"></span>
+      <button class="btn" id="bVoice" type="button" aria-pressed="true">Stemme</button>
+      <button class="btn" id="bSound" type="button" aria-pressed="false" title="Spill hjertetonene når klaffene lukkes">Hjertelyd</button>
+      <label class="lbl" for="sRate" style="font-size:13px;color:var(--mute)">Tempo</label>
+      <select id="sRate" aria-label="Tempo på stemmen"><option value=".8">Rolig</option><option value="1" selected>Normal</option><option value="1.2">Rask</option></select>
+      <select id="sVoice" aria-label="Velg stemme" hidden></select>
+    </div>
+    <p class="vnote" id="vNote" hidden></p>
+    <nav class="chapters" id="chapters" aria-label="Kapitler"></nav>
+  </section>
+
+  <section class="band" id="kort" aria-labelledby="kTitle">
+    <div class="head"><h2 id="kTitle">Repeter med kort</h2><p>Les spørsmålet, svar i hodet, og snu kortet. Kortene du ikke kunne, kommer igjen til du kan dem.</p></div>
+    <div class="fc">
+      <div>
+        <div class="card3d" id="fcCard" role="button" tabindex="0" aria-label="Snu kortet">
+          <div class="in"><div class="face"><small id="fcNum"></small><p id="fcQ"></p><span class="hint">Trykk for å se svaret</span></div>
+          <div class="face back"><small>Svar</small><p id="fcA"></p><span class="hint">Trykk for å snu tilbake</span></div></div>
+        </div>
+        <div class="fcbtns"><button class="btn no" id="fcNo" type="button">Øv mer</button><button class="btn yes" id="fcYes" type="button">Kunne det</button><span class="sp" style="flex:1"></span><button class="btn" id="fcReset" type="button">Start på nytt</button></div>
+      </div>
+      <div class="fcside">
+        <h3>Hjertesyklusen</h3>
+        <p id="fcStat"></p>
+        <div class="pbar"><i id="fcBar" style="width:0"></i></div>
+        <p style="margin-top:10px">Fremgangen lagres i denne nettleseren.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="emner" aria-labelledby="eTitle">
+    <div class="head"><h2 id="eTitle">Emner i fysiologien</h2><p>Bygget etter temaene som går igjen i fysiologien på medisinstudiet. Leksjonene kommer en etter en, med samme oppbygning som hjertesyklusen.</p></div>
+    <div class="topics" id="topics"></div>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p>Animasjonene, tekstene og diagrammene er laget for denne nettsiden. Kurvene er skjematiske og viser typiske verdier hos en frisk voksen i hvile, med puls rundt 75. De er ment for læring, ikke for klinisk bruk.</p>
+  <p>Stemmen er talesyntesen i nettleseren eller telefonen din, så den kan låte litt forskjellig fra enhet til enhet. Teksten vises alltid, også uten lyd.</p>
+</div></footer>
+
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
+const MODULES = [
+  {navn:'Skjelett', href:'skjelett.html'}, {navn:'Muskler', href:'muskler.html'}, {navn:'Organer', href:'organer.html'}, {navn:'Flashkort', href:'flashkort.html'},
+  {navn:'Fysiologi', href:'fysiologi.html', her:true}, {navn:'Farmakologi'}, {navn:'Sykdomslære'},
+];
+$('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her?'aria-current="page"':''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
+
+/* ---------- Modellen: én hjertesyklus på 0,8 s (puls 75) ---------- */
+const T = 0.8;
+const EV = {MC:0.16, AO:0.21, AC:0.45, MO:0.53};                // mitral lukkes, aorta åpnes, aorta lukkes, mitral åpnes
+const PHASES = [
+  {a:0, b:.16, n:'Atriesystole', d:'Forkamrene trekker seg sammen'},
+  {a:.16, b:.21, n:'Isovolumetrisk kontraksjon', d:'Alle klaffer lukket, trykket stiger'},
+  {a:.21, b:.45, n:'Utdrivning', d:'Blodet pumpes ut'},
+  {a:.45, b:.53, n:'Isovolumetrisk relaksasjon', d:'Alle klaffer lukket, trykket faller'},
+  {a:.53, b:.65, n:'Rask fylling', d:'Ventriklene fylles'},
+  {a:.65, b:.8, n:'Diastase', d:'Langsom fylling'},
+];
+// Monoton kubisk interpolasjon (Fritsch–Carlson): glatte kurver uten oversving
+function curve(pts){
+  const x = pts.map(p => p[0]), y = pts.map(p => p[1]), n = x.length, d = [], m = new Array(n);
+  for (let i = 0; i < n-1; i++) d[i] = (y[i+1]-y[i]) / (x[i+1]-x[i]);
+  m[0] = d[0]; m[n-1] = d[n-2];
+  for (let i = 1; i < n-1; i++) m[i] = d[i-1]*d[i] <= 0 ? 0 : (d[i-1]+d[i]) / 2;
+  for (let i = 0; i < n-1; i++){
+    if (d[i] === 0){ m[i] = m[i+1] = 0; continue; }
+    const a = m[i]/d[i], b = m[i+1]/d[i], s = a*a + b*b;
+    if (s > 9){ const t = 3/Math.sqrt(s); m[i] = t*a*d[i]; m[i+1] = t*b*d[i]; }
+  }
+  return t => {
+    t = ((t % T) + T) % T;
+    let i = 0; while (i < n-2 && t > x[i+1]) i++;
+    const h = x[i+1]-x[i], s = (t-x[i]) / h, s2 = s*s, s3 = s2*s;
+    return (2*s3-3*s2+1)*y[i] + (s3-2*s2+s)*h*m[i] + (-2*s3+3*s2)*y[i+1] + (s3-s2)*h*m[i+1];
+  };
+}
+const LVP = curve([[0,4],[.06,5],[.11,8.5],[.145,6.5],[.16,8],[.185,38],[.21,80],[.24,104],[.29,119],[.35,118],[.41,108],[.45,99],[.48,62],[.51,24],[.53,10],[.55,4],[.59,2.5],[.67,3.5],[.8,4]]);
+const LAP = curve([[0,5],[.06,6.5],[.11,10],[.145,7],[.16,7.8],[.18,9],[.21,4],[.27,4],[.35,7],[.45,11],[.53,13],[.56,9],[.61,5],[.68,4.5],[.8,5]]);
+const AOP = curve([[0,86],[.12,82],[.21,80],[.24,102],[.29,116],[.35,116],[.41,107],[.45,99],[.465,94],[.485,99],[.53,97],[.63,93],[.72,89.5],[.8,86]]);
+const LVV = curve([[0,108],[.05,109],[.14,122],[.16,122],[.21,122],[.25,100],[.31,72],[.38,57],[.45,52],[.53,52],[.58,78],[.66,100],[.74,106],[.8,108]]);
+const ECG = curve([[0,0],[.03,.15],[.06,0],[.13,0],[.137,-.12],[.15,1.15],[.163,-.3],[.175,0],[.3,.04],[.38,.32],[.44,0],[.8,0]]);
+const ATV = curve([[0,.55],[.05,.55],[.14,.12],[.16,.18],[.45,1],[.53,1.02],[.62,.6],[.8,.55]]);   // forkammervolum, relativt
+const dV = t => (LVV(t + .002) - LVV(t - .002)) / .004;                                                // ml/s
+const phaseAt = t => PHASES.find(p => t >= p.a && t < p.b) || PHASES[5];
+const avOpen = t => t < EV.MC || t >= EV.MO ? 1 : 0;
+const slOpen = t => t >= EV.AO && t < EV.AC ? 1 : 0;
+const ease = (v, k) => v + (k - v) * .35;
+
+/* ---------- Hjertet (SVG) ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const H = $('heart');
+const el = (tag, attrs, parent = H) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const C = {wall:'#b8343f', wallHi:'#e0525a', red:'#ef4b4b', redD:'#a51f2c', blue:'#4a78d6', blueD:'#2a4a95', vesselR:'#c8323c', vesselB:'#3e63b8'};
+H.innerHTML = `<defs>
+  <radialGradient id="gLV" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#ff6a62"/><stop offset="1" stop-color="#b8202e"/></radialGradient>
+  <radialGradient id="gRV" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#6d97ef"/><stop offset="1" stop-color="#2c4ea6"/></radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>`;
+const tube = (d, outer, inner, w) => { el('path', {d, fill:'none', stroke:outer, 'stroke-width':w+6, 'stroke-linecap':'round', 'stroke-linejoin':'round'}); el('path', {d, fill:'none', stroke:inner, 'stroke-width':w, 'stroke-linecap':'round', 'stroke-linejoin':'round'}); };
+// Kar: lungearterien bak aorta, aorta bak hjertet der den går ned
+const PA_L = 'M174,200 L174,112 C174,96 160,92 140,92 L26,92', PA_R = 'M174,112 C174,96 190,92 210,92 L376,92';
+tube(PA_L, '#22397a', '#4a72cf', 20); tube(PA_R, '#22397a', '#4a72cf', 16);
+const AO_D = 'M225,200 L225,84 C225,26 338,20 340,84 L340,418';
+tube(AO_D, '#7d1520', '#d63a44', 20);
+tube('M104,16 L104,150', '#22397a', '#4a72cf', 18);                          // øvre hulvene
+tube('M40,418 C40,310 58,226 98,194', '#22397a', '#4a72cf', 18);             // nedre hulvene
+tube('M396,150 L312,162', '#7d1520', '#d63a44', 12); tube('M396,180 L314,182', '#7d1520', '#d63a44', 12); // lungevener
+// Kamre
+const gAtria = el('g', {}), gVent = el('g', {});
+const raW = el('path', {fill:C.blueD}, gAtria), raC = el('path', {fill:'url(#gRV)'}, gAtria);
+const laW = el('path', {fill:C.redD}, gAtria), laC = el('path', {fill:'url(#gLV)'}, gAtria);
+const rvW = el('path', {fill:C.wall}, gVent), lvW = el('path', {fill:C.wall}, gVent);
+const rvC = el('path', {fill:'url(#gRV)'}, gVent), lvC = el('path', {fill:'url(#gLV)'}, gVent);
+const atrEl = el('g', {opacity:0}); const raE = el('path', {fill:'#ffd23f', opacity:.32}, atrEl), laE = el('path', {fill:'#ffd23f', opacity:.32}, atrEl);
+const vEl = el('g', {opacity:0}); const rvE = el('path', {fill:'#ffd23f', opacity:.25}, vEl), lvE = el('path', {fill:'#ffd23f', opacity:.25}, vEl);
+// Klaffer
+el('path', {d:'M96,200H136M160,200H188M212,200H238M266,200H302', stroke:'#f1dcc0', 'stroke-width':4, 'stroke-linecap':'round', opacity:.9});
+const leaf = () => el('line', {stroke:'#fff4e2', 'stroke-width':4.2, 'stroke-linecap':'round'});
+const VALVES = [
+  {id:'tri', x0:98, x1:134, len:19, av:true}, {id:'mit', x0:266, x1:302, len:19, av:true},
+  {id:'pul', x0:161, x1:187, len:13.5, av:false}, {id:'aor', x0:212, x1:238, len:13.5, av:false},
+].map(v => ({...v, l:leaf(), r:leaf(), o:0}));
+// Partikler (blodstrøm)
+const gP = el('g', {});
+function poly(pts){ const seg = []; let L = 0; for (let i = 0; i < pts.length-1; i++){ const [x0,y0] = pts[i], [x1,y1] = pts[i+1], l = Math.hypot(x1-x0, y1-y0); seg.push({x0,y0,x1,y1,l,s:L}); L += l; } return {seg, L,
+  at(u){ const d = u * L; let s = seg[0]; for (const q of seg) if (d >= q.s) s = q; const k = Math.min(1, (d - s.s) / s.l); return [s.x0 + (s.x1-s.x0)*k, s.y0 + (s.y1-s.y0)*k]; }}; }
+const FLOWS = [
+  {pts:[[104,18],[104,120],[112,160]], c:'#8fb0ff', q:'vein'},
+  {pts:[[40,416],[44,330],[60,250],[98,194],[110,180]], c:'#8fb0ff', q:'vein'},
+  {pts:[[116,168],[116,204],[134,250],[152,292]], c:'#8fb0ff', q:'av'},
+  {pts:[[166,300],[172,240],[174,200],[174,112]], c:'#8fb0ff', q:'ej'},
+  {pts:[[174,112],[160,93],[26,92]], c:'#8fb0ff', q:'wk'},
+  {pts:[[174,112],[190,93],[376,92]], c:'#8fb0ff', q:'wk'},
+  {pts:[[396,150],[312,162],[286,170]], c:'#ffb0a8', q:'vein'},
+  {pts:[[396,180],[314,182],[292,182]], c:'#ffb0a8', q:'vein'},
+  {pts:[[284,168],[284,204],[276,262],[264,330]], c:'#ffb0a8', q:'av'},
+  {pts:[[248,336],[234,256],[225,200],[225,84]], c:'#ffb0a8', q:'ej'},
+  {pts:[[225,84],[232,40],[290,24],[336,56],[340,120],[340,416]], c:'#ffb0a8', q:'wk'},
+].map(f => { const p = poly(f.pts), n = Math.max(4, Math.round(p.L / 22));
+  return {...f, p, dots:Array.from({length:n}, (_, i) => ({u:(i + Math.random()*.6) / n, e:el('circle', {r:2.6, fill:f.c}, gP)}))}; });
+// Ledningssystemet
+const gE = el('g', {fill:'none', stroke:'#ffd23f', 'stroke-linecap':'round', 'stroke-linejoin':'round'});
+const PATH_HIS = 'M150,197 L196,210 L199,232 M199,232 C192,258 188,280 184,298 C166,290 138,272 112,236 M199,236 C210,262 232,292 260,316 C282,300 300,268 306,232';
+const hisBase = el('path', {d:PATH_HIS, 'stroke-width':2, opacity:.35}, gE);
+const hisHot = el('path', {d:PATH_HIS, 'stroke-width':3.4, opacity:0, filter:'url(#glow)', pathLength:1, 'stroke-dasharray':'1 1'}, gE);
+const sa = el('circle', {cx:110, cy:146, r:5.5, fill:'#ffd23f', stroke:'none', opacity:.5}, gE);
+const avn = el('circle', {cx:150, cy:196, r:4.5, fill:'#ffd23f', stroke:'none', opacity:.5}, gE);
+const saWave = el('circle', {cx:110, cy:146, r:0, stroke:'#ffd23f', 'stroke-width':2.5, opacity:0}, gE);
+// Merkelapper
+const gL = el('g', {'font-size':11.5, 'font-family':'Inter Tight,system-ui,sans-serif', fill:'#e9eef5', 'text-anchor':'middle', 'paint-order':'stroke', stroke:'#10161f', 'stroke-width':3, 'stroke-linejoin':'round'});
+const lab = (x, y, t, extra = {}) => { const e = el('text', {x, y, ...extra}, gL); e.textContent = t; return e; };
+lab(116, 136, 'Høyre forkammer'); lab(284, 136, 'Venstre forkammer');
+lab(140, 262, 'Høyre'); lab(140, 276, 'ventrikkel'); lab(262, 286, 'Venstre'); lab(262, 300, 'ventrikkel');
+lab(268, 16, 'Aorta'); lab(60, 84, 'Til lungene'); lab(366, 140, 'Fra lungene'); lab(132, 26, 'Hulvene', {'text-anchor':'start'});
+const vLab = {
+  tri: lab(70, 214, 'Trikuspidal', {'font-size':10.5, fill:'#ffe6b8'}), mit: lab(332, 214, 'Mitral', {'font-size':10.5, fill:'#ffe6b8'}),
+  pul: lab(174, 226, 'Pulmonal', {'font-size':10.5, fill:'#ffe6b8', opacity:0}), aor: lab(226, 226, 'Aorta', {'font-size':10.5, fill:'#ffe6b8', opacity:0}),
+};
+const elLab = [lab(66, 152, 'Sinusknuten', {'font-size':10.5, fill:'#ffe48a', opacity:0}), lab(150, 186, 'AV-knuten', {'font-size':10.5, fill:'#ffe48a', opacity:0})];
+
+function vent(L, R, A, d, bL, bR){ const y = 200;
+  return `M${L},${y} C${L-bL},${y+.6*d} ${A-(A-L)*.45},${y+d} ${A},${y+d} C${A+(R-A)*.45},${y+d} ${R+bR},${y+.6*d} ${R},${y} Z`; }
+function atr(cx, rx, ry){ const top = 200 - ry*1.9;
+  return `M${cx-19},200 C${cx-rx-2},200 ${cx-rx},${top} ${cx},${top} C${cx+rx},${top} ${cx+rx+2},200 ${cx+19},200 Z`; }
+
+let flowMax = {av:1, ej:1};
+{ let a = 0, e = 0; for (let t = 0; t < T; t += .002){ const v = dV(t); if (avOpen(t)) a = Math.max(a, v); if (slOpen(t)) e = Math.max(e, -v); } flowMax = {av:a, ej:e}; }
+
+function drawHeart(t, dt, focus){
+  const V = LVV(t), f = Math.max(0, Math.min(1.05, (V - 52) / 70)), p = LVP(t) / 120, fa = ATV(t);
+  const tL = 12 + 9*(1-f), tR = 6 + 3*(1-f);
+  rvW.setAttribute('d', vent(96-tR, 192+tR, 188, 92 + 36*f + tR*1.2, 6 + 24*f + tR*.4, 2));
+  rvC.setAttribute('d', vent(96, 192, 188, 92 + 36*f, 6 + 24*f, 2));
+  lvW.setAttribute('d', vent(206-tL, 306+tL, 272, 120 + 50*f + tL*1.1, 2, 8 + 26*f + tL*.4));
+  lvC.setAttribute('d', vent(206, 306, 272, 120 + 50*f, 2, 8 + 26*f));
+  rvE.setAttribute('d', rvW.getAttribute('d')); lvE.setAttribute('d', lvW.getAttribute('d'));
+  const shade = `rgb(${Math.round(170 + 70*p)},${Math.round(45 + 30*p)},${Math.round(56 + 20*p)})`;
+  rvW.setAttribute('fill', shade); lvW.setAttribute('fill', shade);
+  const rx = 32 + 11*fa, ry = 25 + 10*fa;
+  raW.setAttribute('d', atr(116, rx + 4, ry + 2.5)); raC.setAttribute('d', atr(116, rx, ry));
+  laW.setAttribute('d', atr(284, rx + 4, ry + 2.5)); laC.setAttribute('d', atr(284, rx, ry));
+  raE.setAttribute('d', raW.getAttribute('d')); laE.setAttribute('d', laW.getAttribute('d'));
+  // klaffer: AV-klaffene peker ned når de er åpne, arterieklaffene peker opp
+  for (const v of VALVES){
+    const target = v.av ? avOpen(t) * (t >= .62 || t < .02 ? .7 : 1) : slOpen(t);
+    v.o = dt > .2 ? target : ease(v.o, target);
+    const ang = v.av ? (10 + 72 * v.o) * Math.PI/180 : (12 - 96 * v.o) * Math.PI/180;
+    v.l.setAttribute('x1', v.x0); v.l.setAttribute('y1', 200); v.l.setAttribute('x2', v.x0 + v.len*Math.cos(ang)); v.l.setAttribute('y2', 200 + v.len*Math.sin(ang));
+    v.r.setAttribute('x1', v.x1); v.r.setAttribute('y1', 200); v.r.setAttribute('x2', v.x1 - v.len*Math.cos(ang)); v.r.setAttribute('y2', 200 + v.len*Math.sin(ang));
+  }
+  const showV = focus.includes('valves');
+  vLab.tri.setAttribute('opacity', showV ? 1 : .0); vLab.mit.setAttribute('opacity', showV ? 1 : 0);
+  vLab.pul.setAttribute('opacity', showV ? 1 : 0); vLab.aor.setAttribute('opacity', showV ? 1 : 0);
+  // blodstrøm
+  const q = {vein:.35, av:Math.max(0, dV(t)) / flowMax.av * avOpen(t), ej:Math.max(0, -dV(t)) / flowMax.ej * slOpen(t)};
+  q.wk = .3 + .7 * q.ej;
+  const speed = {vein:70, av:520, ej:760, wk:260};
+  for (const F of FLOWS){
+    const v = speed[F.q] * q[F.q] / F.p.L * dt;
+    for (const d of F.dots){
+      d.u += v; if (d.u > 1) d.u -= 1;
+      const [x, y] = F.p.at(d.u); d.e.setAttribute('cx', x.toFixed(1)); d.e.setAttribute('cy', y.toFixed(1));
+      d.e.setAttribute('opacity', (Math.min(1, d.u * 6, (1 - d.u) * 6) * .9).toFixed(2));
+    }
+  }
+  // elektrisk: sinusknuten (P), AV-knuten (forsinkelse), His–Purkinje (QRS)
+  const elF = focus.includes('electric');
+  const pulse = (a, b) => t >= a && t < b ? Math.sin((t - a) / (b - a) * Math.PI) : 0;
+  sa.setAttribute('opacity', .45 + .55 * pulse(0, .05)); sa.setAttribute('r', 5.5 + 3 * pulse(0, .05));
+  saWave.setAttribute('r', t < .07 ? 10 + t / .07 * 150 : 0); saWave.setAttribute('opacity', t < .07 ? .55 * (1 - t / .07) : 0);
+  atrEl.setAttribute('opacity', pulse(0, .09));
+  avn.setAttribute('opacity', .45 + .55 * pulse(.05, .135)); avn.setAttribute('r', 4.5 + 2.5 * pulse(.05, .135));
+  const hk = t >= .13 && t < .19 ? (t - .13) / .04 : 0;
+  hisHot.setAttribute('stroke-dashoffset', 1 - Math.min(1, hk)); hisHot.setAttribute('opacity', t >= .13 && t < .19 ? 1 - Math.max(0, (t - .175) / .015) : 0);
+  vEl.setAttribute('opacity', pulse(.14, .2));
+  hisBase.setAttribute('opacity', elF ? .55 : .3);
+  for (const l of elLab) l.setAttribute('opacity', elF ? 1 : 0);
+}
+
+/* ---------- Wiggers-diagrammet ---------- */
+const G = $('chart');
+const X0 = 42, X1 = 410, xs = t => X0 + t / T * (X1 - X0);
+const P = {y0:34, y1:190, max:130}, Vb = {y0:210, y1:282, min:40, max:130}, E = {y0:300, y1:350}, S = {y:368};
+const yP = v => P.y1 - v / P.max * (P.y1 - P.y0), yV = v => Vb.y1 - (v - Vb.min) / (Vb.max - Vb.min) * (Vb.y1 - Vb.y0), yE = v => E.y1 - 12 - v * 28;
+const pathOf = (fn, y) => { let d = ''; for (let i = 0; i <= 320; i++){ const t = i / 320 * T; d += (i ? 'L' : 'M') + xs(t).toFixed(1) + ',' + y(fn(Math.min(t, T - 1e-4))).toFixed(1); } return d; };
+const PH_COL = ['#2b3c55','#5a3a64','#6a2f39','#5a3a64','#284d47','#22323f'];
+G.innerHTML = `<g font-family="Inter Tight,system-ui,sans-serif" font-size="10.5" fill="#9fb0c2">
+  <rect id="focusBand" x="0" y="${P.y0 - 22}" width="0" height="${S.y + 12 - P.y0 + 22}" fill="#3b82d6" opacity=".14" rx="4"/>
+  ${PHASES.map((p, i) => `<rect x="${xs(p.a)}" y="6" width="${xs(p.b) - xs(p.a)}" height="16" fill="${PH_COL[i]}"/><text x="${(xs(p.a) + xs(p.b)) / 2}" y="18" text-anchor="middle" fill="#e6edf5" font-weight="600">${i + 1}</text>`).join('')}
+  <rect x="${xs(EV.MC)}" y="22" width="${xs(EV.AC) - xs(EV.MC)}" height="3" fill="#ff8a7a"/>
+  <text x="${(xs(EV.MC) + xs(EV.AC)) / 2}" y="34" text-anchor="middle" fill="#ffb3a8" font-size="10">systole</text>
+  ${[0, 40, 80, 120].map(v => `<line x1="${X0}" x2="${X1}" y1="${yP(v)}" y2="${yP(v)}" stroke="#223040"/><text x="${X0 - 6}" y="${yP(v) + 3.5}" text-anchor="end">${v}</text>`).join('')}
+  <text x="4" y="${(P.y0 + P.y1) / 2}" transform="rotate(-90 10 ${(P.y0 + P.y1) / 2})" text-anchor="middle" fill="#7f90a3">mmHg</text>
+  ${[50, 120].map(v => `<line x1="${X0}" x2="${X1}" y1="${yV(v)}" y2="${yV(v)}" stroke="#223040"/><text x="${X0 - 6}" y="${yV(v) + 3.5}" text-anchor="end">${v}</text>`).join('')}
+  <text x="4" y="${(Vb.y0 + Vb.y1) / 2}" transform="rotate(-90 10 ${(Vb.y0 + Vb.y1) / 2})" text-anchor="middle" fill="#7f90a3">ml</text>
+  <text x="4" y="${yE(0)}" transform="rotate(-90 10 ${yE(0)})" text-anchor="middle" fill="#7f90a3">EKG</text>
+  ${[[EV.MC, 'MC'], [EV.AO, 'AÅ'], [EV.AC, 'AL'], [EV.MO, 'MÅ']].map(([t]) => `<line x1="${xs(t)}" x2="${xs(t)}" y1="${P.y0 - 6}" y2="${S.y + 8}" stroke="#4b5b6e" stroke-dasharray="2 3"/>`).join('')}
+  <path d="${pathOf(AOP, yP)}" fill="none" stroke="#ff6b6b" stroke-width="2.2"/>
+  <path d="${pathOf(LVP, yP)}" fill="none" stroke="#e9eef5" stroke-width="2.4"/>
+  <path d="${pathOf(LAP, yP)}" fill="none" stroke="#c49bff" stroke-width="2"/>
+  <path d="${pathOf(LVV, yV)}" fill="none" stroke="#5ec8ff" stroke-width="2.4"/>
+  <path d="${pathOf(ECG, yE)}" fill="none" stroke="#7ee08a" stroke-width="1.8"/>
+  <text x="${xs(.6)}" y="${yP(101)}" fill="#ff8f8f">Aorta</text>
+  <text x="${xs(.545)}" y="${yP(30)}" fill="#ffffff">Venstre ventrikkel</text>
+  <text x="${xs(.62)}" y="${yP(13)}" fill="#cfb0ff">Venstre forkammer</text>
+  <text x="${X1}" y="${yV(118) - 4}" fill="#8fdcff" text-anchor="end">Volum, venstre ventrikkel</text>
+  <text x="${xs(.035)}" y="${yE(.3)}" fill="#9fe7a7" text-anchor="middle">P</text><text x="${xs(.15)}" y="${yE(1.15) - 3}" fill="#9fe7a7" text-anchor="middle">QRS</text><text x="${xs(.38)}" y="${yE(.4)}" fill="#9fe7a7" text-anchor="middle">T</text>
+  <text x="${xs(EV.AC) + 4}" y="${yP(90)}" fill="#ff8f8f" font-size="9.5" id="lIncis" opacity="0">incisur</text>
+  <text x="${xs(.11)}" y="${yP(22)}" fill="#cfb0ff" font-size="9.5" text-anchor="middle" class="awave" opacity="0">a</text>
+  <text x="${xs(.18)}" y="${yP(22)}" fill="#cfb0ff" font-size="9.5" text-anchor="middle" class="awave" opacity="0">c</text>
+  <text x="${xs(.5)}" y="${yP(25)}" fill="#cfb0ff" font-size="9.5" text-anchor="middle" class="awave" opacity="0">v</text>
+  <g id="svLab" opacity="0"><line x1="${xs(.47)}" x2="${xs(.47)}" y1="${yV(122)}" y2="${yV(52)}" stroke="#8fdcff" stroke-width="1.2"/><line x1="${xs(.17)}" x2="${xs(.49)}" y1="${yV(122)}" y2="${yV(122)}" stroke="#8fdcff" stroke-dasharray="2 2"/>
+    <text x="${xs(.478)}" y="${yV(90)}" fill="#8fdcff" font-size="9.5">slagvolum 70 ml</text><text x="${xs(.2)}" y="${yV(126)}" fill="#8fdcff" font-size="9.5">EDV 120</text><text x="${xs(.38)}" y="${yV(46)}" fill="#8fdcff" font-size="9.5">ESV 50</text></g>
+  <text x="${X0}" y="${S.y + 4}" fill="#7f90a3">Toner</text>
+  <rect x="${xs(EV.MC)}" y="${S.y - 6}" width="${xs(.19) - xs(EV.MC)}" height="12" rx="3" fill="#e9eef5" id="s1"/><text x="${xs(.175)}" y="${S.y + 20}" text-anchor="middle" fill="#cfd8e3">1. tone</text>
+  <rect x="${xs(EV.AC)}" y="${S.y - 5}" width="${xs(.47) - xs(EV.AC)}" height="10" rx="3" fill="#e9eef5" id="s2"/><text x="${xs(.46)}" y="${S.y + 20}" text-anchor="middle" fill="#cfd8e3">2. tone</text>
+  <line id="cur" x1="0" x2="0" y1="6" y2="${S.y + 10}" stroke="#ffd23f" stroke-width="1.6"/>
+  <circle id="dLV" r="4" fill="#fff"/><circle id="dAO" r="4" fill="#ff6b6b"/><circle id="dLA" r="3.5" fill="#c49bff"/><circle id="dV" r="4" fill="#5ec8ff"/><circle id="dE" r="3.5" fill="#7ee08a"/>
+</g>`;
+const cur = $('cur'), dots = {dLV:[LVP, yP], dAO:[AOP, yP], dLA:[LAP, yP], dV:[LVV, yV], dE:[ECG, yE]};
+function drawChart(t, focus, range){
+  const x = xs(t); cur.setAttribute('x1', x); cur.setAttribute('x2', x);
+  for (const id in dots){ const [fn, y] = dots[id], e = $(id); e.setAttribute('cx', x); e.setAttribute('cy', y(fn(t))); }
+  const fb = $('focusBand');
+  if (range && (range[1] - range[0]) < T - .01){ fb.setAttribute('x', xs(range[0])); fb.setAttribute('width', xs(range[1]) - xs(range[0])); } else fb.setAttribute('width', 0);
+  $('s1').setAttribute('opacity', t >= EV.MC && t < .2 ? 1 : .35); $('s2').setAttribute('opacity', t >= EV.AC && t < .48 ? 1 : .35);
+  $('lIncis').setAttribute('opacity', focus.includes('incisur') ? 1 : 0);
+  $('svLab').setAttribute('opacity', focus.includes('sv') ? 1 : 0);
+  G.querySelectorAll('.awave').forEach(e => e.setAttribute('opacity', focus.includes('acv') ? 1 : 0));
+}
+let lastHud = '';
+function drawHud(t){
+  const ph = phaseAt(t), i = PHASES.indexOf(ph), sys = t >= EV.MC && t < EV.AC, av = avOpen(t), sl = slOpen(t);
+  const key = i + '' + av + sl;
+  if (key !== lastHud){ lastHud = key;
+    $('hPhase').textContent = `${i + 1}. ${ph.n}`; $('hSys').textContent = sys ? 'Systole' : 'Diastole';
+    $('hAV').innerHTML = `AV-klaffer: <b>${av ? 'åpne' : 'lukket'}</b>`; $('hAV').className = 'tag ' + (av ? 'open' : 'shut');
+    $('hSL').innerHTML = `Aorta- og pulmonalklaff: <b>${sl ? 'åpne' : 'lukket'}</b>`; $('hSL').className = 'tag ' + (sl ? 'open' : 'shut'); }
+  $('rLV').textContent = Math.round(LVP(t)) + ' mmHg'; $('rAO').textContent = Math.round(AOP(t)) + ' mmHg'; $('rV').textContent = Math.round(LVV(t)) + ' ml';
+}
+
+/* ---------- Fortellingen ---------- */
+const SCENES = [
+  {title:'Oversikt', range:[0, T], rate:.45, focus:[], text:[
+    'Hjertet er to pumper som slår i takt.',
+    'Høyre side sender oksygenfattig blod, her vist i blått, til lungene.',
+    'Venstre side sender oksygenrikt blod, vist i rødt, ut i kroppen.',
+    'En hjertesyklus er alt som skjer fra ett hjerteslag til det neste.',
+    'Med en puls på 75 slag i minuttet varer den omtrent 0,8 sekunder.',
+    'Syklusen deles i systole, når ventriklene trekker seg sammen, og diastole, når de slapper av og fylles.',
+    'Diagrammet viser det samme slaget som kurver for trykk, volum og EKG. Den gule streken viser hvor i syklusen vi er.',
+    'Vi spiller av i sakte film, så du rekker å se hva som skjer.']},
+  {title:'Den elektriske starten', range:[0, .2], rate:.12, focus:['electric'], text:[
+    'Alt starter i sinusknuten, hjertets naturlige pacemaker, øverst i høyre forkammer.',
+    'Impulsen sprer seg over begge forkamrene og gir P-bølgen på EKG.',
+    'I AV-knuten bremses impulsen i omtrent en tidel av et sekund.',
+    'Pausen gir forkamrene tid til å tømme seg før ventriklene trekker seg sammen.',
+    'Så løper impulsen raskt gjennom His-bunten og Purkinje-fibrene ut i ventrikkelveggene.',
+    'Det gir QRS-komplekset, og like etter begynner ventriklene å trekke seg sammen.']},
+  {title:'Atriesystolen', range:[0, .17], rate:.16, focus:['valves', 'acv'], text:[
+    'Mot slutten av diastolen er ventriklene allerede nesten fulle.',
+    'Det meste av blodet har strømmet passivt fra forkamrene gjennom de åpne AV-klaffene.',
+    'Når forkamrene trekker seg sammen, presser de inn den siste delen. Dette kalles atriekicket.',
+    'I hvile står det for omtrent 10 til 20 prosent av fyllingen, men det blir viktigere ved høy puls og stive ventrikler.',
+    'Trykkøkningen i forkammeret ser du som a-bølgen på den lilla kurven.',
+    'Nå er ventrikkelen på sitt største. Dette kalles endediastolisk volum, omtrent 120 milliliter.']},
+  {title:'Isovolumetrisk kontraksjon', range:[.13, .23], rate:.07, focus:['valves', 'acv'], text:[
+    'Ventriklene begynner å trekke seg sammen.',
+    'Trykket i ventrikkelen stiger raskt over trykket i forkammeret, og mitral- og trikuspidalklaffen slår igjen.',
+    'Lukningen gir den første hjertetonen.',
+    'Nå er alle de fire klaffene lukket. Blodet har ingen vei ut, så volumet står stille mens trykket stiger bratt.',
+    'Derfor kalles fasen isovolumetrisk, som betyr med likt volum.',
+    'Den lille c-bølgen i forkammeret kommer av at den lukkede klaffen buler opp mot forkammeret.']},
+  {title:'Utdrivningsfasen', range:[.19, .47], rate:.14, focus:['valves', 'sv'], text:[
+    'Når trykket i venstre ventrikkel passerer trykket i aorta, rundt 80 millimeter kvikksølv, åpnes aortaklaffen.',
+    'Blodet skytes ut i aorta, og trykket når en topp på rundt 120. Det er det systoliske blodtrykket.',
+    'Samtidig åpnes pulmonalklaffen, og høyre ventrikkel pumper like mye blod til lungene, men med et mye lavere trykk, rundt 25.',
+    'Ventrikkelen tømmes ikke helt. Rundt 50 milliliter blir igjen. Dette er det endesystoliske volumet.',
+    'Det som ble pumpet ut, rundt 70 milliliter, er slagvolumet.',
+    'Slagvolumet delt på det endediastoliske volumet er ejeksjonsfraksjonen. Normalt er den over 50 prosent.',
+    'T-bølgen på EKG viser at ventriklene repolariseres, og den kommer mot slutten av denne fasen.']},
+  {title:'Isovolumetrisk relaksasjon', range:[.42, .56], rate:.08, focus:['valves', 'incisur', 'acv'], text:[
+    'Ventrikkelen slapper av, og trykket faller under trykket i aorta.',
+    'Blodet i aorta presser tilbake mot ventrikkelen og slår igjen aortaklaffen. Pulmonalklaffen lukkes samtidig.',
+    'Dette gir den andre hjertetonen, og et lite hakk på aortakurven som kalles incisuren.',
+    'Igjen er alle klaffene lukket. Trykket i ventrikkelen faller bratt, mens volumet står stille.',
+    'I mellomtiden har forkamrene fylt seg opp. Det ser du som v-bølgen.']},
+  {title:'Fyllingen', range:[.5, T], rate:.2, focus:['valves'], text:[
+    'Når trykket i ventrikkelen faller under trykket i forkammeret, åpnes mitral- og trikuspidalklaffen.',
+    'Blodet som har samlet seg i forkamrene, strømmer raskt inn. Dette er den raske fyllingsfasen.',
+    'Etterhvert jevner trykkene seg ut, og fyllingen går langsommere. Denne roligere fasen heter diastase.',
+    'Imens faller trykket i aorta langsomt mot omtrent 80, det diastoliske blodtrykket.',
+    'Den elastiske aortaveggen trekker seg sammen og holder blodet i bevegelse ut i kroppen, også mens hjertet fylles.',
+    'Når pulsen stiger, er det diastolen som blir mest forkortet. Da blir det mindre tid til fylling.']},
+  {title:'Hele syklusen', range:[0, T], rate:1, focus:['valves'], sound:true, text:[
+    'Her er hele syklusen i sanntid.',
+    'Lytt etter de to hjertetonene. Den første kommer når AV-klaffene lukkes, den andre når aorta- og pulmonalklaffen lukkes.',
+    'Systolen ligger mellom første og andre tone. Diastolen ligger mellom andre tone og neste første tone.',
+    'Prøv nå å følge den gule streken gjennom diagrammet, og si fasene for deg selv.',
+    'Når du er klar, kan du teste deg med kortene under.']},
+];
+const words = SCENES.reduce((s, c) => s + c.text.join(' ').split(/\s+/).length, 0);
+const MIN = Math.round(words / 135);
+$('lMeta').textContent = `${SCENES.length} kapitler · omtrent ${MIN} minutter`;
+$('startNote').textContent = `Med stemme og tekst, rundt ${MIN} minutter. Du kan hoppe mellom kapitlene under.`;
+
+const st = {scene:0, sent:0, playing:false, frozen:false, t:0, hold:0, gen:0, voiceOn:true, soundOn:false, soundTouched:false, rate:1, voice:null, seen:new Set()};
+const capScene = $('capScene'), capText = $('capText');
+function renderCaption(){
+  const s = SCENES[st.scene];
+  capScene.textContent = `Kapittel ${st.scene + 1} av ${SCENES.length}: ${s.title}`;
+  capText.innerHTML = s.text.map((x, i) => `<span class="${i < st.sent ? 'done' : i === st.sent && st.playing ? 'cur' : ''}">${x}</span>`).join(' ');
+  $('chapters').querySelectorAll('button').forEach((b, i) => { b.toggleAttribute('aria-current', false); if (i === st.scene) b.setAttribute('aria-current', 'step'); b.classList.toggle('seen', st.seen.has(i) && i !== st.scene); });
+}
+$('chapters').innerHTML = SCENES.map((s, i) => `<button type="button" data-i="${i}"><i>${i + 1}</i>${s.title}</button>`).join('');
+$('chapters').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) goScene(+b.dataset.i, true); });
+
+function goScene(i, play){
+  st.gen++; stopSpeech();
+  st.scene = Math.max(0, Math.min(SCENES.length - 1, i)); st.sent = 0;
+  const s = SCENES[st.scene]; st.t = s.range[0]; st.hold = 0;
+  if (s.sound && !st.soundTouched) setSound(true);
+  if (!s.sound && !st.soundTouched) setSound(false);
+  const box = $('chapters'), c = box.children[st.scene]; if (c) box.scrollTo({left:c.offsetLeft - box.clientWidth / 2 + c.offsetWidth / 2, behavior:'smooth'});
+  if (play) startPlaying(); else renderCaption();
+}
+function startPlaying(){ st.playing = true; $('startBox').hidden = true; setPlayBtn(); speakSentence(); }
+function pause(){ st.playing = false; st.gen++; stopSpeech(); setPlayBtn(); renderCaption(); }
+function setPlayBtn(){
+  $('tPlay').textContent = st.playing ? 'Pause' : 'Spill av';
+  $('iPlay').innerHTML = st.playing ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>' : '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>';
+}
+// Talesyntese: én setning om gangen (lange ytringer kuttes i noen nettlesere)
+const synth = window.speechSynthesis;
+function stopSpeech(){ if (synth) try { synth.cancel(); } catch {} clearTimeout(st.timer); clearTimeout(st.dog); }
+function speakSentence(){
+  const g = ++st.gen, s = SCENES[st.scene], text = s.text[st.sent];
+  renderCaption();
+  const est = Math.max(2.2, text.split(/\s+/).length * .43) / st.rate * 1000;
+  const done = () => { if (g !== st.gen) return; clearTimeout(st.dog); st.sent++;
+    if (st.sent < s.text.length) speakSentence();
+    else { st.seen.add(st.scene);
+      if (st.scene < SCENES.length - 1) st.timer = setTimeout(() => { if (g === st.gen) goScene(st.scene + 1, true); }, 900);
+      else { st.playing = false; setPlayBtn(); renderCaption(); } } };
+  if (st.voiceOn && st.voice && synth){
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = st.voice; u.lang = st.voice.lang; u.rate = st.rate * .95;
+    u.onend = done; u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') done(); };
+    synth.speak(u);
+    st.dog = setTimeout(done, est * 2.2 + 4000);                 // reserve hvis nettleseren aldri sier fra
+  } else st.timer = setTimeout(done, est + 300);
+}
+// Finn en norsk stemme
+function pickVoices(){
+  if (!synth) return [];
+  const all = synth.getVoices().filter(v => /^(nb|no|nn)([-_]|$)/i.test(v.lang));
+  const score = v => (/natural|online|neural|premium|enhanced/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/nb/i.test(v.lang) ? 1 : 0) + (v.localService ? 0 : 1);
+  return all.sort((a, b) => score(b) - score(a));
+}
+function setupVoices(){
+  const vs = pickVoices(), sel = $('sVoice'), saved = store.get('kroppen-stemme');
+  if (!vs.length){
+    st.voice = null; $('bVoice').disabled = true; $('bVoice').setAttribute('aria-pressed', 'false');
+    $('vNote').hidden = false; $('vNote').textContent = synth ? 'Fant ingen norsk stemme i nettleseren din, så forklaringen går som tekst i lesetempo. På iPhone, Android, Mac og Windows finnes norsk stemme vanligvis under innstillinger for tale.' : 'Nettleseren din kan ikke lese opp tekst, så forklaringen går som tekst i lesetempo.';
+    $('startNote').textContent = `Som tekst i lesetempo, rundt ${MIN} minutter. Du kan hoppe mellom kapitlene under.`;
+    return;
+  }
+  $('bVoice').disabled = false; $('vNote').hidden = true; $('bVoice').setAttribute('aria-pressed', String(st.voiceOn));
+  st.voice = vs.find(v => v.name === saved) || vs[0];
+  sel.hidden = vs.length < 2;
+  sel.innerHTML = vs.map(v => `<option ${v === st.voice ? 'selected' : ''}>${v.name.replace(/</g, '')}</option>`).join('');
+}
+setupVoices();
+if (synth){ synth.addEventListener?.('voiceschanged', setupVoices); setTimeout(setupVoices, 700); }
+$('sVoice').addEventListener('change', e => { st.voice = pickVoices().find(v => v.name === e.target.value) || st.voice; store.set('kroppen-stemme', st.voice.name); if (st.playing){ st.gen++; stopSpeech(); speakSentence(); } });
+$('sRate').addEventListener('change', e => { st.rate = +e.target.value; if (st.playing){ st.gen++; stopSpeech(); speakSentence(); } });
+$('bVoice').addEventListener('click', () => { st.voiceOn = !st.voiceOn; $('bVoice').setAttribute('aria-pressed', String(st.voiceOn)); if (st.playing){ st.gen++; stopSpeech(); speakSentence(); } });
+$('bPlay').addEventListener('click', () => st.playing ? pause() : (st.sent >= SCENES[st.scene].text.length ? goScene(0, true) : startPlaying()));
+$('bStart').addEventListener('click', () => { initAudio(); startPlaying(); });
+$('bPrev').addEventListener('click', () => goScene(st.scene - 1, st.playing));
+$('bNext').addEventListener('click', () => goScene(st.scene + 1, st.playing));
+$('bAnim').addEventListener('click', () => { st.frozen = !st.frozen; $('bAnim').setAttribute('aria-pressed', String(st.frozen)); });
+// Hjertetoner med Web Audio
+let ac = null;
+function initAudio(){ if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch {} if (ac && ac.state === 'suspended') ac.resume(); }
+function setSound(on){ st.soundOn = on; $('bSound').setAttribute('aria-pressed', String(on)); }
+$('bSound').addEventListener('click', () => { initAudio(); st.soundTouched = true; setSound(!st.soundOn); });
+function thump(freq, dur, gain){
+  if (!ac || !st.soundOn) return;
+  const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+  o.type = 'sine'; o.frequency.setValueAtTime(freq * 1.6, t0); o.frequency.exponentialRampToValueAtTime(freq, t0 + dur * .6);
+  f.type = 'lowpass'; f.frequency.value = freq * 4;
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(gain, t0 + .012); g.gain.exponentialRampToValueAtTime(.001, t0 + dur);
+  o.connect(f).connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + .05);
+}
+
+/* ---------- Animasjonsløkka ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = performance.now();
+function frame(now){
+  const real = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+  const s = SCENES[st.scene], [a, b] = s.range;
+  let dt = 0;
+  if (!st.frozen && !document.hidden){
+    if (st.hold > 0){ st.hold -= real; if (st.hold <= 0) st.t = a; }
+    else {
+      dt = real * s.rate * (reduce ? .6 : 1);
+      const prev = st.t; st.t += dt;
+      if (prev < EV.MC && st.t >= EV.MC) thump(48, .16, .9);
+      if (prev < EV.AC && st.t >= EV.AC) thump(70, .11, .7);
+      if (st.t >= b){ if (b - a >= T - .01) st.t -= T; else { st.t = b - 1e-4; st.hold = .7; } }
+    }
+  }
+  drawHeart(st.t, dt, s.focus); drawChart(st.t, s.focus, s.range); drawHud(st.t);
+  requestAnimationFrame(frame);
+}
+renderCaption();
+requestAnimationFrame(frame);
+addEventListener('pagehide', stopSpeech);
+document.addEventListener('visibilitychange', () => { if (document.hidden && st.playing) pause(); });
+
+/* ---------- Repetisjonskort ---------- */
+const CARDS = [
+  ['Hva gir første hjertetone?', 'At AV-klaffene (mitral- og trikuspidalklaffen) lukkes i starten av systolen.'],
+  ['Hva gir andre hjertetone?', 'At aorta- og pulmonalklaffen lukkes i starten av diastolen.'],
+  ['Hva skjer i den isovolumetriske kontraksjonen?', 'Alle klaffene er lukket. Ventrikkelen trekker seg sammen, trykket stiger bratt, men volumet er uendret.'],
+  ['Når åpnes aortaklaffen?', 'Når trykket i venstre ventrikkel blir høyere enn trykket i aorta, rundt 80 mmHg i hvile.'],
+  ['Hva er slagvolumet, og hva er det normalt i hvile?', 'Endediastolisk minus endesystolisk volum: omtrent 120 − 50 = 70 ml.'],
+  ['Hvordan regner du ut ejeksjonsfraksjonen?', 'Slagvolum delt på endediastolisk volum. Normalt rundt 55–70 %. Over 50 % regnes som bevart.'],
+  ['Hva er atriekicket, og når blir det viktig?', 'Fyllingen som kommer fra at forkamrene trekker seg sammen. 10–20 % av fyllingen i hvile, men viktigere ved høy puls og stive ventrikler. Ved atrieflimmer går det tapt.'],
+  ['Hva er incisuren på aortakurven?', 'Et lite hakk når aortaklaffen lukkes og blodet et øyeblikk strømmer tilbake mot klaffen.'],
+  ['Hvilken del av hjertesyklusen blir mest forkortet når pulsen øker?', 'Diastolen. Derfor blir det mindre tid til fylling (og til blodforsyning av venstre ventrikkel) ved høy puls.'],
+  ['Hvorfor forsinkes impulsen i AV-knuten?', 'Forsinkelsen på omtrent 0,1 s gir forkamrene tid til å tømme seg før ventriklene trekker seg sammen.'],
+  ['Hva betyr a-, c- og v-bølgen i trykket i forkammeret?', 'a: forkammeret trekker seg sammen. c: den lukkede AV-klaffen buler opp mot forkammeret. v: forkammeret fylles mens AV-klaffen er lukket.'],
+  ['Hvilken del av EKG viser repolarisering av ventriklene, og når kommer den?', 'T-bølgen, mot slutten av utdrivningsfasen.'],
+  ['Hva er systolisk og diastolisk blodtrykk i aorta?', 'Systolisk er det høyeste trykket under utdrivningen, rundt 120 mmHg. Diastolisk er det laveste, like før aortaklaffen åpnes, rundt 80 mmHg.'],
+  ['Hvilke klaffer er åpne i den raske fyllingsfasen?', 'Bare AV-klaffene (mitral og trikuspidal). Aorta- og pulmonalklaffen er lukket.'],
+];
+const FK = 'kroppen-kort-hjertesyklus';
+let known = new Set(JSON.parse(store.get(FK) || '[]').filter(i => i < CARDS.length)), queue = [], cardI = -1;
+const fc = $('fcCard');
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function nextCard(){
+  if (!queue.length) queue = shuffle(CARDS.map((_, i) => i).filter(i => !known.has(i)));
+  const was = fc.classList.contains('flip'); fc.classList.remove('flip');
+  const n = known.size;
+  $('fcStat').textContent = `${n} av ${CARDS.length} kort kan du.` + (n === CARDS.length ? ' Alle sitter! Trykk «Start på nytt» for å øve igjen.' : '');
+  $('fcBar').style.width = (n / CARDS.length * 100) + '%';
+  if (!queue.length){ cardI = -1; $('fcNum').textContent = 'Ferdig'; $('fcQ').textContent = 'Du kan alle kortene i hjertesyklusen.'; $('fcA').textContent = 'Trykk «Start på nytt» for å gå gjennom dem igjen.'; $('fcYes').disabled = $('fcNo').disabled = true; return; }
+  $('fcYes').disabled = $('fcNo').disabled = false;
+  cardI = queue.shift();
+  setTimeout(() => { $('fcNum').textContent = `Kort ${CARDS.length - known.size - queue.length} av ${CARDS.length - known.size} igjen`; $('fcQ').textContent = CARDS[cardI][0]; $('fcA').textContent = CARDS[cardI][1]; }, was ? 220 : 0);
+}
+fc.addEventListener('click', () => fc.classList.toggle('flip'));
+fc.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); fc.classList.toggle('flip'); } });
+$('fcYes').addEventListener('click', () => { if (cardI < 0) return; known.add(cardI); store.set(FK, JSON.stringify([...known])); nextCard(); });
+$('fcNo').addEventListener('click', () => { if (cardI < 0) return; queue.splice(Math.min(queue.length, 2), 0, cardI); nextCard(); });
+$('fcReset').addEventListener('click', () => { known.clear(); store.set(FK, '[]'); queue = []; nextCard(); });
+nextCard();
+
+/* ---------- Emneliste ---------- */
+const TOPICS = [
+  {n:'Cellefysiologi', c:'#7a8ca3', l:['Transport over cellemembranen', 'Hvilemembranpotensialet', 'Aksjonspotensialet']},
+  {n:'Nerve og muskel', c:'#a77be0', l:['Synapsen og signaloverføring', 'Skjelettmuskelens kontraksjon', 'Glatt muskulatur']},
+  {n:'Hjertet', c:'#e5484d', l:[['Hjertesyklusen', '#hjertesyklus'], 'Hjertets elektriske system og EKG', 'Minuttvolum og Frank–Starling']},
+  {n:'Sirkulasjonen', c:'#ef7d57', l:['Blodtrykk, strøm og motstand', 'Kapillærutveksling og ødem', 'Regulering av blodtrykket']},
+  {n:'Respirasjon', c:'#3b82d6', l:['Pustemekanikk og lungevolumer', 'Gassutveksling i lungene', 'Oksygentransport og dissosiasjonskurven', 'Regulering av pusten']},
+  {n:'Nyrene', c:'#d9a23a', l:['Glomerulær filtrasjon', 'Tubulær reabsorpsjon og sekresjon', 'Konsentrering av urinen', 'Syre–base-balansen']},
+  {n:'Fordøyelsen', c:'#4fb37c', l:['Fordøyelse og opptak av næring', 'Leverens funksjoner']},
+  {n:'Hormoner', c:'#c2559b', l:['Hypothalamus og hypofysen', 'Blodsukkerregulering', 'Stoffskiftet og skjoldbruskkjertelen', 'Stress og binyrene']},
+  {n:'Blod, immunforsvar, sanser og reproduksjon', c:'#5f7bd1', l:['Blodlevring (hemostase)', 'Immunforsvaret', 'Det autonome nervesystemet', 'Menstruasjonssyklusen']},
+];
+$('topics').innerHTML = TOPICS.map(g => `<div class="tg" style="--c:${g.c}"><h3><i></i>${g.n}</h3><ul>${g.l.map(x => Array.isArray(x)
+  ? `<li><a href="${x[1]}">${x[0]}</a><small class="ok">Klar</small></li>` : `<li><span>${x}</span><small>Kommer</small></li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>

@@ -119,7 +119,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 
 <main>
   <section class="band wrap" id="temaer" aria-labelledby="tTitle">
-    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet, musklene og organene er klare. De andre kommer etter hvert, i samme stil.</p></div>
+    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet, musklene, organene og den første fysiologileksjonen er klare. De andre kommer etter hvert, i samme stil.</p></div>
     <div class="grid" id="cards"></div>
   </section>
 
@@ -272,14 +272,14 @@ footer p{margin:0 0 4px;max-width:110ch}
     {id:'skjelett', navn:'Anatomi: skjelettet', tekst:'Alle 206 bein i 3D med norske og latinske navn, landemerker og oppgaver.', c:'#1d9a8c', ci:'#fff', open:true},
     {id:'muskler', navn:'Anatomi: musklene', tekst:'186 muskler og sener i 3D i lag fra ytterst til dypt, med utspring, feste, funksjon, nerve og oppgaver.', c:'#e5484d', ci:'#fff', open:true},
     {id:'organer', navn:'Anatomi: organene', tekst:'88 organer og strukturer i 3D, fra hjernen til bekkenet, med realistisk vev, hva de gjør, hvor de ligger og oppgaver.', c:'#e05c8a', ci:'#fff', open:true},
-    {id:'fysiologi', navn:'Fysiologi', tekst:'Hvordan kroppen virker: nerver, sirkulasjon, pust og regulering.', c:'#3b82d6', ci:'#fff'},
+    {id:'fysiologi', navn:'Fysiologi', tekst:'Hvordan kroppen virker, forklart med animasjoner, stemme og repetisjonskort. Først ut: hjertesyklusen.', c:'#3b82d6', ci:'#fff', open:true, cta:[['Se hjertesyklusen', 'fysiologi.html#hjertesyklus'], ['Repetisjonskort', 'fysiologi.html#kort']]},
     {id:'farmakologi', navn:'Farmakologi', tekst:'Hvordan legemidler tas opp, virker og skilles ut av kroppen.', c:'#e69a1c', ci:'#2a1a00'},
     {id:'sykdom', navn:'Sykdomslære', tekst:'Hva som skjer når noe går galt: betennelse, infeksjon og vanlige sykdommer.', c:'#7a4fc9', ci:'#fff'},
   ];
   const art = id => document.getElementById('art-' + id).innerHTML;
   document.getElementById('cards').innerHTML = TOPICS.map(t => {
     const inner = `<div class="art">${art(t.id)}</div><div class="cbody"><h3>${t.navn}<span class="pill ${t.open?'open':'soon'}">${t.open?'Åpen':'Kommer snart'}</span></h3><p>${t.tekst}</p>
-      ${t.open ? `<div class="cta"><a href="${t.id}.html">Utforsk i 3D</a><a class="alt" href="${t.id}.html#oppgaver">Oppgaver</a><a class="alt" href="flashkort.html#${t.id}">Flashkort</a></div>` : ''}</div>`;
+      ${t.open ? `<div class="cta">${(t.cta || [['Utforsk i 3D', t.id + '.html'], ['Oppgaver', t.id + '.html#oppgaver'], ['Flashkort', 'flashkort.html#' + t.id]]).map((c, i) => `<a ${i ? 'class="alt" ' : ''}href="${c[1]}">${c[0]}</a>`).join('')}</div>` : ''}</div>`;
     return t.open ? `<article class="card" style="--c:${t.c};--ci:${t.ci}">${inner}</article>` : `<article class="card soon-card" style="--c:${t.c};--ci:${t.ci}" aria-label="${t.navn}, kommer snart">${inner}</article>`;
   }).join('');
 
