@@ -165,11 +165,13 @@ footer a{color:inherit}
   <p>Hammeren, ambolten, stigbøylen og halebeinet finnes ikke i datasettet og er tegnet forenklet her, med omtrentlig plassering. 3D-motoren er <a href="https://threejs.org">Three.js</a> (MIT-lisens). Til læring, ikke klinisk bruk.</p>
 </footer>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast; // rask treffsjekk
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -313,7 +315,7 @@ function landmarks(b){
 /* ---------- 3D-oppsett ---------- */
 const stage = $('stage');
 const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 stage.prepend(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#1a1d22');
@@ -322,7 +324,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.minDistance = .03; controls.maxDistance = 6; controls.autoRotateSpeed = 1.2;
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .35;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; // skygger tegnes bare når beina flytter seg
 scene.add(new THREE.HemisphereLight('#fff6e6', '#2a2f38', .9));
 const key = new THREE.DirectionalLight('#fff8ee', 2.4); key.position.set(1.2, 3, 2.2); scene.add(key);
 key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .0015;
@@ -334,7 +336,7 @@ floor.rotation.x = -Math.PI/2; floor.position.y = -.002; scene.add(floor);
 const shadowFloor = new THREE.Mesh(new THREE.CircleGeometry(.6, 64), new THREE.ShadowMaterial({opacity:.35}));
 shadowFloor.rotation.x = -Math.PI/2; shadowFloor.position.y = -.001; shadowFloor.receiveShadow = true; scene.add(shadowFloor);
 const MAT = {
-  bone: new THREE.MeshPhysicalMaterial({color:'#e9dfc6', roughness:.58, clearcoat:.12, clearcoatRoughness:.6, sheen:.25, sheenColor:new THREE.Color('#fff4e0'), sheenRoughness:.8}),
+  bone: new THREE.MeshStandardMaterial({color:'#e9dfc6', roughness:.58}),
   cart: new THREE.MeshStandardMaterial({color:'#9fb9c2', roughness:.4}),
   tooth: new THREE.MeshStandardMaterial({color:'#f6f3ea', roughness:.3}),
 };
@@ -345,7 +347,7 @@ float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*
 float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
   return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
-float fbm(vec3 p){ float a = .5, s = 0.0; for (int i=0;i<4;i++){ s += a*vn(p); p *= 2.03; a *= .5; } return s; }
+float fbm(vec3 p){ float a = .5, s = 0.0; for (int i=0;i<3;i++){ s += a*vn(p); p *= 2.03; a *= .5; } return s; }
 vec3 perturbBone(vec3 pos, vec3 n, vec2 dH, float fd){
   vec3 sx = normalize(dFdx(pos)), sy = normalize(dFdy(pos)), r1 = cross(sy, n), r2 = cross(n, sx);
   float det = dot(sx, r1) * fd; vec3 g = sign(det) * (dH.x*r1 + dH.y*r2); return normalize(abs(det)*n - g); }`;
@@ -355,15 +357,15 @@ function boneShader(m){
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + BONE_GLSL)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        float mot = fbm(vObj*55.0), pore = fbm(vObj*420.0);
+        float mot = fbm(vObj*55.0), pore = vn(vObj*420.0);
         diffuseColor.rgb *= mix(.86, 1.04, mot) * mix(.94, 1.02, pore);
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.0,.95,.86), smoothstep(.45,.8,mot)*.5);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { float fw = length(fwidth(vObj)) * 420.0, amp = .0016 * (1.0 - smoothstep(.25, 1.0, fw));
-          float hh = fbm(vObj*420.0) * amp + fbm(vObj*90.0) * amp * 1.5;
+          float hh = (vn(vObj*420.0) + vn(vObj*90.0) * 1.5) * amp;
           normal = perturbBone(-vViewPosition, normal, vec2(dFdx(hh), dFdy(hh)) * 900.0, faceDirection); }`);
   };
-  m.customProgramCacheKey = () => 'bone-v1';
+  m.customProgramCacheKey = () => 'bone-v2';
   return m;
 }
 boneShader(MAT.bone);
@@ -386,7 +388,7 @@ function geometry(buf, g){
   for (let i=0;i<g.v*3;i++){ const k = i%3; pos[i] = g.mn[k] + q[i]/65535*(g.mx[k]-g.mn[k]); }
   const idx = g.i32 ? new Uint32Array(buf, g.i, g.n) : new Uint16Array(buf, g.i, g.n);
   let geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(idx.slice(), 1));
-  geo = mergeVertices(geo, 1e-5); geo.computeVertexNormals(); return geo;
+  geo = mergeVertices(geo, 1e-5); geo.computeVertexNormals(); geo.computeBoundsTree(); return geo;
 }
 
 /* ---------- Forenklede bein som mangler i datasettet ---------- */
@@ -426,7 +428,8 @@ async function build(){
     Object.assign(b, {group, mat, center: bb.getCenter(V(0,0,0)), size: Math.max(bb.getSize(V(0,0,0)).length(), .012), name: b.side ? `${b.no}, ${SIDE[b.side]}` : b.no});
     BONES.push(b); byId.set(b.id, b);
   }
-  for (const g of data.decor){ const m = new THREE.Mesh(geometry(buf, g), MAT[g.kind]); m.castShadow = m.receiveShadow = true; extras.add(m); }
+  const byKind = {}; for (const g of data.decor) (byKind[g.kind] ||= []).push(geometry(buf, g));
+  for (const k in byKind){ const m = new THREE.Mesh(mergeGeometries(byKind[k]), MAT[k]); m.castShadow = m.receiveShadow = true; extras.add(m); } // få tegnekall
   BONES.forEach(b => { b.marks = b.geo ? landmarks(b) : []; });
 }
 
@@ -490,7 +493,7 @@ function paint(){
     b.mat.emissiveIntensity = strong ? .45 : b === selected ? (isolate ? .12 : .5) : 1;
     b.ghost = !!(ghost || hidden);
   });
-  extras.visible = extrasOn();
+  extras.visible = extrasOn(); renderer.shadowMap.needsUpdate = true; invalidate();
 }
 function setRegion(r, frame){
   focusRegion = r;
@@ -524,7 +527,7 @@ function resetView(){ const h = homePose(); fly = {t0:performance.now(), fromP:c
 
 /* ---------- Eksplodert visning ---------- */
 let explode = 0, explodeTarget = 0;
-function applyExplode(){
+function applyExplode(){ renderer.shadowMap.needsUpdate = true;
   BONES.forEach(b => { const c = b.center; b.group.position.set(c.x*1.2, (c.y-.95)*.12, c.z*1.6 + (b.region==='rygg' ? -.05 : 0)).multiplyScalar(explode); });
   extras.visible = extrasOn();
 }
@@ -546,7 +549,7 @@ function focusClick(b){
 }
 
 /* ---------- Peking og klikk ---------- */
-const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null, lastMove = null;
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); ray.firstHitOnly = true; let down = null, lastMove = null;
 const canvas = renderer.domElement, tip = $('tip');
 function pick(e){
   const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
@@ -712,21 +715,32 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !Q) select(null); }
 addEventListener('hashchange', () => { const b = byId.get(location.hash.slice(1)); if (b && b !== selected) select(b, true); });
 
 /* ---------- Størrelse og løkke ---------- */
+let dirty = true; function invalidate(){ dirty = true; }
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const ao = new GTAOPass(scene, camera, 1, 1); ao.updateGtaoMaterial({radius:.03, distanceExponent:1.4, thickness:1, scale:1.2, samples:12}); ao.blendIntensity = .9;
 composer.addPass(ao); composer.addPass(new OutputPass());
 const useAO = !matchMedia('(pointer: coarse)').matches;
-function resize(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
 const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 { const h = homePose(); controls.target.copy(h.t); camera.position.copy(h.p); }
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastMotion = 0, aoDone = false;
+controls.addEventListener('change', () => { lastMotion = performance.now(); aoDone = false; });
 function loop(){
-  const now = performance.now();
+  const now = performance.now(); let moving = !!fly || explode !== explodeTarget;
   if (fly){ const k = reduce ? 1 : Math.min((now - fly.t0)/700, 1), s = k<.5 ? 4*k*k*k : 1-((-2*k+2)**3)/2;
     camera.position.lerpVectors(fly.fromP, fly.toP, s); controls.target.lerpVectors(fly.fromT, fly.toT, s); if (k >= 1) fly = null; }
   if (explode !== explodeTarget){ explode += (explodeTarget - explode) * (reduce ? 1 : .08); if (Math.abs(explode - explodeTarget) <= .001) explode = explodeTarget; applyExplode(); }
-  hoverStep(now); controls.update(); ao.enabled = useAO && !focusRegion; composer.render(); placeMarks(now); requestAnimationFrame(loop);
+  hoverStep(now); if (controls.update()) moving = true;
+  if (moving){ lastMotion = now; aoDone = false; }
+  const wantAO = useAO && !focusRegion, settle = !aoDone && now - lastMotion > 220;
+  if (moving || dirty || settle){
+    // under bevegelse: uten dybdeskygge (raskt); når bildet står stille: ett bilde med dybdeskygge
+    ao.enabled = wantAO && !moving && !!(dirty || settle); composer.render(); dirty = false; if (!moving) aoDone = true;
+    placeMarks(now);
+  } else if (selected || flashes.size) placeMarks(now);
+  requestAnimationFrame(loop);
 }
 renderInfo(); requestAnimationFrame(loop);
 build().then(() => {
