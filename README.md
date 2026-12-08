@@ -1,6 +1,6 @@
 # Kroppen
 
-En læringsnettside om menneskekroppen. Moduler så langt: et interaktivt 3D-skjelett med alle 206 bein, 3D-muskler (186 muskler og sener) i lag fra ytterst til dypt, med utspring, feste, funksjon og nerve, og 3D-organer (88 organer og strukturer fra hjernen til bekkenet) med realistisk vevsutseende. Alle har oppgaver der du klikker eller skriver navnet, på norsk eller latin.
+En læringsnettside om menneskekroppen. Moduler så langt: et interaktivt 3D-skjelett med alle 206 bein, 3D-muskler (186 muskler og sener) i lag fra ytterst til dypt, med utspring, feste, funksjon og nerve, og 3D-organer (over 100 organer og strukturer fra hjernen til bekkenet, med mann- og kvinnemodell) med realistisk vevsutseende. Alle har oppgaver der du klikker eller skriver navnet, på norsk eller latin.
 
 ## Kjøre lokalt
 Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m http.server`, og åpne http://localhost:8000.
@@ -15,7 +15,7 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `muscles.json` og `muscles.bin` – navn, forklaringer og geometri for musklene (gzip)
 - `organer.html` – 3D-organene med oppgaver
 - `organs.json` og `organs.bin` – navn, forklaringer og geometri for organene (gzip)
-- `tools/organer_*.py` – skriptene som henter organene fra Z-Anatomy og pakker dem
+- `tools/organer_*.py` – skriptene som henter organene fra Z-Anatomy, lager de kvinnelige kjønnsorganene og endetarmen (`organer_kvinne.py`) og pakker dem
 - `rask.js` – felles ytelseshjelp for muskel- og organsidene: lett bilde mens modellen beveger seg (forenklede nett, tilpasset oppløsning), full kvalitet når den står stille
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
 
@@ -27,4 +27,4 @@ Hammeren, ambolten, stigbøylen og halebeinet er tegnet forenklet fordi de mangl
 Three.js er MIT-lisensiert.
 
 Muskelmodellen er fra Z-Anatomy (CC BY-SA 4.0), som bygger på BodyParts3D. Se `ATTRIBUTION-Z-Anatomy.md`. De tilpassede muskel- og organfilene deles under CC BY-SA 4.0.
-Organmodellen er også fra Z-Anatomy. Den er en mannskropp, så de kvinnelige kjønnsorganene mangler, og det samme gjør endetarmen.
+Organmodellen er også fra Z-Anatomy. Den er en mannskropp, så de kvinnelige kjønnsorganene (livmor, livmorhals, eggstokker, eggledere, bånd, skjede, klitoris, vestibulærløker, Bartholins kjertler, og kjønnslepper) er modellert for dette prosjektet i `tools/organer_kvinne.py` og lagt inn i det samme bekkenet. På organsiden velger du mann eller kvinne. Endetarmen og analkanalen er skilt ut fra Z-Anatomys «Sigmoid colon».

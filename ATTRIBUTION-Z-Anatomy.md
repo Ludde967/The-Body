@@ -34,3 +34,6 @@ Organene på organsiden (`organs.json` og `organs.b64.txt`) kommer fra samme kil
 - For hvert punkt er det lagret hvor innhul overflaten er, slik at furer og kontaktflater kan tegnes mørkere.
 - Vevsutseendet (farger, lapper, blodårer i overflaten) lages i nettleseren og er ikke en del av Z-Anatomy.
 - Norske navn, latinske navn, regioner, lag og alle forklaringer er skrevet for dette prosjektet.
+- Endetarmen og analkanalen er skilt ut fra objektet «Sigmoid colon», og sigmoideum fra den nederste delen av «Descending colon».
+- De kvinnelige kjønnsorganene finnes ikke i Z-Anatomy. De er modellert for dette prosjektet (`tools/organer_kvinne.py`) og plassert i det samme bekkenet.
+  I kvinnemodellen er urinblæren, endetarmen og sigmoideum presset litt til side der livmoren og skjeden trenger plass.

@@ -130,6 +130,8 @@ def spatial_cavity(items):
 
 organs = []; tot = 0; items = []   # items: [v, f, lokal furemål, sek, (organ, side)]
 for org in O:
+    if org.get('partsF'):   # egen geometri i kvinnemodellen
+        names = org['partsF']; v, f, c, s = gather(names, budget(names, org['kind'], ORGAN_MAX), PART_MAX, kind=org['kind']); items.append([v, f, c, s, (org, 'F')])
     if isinstance(org['parts'], dict):
         for side, names in org['parts'].items():
             v, f, c, s = gather(names, budget(names, org['kind'], ORGAN_MAX // 2), PART_MAX, kind=org['kind']); items.append([v, f, c, s, (org, side)])
@@ -138,7 +140,15 @@ for org in O:
 for n, kind, region, lag in DECOR:
     v, f, c, _ = gather([n], min(DECOR_MAX, budget([n], kind, DECOR_MAX)), DECOR_MAX, kind=kind); items.append([v, f, c, None, ((n, kind, region, lag), 'decor')])
 local = [it[2].copy() for it in items]
-spatial_cavity(items)
+# Kontaktflater regnes ut for kvinnemodellen og mannsmodellen hver for seg, så f.eks. prostata ikke lager furer i livmoren.
+def sex_of(it):
+    key, side = it[4]
+    if side == 'decor': return ''
+    if side == 'F' or key.get('sex') == 'f': return 'f'
+    if key.get('sex') == 'm' or key.get('partsF'): return 'm'
+    return ''
+spatial_cavity([it for it in items if sex_of(it) != 'm'])
+spatial_cavity([it for it in items if sex_of(it) != 'f'])   # felles organer får verdiene fra mannsmodellen, som før
 sp = np.concatenate([it[2] for it in items]); scale_sp = np.percentile(np.abs(sp), 96) + 1e-9
 by = {}
 for it, lc in zip(items, local):
@@ -149,7 +159,9 @@ for it, lc in zip(items, local):
         n, kind, region, lag = key; by.setdefault('decor', []).append(dict(kind=kind, region=region, lag=lag, geo=g))
     else:
         e = by.setdefault(key['id'], {k: key[k] for k in ('id','no','la','region','sub','lag','kind','f','p','x','alt')})
-        if side: e.setdefault('geo', {})[side] = g
+        if key.get('sex'): e['sex'] = key['sex']
+        if side == 'F': e['geoF'] = g
+        elif side: e.setdefault('geo', {})[side] = g
         else: e['geo'] = g
 organs = [by[o['id']] for o in O]; decor = by.get('decor', [])
 bn = [k for k in D if k.startswith('BONE:')]
