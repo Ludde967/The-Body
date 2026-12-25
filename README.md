@@ -18,7 +18,11 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `organs.json` og `organs.bin` – navn, forklaringer og geometri for organene (gzip)
 - `tools/organer_*.py` – skriptene som henter organene fra Z-Anatomy, lager de kvinnelige kjønnsorganene og endetarmen (`organer_kvinne.py`) og pakker dem
 - `rask.js` – felles ytelseshjelp for muskel- og organsidene: lett bilde mens modellen beveger seg (forenklede nett, tilpasset oppløsning), full kvalitet når den står stille
-- `fysiologi.html` – fysiologi med fortalte animasjoner: hjertesyklusen (animert hjerte, Wiggers-diagram, stemme via nettleserens talesyntese, teksting, kapitler) og repetisjonskort, pluss emnelisten for kommende leksjoner
+- `fysiologi.html` – fysiologi med fortalte animasjoner: hjertesyklusen med roterbart 3D-hjerte, Wiggers-diagram, stemme og teksting, korte kapitler med innholdsliste, og repetisjonskort, pluss emnelisten for kommende leksjoner
+- `leksjoner/hjertesyklus.json` – manus for leksjonen: deler, kapitler, tekst, visning og hvilke deler av hjertet som framheves
+- `hjerte3d.js` – 3D-hjertet som slår (sammentrekning, klaffer, blodstrøm og ledningssystem regnes ut i skyggeprogrammet)
+- `hjerte.json` og `hjerte.bin` – hjertet og de store karene hentet ut av organmodellen med `tools/hjerte_pakk.py`
+- `tools/lag_lyd.py` – lager lydfiler med naturlig norsk stemme (Google Cloud Text-to-Speech) til `lyd/<leksjon>/`
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
 - `flashkort.html` – flashkort for bein, muskler og organer med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
 
