@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kroppens Oppbygning og Funksjon</title>
-<meta name="claude:search" content="Forsiden til en norsk læringsnettside om menneskekroppen: anatomi, muskler, organer, fysiologi, farmakologi og sykdomslære. Fargerike temakort med egne illustrasjoner, snarveier til å fortsette der du slapp eller ta en oppgave, og en oversikt over resultatene dine fra oppgavene. Ser ut som en lys, fargerik læringsportal med et anatomisk kroppskart øverst.">
+<meta name="claude:search" content="Forsiden til en norsk læringsnettside om menneskekroppen: anatomi, muskler, organer, blodårer, fysiologi, farmakologi og sykdomslære. Fargerike temakort med egne illustrasjoner, snarveier til å fortsette der du slapp eller ta en oppgave, og en oversikt over resultatene dine fra oppgavene. Ser ut som en lys, fargerik læringsportal med et anatomisk kroppskart øverst.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400&display=swap" rel="stylesheet">
 <style>
@@ -103,11 +103,11 @@ footer p{margin:0 0 4px;max-width:110ch}
   <div class="wrap hero">
     <div>
       <h1>Kroppens Oppbygning og Funksjon</h1>
-      <p class="lead">Lær hvordan kroppen er bygd og hvordan den virker, fra skjelettet og musklene til organer, legemidler og sykdom. Utforsk i 3D, og test deg selv med oppgaver.</p>
+      <p class="lead">Lær hvordan kroppen er bygd og hvordan den virker, fra skjelettet og musklene til organer, blodårer, legemidler og sykdom. Utforsk i 3D, og test deg selv med oppgaver.</p>
       <div class="short">
         <a class="sc main" id="continue" href="skjelett.html"><small>Start her</small><b>Utforsk skjelettet</b></a>
-        <a class="sc" href="organer.html"><small>Nytt</small><b>Utforsk organene</b></a>
-        <a class="sc wide" id="kortSc" href="flashkort.html"><small>Repeter med flashkort</small><b>Bein, muskler og organer, med repetisjon av det du bommer på</b></a>
+        <a class="sc" href="blodarer.html"><small>Nytt</small><b>Utforsk blodårene</b></a>
+        <a class="sc wide" id="kortSc" href="flashkort.html"><small>Repeter med flashkort</small><b>Bein, muskler, organer og blodårer, med repetisjon av det du bommer på</b></a>
       </div>
     </div>
     <figure class="body-map">
@@ -119,7 +119,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 
 <main>
   <section class="band wrap" id="temaer" aria-labelledby="tTitle">
-    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet, musklene, organene og den første fysiologileksjonen er klare. De andre kommer etter hvert, i samme stil.</p></div>
+    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet, musklene, organene, blodårene og den første fysiologileksjonen er klare. De andre kommer etter hvert, i samme stil.</p></div>
     <div class="grid" id="cards"></div>
   </section>
 
@@ -131,7 +131,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 </main>
 
 <footer><div class="wrap">
-  <p>3D-modellene i skjelettdelen er fra BodyParts3D, © The Database Center for Life Science, lisensiert under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Illustrasjonene på denne siden er laget for nettstedet. Musklene er fra Z-Anatomy (CC BY-SA 4.0), som også bygger på BodyParts3D. Til læring, ikke klinisk bruk.</p>
+  <p>3D-modellene i skjelettdelen er fra BodyParts3D, © The Database Center for Life Science, lisensiert under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Illustrasjonene på denne siden er laget for nettstedet. Musklene, organene og blodårene er fra Z-Anatomy (CC BY-SA 4.0), som også bygger på BodyParts3D. Til læring, ikke klinisk bruk.</p>
 </div></footer>
 
 <!-- Illustrasjoner til temakortene -->
@@ -200,6 +200,24 @@ footer p{margin:0 0 4px;max-width:110ch}
     <path d="M144 104c-2-10-6-18-12-22" stroke="#4a7bd0" stroke-width="6" stroke-linecap="round" fill="none"/>
     <path d="M128 118c4-6 10-8 16-8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none"/>
   </g></svg>
+</template>
+<template id="art-blodarer">
+<svg viewBox="0 0 300 200" aria-hidden="true"><defs>
+  <linearGradient id="bA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a6b"/><stop offset=".5" stop-color="#e0302f"/><stop offset="1" stop-color="#9c1220"/></linearGradient>
+  <linearGradient id="bV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fb0ff"/><stop offset=".5" stop-color="#3f63d6"/><stop offset="1" stop-color="#22378f"/></linearGradient>
+  <radialGradient id="bC" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff9384"/><stop offset=".6" stop-color="#d92c36"/><stop offset="1" stop-color="#8f1020"/></radialGradient>
+  <filter id="bSh"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3a0714" flood-opacity=".4"/></filter></defs>
+  <circle cx="150" cy="100" r="88" fill="#ffc9cf" opacity=".3"/>
+  <g filter="url(#bSh)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#3f63d6"><path d="M126 200C128 150 124 110 126 62" stroke="url(#bV)" stroke-width="17"/>
+      <path d="M126 70C122 48 104 40 84 30M126 66c0-20 2-34-4-54" stroke-width="8"/><path d="M125 120c-18 2-34 10-52 8M126 158c-16 4-26 18-44 22" stroke-width="7"/>
+      <path d="M84 30c-12-4-20-2-32-8M73 128c-10 0-16 6-28 4M73 128c-8-4-14-12-24-14M82 180c-8 2-12 8-20 10" stroke-width="4"/></g>
+    <g stroke="#d92c36"><path d="M168 200c-2-50 6-86 2-124-2-26-34-26-34 2" stroke="url(#bA)" stroke-width="18"/>
+      <path d="M160 58c2-18-2-30 2-48M170 66c14-16 32-18 50-30" stroke-width="8"/><path d="M170 118c18 0 32 10 52 6M169 154c18 2 28 16 46 22" stroke-width="7"/>
+      <path d="M220 36c12-6 18-4 30-12M222 124c12-2 18 4 30 2M222 124c8-6 12-14 24-18M215 176c8 4 14 8 24 10" stroke-width="4"/></g>
+    <path d="M164 180c0-40 4-72 3-96" stroke="#fff" stroke-width="3" opacity=".45"/><path d="M122 186c1-40-1-70 0-100" stroke="#fff" stroke-width="3" opacity=".4"/>
+  </g>
+  <g><ellipse cx="268" cy="66" rx="13" ry="10" fill="url(#bC)"/><ellipse cx="268" cy="66" rx="6" ry="4" fill="#8f1020" opacity=".5"/><ellipse cx="32" cy="78" rx="12" ry="9" fill="url(#bC)"/><ellipse cx="32" cy="78" rx="5.5" ry="3.6" fill="#8f1020" opacity=".5"/><ellipse cx="258" cy="154" rx="10" ry="8" fill="url(#bC)"/></g></svg>
 </template>
 <template id="art-fysiologi">
 <svg viewBox="0 0 300 200" aria-hidden="true"><defs>
@@ -272,6 +290,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     {id:'skjelett', navn:'Anatomi: skjelettet', tekst:'Alle 206 bein i 3D med norske og latinske navn, landemerker og oppgaver.', c:'#1d9a8c', ci:'#fff', open:true},
     {id:'muskler', navn:'Anatomi: musklene', tekst:'186 muskler og sener i 3D i lag fra ytterst til dypt, med utspring, feste, funksjon, nerve og oppgaver.', c:'#e5484d', ci:'#fff', open:true},
     {id:'organer', navn:'Anatomi: organene', tekst:'88 organer og strukturer i 3D, fra hjernen til bekkenet, med realistisk vev, hva de gjør, hvor de ligger og oppgaver.', c:'#e05c8a', ci:'#fff', open:true},
+    {id:'blodarer', navn:'Anatomi: blodårene', tekst:'Hele åretreet i 3D. De 104 viktigste arteriene og venene for medisinstudenter har navn, med hva de forsyner, forløp, klinikk og oppgaver.', c:'#b8324f', ci:'#fff', open:true},
     {id:'fysiologi', navn:'Fysiologi', tekst:'Hvordan kroppen virker, forklart med animasjoner, stemme og repetisjonskort. Først ut: hjertesyklusen.', c:'#3b82d6', ci:'#fff', open:true, cta:[['Se hjertesyklusen', 'fysiologi.html#hjertesyklus'], ['Repetisjonskort', 'fysiologi.html#kort']]},
     {id:'farmakologi', navn:'Farmakologi', tekst:'Hvordan legemidler tas opp, virker og skilles ut av kroppen.', c:'#e69a1c', ci:'#2a1a00'},
     {id:'sykdom', navn:'Sykdomslære', tekst:'Hva som skjer når noe går galt: betennelse, infeksjon og vanlige sykdommer.', c:'#7a4fc9', ci:'#fff'},
@@ -286,13 +305,14 @@ footer p{margin:0 0 4px;max-width:110ch}
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   // Fortsett der du slapp
   try { const last = JSON.parse(get('kroppen-sist') || 'null');
-    if (last && /^[a-z0-9-]+$/.test(last.id)){ const a = document.getElementById('continue'); a.href = (['muskler.html', 'organer.html'].includes(last.page) ? last.page : 'skjelett.html') + '#' + last.id;
+    if (last && /^[a-z0-9-]+$/.test(last.id)){ const a = document.getElementById('continue'); a.href = (['muskler.html', 'organer.html', 'blodarer.html'].includes(last.page) ? last.page : 'skjelett.html') + '#' + last.id;
       a.querySelector('small').textContent = 'Fortsett der du slapp'; a.querySelector('b').textContent = last.name; } } catch {}
   // Fremgang: beste resultat per tema, område, oppgavetype og språk
   const AREAS = {
     skjelett: [['hode','Hode og hals'],['rygg','Ryggsøyle'],['bryst','Brystkasse'],['arm','Skulder, arm og hånd'],['bein','Bekken, bein og fot'],['alle','Hele kroppen']],
     muskler: [['hode','Hode og hals'],['rygg','Rygg og nakke'],['bryst','Bryst, mage og bekkenbunn'],['arm','Skulder, arm og hånd'],['bein','Hofte, bein og fot'],['alle','Hele kroppen']],
     organer: [['hjerne','Hjernen'],['hals','Munn og hals'],['bryst','Brysthulen'],['buk','Bukhulen'],['bekken','Bekkenet'],['alle','Hele kroppen']],
+    blodarer: [['hode','Hode og hals'],['hjerne','Hjernen'],['bryst','Brystet'],['buk','Buken'],['bekken','Bekkenet'],['arm','Armen'],['bein','Beinet'],['alle','Hele kroppen']],
   };
   const MODES = [['click','no','Klikk, norsk'],['click','la','Klikk, latin'],['write','no','Skriv, norsk'],['write','la','Skriv, latin']];
   const best = (prefix, area, type, lang) => get(`${prefix}-${area}-${type}-${lang}`) || (prefix === 'kroppen-best' && lang === 'no' ? get(`${prefix}-${area}-${type}`) : null);
@@ -309,7 +329,7 @@ footer p{margin:0 0 4px;max-width:110ch}
   {
     let S = {}, N = {}; try { S = JSON.parse(get('kroppen-kort') || '{}') || {}; N = JSON.parse(get('kroppen-kort-tall') || '{}') || {}; } catch {}
     const now = Date.now();
-    for (const [id, fall] of [['skjelett', 120], ['muskler', 186], ['organer', 88]]) K.deck[id] = {total: +N[id] || fall, seen:0, kan:0, due:0};
+    for (const [id, fall] of [['skjelett', 120], ['muskler', 186], ['organer', 88], ['blodarer', 104]]) K.deck[id] = {total: +N[id] || fall, seen:0, kan:0, due:0};
     for (const [k, v] of Object.entries(S)){ const d = K.deck[k.split(':')[0]]; if (!d || !Array.isArray(v)) continue;
       d.seen++; K.seen++; if (v[0] >= 3){ d.kan++; K.kan++; } if (v[1] <= now){ d.due++; K.due++; } }
     const sc = document.getElementById('kortSc');
@@ -317,13 +337,13 @@ footer p{margin:0 0 4px;max-width:110ch}
   }
   const kortBox = () => `<div class="pbox"><h3>Flashkort</h3><p class="sub">Kort du kan (repetert riktig minst tre ganger på rad), og kort som venter på repetisjon.</p>
     <div class="prow phead" style="grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr)"><span></span><span>Kan</span><span>Å repetere</span></div>` +
-    [['skjelett','Skjelettet','#1d9a8c'],['muskler','Musklene','#e5484d'],['organer','Organene','#e05c8a']].map(([id, navn, col]) => { const d = K.deck[id], pct = Math.round(d.kan / d.total * 100);
+    [['skjelett','Skjelettet','#1d9a8c'],['muskler','Musklene','#e5484d'],['organer','Organene','#e05c8a'],['blodarer','Blodårene','#b8324f']].map(([id, navn, col]) => { const d = K.deck[id], pct = Math.round(d.kan / d.total * 100);
       return `<div class="prow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr)"><span>${navn}</span><span class="cell"><span class="bar" role="img" aria-label="${d.kan} av ${d.total} kort"><i style="width:${pct}%;--pc:${col}"></i></span><small>${d.kan} av ${d.total}</small></span><span class="cell"><small>${d.seen ? d.due : '–'}</small></span></div>`; }).join('') +
     `<p class="cta"><a class="alt" href="flashkort.html">${K.due ? 'Repeter nå' : 'Øv med flashkort'}</a></p></div>`;
-  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d') + box('organer', 'kroppen-o-best', 'Organene', '#e05c8a') + kortBox();
+  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d') + box('organer', 'kroppen-o-best', 'Organene', '#e05c8a') + box('blodarer', 'kroppen-b-best', 'Blodårene', '#b8324f') + kortBox();
   document.getElementById('sum').innerHTML = taken
     ? `<div><b>${taken} av ${total}</b><span>oppgaver tatt</span></div><div><b>${Math.round(pctSum / taken)} %</b><span>gjennomsnitt, beste forsøk</span></div>` + (K.seen ? `<div><b>${K.kan}</b><span>flashkort du kan</span></div>` : '')
-    : `<p class="empty">Du har ikke tatt noen oppgaver ennå. Ta din første i <a href="skjelett.html#oppgaver">skjelettet</a>, <a href="muskler.html#oppgaver">musklene</a> eller <a href="organer.html#oppgaver">organene</a>, så dukker resultatet opp her.</p>`;
+    : `<p class="empty">Du har ikke tatt noen oppgaver ennå. Ta din første i <a href="skjelett.html#oppgaver">skjelettet</a>, <a href="muskler.html#oppgaver">musklene</a>, <a href="organer.html#oppgaver">organene</a> eller <a href="blodarer.html#oppgaver">blodårene</a>, så dukker resultatet opp her.</p>`;
 }
 </script>
 </body>

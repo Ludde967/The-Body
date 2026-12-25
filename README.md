@@ -1,6 +1,6 @@
 # Kroppen
 
-En læringsnettside om menneskekroppen. Moduler så langt: et interaktivt 3D-skjelett med alle 206 bein, 3D-muskler (186 muskler og sener) i lag fra ytterst til dypt, med utspring, feste, funksjon og nerve, og 3D-organer (over 100 organer og strukturer fra hjernen til bekkenet, med mann- og kvinnemodell) med realistisk vevsutseende. Alle har oppgaver der du klikker eller skriver navnet, på norsk eller latin.
+En læringsnettside om menneskekroppen. Moduler så langt: et interaktivt 3D-skjelett med alle 206 bein, 3D-muskler (186 muskler og sener) i lag fra ytterst til dypt, med utspring, feste, funksjon og nerve, og 3D-organer (over 100 organer og strukturer fra hjernen til bekkenet, med mann- og kvinnemodell) med realistisk vevsutseende, og 3D-blodårer (104 arterier og vener med navn, resten av åretreet uten navn). Alle har oppgaver der du klikker eller skriver navnet, på norsk eller latin.
 
 ## Kjøre lokalt
 Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m http.server`, og åpne http://localhost:8000.
@@ -16,6 +16,9 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `muscles.json` og `muscles.bin` – navn, forklaringer og geometri for musklene (gzip)
 - `organer.html` – 3D-organene med oppgaver
 - `organs.json` og `organs.bin` – navn, forklaringer og geometri for organene (gzip)
+- `blodarer.html` – 3D-blodårene med oppgaver, filter for arterier og vener
+- `vessels.json` og `vessels.bin` – navn, forklaringer og geometri for blodårene (gzip)
+- `tools/blodarer_*.py` – skriptene som henter blodårene fra Z-Anatomy, velger hvilke som får navn (`blodarer_definisjoner.py`) og pakker dem
 - `tools/organer_*.py` – skriptene som henter organene fra Z-Anatomy, lager de kvinnelige kjønnsorganene og endetarmen (`organer_kvinne.py`) og pakker dem
 - `rask.js` – felles ytelseshjelp for muskel- og organsidene: lett bilde mens modellen beveger seg (forenklede nett, tilpasset oppløsning), full kvalitet når den står stille
 - `fysiologi.html` – fysiologi med fortalte animasjoner: hjertesyklusen med roterbart 3D-hjerte, Wiggers-diagram, stemme og teksting, korte kapitler med innholdsliste, og repetisjonskort, pluss emnelisten for kommende leksjoner
@@ -24,7 +27,7 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `hjerte.json` og `hjerte.bin` – hjertet og de store karene hentet ut av organmodellen med `tools/hjerte_pakk.py`
 - `tools/lag_lyd.py` – lager lydfiler med naturlig norsk stemme (Google Cloud Text-to-Speech) til `lyd/<leksjon>/`
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
-- `flashkort.html` – flashkort for bein, muskler og organer med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
+- `flashkort.html` – flashkort for bein, muskler, organer og blodårer med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
 
 ## Lisens og kilder
 3D-modellene er fra BodyParts3D, © The Database Center for Life Science, lisensiert under CC BY 4.0

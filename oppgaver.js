@@ -1,4 +1,4 @@
-/* Felles oppgavemotor for skjelettet, musklene og organene.
+/* Felles oppgavemotor for skjelettet, musklene, organene og blodårene.
    Oppgavetype: klikk på strukturen eller skriv navnet. Språk: norsk eller latin.
    Språket bestemmer hvilket navn du får i klikkoppgavene og hvilket navn som godtas når du skriver.
    Beste resultat lagres per område, type og språk i localStorage. */
@@ -91,7 +91,12 @@ export class Quiz {
     const sideInName = !ts && ans.some(a => { SIDEW.lastIndex = 0; return SIDEW.test(a); });
     let s = sideInName ? bare(raw0) : bare(raw0.replace(SIDEW, ' ').replace(/\s+/g, ' ').trim());
     if (!s) return {ok:false};
-    const hit = ans.some(a => { const tol = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0; return a === s || lev(a, s) <= tol; });
+    let hit = ans.some(a => { const tol = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0; return a === s || lev(a, s) <= tol; });
+    // Navn som ligner («iliaca interna» og «iliaca externa»): et svar som passer bedre på en annen struktur er ikke en skrivefeil
+    if (hit && !ans.includes(s) && this.o.rivals){
+      const near = list => Math.min(...list.map(a => lev(a, s))), d = near(ans);
+      if (this.o.rivals(t).some(r => near(this.o.answers(r, this.state.lang).map(a => bare(norm(a)))) < d)) hit = false;
+    }
     if (hit && side && ts){ const said = /^(venstre|sinist)/.test(side[1]) ? 'v' : 'h'; if (said !== ts) return {ok:false, side:true}; }
     if (!hit){ // riktig navn på feil språk gir et hint
       const other = this.o.answers(t, this.state.lang === 'la' ? 'no' : 'la').map(a => bare(norm(a)));
