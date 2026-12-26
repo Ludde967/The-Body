@@ -67,7 +67,22 @@ nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
 .h3labels span.v{color:#ffe6b8;border-color:rgba(255,220,150,.4)}
 .loading{position:absolute;inset:0;display:grid;place-content:center;gap:10px;color:#c9d2dc;font-size:15px;text-align:center;z-index:3;padding:20px}
 .loading[hidden]{display:none}
-.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.drag{display:flex;align-items:center;gap:6px;margin:6px 4px 0;font-size:13px;color:#9fb0c2}
+#chart{touch-action:none;cursor:ew-resize}
+.drag svg{width:16px;height:16px;flex:none}
+.setwrap{position:relative}
+.setpop{position:absolute;right:0;bottom:calc(100% + 8px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-width:250px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+.setpop .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;font-size:15px;border-top:1px solid var(--line)}
+.setpop .row:first-child{border-top:0}
+.setpop select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 8px;font-size:14px;max-width:150px}
+.sw{width:46px;height:28px;border-radius:14px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.sw[aria-checked=true]{background:var(--acc)}
+.sw[aria-checked=true]::after{transform:translateX(18px)}
+.sw:disabled{opacity:.4}
+.toc .stage-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accInk);margin:14px 10px 4px}
+.toc .stage-h:first-child{margin-top:4px}
+.read{display:none}
 .read div{background:#18202a;border:1px solid #253040;border-radius:10px;padding:6px 9px}
 .read span{display:block;font-size:11.5px;color:#93a0af}
 .read b{font-size:17px;font-variant-numeric:tabular-nums}
@@ -180,6 +195,8 @@ footer p{margin:0 0 6px;max-width:110ch}
   .player{border-radius:0;border-inline:0;margin-inline:calc(-1 * max(3vw,16px))}
   .controls{padding:8px 10px;gap:6px}
   .controls .lbl,.controls .hide-s{display:none}
+  .controls{flex-wrap:nowrap}
+  .controls .btn{padding-inline:11px}
   .controls select{max-width:120px}
   .read b{font-size:15px}
   .caption{padding:12px 14px 4px}
@@ -200,21 +217,19 @@ footer p{margin:0 0 6px;max-width:110ch}
   <div class="intro">
     <div class="kicker">Fysiologi · fortalte animasjoner</div>
     <h1>Hvordan kroppen virker</h1>
-    <p>Se det skje mens det blir forklart. Hver leksjon er en animasjon med stemme og tekst, delt i korte kapitler, med repetisjonskort til slutt.</p>
+    <p>Først en kort oversikt, så punkt for punkt. Stemmen forklarer, og hjertet og kurvene viser deg hva som skjer.</p>
   </div>
 
   <section class="player" id="hjertesyklus" aria-labelledby="lTitle">
     <div class="ptitle"><h2 id="lTitle">Hjertesyklusen</h2><small id="lMeta"></small></div>
     <div class="stage">
       <div class="p3d" id="p3d" aria-label="Roterbart 3D-hjerte som slår">
-        <div class="hud"><span class="tag phase" id="hPhase">Atriesystole</span><span class="tag" id="hSys">Diastole</span><span class="tag" id="hAV">AV-klaffer: åpne</span><span class="tag" id="hSL">Aorta- og pulmonalklaff: lukket</span></div>
+        <div class="hud"><span class="tag phase" id="hPhase">Atriesystole</span></div>
         <div class="loading" id="loading"><span id="loadTxt">Laster 3D-hjertet …</span></div>
         <div class="hint3d">Dra for å snu · rull eller knip for å zoome</div>
         <div class="vtools">
-          <div class="seg3" role="group" aria-label="Visning"><button data-m="ute" aria-pressed="true">Utsiden</button><button data-m="snitt" aria-pressed="false">Snitt</button><button data-m="xray" aria-pressed="false">Gjennomsiktig</button></div>
-          <button class="chip" id="bLabels" aria-pressed="true">Navn</button>
-          <button class="chip" id="bRot" aria-pressed="false">Roter</button>
-          <button class="chip" id="bHome">Nullstill</button>
+          <div class="seg3" role="group" aria-label="Visning"><button data-m="hel" aria-pressed="true">Hele hjertet</button><button data-m="delt" aria-pressed="false">Delt i to</button><button data-m="xray" aria-pressed="false">Gjennomsiktig</button></div>
+          <button class="chip" id="bHome" aria-label="Nullstill visningen" title="Nullstill visningen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="start" id="startBox">
           <button id="bStart" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.18)"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></svg>Spill av forklaringen</button>
@@ -223,7 +238,7 @@ footer p{margin:0 0 6px;max-width:110ch}
       </div>
       <div class="pchart">
         <svg id="chart" viewBox="0 0 420 392" role="img" aria-label="Wiggers-diagram: trykk i aorta, venstre ventrikkel og venstre forkammer, volum i venstre ventrikkel, EKG og hjertetoner gjennom én hjertesyklus"></svg>
-        <div class="read"><div><span>Trykk, venstre ventrikkel</span><b id="rLV">–</b></div><div><span>Trykk i aorta</span><b id="rAO">–</b></div><div><span>Volum, venstre ventrikkel</span><b id="rV">–</b></div></div>
+        <p class="drag" id="dragHint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 12h8M5 12l3-3M5 12l3 3M19 12l-3-3M19 12l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Dra den gule streken for å se hver fase. Hjertet følger med.</p>
       </div>
     </div>
     <div class="below">
@@ -234,14 +249,18 @@ footer p{margin:0 0 6px;max-width:110ch}
           <button class="btn" id="bPrev" type="button" aria-label="Forrige kapittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
           <button class="btn main" id="bPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" id="iPlay"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span id="tPlay">Spill av</span></button>
           <button class="btn" id="bNext" type="button" aria-label="Neste kapittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
-          <button class="btn toc-open" id="bToc" type="button" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Kapitler</button>
+          <button class="btn toc-open" id="bToc" type="button" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Kapitler</span></button>
           <span class="sp"></span>
-          <button class="btn hide-s" id="bAnim" type="button" aria-pressed="false" title="Frys animasjonen">Frys</button>
-          <button class="btn" id="bVoice" type="button" aria-pressed="true">Stemme</button>
-          <button class="btn" id="bSound" type="button" aria-pressed="false" title="Spill hjertetonene når klaffene lukkes">Hjertelyd</button>
-          <label class="lbl" for="sRate" style="font-size:13px;color:var(--mute)">Tempo</label>
-          <select id="sRate" aria-label="Tempo på stemmen"><option value=".8">Rolig</option><option value="1" selected>Normal</option><option value="1.2">Rask</option></select>
-          <select id="sVoice" aria-label="Velg stemme" hidden></select>
+          <div class="setwrap">
+            <button class="btn" id="bSet" type="button" aria-expanded="false" aria-controls="setPop" aria-label="Innstillinger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="hide-s">Innstillinger</span></button>
+            <div class="setpop" id="setPop" hidden>
+              <label class="row"><span>Stemme</span><button class="sw" id="bVoice" type="button" role="switch" aria-checked="true"></button></label>
+              <label class="row"><span>Hjertelyd</span><button class="sw" id="bSound" type="button" role="switch" aria-checked="false"></button></label>
+              <label class="row"><span>Frys animasjonen</span><button class="sw" id="bAnim" type="button" role="switch" aria-checked="false"></button></label>
+              <label class="row"><span>Tempo</span><select id="sRate"><option value=".8">Rolig</option><option value="1" selected>Normal</option><option value="1.2">Rask</option></select></label>
+              <label class="row" id="voiceRow" hidden><span>Stemme</span><select id="sVoice"></select></label>
+            </div>
+          </div>
         </div>
         <p class="vnote" id="vNote" hidden></p>
       </div>
@@ -392,12 +411,10 @@ const heart = new Heart3D($('p3d'));
 let userMode = null;
 function setModeBtns(m){ document.querySelectorAll('.seg3 button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m))); }
 document.querySelector('.seg3').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; userMode = b.dataset.m; setModeBtns(userMode); if (heart.ready){ heart.setMode(userMode); heart.home(); } });
-$('bLabels').addEventListener('click', () => { const on = $('bLabels').getAttribute('aria-pressed') !== 'true'; $('bLabels').setAttribute('aria-pressed', String(on)); heart.setLabels(on); });
-$('bRot').addEventListener('click', () => { const on = $('bRot').getAttribute('aria-pressed') !== 'true'; $('bRot').setAttribute('aria-pressed', String(on)); heart.setAutoRotate(on); });
 $('bHome').addEventListener('click', () => { userMode = null; applyView(false, true); });
 function applyView(now, force){
   if (!heart.ready) return;
-  const v = CH[st.ch].view || {}, m = userMode || v.mode || 'ute';
+  const v = CH[st.ch].view || {}, m = userMode || v.mode || 'hel';
   setModeBtns(m);
   const changed = heart.mode !== m;
   heart.setMode(m); heart.highlight(v.hi || []);
@@ -415,13 +432,8 @@ function heartState(t, dt, focus){
 const avEase = {v:1}, slEase = {v:0};
 let lastHud = '';
 function drawHud(t){
-  const ph = phaseAt(t), i = PHASES.indexOf(ph), sys = t >= EV.MC && t < EV.AC, av = avOpen(t), sl = slOpen(t);
-  const key = i + '' + av + sl;
-  if (key !== lastHud){ lastHud = key;
-    $('hPhase').textContent = `${i + 1}. ${ph.n}`; $('hSys').textContent = sys ? 'Systole' : 'Diastole';
-    $('hAV').innerHTML = `AV-klaffer: <b>${av ? 'åpne' : 'lukket'}</b>`; $('hAV').className = 'tag ' + (av ? 'open' : 'shut');
-    $('hSL').innerHTML = `Aorta- og pulmonalklaff: <b>${sl ? 'åpne' : 'lukket'}</b>`; $('hSL').className = 'tag ' + (sl ? 'open' : 'shut'); }
-  $('rLV').textContent = Math.round(LVP(t)) + ' mmHg'; $('rAO').textContent = Math.round(AOP(t)) + ' mmHg'; $('rV').textContent = Math.round(LVV(t)) + ' ml';
+  const ph = phaseAt(t), i = PHASES.indexOf(ph), sys = t >= EV.MC && t < EV.AC, key = i + '' + sys;
+  if (key !== lastHud){ lastHud = key; $('hPhase').textContent = `${i + 1}. ${ph.n} · ${sys ? 'systole' : 'diastole'}`; }
 }
 
 /* ---------- Leksjonen: deler og korte kapitler ---------- */
@@ -438,7 +450,7 @@ const st = {ch:0, sent:0, playing:false, frozen:false, t:0, hold:0, gen:0, voice
   seen:new Set(JSON.parse(store.get('kroppen-fys-sett-' + LESSON.id) || '[]'))};
 const saveSeen = () => store.set('kroppen-fys-sett-' + LESSON.id, JSON.stringify([...st.seen]));
 // Innholdsliste
-$('tocList').innerHTML = LESSON.parts.map((p, pi) => `<details data-p="${pi}"><summary><i>${pi + 1}</i>${p.n}</summary><ol>` +
+$('tocList').innerHTML = LESSON.parts.map((p, pi) => (p.stage && p.stage !== LESSON.parts[pi - 1]?.stage ? `<div class="stage-h">${p.stage}</div>` : '') + `<details data-p="${pi}"><summary><i>${pi + 1}</i>${p.n}</summary><ol>` +
   CH.map((c, i) => [c, i]).filter(([c]) => c.part === pi).map(([c, i]) => `<li><button type="button" data-i="${i}"><small>${c.num}</small>${c.title}</button></li>`).join('') + '</ol></details>').join('');
 $('tocList').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b){ goCh(+b.dataset.i, true); closeToc(); } });
 // Fremdriftslinje: ett segment per kapittel, bredde etter lengde
@@ -462,7 +474,7 @@ function renderCaption(){
   $('bPrev').disabled = st.ch === 0; $('bNext').disabled = st.ch === CH.length - 1;
 }
 function goCh(i, play){
-  st.gen++; stopSpeech();
+  st.gen++; stopSpeech(); st.scrub = false; if (st.frozen) setFrozen(false);
   st.ch = Math.max(0, Math.min(CH.length - 1, i)); st.sent = 0;
   const c = CH[st.ch]; st.t = c.range[0]; st.hold = 0; userMode = null;
   if (!st.soundTouched) setSound(!!c.sound);
@@ -470,7 +482,7 @@ function goCh(i, play){
   history.replaceState(null, '', '#k' + c.id);
   if (play) startPlaying(); else renderCaption();
 }
-function startPlaying(){ st.playing = true; $('startBox').hidden = true; setPlayBtn(); speakSentence(); }
+function startPlaying(){ if (st.frozen) setFrozen(false); st.playing = true; $('startBox').hidden = true; setPlayBtn(); speakSentence(); }
 function pause(){ st.playing = false; st.gen++; stopSpeech(); setPlayBtn(); renderCaption(); }
 function setPlayBtn(){
   $('tPlay').textContent = st.playing ? 'Pause' : 'Spill av';
@@ -510,17 +522,17 @@ function pickVoices(){
   return all.sort((a, b) => score(b) - score(a));
 }
 function setupVoices(){
-  if (AUDIO){ $('bVoice').disabled = false; $('sVoice').hidden = true; $('vNote').hidden = true; return; }
+  if (AUDIO){ $('bVoice').disabled = false; $('voiceRow').hidden = true; $('vNote').hidden = true; return; }
   const vs = pickVoices(), sel = $('sVoice'), saved = store.get('kroppen-stemme');
   if (!vs.length){
-    st.voice = null; $('bVoice').disabled = true; $('bVoice').setAttribute('aria-pressed', 'false');
+    st.voice = null; $('bVoice').disabled = true; $('bVoice').setAttribute('aria-checked', 'false');
     $('vNote').hidden = false; $('vNote').textContent = synth ? 'Fant ingen norsk stemme i nettleseren din, så forklaringen går som tekst i lesetempo.' : 'Nettleseren din kan ikke lese opp tekst, så forklaringen går som tekst i lesetempo.';
     $('startNote').textContent = `Som tekst i lesetempo, rundt ${MIN} minutter. Du kan hoppe mellom kapitlene når du vil.`;
     return;
   }
-  $('bVoice').disabled = false; $('vNote').hidden = true; $('bVoice').setAttribute('aria-pressed', String(st.voiceOn));
+  $('bVoice').disabled = false; $('vNote').hidden = true; $('bVoice').setAttribute('aria-checked', String(st.voiceOn));
   st.voice = vs.find(v => v.name === saved) || vs[0];
-  sel.hidden = vs.length < 2;
+  $('voiceRow').hidden = vs.length < 2;
   sel.innerHTML = vs.map(v => `<option ${v === st.voice ? 'selected' : ''}>${v.name.replace(/</g, '')}</option>`).join('');
 }
 setupVoices();
@@ -528,12 +540,15 @@ if (synth && !AUDIO){ synth.addEventListener?.('voiceschanged', setupVoices); se
 const restart = () => { if (st.playing){ st.gen++; stopSpeech(); speakSentence(); } };
 $('sVoice').addEventListener('change', e => { st.voice = pickVoices().find(v => v.name === e.target.value) || st.voice; store.set('kroppen-stemme', st.voice.name); restart(); });
 $('sRate').addEventListener('change', e => { st.rate = +e.target.value; if (AUDIO) player.playbackRate = st.rate; else restart(); });
-$('bVoice').addEventListener('click', () => { st.voiceOn = !st.voiceOn; $('bVoice').setAttribute('aria-pressed', String(st.voiceOn)); restart(); });
+$('bVoice').addEventListener('click', () => { st.voiceOn = !st.voiceOn; $('bVoice').setAttribute('aria-checked', String(st.voiceOn)); restart(); });
 $('bPlay').addEventListener('click', () => st.playing ? pause() : (st.sent >= CH[st.ch].text.length ? goCh(st.ch + 1 < CH.length ? st.ch + 1 : 0, true) : startPlaying()));
 $('bStart').addEventListener('click', () => { initAudio(); startPlaying(); });
 $('bPrev').addEventListener('click', () => goCh(st.ch - 1, st.playing));
 $('bNext').addEventListener('click', () => goCh(st.ch + 1, st.playing));
-$('bAnim').addEventListener('click', () => { st.frozen = !st.frozen; $('bAnim').setAttribute('aria-pressed', String(st.frozen)); });
+function setFrozen(on){ st.frozen = on; $('bAnim').setAttribute('aria-checked', String(on)); }
+$('bAnim').addEventListener('click', () => setFrozen(!st.frozen));
+$('bSet').addEventListener('click', e => { e.stopPropagation(); const o = $('setPop').hidden; $('setPop').hidden = !o; $('bSet').setAttribute('aria-expanded', String(o)); });
+document.addEventListener('click', e => { if (!e.target.closest('.setwrap')){ $('setPop').hidden = true; $('bSet').setAttribute('aria-expanded', 'false'); } });
 addEventListener('keydown', e => {
   if (e.target.closest('input,select,textarea,[role=button]') || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight'){ goCh(st.ch + 1, st.playing); } else if (e.key === 'ArrowLeft'){ goCh(st.ch - 1, st.playing); }
@@ -542,7 +557,7 @@ addEventListener('keydown', e => {
 // Hjertetoner med Web Audio
 let ac = null;
 function initAudio(){ if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch {} if (ac && ac.state === 'suspended') ac.resume(); }
-function setSound(on){ st.soundOn = on; $('bSound').setAttribute('aria-pressed', String(on)); }
+function setSound(on){ st.soundOn = on; $('bSound').setAttribute('aria-checked', String(on)); }
 $('bSound').addEventListener('click', () => { initAudio(); st.soundTouched = true; setSound(!st.soundOn); });
 function thump(freq, dur, gain){
   if (!ac || !st.soundOn) return;
@@ -553,14 +568,35 @@ function thump(freq, dur, gain){
   o.connect(f).connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + .05);
 }
 
+/* ---------- Dra streken i diagrammet ---------- */
+const chartEl = $('chart');
+function tAt(e){ const r = chartEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 420; return Math.max(0, Math.min(T - 1e-4, (x - X0) / (X1 - X0) * T)); }
+chartEl.addEventListener('pointerdown', e => { if (st.playing) pause(); st.scrub = true; chartEl.setPointerCapture(e.pointerId); st.t = tAt(e); $('dragHint').textContent = 'Slipp for å se fasen. Trykk «Spill av» for å fortsette forklaringen.'; });
+chartEl.addEventListener('pointermove', e => { if (st.scrub && e.buttons) st.t = tAt(e); });
+const endScrub = () => { if (!st.scrub) return; st.scrub = false; setFrozen(true); };
+chartEl.addEventListener('pointerup', endScrub); chartEl.addEventListener('pointercancel', endScrub);
+// Punktet som forklares, merket i diagrammet
+const pinG = document.createElementNS('http://www.w3.org/2000/svg', 'g'); pinG.setAttribute('font-family', 'Inter Tight,system-ui,sans-serif'); chartEl.querySelector('g').appendChild(pinG);
+let pinFor = null;
+function drawPin(c){
+  if (pinFor === c) return; pinFor = c;
+  if (c.pin === undefined){ pinG.innerHTML = ''; return; }
+  const x = xs(c.pin), left = c.pin > .5, w = c.title.length * 5.4;
+  pinG.innerHTML = `<line x1="${x}" x2="${x}" y1="${P.y0 - 8}" y2="${S.y + 8}" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/>
+    <rect x="${left ? x - 18 - w : x + 6}" y="${P.y0 + 2}" width="${w + 12}" height="17" rx="8" fill="#ffffff"/>
+    <text x="${left ? x - 12 : x + 12}" y="${P.y0 + 14}" font-size="10.5" font-weight="600" fill="#10161f" text-anchor="${left ? 'end' : 'start'}">${c.title}</text>`;
+}
+
 /* ---------- Animasjonsløkka ---------- */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = performance.now();
 function frame(now){
   const real = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
-  const c = CH[st.ch], [a, b] = c.range;
+  const c = CH[st.ch], [a, b] = c.seg?.[st.sent] || c.range;
   let dt = 0;
-  if (!st.frozen && !document.hidden){
+  const pinned = c.pin !== undefined && st.playing && st.sent === 0 && !st.scrub;   // første setning: hjertet står stille i øyeblikket som forklares
+  if (pinned){ st.t += (c.pin - st.t) * Math.min(1, real * 6); st.hold = 0; }
+  else if (!st.frozen && !st.scrub && !document.hidden){
     if (st.hold > 0){ st.hold -= real; if (st.hold <= 0) st.t = a; }
     else {
       dt = real * c.rate * (reduce ? .6 : 1);
@@ -571,7 +607,7 @@ function frame(now){
     }
   }
   if (heart.ready) heart.setState(heartState(st.t, dt, c.focus));
-  drawChart(st.t, c.focus, c.range); drawHud(st.t);
+  drawChart(st.t, c.focus, c.seg?.[st.sent] || c.range); drawPin(c); drawHud(st.t);
   requestAnimationFrame(frame);
 }
 { const m = /^#k(\d+-\d+)$/.exec(location.hash), i = m ? CH.findIndex(c => c.id === m[1]) : -1; if (i > 0){ st.ch = i; st.t = CH[i].range[0]; } }
