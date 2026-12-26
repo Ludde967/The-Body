@@ -201,6 +201,7 @@ dialog.sok[open]{display:flex;flex-direction:column}
 dialog.sok::backdrop{background:rgba(8,12,15,.6)}
 .sok *{box-sizing:border-box}
 .sok-felt{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-bottom:1px solid var(--l);flex:none}
+.sok-felt svg{width:18px;height:18px;flex:none}
 .sok-felt input{flex:1;min-width:0;font:inherit;font-size:18px;border:0;outline:0;background:none;color:inherit;min-height:44px;padding:0}
 .sok-felt input::placeholder{color:var(--m)}
 .sok-felt input::-webkit-search-cancel-button{display:none}

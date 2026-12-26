@@ -1,7 +1,7 @@
 /* Menyen på hele nettstedet, og listen over mappene. Dette er det eneste stedet sidene er listet opp.
 
    En ny side trenger bare dette:
-     <link rel="stylesheet" href="felles.css?v=dedcd072">            i <head>
+     <link rel="stylesheet" href="felles.css?v=27ef31e6">            i <head>
      <script src="meny.js"></script>                      først i <body>, lager toppen av siden
      <main class="side"> … </main>
    og én linje i MAPPER under. Da kommer den i menyen og som mappe på siden over. Søket lastes først når det brukes.
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[
 
 /* Søket hentes først når noen er på vei til å bruke det */
 let sok = null;
-const hentSok = () => sok ||= import('./sok.js?v=154ff31f');
+const hentSok = () => sok ||= import('./sok.js?v=ce031c7e');
 const apneSok = () => hentSok().then(m => m.apne());
 document.addEventListener('pointerover', e => { if (e.target.closest?.('[data-sok]')) hentSok(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-sok]')) apneSok(); });

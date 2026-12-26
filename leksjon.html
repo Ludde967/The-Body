@@ -6,7 +6,8 @@
 <title>Fysiologi · Kroppens Oppbygning og Funksjon</title>
 <meta name="claude:search" content="Fortalt fysiologileksjon på norsk: en stemme forklarer mens et 3D-organ og diagrammer viser hva som skjer. Korte kapitler, teksting, et diagram du kan dra i, og repetisjonskort med norske og latinske navn.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="felles.css?v=dedcd072">
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 /* VOICE: en rolig forelesning der du ser det som skjer mens det blir forklart.
@@ -19,7 +20,6 @@
 .intro{padding-block:22px 12px}
 .intro h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.04;letter-spacing:-.025em}
 .intro p{margin:6px 0 0;color:var(--mute);max-width:66ch}
-.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accInk)}
 /* Spilleren */
 .player{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .ptitle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:12px 18px;border-bottom:1px solid var(--line)}
@@ -190,12 +190,11 @@ footer p{margin:0 0 6px;max-width:110ch}
 </style>
 </head>
 <body>
-<script src="meny.js?v=a2d63915"></script>
+<script src="meny.js?v=f81995bd"></script>
 
 <div class="wrap">
   <div class="crumbs"><a href="fysiologi.html">Fysiologi</a> <span aria-hidden="true">›</span> <a id="crumbSys" href="fysiologi.html"></a></div>
   <div class="intro">
-    <div class="kicker" id="lKicker">Fysiologi · fortalt leksjon</div>
     <h1 id="lH1">Laster leksjonen …</h1>
     <p id="lLead">Først en kort oversikt, så punkt for punkt. Stemmen forklarer, og modellen og kurvene viser deg hva som skjer.</p>
   </div>
@@ -281,6 +280,6 @@ footer p{margin:0 0 6px;max-width:110ch}
   <p id="voiceCredit">Stemmen er talesyntesen i nettleseren eller telefonen din, så den kan låte litt forskjellig fra enhet til enhet. Teksten vises alltid, også uten lyd.</p>
 </div></footer>
 
-<script type="module" src="leksjon.js?v=40e12cfb"></script>
+<script type="module" src="leksjon.js?v=96d78ec6"></script>
 </body>
 </html>
