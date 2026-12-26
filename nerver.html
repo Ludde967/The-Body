@@ -195,7 +195,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { Quiz } from './oppgaver.js';
+import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js';
 import { MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js';
 
 /* ---------- Emner i appen ---------- */
@@ -355,7 +355,7 @@ const SEL = new THREE.Color('#ff3fb4'), HOV = new THREE.Color('#19d3c5'), OK = n
 // Den valgte nerven skinner svakt gjennom det som ligger foran, så du finner den selv om den ligger dypt
 const glow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color:'#ff3fb4', transparent:true, opacity:.5, depthTest:false, depthWrite:false}));
 glow.renderOrder = 10; glow.visible = false; scene.add(glow);
-const flashes = new Map(); let shadowKey = '';
+const BEIN_SYNLIG = boneMat.opacity, flashes = new Map(); let shadowKey = '';
 function isHidden(b){
   if (isolate && selected) return b !== selected;
   return hiddenSet.has(b.id) || wrongType(b);
@@ -365,27 +365,28 @@ function ghostMat(mat, ghost){
 }
 const on = id => $(id).getAttribute('aria-pressed') === 'true';
 function paint(){
+  const solo = isolerer(Q), hov = kanPeke(Q) ? hovered : null; canvas.style.cursor = Q && hov ? 'pointer' : '';
   let shown = null;
   ORG.forEach(b => {
     const hidden = isHidden(b);
-    const ghost = !hidden && focusRegion && b.region !== focusRegion;
-    b.group.visible = !hidden; ghostMat(b.mat, ghost);
+    const ghost = !hidden && (solo ? b !== Q.target && !flashes.has(b.id) : focusRegion && b.region !== focusRegion);
+    b.group.visible = !hidden; ghostMat(b.mat, ghost); b.group.castShadow = !(solo && ghost);
     const fl = flashes.get(b.id) || flashes.get(b.base), qt = Q && Q.target === b && Q.mode === 'write';
-    if ((b === selected || qt) && b.group.visible) shown = b;
-    const strong = fl ? fl.c : b === hovered ? HOV : (b === selected || qt) ? SEL : null;
+    if ((b === selected || qt || (solo ? b === Q.target : Q && b === hov)) && b.group.visible) shown = b;
+    const strong = fl ? fl.c : b === hov ? HOV : (b === selected || qt) ? SEL : null;
     b.mat.color.copy(b.mat.userData.base); if (strong) b.mat.color.lerp(strong, .85);
     b.mat.emissive.copy(strong || BLACK); b.mat.emissiveIntensity = strong ? .3 : 0;
     b.ghost = !!(ghost || hidden);
   });
   DECOR.forEach(d => {
     const hidden = (isolate && selected) || !on(d.btn) || (showType && d.btn === 'bSmall');
-    d.mesh.visible = !hidden; ghostMat(d.mat, !hidden && focusRegion && d.region !== focusRegion);
+    d.mesh.visible = !hidden; ghostMat(d.mat, !hidden && (solo || (focusRegion && d.region !== focusRegion))); d.mesh.castShadow = !solo;
   });
-  glow.visible = !!shown; if (shown) glow.geometry = shown.group.geometry;
-  bonesGroup.visible = on('bBones');
+  glow.visible = !!shown; if (shown){ glow.geometry = shown.group.geometry; glow.material.color.copy(flashes.get(shown.id)?.c || (shown === hov ? HOV : SEL)); }
+  boneMat.opacity = solo ? .05 : BEIN_SYNLIG; bonesGroup.visible = on('bBones');
   $('bUnhide').hidden = !hiddenSet.size; $('bUnhide').textContent = `Vis skjulte (${hiddenSet.size})`;
   // skyggene tegnes på nytt bare når noe blir synlig eller usynlig (ikke ved hover og markering)
-  const sk = [...ORG.map(b => b.group), ...DECOR.map(d => d.mesh)].map(m => m.visible ? (m.material.transparent ? 2 : 1) : 0).join('');
+  const sk = [...ORG.map(b => b.group), ...DECOR.map(d => d.mesh)].map(m => m.visible ? (m.material.transparent ? 2 : 1) : 0).join('') + +solo;
   if (sk !== shadowKey){ shadowKey = sk; renderer.shadowMap.needsUpdate = true; }
   invalidate();
 }
@@ -490,14 +491,14 @@ const quiz = new Quiz({
   rivals: t => ORG.filter(b => b.base !== t.base),
   sideOf: b => b.side, sidedClick: false,
   menuNote: (type, lang) => type === 'click'
-    ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig nerve i modellen. Begge sider godtas. Bruk knappene under modellen, for eksempel «Motoriske», for å se bedre.`
-    : `En nerve blir markert i rosa, og du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «n. medianus»' : 'på norsk, for eksempel «isjiasnerven». Det vanlige latinske navnet er også godkjent'}. Små skrivefeil er greit, og side kan du ta med eller la være.`,
+    ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig nerve i modellen. Svarer du feil, blir den riktige grønn. Begge sider godtas. Bruk knappene under modellen, for eksempel «Motoriske», for å se bedre.`
+    : `Én nerve vises i rosa og resten blir gjennomsiktig. Du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «n. medianus»' : 'på norsk, for eksempel «isjiasnerven». Det vanlige latinske navnet er også godkjent'}. Små skrivefeil er greit, og side kan du ta med eller la være.`,
   onStart(area, type){ Q = quiz.state; select(null); hiddenSet.clear(); isolate = false; setType(''); setRegion(type === 'click' && area !== 'alle' ? area : null, false);
     if (type === 'click'){ if (area === 'alle') resetView(); else frameRegion(area); } },
-  onShow(t, mode){ if (wrongType(t)) setType(''); paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*2.4, .16)); },
+  onShow(t, mode){ flashes.clear(); if (wrongType(t)) setType(''); paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*2.4, .16)); },
   onFlash: flash, colors: {OK, NO},
-  onReveal(t, mode){ if (mode === 'click') flyTo(centerOf(t), Math.max(t.size*3.2, .2)); },
-  onDone(){ paint(); },
+  onReveal(t, mode, feil){ if (mode === 'click') flyTo(...svarUtsnitt(t, feil, centerOf, Math.max(t.size*3.2, .2))); },
+  onDone(){ flashes.clear(); paint(); },
   onStop(){ Q = null; flashes.clear(); setRegion(null, false); setType(''); paint(); resetView(); },
 });
 window.__quiz = quiz; window.__pickAt = (x, y) => { const r = canvas.getBoundingClientRect(); const b = pick({clientX:r.left+x*r.width, clientY:r.top+y*r.height}); return b && b.id; }; window.__view = (t, p) => { fly = null; controls.target.set(...t); camera.position.set(...p); controls.update(); invalidate(); }; // for testing
@@ -548,7 +549,7 @@ function loop(){
   if (flashes.size){ let ch = false; for (const [k, f] of flashes) if (now > f.until){ flashes.delete(k); ch = true; } if (ch) paint(); }
   hoverStep(now); if (updateControls(now)) moving = true;
   if (moving){ lastMotion = now; aoDone = false; }
-  const wantAO = useAO && !focusRegion, settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
+  const wantAO = useAO && !focusRegion && !isolerer(Q), settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
   if (moving || dirty || settle){
     if (moving) fast.render(now);                                   // samme bilde uten dybdeskygge mens det beveger seg
     else { fast.end(); ao.enabled = wantAO; composer.render(); aoDone = true; } // stillbilde i full kvalitet
