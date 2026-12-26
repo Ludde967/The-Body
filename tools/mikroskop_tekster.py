@@ -8,7 +8,7 @@ MAPPER=[
 ('urin','Nyrene og urinveiene','Systema urinarium','Der blodet filtreres, og veien urinen tar ut.','nyrebark'),
 ('hormon','Hormonkjertlene','Glandulae endocrinae','Kjertler som slipper hormoner rett i blodet.','skjoldbrusk'),
 ('immun','Lymfe og immunforsvar','Systema lymphoideum','Organene der immuncellene modnes og møter smitte.','lymfeknute'),
-('nerve','Nervesystemet','Systema nervosum','Hjernen, ryggmargen og nervene.','lillehjerne'),
+('nerve','Nervesystemet','Systema nervosum','Lillehjernen og ryggmargen.','lillehjerne'),
 ('kjonn','Kjønnsorganene og morkaken','Systemata genitalia','Der kjønnscellene lages, og der fosteret får næring.','morkake')]
 LES=[('Fargene','De fleste snitt er farget med hematoksylin og eosin (HE). Hematoksylin farger cellekjernene blålilla. Eosin farger cytoplasma, muskel og kollagen rosa.'),
 ('Start med oversikten','Se først på hele bildet. Finn overflaten, hulrommene og lagene før du zoomer inn på cellene.'),
