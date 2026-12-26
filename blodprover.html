@@ -19,8 +19,8 @@
 <footer><p>Til læring, ikke klinisk bruk. Svarene lagres bare i denne nettleseren.</p><p>Referanseområdene er for voksne og hentet fra <a href="https://www.sthf.no/49099f/siteassets/seksjon/laboratoriemedisin/referanseintervaller.pdf">Sykehuset Telemark</a>. De varierer mellom laboratorier. Pasientene i kasusene er oppdiktet for øving.</p></footer>
 <script type="module">
 import { start } from './tolkning/kjerne.js?v=733d99b5';
-import { visProver, visKasus, blodgass } from './tolkning/blod.js?v=2d961903';
-import { LAER, KASUS } from './tolkning/data-blod.js?v=b883b47e';
+import { visProver, visKasus, blodgass } from './tolkning/blod.js?v=ae0fbf5b';
+import { LAER, KASUS } from './tolkning/data-blod.js?v=b65b52a7';
 start({id:'blod', laer:LAER, kasus:KASUS, utforskNavn:'Blodgass', utforsk:blodgass, visSteg:(s, v, under) => visProver(s, under), visKasus});
 </script>
 </body>

@@ -1,6 +1,6 @@
 /* Blodprøver: forklaringene i Lær, prøvesvaret i Øv og blodgassen i Utforsk. Tallene og tekstene ligger i data-blod.js */
 import { el, $ } from './kjerne.js?v=733d99b5';
-import { REF } from './data-blod.js?v=b883b47e';
+import { REF } from './data-blod.js?v=b65b52a7';
 const no = x => String(x).replace('.', ',').replace('-', '−');
 const grense = (r, kj) => kj === 'm' && r.length > 4 ? [r[4], r[5]] : [r[2], r[3]];
 const omrade = ([a, b]) => a === null ? `under ${no(b)}` : `${no(a)}–${no(b)}`.replace(/^(−[^–]+)–/, '$1 til ');
@@ -50,8 +50,9 @@ export function blodgass(rot){
     } else {
       const n = sur ? 'acidose' : 'alkalose';
       d = resp && met ? `Blandet respiratorisk og metabolsk ${n}` : resp ? `Respiratorisk ${n}` : met ? `Metabolsk ${n}` : `Lett ${n}`;
-      const komp = resp && !met ? (sur ? hh > 26 : hh < 22) : met && !resp ? (sur ? c < 4.3 : c > 6.4) : false;
-      s4 = resp && met ? 'Begge trekker samme vei. Det er alvorlig, for ingen retter opp.' : komp ? (resp ? 'Nyrene prøver å rette opp. Det tar dager, så dette har trolig vart en stund.' : 'Pusten prøver å rette opp. Det skjer i løpet av minutter.') : resp ? 'Nyrene har ikke rukket å rette opp. Det taler for noe akutt.' : met ? 'Pusten retter ikke opp tydelig ennå.' : 'Avviket er lite.';
+      // Bikarbonat endres litt med en gang (0,75 opp eller 1,5 ned per kPa). Først når det er mer enn det, har nyrene rettet opp
+      const komp = resp && !met ? (sur ? h > 24 + .75 * (c - 5.3) + 3 : h < 24 - 1.5 * (5.3 - c) - 2) : met && !resp ? (sur ? c < 4.3 : c > 6.4) : false;
+      s4 = resp && met ? 'Begge trekker samme vei. Det er alvorlig, for ingen retter opp.' : komp ? (resp ? 'Nyrene prøver å rette opp. Det tar dager, så dette har trolig vart en stund.' : 'Pusten prøver å rette opp. Det skjer i løpet av minutter.') : resp ? 'Nyrene har ikke rukket å rette opp. Det taler for noe akutt. Bikarbonat endrer seg bare litt i starten.' : met ? 'Pusten retter ikke opp tydelig ennå.' : 'Avviket er lite.';
     }
     s3 = hh < 22 ? 'Lavt. Trekker mot surt.' : hh > 26 ? 'Høyt. Trekker mot basisk.' : 'Normalt.';
     $('#gd', p).textContent = d;
