@@ -1,5 +1,5 @@
 /* Bildet til leksjonen om hjertesyklusen: 3D-hjertet (hjerte3d.js) og Wiggers-diagrammet, styrt av samme klokke. */
-import { Heart3D } from './hjerte3d.js';
+import { Heart3D } from './hjerte3d.js?v=9921fa7c';
 export async function create(ctx){
   /* ---------- Modellen: én hjertesyklus på 0,8 s (puls 75) ---------- */
   const T = 0.8;

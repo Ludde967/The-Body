@@ -129,7 +129,7 @@ footer a{color:inherit}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;max-height:none;position:static}.stage{min-height:64vh}.hint{display:none}}
 @media(max-width:600px){.info h1{font-size:28px}.regions .chip{font-size:12px;padding:6px 10px}.chip{font-size:13px;padding:8px 12px}}
 </style>
-<link rel="stylesheet" href="mobil.css">
+<link rel="stylesheet" href="mobil.css?v=91905912">
 </head>
 <body>
 <header>
@@ -182,8 +182,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js';
-import { MotionQuality } from './rask.js';
+import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js?v=e0d63645';
+import { MotionQuality } from './rask.js?v=b9e53aea';
 
 /* ---------- Emner i appen (nye moduler legges til her) ---------- */
 const MODULES = [
@@ -694,7 +694,7 @@ build().then(() => {
   const start = byId.get(location.hash.slice(1)); if (start) select(start, true);
 }).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
 </script>
-<script type="module" src="mobil.js"></script>
-<script type="module" src="sok.js"></script>
+<script type="module" src="mobil.js?v=33950266"></script>
+<script type="module" src="sok.js?v=941f7dec"></script>
 </body>
 </html>
