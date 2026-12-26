@@ -3,10 +3,9 @@
    kommer fra en egen modul, oppgitt som "visual" i leksjonen. Den har dette grensesnittet:
      create(ctx) -> { modes:[{m,label}], sound?, credit, period(ch), applyView(ch, mode, now, force), home(),
                       frame({t, prev, dt, real, ch, sent, range, focus}), timeAt(e) -> t | null, ready } */
-import { systemFor, KLARE, modsHtml } from './fysiologi-data.js?v=dc6eeb9d';
+import { systemFor, KLARE } from './fysiologi-data.js?v=7aabbfbf';
 const $ = id => document.getElementById(id);
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
-$('mods').innerHTML = modsHtml();
 
 const ID = (new URLSearchParams(location.search).get('l') || 'hjertesyklus').replace(/[^a-z0-9-]/g, '');
 let LESSON;
@@ -16,7 +15,7 @@ const SYS = systemFor(ID);
 document.title = `${LESSON.title} · Fysiologi · Kroppens Oppbygning og Funksjon`;
 $('lH1').textContent = LESSON.title; $('lTitle').textContent = LESSON.title;
 if (LESSON.lead) $('lLead').textContent = LESSON.lead;
-if (SYS){ $('crumbSys').textContent = SYS.n; $('crumbSys').href = 'fysiologi.html#' + SYS.id; $('lKicker').textContent = `Fysiologi · ${SYS.n}`; }
+if (SYS){ $('crumbSys').textContent = SYS.n; $('crumbSys').href = 'fysiologi.html#' + SYS.id; }
 const CH = LESSON.parts.flatMap((p, pi) => p.ch.map((c, ci) => ({...c, part:pi, partName:p.n, num:`${pi + 1}.${ci + 1}`})));
 
 /* ---------- Tilstand ---------- */

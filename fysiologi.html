@@ -7,150 +7,59 @@
 <script>/* Gamle lenker til hjertesyklusen (fysiologi.html#hjertesyklus, #kort og #k3-2) går nå til leksjonssiden */
 (function(){ var h = location.hash; if (/^#(hjertesyklus|kort|k\d+-\d+)$/.test(h)) location.replace('leksjon.html?l=hjertesyklus' + (h === '#hjertesyklus' ? '' : h)); })();</script>
 <meta name="claude:search" content="Fysiologi på norsk, ordnet i mapper etter organsystem: cellen, nervesystemet, muskler, hjertet og sirkulasjonen, blodet og immunforsvaret, respirasjonen, nyrene og urinveiene, fordøyelsen, hormonsystemet og forplantningen. Fortalte leksjoner med 3D-modeller og diagrammer: hjertesyklusen, lungene og pusten, nyrene og nefronet. Repetisjonskort med norske og latinske navn.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
 <style>
-
-/* VOICE: et ryddig bibliotek, en mappe per organsystem.
-   IDEA: finn temaet ditt raskt, se hva som er klart, og fortsett der du slapp.
-   COLOUR and TYPE: fysiologiblått og én farge per organsystem; Inter Tight, latin i kursiv serif. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f3f4f6,#0e1114);--ink:light-dark(#14181d,#eceae4);--mute:light-dark(#5b626b,#9ea4ab);
-  --line:light-dark(#dcdfe4,#252a30);--card:light-dark(#ffffff,#161a1f);--stage:#10161f;--acc:#3b82d6;--accInk:light-dark(#1f5fae,#8dbdff);
-  --ok:#1f9d5a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-button,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
-.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
-.brand:hover span{color:var(--accInk)}
-.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.brand span{color:var(--mute);font-size:14px}
-nav.mods{display:flex;flex-wrap:wrap;gap:6px}
-nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
-nav.mods a:hover{border-color:var(--ink)}
-nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-nav.mods span{color:var(--mute)}
-nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
-.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
-.intro{padding-block:22px 12px}
-.intro h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.04;letter-spacing:-.025em}
-.intro p{margin:6px 0 0;color:var(--mute);max-width:66ch}
-.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accInk)}
-
-/* Fortsett */
-.resume{display:none;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:6px 0 18px}
-.resume.on{display:flex}
-.resume b{font-size:16px}
-.resume span{color:var(--mute);font-size:14px}
-.resume a{margin-left:auto;background:var(--acc);color:#fff;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:15px}
-/* Mappene */
-.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px 16px;padding-top:12px}
-.folder{position:relative;background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:16px 16px 12px;scroll-margin-top:20px;transition:box-shadow .2s,border-color .2s}
-.folder::before{content:"";position:absolute;left:-1px;top:-11px;width:44%;height:12px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:10px 14px 0 0}
-.folder::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);border-radius:0 16px 0 0}
-.folder:target,.folder.hl{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
-.folder .top{display:flex;gap:12px;align-items:flex-start}
-.folder .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);flex:none}
-.folder .ico svg{width:26px;height:26px}
-.folder h2{margin:0;font-size:19px;letter-spacing:-.01em;line-height:1.2}
-.folder .la{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--mute);font-size:14px}
-.folder .om{margin:8px 0 10px;color:var(--mute);font-size:14.5px}
-.folder .cnt{font-size:12.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
-.folder ul{list-style:none;margin:0;padding:0}
-.folder li{border-top:1px solid var(--line)}
-.folder li a{display:flex;flex-direction:column;gap:5px;padding:10px 4px;text-decoration:none;color:inherit;border-radius:8px}
-.folder li a:hover{background:light-dark(#f3f6fa,#1b2027)}
-.folder li a .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.folder li a b{font-size:16px;color:var(--accInk)}
-.folder li a .go{font-size:13px;background:var(--ok);color:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.folder li a small{color:var(--mute);font-size:13px}
-.folder li a .pb{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.folder li a .pb i{display:block;height:100%;background:var(--c)}
-.folder li.soon{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;font-size:15px;color:var(--mute)}
-.folder li.soon small{font-size:12px;white-space:nowrap;align-self:center}
-.folder details summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 4px 2px;list-style:none}
-.folder details summary::-webkit-details-marker{display:none}
-.folder details summary::before{content:"+ "}
-.folder details[open] summary::before{content:"− "}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
-.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.how h3{margin:0 0 4px;font-size:16px}
-.how p{margin:0;color:var(--mute);font-size:14.5px}
-footer{border-top:1px solid var(--line);padding-block:20px;color:var(--mute);font-size:13px;margin-top:34px}
-footer p{margin:0 0 6px;max-width:110ch}
-@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.folders{grid-template-columns:minmax(0,1fr)}}
+.fortsett{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:0 0 36px}
+.fortsett b{font-size:18px}.fortsett span{color:var(--mute)}
+.system{scroll-margin-top:20px}
+.system h2{margin:14px 0 0;font-size:21px;line-height:1.2;letter-spacing:-.015em;font-weight:650}
+.system p{margin:4px 0 12px;color:var(--mute)}
+.system.hl .mappe-bilde{outline:3px solid var(--acc);outline-offset:3px}
+.system ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.leksjon{display:block;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none}
+.leksjon:hover{border-color:var(--ink)}
+.leksjon b{display:block;font-size:17px;font-weight:600}
+.leksjon small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.leksjon i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.leksjon i::after{content:"";display:block;height:100%;width:var(--p);background:var(--acc)}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
-  <nav class="mods" id="mods" aria-label="Emner"></nav>
-</header>
+<script src="meny.js?v=5b715f11"></script>
 
-<div class="wrap">
-  <div class="intro">
-    <div class="kicker">Fysiologi · fortalte leksjoner</div>
-    <h1>Hvordan kroppen virker</h1>
-    <p>Én mappe per organsystem. Hver leksjon er en fortalt animasjon: stemmen forklarer, og en 3D-modell og diagrammer viser deg hva som skjer, først i oversikt og så punkt for punkt.</p>
+<main class="side">
+  <div class="sidehode">
+    <h1>Fysiologi</h1>
+    <p>Hvordan kroppen virker. Hver leksjon starter med oversikten og går så punkt for punkt, med stemme, 3D-modell og diagrammer du kan dra i.</p>
   </div>
-  <div class="resume" id="resume" aria-live="polite"></div>
-  <div class="folders" id="folders"></div>
-  <div class="how">
-    <div><h3>Først oversikt, så detaljer</h3><p>Hver leksjon starter med hele bildet, og går så punkt for punkt gjennom det viktigste.</p></div>
-    <div><h3>Dra i diagrammet</h3><p>Dra den gule streken, så følger modellen med. Slik ser du hvert øyeblikk i ro.</p></div>
-    <div><h3>Repeter med kort</h3><p>Hver leksjon har spørsmålskort og navnekort på norsk og latin. Fremgangen lagres i nettleseren.</p></div>
-  </div>
-</div>
+  <div class="kort fortsett" id="fortsett" hidden></div>
+  <div class="mapper" id="mapper"></div>
+</main>
 
-<footer><div class="wrap">
+<footer>
   <p>Bygget etter temaene som går igjen i fysiologien på medisinstudiet. 3D-modellene er fra Z-Anatomy (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), som bygger på BodyParts3D. Leksjonene er ment for læring, ikke for klinisk bruk.</p>
-</div></footer>
+</footer>
 
 <script type="module">
-import { SYSTEMER, KLARE, modsHtml } from './fysiologi-data.js?v=dc6eeb9d';
+import { SYSTEMER, KLARE } from './fysiologi-data.js?v=7aabbfbf';
 const $ = id => document.getElementById(id);
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } } };
-$('mods').innerHTML = modsHtml();
-const ICO = {
-  celle:'<circle cx="12" cy="12" r="9"/><circle cx="13" cy="11" r="3.2"/><circle cx="7.5" cy="15" r="1"/><circle cx="16.5" cy="16.5" r="1"/>',
-  nerve:'<circle cx="7" cy="8" r="3"/><path d="M9.5 9.5 18 18M18 18l2 1M18 18l1 2M4.5 6 3 4.5M7 5V3M4 8H2"/>',
-  muskel:'<path d="M5 14c0-5 4-9 9-9 3 0 5 2 5 5s-2 4-4 4c-1 3-4 5-7 5-2 0-3-2-3-5z"/><path d="M9 12c1 1 3 1 4 0"/>',
-  hjerte:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
-  blod:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
-  lunge:'<path d="M12 3v8M12 8l-3 3M12 8l3 3"/><path d="M9 7C6 8 4 13 4 17c0 2 1 3 3 3s3-1 3-3v-6M15 7c3 1 5 6 5 10 0 2-1 3-3 3s-3-1-3-3v-6"/>',
-  nyre:'<path d="M9 4c-3 0-5 3-5 8s2 8 5 8 4-3 3-5c-1-2-1-4 0-6 1-2 0-5-3-5z"/><path d="M12 12h3c2 0 2 4 2 8"/>',
-  mage:'<path d="M9 3v4c0 2-4 3-4 8a6 6 0 0 0 6 6c4 0 8-2 8-6s-3-5-5-4-3 0-3-2V3"/>',
-  hormon:'<circle cx="12" cy="6" r="2.5"/><path d="M12 8.5V12M8 15l4-3 4 3"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-  repro:'<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>',
-};
 const lessons = {};
 await Promise.all(KLARE.map(async x => { try { const L = await (await fetch(`leksjoner/${x.id}.json`)).json();
   const n = L.parts.reduce((s, p) => s + p.ch.length, 0), words = L.parts.reduce((s, p) => s + p.ch.reduce((a, c) => a + c.text.join(' ').split(/\s+/).length, 0), 0);
   const seen = JSON.parse(store.get('kroppen-fys-sett-' + x.id) || '[]').length, kn = JSON.parse(store.get(L.cardsKey || 'kroppen-kort-' + x.id) || '[]').length;
   lessons[x.id] = {n, min:Math.round(words / 135), seen:Math.min(seen, n), cards:(L.cards || []).length, known:kn}; } catch {} }));
-$('folders').innerHTML = SYSTEMER.map(s => {
-  const ready = s.l.filter(x => x.id), soon = s.l.filter(x => !x.id);
-  const li = ready.map(x => { const m = lessons[x.id] || {}, p = m.n ? Math.round(m.seen / m.n * 100) : 0;
-    return `<li><a href="leksjon.html?l=${x.id}"><span class="r"><b>${x.n}</b><span class="go">${p ? (p === 100 ? 'Sett' : 'Fortsett') : 'Start'}</span></span>
-      <small>${m.n || ''} kapitler · ${m.min || ''} min · ${m.cards || 0} kort${m.known ? ` (${m.known} kan du)` : ''}</small>${p ? `<span class="pb"><i style="width:${p}%"></i></span>` : ''}</a></li>`; }).join('');
-  const sl = soon.map(x => `<li class="soon"><span>${x}</span><small>Kommer</small></li>`).join('');
-  return `<section class="folder" id="${s.id}" style="--c:${s.c}" aria-labelledby="h-${s.id}">
-    <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[s.ikon]}</svg></span>
-    <div><h2 id="h-${s.id}">${s.n}</h2><span class="la">${s.la}</span></div></div>
-    <p class="om">${s.om}</p>
-    <div class="cnt">${ready.length ? `${ready.length} leksjon${ready.length > 1 ? 'er' : ''} klar` : 'Ingen leksjoner ennå'}</div>
-    <ul>${li}${ready.length ? '' : sl}</ul>
-    ${ready.length && soon.length ? `<details><summary>${soon.length} leksjoner kommer</summary><ul>${sl}</ul></details>` : ''}
-  </section>`; }).join('');
+$('mapper').innerHTML = SYSTEMER.filter(s => s.l.some(x => x.id)).map((s, i) => `<section class="system" id="${s.id}" aria-labelledby="h-${s.id}">
+  <span class="mappe-bilde"><img src="bilder/${s.bilde}.webp" width="960" height="640" alt="" ${i > 2 ? 'loading="lazy"' : ''} decoding="async"></span>
+  <h2 id="h-${s.id}">${s.n}</h2><p>${s.om}</p>
+  <ul>${s.l.filter(x => x.id).map(x => { const m = lessons[x.id] || {}, p = m.n ? Math.round(m.seen / m.n * 100) : 0;
+    return `<li><a class="leksjon" href="leksjon.html?l=${x.id}"><b>${x.n}</b><small>${m.n ? `${m.min} min · ${m.n} kapitler${p ? ` · ${p === 100 ? 'sett ferdig' : `${m.seen} sett`}` : ''}` : ''}</small>${p ? `<i style="--p:${p}%"></i>` : ''}</a></li>`; }).join('')}</ul></section>`).join('');
 // Fortsett der du slapp: leksjonen som er påbegynt, men ikke ferdig
-const going = KLARE.map(x => ({...x, ...lessons[x.id]})).filter(x => x.seen && x.seen < x.n).sort((a, b) => b.seen / b.n - a.seen / a.n)[0];
-if (going) { $('resume').classList.add('on'); $('resume').innerHTML = `<div><b>Fortsett: ${going.n}</b><br><span>${going.seen} av ${going.n} kapitler sett</span></div><a href="leksjon.html?l=${going.id}">Fortsett</a>`; }
+const going = KLARE.map(x => ({...lessons[x.id], id:x.id, navn:x.n})).filter(x => x.seen && x.seen < x.n).sort((a, b) => b.seen / b.n - a.seen / a.n)[0];
+if (going) { $('fortsett').hidden = false; $('fortsett').innerHTML = `<div><b>${going.navn}</b><br><span>Du har sett ${going.seen} av ${going.n} kapitler</span></div><a class="knapp" href="leksjon.html?l=${going.id}">Fortsett</a>`; }
 if (location.hash) { const f = document.getElementById(location.hash.slice(1)); if (f) { f.classList.add('hl'); f.scrollIntoView({block:'start'}); } }
 </script>
-<script type="module" src="sok.js?v=941f7dec"></script>
 </body>
 </html>

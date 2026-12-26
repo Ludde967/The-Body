@@ -1,0 +1,158 @@
+/* Tolkning av undersøkelser: felles stil for røntgen, CT, MR, EKG og blodprøver. Bygger på felles.css.
+   Alle fem sidene er like: Lær (én ting om gangen), Utforsk og Øv. */
+.faner{display:flex;gap:4px;padding:4px;margin:0 0 24px;background:var(--hover);border-radius:14px;width:max-content;max-width:100%}
+.faner a{padding:0 20px;min-height:44px;display:flex;align-items:center;border-radius:11px;text-decoration:none;font-weight:600;color:var(--mute)}
+.faner a:hover{color:var(--ink)}
+.faner a.her{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(15,33,38,.16)}
+.tosp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:28px;align-items:start}
+.tosp>.fast{position:sticky;top:16px}
+.tosp.bred{grid-template-columns:minmax(0,1fr)}
+.tosp.bred>.fast{position:static}
+.side h2{margin:0 0 8px;font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:650;text-wrap:balance}
+.side h3{margin:20px 0 6px;font-size:17px;line-height:1.3;font-weight:650}
+.panel p{margin:0 0 12px;max-width:66ch}
+.panel ul{margin:0 0 14px;padding-left:20px}
+.panel li{margin:4px 0}
+.teller{font-size:14px;color:var(--mute);font-weight:550;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.rad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.husk{background:#e6f0f1;border-radius:12px;padding:12px 16px;margin:14px 0}
+.husk b{display:block}
+
+/* Stegene i Lær */
+.steg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.steg button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 13px;font-size:14px;font-weight:550;color:var(--mute);cursor:pointer}
+.steg button:hover{border-color:var(--ink);color:var(--ink)}
+.steg button.her{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Bilder med merker */
+.bilde{display:flex;flex-direction:column}
+.bilde .flate{display:flex;justify-content:center;background:#000;touch-action:pan-y pinch-zoom}
+.bilde .ark{position:relative;display:block;line-height:0;max-width:100%}
+.bilde img{display:block;max-width:100%;max-height:min(74vh,760px);width:auto;height:auto}
+.bilde svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bilde svg *{vector-effect:non-scaling-stroke;fill:none;stroke:#ffd34d;stroke-width:2.5}
+.bilde svg .fyll{fill:rgba(255,211,77,.16)}
+.pinne{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #14181a;background:#ffd34d;color:#14181a;font:700 14px/24px "Inter Tight",system-ui,sans-serif;text-align:center;padding:0;cursor:pointer}
+.pinne::after{content:"";position:absolute;inset:-9px}
+.pinne.pa{background:#fff;box-shadow:0 0 0 4px rgba(255,211,77,.7)}
+.verktoy{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 14px;font-size:14px;border-top:1px solid #2b3438}
+.verktoy label{display:flex;align-items:center;gap:8px}
+.verktoy input[type=range]{accent-color:#ffd34d}
+.mork{border:1px solid #46525700;border-radius:10px;background:#2a3337;color:#eef2f3;min-height:44px;padding:0 14px;font-size:14px;font-weight:550;cursor:pointer}
+.mork:hover{background:#38444a}
+.mork[aria-pressed=true]{background:#ffd34d;color:#14181a}
+.scene.stor{position:fixed;inset:0;z-index:60;border-radius:0;overflow:auto;justify-content:center}
+.scene.stor img{max-height:calc(100dvh - 70px)}
+.scene.stor .flate{flex:1;align-items:center}
+.bildeval{display:flex;flex-wrap:wrap;gap:6px}
+.funn{list-style:none;margin:0 0 14px;padding:0}
+.funn li{margin:0}
+.funn button{display:grid;grid-template-columns:28px 1fr;gap:12px;width:100%;text-align:left;border:0;background:none;padding:9px 8px;margin-left:-8px;border-radius:10px;cursor:pointer}
+.funn button:hover,.funn button.pa{background:var(--hover)}
+.funn i{width:26px;height:26px;border-radius:50%;background:#ffd34d;color:#14181a;font:700 13px/26px "Inter Tight",system-ui,sans-serif;text-align:center}
+
+/* Kasus */
+.kasusliste{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.kasusliste a{display:flex;flex-direction:column;gap:2px;height:100%;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.kasusliste a:hover{border-color:var(--ink)}
+.kasusliste b{font-size:17px;line-height:1.3;font-weight:650}
+.kasusliste span{color:var(--mute);font-size:14.5px}
+.kasusliste em{font-style:normal;font-size:14px;font-weight:600;margin-top:auto;padding-top:8px;color:var(--mute)}
+.kasusliste em.ok{color:var(--ok)}.kasusliste em.feil{color:var(--feil)}
+.svar{display:grid;gap:8px;margin:14px 0}
+.svar button{min-height:48px;padding:10px 16px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:550;cursor:pointer}
+.svar button:hover:not(:disabled){border-color:var(--ink)}
+.svar button:disabled{color:var(--mute);cursor:default}
+.svar button.ok{background:var(--okBg);border-color:var(--ok);color:var(--ink)}
+.svar button.feil{background:var(--feilBg);border-color:var(--feil);color:var(--ink)}
+.dom{font-size:20px;font-weight:650;margin:4px 0 8px}
+.dom.ok{color:var(--ok)}.dom.feil{color:var(--feil)}
+.kilde{font-size:13px;color:var(--mute);margin-top:18px}
+.kilde a{text-underline-offset:2px}
+
+/* Snittviseren (CT og MR) */
+.snitt{user-select:none;-webkit-user-select:none}
+.snitt .midt{display:grid;grid-template-columns:minmax(0,1fr) 128px;background:#000}
+.snitt canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y pinch-zoom}
+.snitt .lerret{position:relative;overflow:hidden}
+.snitt .navn{position:absolute;left:12px;top:10px;right:12px;pointer-events:none;font-size:20px;font-weight:650;line-height:1.2;text-shadow:0 1px 4px #000,0 0 2px #000}
+.snitt .navn i{display:block;font-size:16px;font-weight:400}
+.snitt .hs{position:absolute;bottom:8px;font-size:13px;color:#cfd8da;pointer-events:none;text-shadow:0 0 3px #000}
+.snitt .overs{position:relative;align-self:center;cursor:ns-resize;touch-action:none}
+.snitt .overs img{display:block;width:100%}
+.snitt .overs s{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:#ffd34d}
+.snitt .bla{display:flex;align-items:center;gap:10px;flex:1 1 260px}
+.snitt .bla input{flex:1;min-width:80px}
+.punkt{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#ffd34d;border:2px solid #14181a;padding:0;cursor:pointer}
+.punkt::after{content:"";position:absolute;inset:-13px}
+.punkt span{position:absolute;left:14px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 14px/1.2 "Inter Tight",system-ui,sans-serif;color:#fff;background:rgba(10,14,16,.78);padding:3px 7px;border-radius:6px;pointer-events:none}
+.punkt.v span{left:auto;right:14px}
+.punkt.o span{left:50%;top:-23px;transform:translate(-50%,-50%)}
+.punkt.pa{background:#fff}
+.panel ul.navneliste{columns:2;column-gap:12px;margin:6px 0 0;padding:0;list-style:none}
+.navneliste button{width:100%;text-align:left;border:0;background:none;border-radius:8px;min-height:40px;padding:6px 8px;cursor:pointer;line-height:1.25}
+.navneliste button:hover,.navneliste button.pa{background:var(--hover)}
+
+/* EKG */
+.ekg{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ekg .rull{overflow-x:auto;overscroll-behavior-x:contain}
+.ekg canvas{display:block}
+.ekg canvas.maal{cursor:crosshair;touch-action:none}
+.ekg .under{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-size:15px}
+.ekg output{font-weight:650;font-variant-numeric:tabular-nums;margin-left:auto;min-height:24px}
+.valgt{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 14px;font-size:14px;font-weight:550;cursor:pointer}
+.valgt:hover{border-color:var(--ink)}
+.valgt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Blodprøver */
+.prover{width:100%;border-collapse:collapse;background:var(--card);font-variant-numeric:tabular-nums}
+.prover th{font-size:13px;font-weight:550;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.prover td{padding:0 10px;height:46px;border-bottom:1px solid var(--line)}
+.prover td:nth-child(2){font-weight:650;white-space:nowrap}
+.prover td:nth-child(3){color:var(--mute);font-size:14.5px;white-space:nowrap}
+.prover tr:last-child td{border-bottom:0}
+.prover button{all:unset;cursor:pointer;display:flex;align-items:center;min-height:46px;gap:10px;width:100%}
+.prover button::before{content:"";width:20px;height:20px;border:2px solid var(--mute);border-radius:6px;flex:none;box-sizing:border-box}
+.prover button[aria-pressed=true]::before{background:var(--ink);border-color:var(--ink)}
+.prover button:focus-visible{outline:3px solid var(--acc)}
+.prover tr.mrk{background:#fff6d6}
+.prover tr.hoy td:nth-child(2),.prover tr.lav td:nth-child(2){color:var(--feil)}
+.prover tr.glemt{box-shadow:inset 4px 0 var(--feil)}
+.prover tr.fant{box-shadow:inset 4px 0 var(--ok)}
+.prover tr.unodig{box-shadow:inset 4px 0 var(--mute)}
+.prove{padding:16px 0;border-bottom:1px solid var(--line)}
+.prove:last-child{border-bottom:0}
+.prove .topp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.prove .topp b{font-size:18px;font-weight:650}
+.prove .topp span{color:var(--mute);font-variant-numeric:tabular-nums}
+.prove p{margin:4px 0 10px;max-width:72ch}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hl div{border-radius:10px;padding:10px 12px;background:var(--bg);font-size:15px;line-height:1.45}
+.hl b{display:block;font-size:14px}
+.gass{display:grid;gap:22px}
+.gass label{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-weight:600}
+.gass label output{font-size:22px;font-variant-numeric:tabular-nums}
+.gass label small{grid-column:1/-1;font-weight:400;color:var(--mute);font-size:14px}
+.gass input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--acc)}
+.tolk{list-style:none;margin:0;padding:0}
+.tolk li{padding:12px 0;border-bottom:1px solid var(--line)}
+.tolk li:last-child{border:0}
+.tolk b{display:block}
+
+@media(max-width:900px){
+  .tosp{grid-template-columns:minmax(0,1fr);gap:20px}
+  .tosp>.fast{position:static}
+  .faner{width:100%}.faner a{flex:1;justify-content:center;padding:0 8px}
+  .bilde img{max-height:62vh}
+  .steg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .steg li{flex:none}
+  .steg button{white-space:nowrap}
+  .punkt span{font-size:11.5px;padding:2px 5px}
+  .snitt .midt{grid-template-columns:minmax(0,1fr)}
+  .snitt .overs{display:none}
+}
+@media(max-width:560px){
+  .sidehode{margin-bottom:20px}
+  .prover td,.prover th{padding-inline:6px}.prover td:nth-child(3){font-size:13px}
+  .hl{grid-template-columns:1fr}
+}

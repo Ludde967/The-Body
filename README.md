@@ -7,8 +7,11 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 (Å åpne index.html direkte som fil fungerer ikke, fordi siden laster datafiler.)
 
 ## Filer
-- `index.html` – forsiden med temaer, snarveier og fremgang
-- `bilder/kropp-forside.webp` – forsidebildet, et opptak av de ekte 3D-modellene (musklene til venstre, skjelettet og organene til høyre)
+- `felles.css` – farger, skrift, meny, mapper og knapper for alle sidene. Lyst design, med mørk bakgrunn bare bak 3D-modeller og bilder av dem
+- `meny.js` – toppen av hver side, og listen `MAPPER` over alle sidene. En ny side legges til med én linje der, og kommer da både i menyen og som mappekort
+- `index.html`, `anatomi.html`, `fysiologi.html`, `fremgang.html` – forsiden, mappene og oversikten over hva du kan
+- `skrift/` – skriftene Inter Tight og Source Serif 4 (SIL Open Font License), så ingenting hentes fra Google
+- `bilder/` – bildene på forsiden og mappekortene, tatt av de ekte 3D-modellene. Når modellene endres: `node tools/bilder.mjs`, så `python3 tools/bilder_webp.py`. Utsnittene står i `tools/bilder.json`
 - `skjelett.html` – 3D-skjelettet med oppgaver (Three.js lastes fra jsDelivr)
 - `bones.json` – navn, regioner og plassering av hvert bein i datafilen
 - `skeleton.b64.txt` – 3D-geometrien (gzip, base64-kodet)
@@ -29,13 +32,17 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `hjerte3d.js` – 3D-hjertet som slår (sammentrekning, klaffer, blodstrøm og ledningssystem regnes ut i skyggeprogrammet)
 - `hjerte.json` og `hjerte.bin` – hjertet og de store karene hentet ut av organmodellen med `tools/hjerte_pakk.py`
 - `tools/lag_lyd.py` – lager lydfiler med naturlig norsk stemme (Google Cloud Text-to-Speech) til `lyd/<leksjon>/`
-- `sok.js` – søket på hele nettstedet (knapp i toppen, Ctrl+K eller /). Leser de samme datafilene som sidene og finner navn på norsk og latin, landemerker, forklaringer og leksjonskapitler. Nytt innhold legges til med én linje i `KILDER` øverst i filen
+- `sok.js` – søket på hele nettstedet (knapp i toppen, Ctrl+K eller /). Lastes av `meny.js` første gang det brukes. Leser de samme datafilene som sidene og finner navn på norsk og latin, landemerker, forklaringer og leksjonskapitler. Nytt innhold legges til med én linje i `KILDER` øverst i filen
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
 - `oppgaver.html` – oppgavedelen for fysiologi og organer: flashkort, flervalg, kasuistikker, sett i rekkefølge, skriveoppgaver (studenten ser fasiten og avgjør selv om svaret er bestått), navn og pek på 3D-modellen (norsk og latin), eksamensmodus, repetisjon og fremgang
 - `oppgaver/fag/*.json` – innholdet i oppgavene, én fil per tema. Rett eller legg til oppgaver her. I flervalg står riktig svar først, siden rekkefølgen stokkes på siden
 - `oppgaver/app.js`, `lagring.js`, `navn.js`, `modell.js` – sidene og øktene, repetisjonen (localStorage `kroppen-ov`), retting av skrevne navn, og 3D-visningen
 - `oppgaver/modeller/` – 3D-modellene til oppgavene, pakket fra de andre datafilene med `tools/oppgave_modeller.py`
-- `flashkort.html` – flashkort for bein, muskler, organer, blodårer og nerver med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
+- `tolkning.html` med `rontgen.html`, `ct.html`, `mr.html`, `ekg.html` og `blodprover.html` – tolkning av undersøkelser. Hver side har Lær (fast rekkefølge) og Øv (kasus med fasit), de fleste også Utforsk
+- `tolkning/data-*.js` – innholdet på de fem sidene. Nye kasus legges til der, med riktig svar først i `valg` og kilden i `kilde`. Merkene i bildene er i prosent av bildet
+- `tolkning/kjerne.js`, `snitt.js`, `finn.js`, `ekg.js`, `blod.js` – fanene og kasusene, visningen av CT- og MR-snitt, «Finn organet», EKG-papiret og blodprøvene. Fremgangen ligger i localStorage (`kroppen-tolk`)
+- `tolkning/bilder/`, `tolkning/snitt/`, `tolkning/ekg/` – ekte bilder, snitt og EKG-opptak med åpen lisens. Kildene står i `ATTRIBUTION-Tolkning.md`
+- `flashkort.html` – flashkort for bein, muskler, organer, blodårer og nerver med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på `fremgang.html`.
 - `tools/versjoner.py` – kjør denne etter hver endring i en `.js`- eller `.css`-fil. Den setter versjon på filene, så nettleseren ikke blander nye sider med gamle filer den husker
 
 ## Lisens og kilder
@@ -47,3 +54,5 @@ Three.js er MIT-lisensiert.
 
 Muskelmodellen er fra Z-Anatomy (CC BY-SA 4.0), som bygger på BodyParts3D. Se `ATTRIBUTION-Z-Anatomy.md`. De tilpassede muskel- og organfilene deles under CC BY-SA 4.0.
 Organmodellen er også fra Z-Anatomy. Den er en mannskropp, så de kvinnelige kjønnsorganene (livmor, livmorhals, eggstokker, eggledere, bånd, skjede, klitoris, vestibulærløker, Bartholins kjertler, og kjønnslepper) er modellert for dette prosjektet i `tools/organer_kvinne.py` og lagt inn i det samme bekkenet. På organsiden velger du mann eller kvinne. Endetarmen og analkanalen er skilt ut fra Z-Anatomys «Sigmoid colon».
+
+Bildene, snittene og EKG-ene i `tolkning/` er ekte og avidentifiserte, med åpne lisenser (CC0 og CC BY). Se `ATTRIBUTION-Tolkning.md`.

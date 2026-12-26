@@ -5,34 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nervene i 3D · Kroppens Oppbygning og Funksjon</title>
 <meta name="claude:search" content="En interaktiv 3D-modell av nervene i menneskekroppen på norsk: hjernenervene, plexus brachialis, nervene i armen, brystet, bekkenet og beinet, og ryggmargen. De viktigste nervene for medisinstudenter har navn på norsk og latin, med muskler, hudområde, forløp og hva som skjer ved skade. Farget etter motorisk, sensorisk, blandet og autonom. Med søk, filter og oppgaver der du klikker eller skriver navnet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
 <style>
 /* VOICE: rolig, klinisk og presis, som et godt anatomiatlas.
    IDEA: samme utstillingsskap som skjelettet, musklene, organene og blodårene, nå med nervesystemet synlig.
    PICTURE: 3D-modellen, stor og roterbar, lysende nerver mot grafitt med svakt skjelett, hjerne og ryggmarg.
    COLOUR and TYPE: grafitt-scene; gult for blandede nerver, blått for sensoriske, oransje for motoriske, grønt for autonome, rosa for valgt nerve, turkis for musepekeren; Inter Tight + Source Serif kursiv for latin.
    LAYOUT: som blodåresiden: områder øverst, scene til venstre, infokort og liste til høyre; stables under 860px. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f3f2ee,#0f1113);--ink:light-dark(#15171a,#eceae4);--mute:light-dark(#5d6168,#9ca0a6);
-  --line:light-dark(#dcdad3,#262a2f);--card:light-dark(#ffffff,#16191d);--stage:#1a1d22;--bone:#ebe3cd;--acc:#6b9436;--accInk:light-dark(#476a1c,#b7dd86);
-  --orig:#2fd39b;--ins:#b77cff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
-.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
-.brand:hover span{color:var(--accInk)}
-.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.brand span{color:var(--mute);font-size:14px}
-nav.mods{display:flex;flex-wrap:wrap;gap:6px}
-nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
-nav.mods a:hover{border-color:var(--ink)}
-nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-nav.mods span{color:var(--mute)}
-nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
+:root{--bone:#ebe3cd;--acc:#6b9436;--accInk:#476a1c;--orig:#2fd39b;--ins:#b77cff}
 main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100vh - var(--hdr,70px))}
 .stage{position:relative;background:var(--stage);min-height:560px;overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -86,8 +68,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100v
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
-.fb.ok{background:light-dark(#e3f6ea,#123323);color:light-dark(#11622f,#7fe0a2)}
-.fb.no{background:light-dark(#fde8e6,#3a1714);color:light-dark(#a3231a,#ff9a90)}
+.fb.ok{background:#e3f6ea;color:#11622f}
+.fb.no{background:#fde8e6;color:#a3231a}
 .fb i{font-family:"Source Serif 4",Georgia,serif}
 .score{font-size:52px;font-weight:800;line-height:1}
 .wrongs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:2px;font-size:14px}
@@ -139,13 +121,10 @@ footer a{color:inherit}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;max-height:none;position:static}.info{max-height:none}.stage{min-height:64vh}.hint{display:none}}
 @media(max-width:600px){.info h1{font-size:28px}.regions .chip{font-size:12px;padding:6px 10px}.chip{font-size:13px;padding:8px 12px}.layers b{display:none}}
 </style>
-<link rel="stylesheet" href="mobil.css?v=91905912">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<header>
-  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
-  <nav class="mods" id="mods" aria-label="Emner"></nav>
-</header>
+<script src="meny.js?v=5b715f11"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av nervene">
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av nervene …</span><div class="bar"><i id="loadBar"></i></div></div>
@@ -199,14 +178,7 @@ import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js?v=e0d63645';
 import { MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js?v=b9e53aea';
 
 /* ---------- Emner i appen ---------- */
-const MODULES = [
-  {id:'skjelett', navn:'Skjelett', href:'skjelett.html'}, {id:'muskler', navn:'Muskler', href:'muskler.html'}, {id:'organer', navn:'Organer', href:'organer.html'}, {id:'blodarer', navn:'Blodårer', href:'blodarer.html'}, {id:'nerver', navn:'Nerver', href:'nerver.html', her:true},
-  {id:'oppgavedel', navn:'Oppgaver', href:'oppgaver.html'},
-  {id:'flashkort', navn:'Flashkort', href:'flashkort.html'},
-  {id:'fysiologi', navn:'Fysiologi', href:'fysiologi.html'}, {id:'farmakologi', navn:'Farmakologi'}, {id:'sykdom', navn:'Sykdomslære'},
-];
 const $ = id => document.getElementById(id);
-$('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her?'aria-current="page"':''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
 
 const REGIONS = [
   {id:'hode', navn:'Hjernenervene'}, {id:'plexus', navn:'Plexus brachialis'}, {id:'arm', navn:'Armen'}, {id:'bryst', navn:'Ryggmarg og bryst'},
@@ -568,6 +540,5 @@ build().then(async () => {
 }).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
 </script>
 <script type="module" src="mobil.js?v=33950266"></script>
-<script type="module" src="sok.js?v=941f7dec"></script>
 </body>
 </html>

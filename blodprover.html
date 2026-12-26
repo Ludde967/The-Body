@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blodprøver · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Tolke blodprøver på norsk: blodstatus, CRP, jern, elektrolytter, nyrer, lever, troponin, stoffskifte og blodgass, med referanseområder og elleve kasus.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="tolkning/stil.css?v=6f30f6c0">
+</head>
+<body>
+<script src="meny.js?v=5b715f11"></script>
+<main class="side">
+  <div class="sidehode"><p class="sti"><a href="tolkning.html">Tolkning av undersøkelser</a></p><h1>Blodprøver</h1><p>Lær hva prøvene betyr, og se mønsteret i typiske situasjoner.</p></div>
+  <nav class="faner" id="faner" aria-label="Blodprøver"></nav>
+  <div id="innhold"></div>
+</main>
+<footer><p>Til læring, ikke klinisk bruk. Svarene lagres bare i denne nettleseren.</p><p>Referanseområdene er for voksne og hentet fra <a href="https://www.sthf.no/49099f/siteassets/seksjon/laboratoriemedisin/referanseintervaller.pdf">Sykehuset Telemark</a>. De varierer mellom laboratorier. Pasientene i kasusene er oppdiktet for øving.</p></footer>
+<script type="module">
+import { start } from './tolkning/kjerne.js?v=733d99b5';
+import { visProver, visKasus, blodgass } from './tolkning/blod.js?v=ae0fbf5b';
+import { LAER, KASUS } from './tolkning/data-blod.js?v=b65b52a7';
+start({id:'blod', laer:LAER, kasus:KASUS, utforskNavn:'Blodgass', utforsk:blodgass, visSteg:(s, v, under) => visProver(s, under), visKasus});
+</script>
+</body>
+</html>

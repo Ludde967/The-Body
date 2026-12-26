@@ -5,40 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flashkort · Kroppens Oppbygning og Funksjon</title>
 <meta name="claude:search" content="Flashkort på norsk for anatomi: bein, muskler, organer, blodårer og nerver med norske og latinske navn, utspring, feste, funksjon, nerve og forklaringer. Smart repetisjon som tar opp igjen kortene du bommer på oftest, og lagrer fremgangen i nettleseren.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
 <style>
 /* VOICE: rolig og oppmuntrende, som en studiekamerat som hører deg i pensum.
    IDEA: en kortstokk på pulten: ett kort om gangen, snu det, vær ærlig med deg selv.
    PICTURE: selve kortet, stort og luftig, med fargekant etter tema (skjelett, muskler, organer, blodårer, nerver).
    COLOUR and TYPE: samme palett som resten av siden; Inter Tight, latin i Source Serif kursiv.
    LAYOUT: valg av kortstokk øverst, så kortet i midten; på mobil ligger svarknappene nederst ved tommelen. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f6f4ef,#0f1214);--ink:light-dark(#15191c,#ecebe6);--mute:light-dark(#596068,#a0a6ac);
-  --card:light-dark(#ffffff,#171b1f);--line:light-dark(#e2ded5,#272c31);--acc:#ff6b4a;--accInk:light-dark(#b8391c,#ff8f75);
-  --again:light-dark(#c62f35,#ff7b7f);--hard:light-dark(#a86a00,#ffc04d);--good:light-dark(#18804a,#4fd28b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
-.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
-.brand:hover span{color:var(--accInk)}
-.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.brand span{color:var(--mute);font-size:14px}
-nav.mods{display:flex;flex-wrap:wrap;gap:6px}
-nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
-nav.mods a:hover{border-color:var(--ink)}
-nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-nav.mods span{color:var(--mute)}
-nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
+:root{--again:#c62f35;--hard:#a86a00;--good:#18804a}
 main{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,16px) 40px}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px}
 .lead{color:var(--mute);margin:0 0 24px;max-width:62ch}
-.la{font-family:"Source Serif 4",Georgia,serif;font-style:italic}
 .loading{color:var(--mute);padding:40px 0}
 
 /* Oppsett */
@@ -65,7 +44,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.025em;margin
 .chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff;font-weight:600}
 .start{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 18px;min-height:48px;font-weight:600;cursor:pointer;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.main{background:var(--acc);border-color:var(--acc);color:#2a0d05}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn:disabled{opacity:.4;cursor:default}
 .note{color:var(--mute);font-size:14px;margin:14px 0 0;max-width:68ch}
@@ -121,11 +100,6 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.025em;margin
 footer{padding:16px max(3vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 footer p{margin:0 auto 4px;max-width:860px}
 @media(max-width:700px){
-  header{gap:8px 16px;padding:10px 14px}
-  .brand b{font-size:17px}
-  nav.mods{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;width:calc(100% + 28px)}
-  nav.mods::-webkit-scrollbar{display:none}
-  nav.mods a,nav.mods span{flex:none;min-height:38px;padding:6px 12px}
   .decks{grid-template-columns:minmax(0,1fr);gap:8px}
   .deck{min-height:0;padding:12px 14px 12px 18px}
   .opts{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -143,23 +117,14 @@ footer p{margin:0 auto 4px;max-width:860px}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
-  <nav class="mods" id="mods" aria-label="Emner"></nav>
-</header>
+<script src="meny.js?v=5b715f11"></script>
 <main id="app"><p class="loading">Laster kortene …</p></main>
 <footer>
   <p>Navn og forklaringer kommer fra skjelett-, muskel-, organ-, blodåre- og nervedelen av nettstedet. Fremgangen lagres bare i denne nettleseren.</p>
 </footer>
 
 <script type="module">
-const MODULES = [
-  {navn:'Skjelett', href:'skjelett.html'}, {navn:'Muskler', href:'muskler.html'}, {navn:'Organer', href:'organer.html'}, {navn:'Blodårer', href:'blodarer.html'}, {navn:'Nerver', href:'nerver.html'},
-  {navn:'Oppgaver', href:'oppgaver.html'}, {navn:'Flashkort', href:'flashkort.html', her:true},
-  {navn:'Fysiologi'}, {navn:'Farmakologi'}, {navn:'Sykdomslære'},
-];
 const $ = id => document.getElementById(id);
-$('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her?'aria-current="page"':''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
@@ -452,6 +417,5 @@ try {
   $('app').innerHTML = `<h1>Flashkort</h1><p class="lead">Kortene kunne ikke lastes. Siden må åpnes fra en webserver, ikke direkte som fil. (${esc(err.message)})</p>`;
 }
 </script>
-<script type="module" src="sok.js?v=941f7dec"></script>
 </body>
 </html>

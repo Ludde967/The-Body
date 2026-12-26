@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fysiologi · Kroppens Oppbygning og Funksjon</title>
 <meta name="claude:search" content="Fortalt fysiologileksjon på norsk: en stemme forklarer mens et 3D-organ og diagrammer viser hva som skjer. Korte kapitler, teksting, et diagram du kan dra i, og repetisjonskort med norske og latinske navn.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 /* VOICE: en rolig forelesning der du ser det som skjer mens det blir forklart.
@@ -14,31 +15,11 @@
    PICTURE: et ekte 3D-organ (eller en tegnet nærbilde-scene) side om side med et diagram, og en markør du kan dra som binder dem sammen.
    COLOUR and TYPE: fysiologiblått, mørk scene; rødt og blått blod, gult for elektrisk ledning; Inter Tight.
    LAYOUT: spiller øverst (hjerte | kurver), under: tekst, fremdrift og knapper til venstre, innholdsliste til høyre; på mobil ligger innholdet i en skuff. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f3f4f6,#0e1114);--ink:light-dark(#14181d,#eceae4);--mute:light-dark(#5b626b,#9ea4ab);
-  --line:light-dark(#dcdfe4,#252a30);--card:light-dark(#ffffff,#161a1f);--stage:#10161f;--acc:#3b82d6;--accInk:light-dark(#1f5fae,#8dbdff);
-  --ok:#1f9d5a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-button,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
-.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
-.brand:hover span{color:var(--accInk)}
-.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.brand span{color:var(--mute);font-size:14px}
-nav.mods{display:flex;flex-wrap:wrap;gap:6px}
-nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
-nav.mods a:hover{border-color:var(--ink)}
-nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-nav.mods span{color:var(--mute)}
-nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
+:root{--acc:#3b82d6;--accInk:#1f5fae}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
 .intro{padding-block:22px 12px}
 .intro h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.04;letter-spacing:-.025em}
 .intro p{margin:6px 0 0;color:var(--mute);max-width:66ch}
-.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accInk)}
 /* Spilleren */
 .player{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .ptitle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:12px 18px;border-bottom:1px solid var(--line)}
@@ -102,13 +83,13 @@ nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
 .caption p{margin:0;font-size:18px;line-height:1.55;max-width:75ch}
 .caption p span{color:var(--mute);transition:color .2s}
 .caption p span.done{color:var(--ink);opacity:.75}
-.caption p span.cur{color:var(--ink);background:light-dark(#e4efff,#1b2b42);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}
+.caption p span.cur{color:var(--ink);background:#e4efff;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}
 .prog{display:flex;gap:3px;padding:6px 18px 4px;align-items:center}
 .prog button{flex:var(--w) 1 0;height:16px;border:0;padding:0;background:transparent;cursor:pointer;display:flex;align-items:center}
 .prog button i{display:block;width:100%;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
 .prog button i b{position:absolute;inset:0;width:var(--f,0%);background:var(--acc);border-radius:3px}
 .prog button.sec{margin-left:6px}
-.prog button:hover i{background:light-dark(#c5ccd6,#3a434e)}
+.prog button:hover i{background:#c5ccd6}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px 14px;background:var(--card)}
 .btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;min-width:44px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn:hover{border-color:var(--ink)}
@@ -128,15 +109,15 @@ aside.toc{border-left:1px solid var(--line);max-height:430px;overflow:auto;paddi
 .toc summary::-webkit-details-marker{display:none}
 .toc summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .2s}
 .toc details[open] summary::after{transform:rotate(45deg)}
-.toc summary:hover{background:light-dark(#f0f3f7,#1c2128)}
+.toc summary:hover{background:#f0f3f7}
 .toc summary i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);font-size:12px;flex:none}
 .toc details.done summary i{background:var(--ok);color:#fff}
 .toc details.cur summary i{background:var(--acc);color:#fff}
 .toc ol{list-style:none;margin:0 0 6px;padding:0 0 0 18px}
 .toc li button{width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:7px 10px;min-height:40px;font-size:14.5px;cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--ink)}
-.toc li button:hover{background:light-dark(#f0f3f7,#1c2128)}
+.toc li button:hover{background:#f0f3f7}
 .toc li button small{color:var(--mute);font-variant-numeric:tabular-nums;width:2.2em;flex:none}
-.toc li button[aria-current=step]{background:light-dark(#e4efff,#172a44);font-weight:600}
+.toc li button[aria-current=step]{background:#e4efff;font-weight:600}
 .toc li button.seen small{color:var(--ok)}
 .scrim{display:none}
 /* Kort */
@@ -149,7 +130,7 @@ section.band{padding-block:34px 10px}
 .card3d .in{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d;display:grid}
 .card3d.flip .in{transform:rotateY(180deg)}
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
-.face.back{transform:rotateY(180deg);background:light-dark(#f2f7ff,#14202f);border-color:light-dark(#c9dcf6,#243a57)}
+.face.back{transform:rotateY(180deg);background:#f2f7ff;border-color:#c9dcf6}
 .face small{color:var(--mute);font-size:13px;font-weight:600}
 .face p{margin:0;font-size:20px;line-height:1.45}
 .face.back p{font-size:18px}
@@ -209,15 +190,11 @@ footer p{margin:0 0 6px;max-width:110ch}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
-  <nav class="mods" id="mods" aria-label="Emner"></nav>
-</header>
+<script src="meny.js?v=5b715f11"></script>
 
 <div class="wrap">
   <div class="crumbs"><a href="fysiologi.html">Fysiologi</a> <span aria-hidden="true">›</span> <a id="crumbSys" href="fysiologi.html"></a></div>
   <div class="intro">
-    <div class="kicker" id="lKicker">Fysiologi · fortalt leksjon</div>
     <h1 id="lH1">Laster leksjonen …</h1>
     <p id="lLead">Først en kort oversikt, så punkt for punkt. Stemmen forklarer, og modellen og kurvene viser deg hva som skjer.</p>
   </div>
@@ -303,7 +280,6 @@ footer p{margin:0 0 6px;max-width:110ch}
   <p id="voiceCredit">Stemmen er talesyntesen i nettleseren eller telefonen din, så den kan låte litt forskjellig fra enhet til enhet. Teksten vises alltid, også uten lyd.</p>
 </div></footer>
 
-<script type="module" src="leksjon.js?v=ebcf3898"></script>
-<script type="module" src="sok.js?v=941f7dec"></script>
+<script type="module" src="leksjon.js?v=96d78ec6"></script>
 </body>
 </html>

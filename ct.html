@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CT · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Tolke CT på norsk: snittbilder av bryst og buk du kan bla i, med navn på organene, Hounsfield, vinduer, kontrast og ekte kasus.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="tolkning/stil.css?v=6f30f6c0">
+</head>
+<body>
+<script src="meny.js?v=5b715f11"></script>
+<main class="side">
+  <div class="sidehode"><p class="sti"><a href="tolkning.html">Tolkning av undersøkelser</a></p><h1>CT</h1><p>Bla gjennom ekte snitt av brystet og buken, og pek for å se navnene.</p></div>
+  <nav class="faner" id="faner" aria-label="CT"></nav>
+  <div id="innhold"></div>
+</main>
+<footer><p>Til læring, ikke klinisk bruk. Svarene lagres bare i denne nettleseren.</p><p>Buken: Roth mfl., <a href="https://doi.org/10.7937/K9/TCIA.2016.tNB1kqBU">Pancreas-CT</a>, The Cancer Imaging Archive, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Brystet: National Lung Screening Trial Research Team, <a href="https://doi.org/10.7937/TCIA.HMQ8-J677">NLST</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Snittene er beskåret og slått sammen. Organene er merket automatisk med TotalSegmentator, så kantene kan være litt unøyaktige.</p></footer>
+<script type="module">
+import { start, bilde, funnliste, kildeHtml, el } from './tolkning/kjerne.js?v=733d99b5';
+import { snittviser } from './tolkning/snitt.js?v=b2079d87';
+import { LAER, KASUS } from './tolkning/data-ct.js?v=946d3fd8';
+import { utforskCT } from './tolkning/finn.js?v=139e5601';
+start({id:'ct', laer:LAER, kasus:KASUS, utforsk:utforskCT,
+  visSteg(s, venstre, under){
+    if (s.bilde){ const b = bilde(s.bilde); venstre.append(b); under.append(funnliste(s.funn, b), el(`<div>${kildeHtml(s.kilde)}</div>`)); return b.lukk; }
+    venstre.append(el('<div class="scene" style="aspect-ratio:1.4"></div>'));
+    snittviser(s.snitt.navn, {snitt:s.snitt.s, lag:s.snitt.lag}).then(async v => { if (!venstre.isConnected) return; venstre.replaceChildren(v); await v.ferdig;
+      if (s.snitt.finn) v.sett({uthev:[{id:Object.keys(v.M.navn).filter(i => s.snitt.finn.includes(v.M.navn[i][0])).map(Number), farge:[255, 211, 77, 85]}]}); });
+  },
+  visKasus(k, venstre){ const b = bilde(k.bilder); venstre.append(b); return b; }});
+</script>
+</body>
+</html>
