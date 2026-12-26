@@ -6,7 +6,7 @@
 <title>Mikroskop · Kroppens Oppbygning og Funksjon</title>
 <meta name="description" content="Ekte mikroskopbilder av vevet i organene, i mapper etter organsystem, med navn på norsk og latin.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="felles.css">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
 <style>
 .mappe .la{color:var(--mute);font-size:16px;margin-top:1px}
 .lesehjelp{margin-top:64px;border-top:1px solid var(--line);padding-top:8px}
@@ -23,7 +23,8 @@
 .glass img{display:block;width:100%;height:100%;pointer-events:none}
 .merke{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border-radius:50%;border:2px solid #fff;background:var(--ink);color:#fff;font-size:14px;font-weight:650;line-height:26px;text-align:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.45)}
 .merke::before{content:"";position:absolute;inset:-9px}
-.merke[aria-pressed=true]{background:#ffd84a;color:#0f2126;border-color:#0f2126;z-index:2}
+/* Valgt: tallet blir en ring, så du ser vevet under */
+.merke[aria-pressed=true]{width:44px;height:44px;margin:-22px 0 0 -22px;background:none;color:transparent;border:3px solid #ffd84a;box-shadow:0 0 0 2px #0f2126,inset 0 0 0 2px #0f2126;z-index:2}
 .merkenavn{position:absolute;left:0;top:0;z-index:3;padding:5px 11px;border-radius:8px;background:#ffd84a;color:#0f2126;font-weight:650;font-size:15px;line-height:1.25;pointer-events:none;max-width:240px;width:max-content}
 .merkenavn i{display:block;font-weight:400;font-size:14px}
 .zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:4}
@@ -62,7 +63,7 @@
 </style>
 </head>
 <body>
-<script src="meny.js"></script>
+<script src="meny.js?v=ef6a6c9a"></script>
 <main class="side" id="side"><p>Laster …</p></main>
 
 <script type="module">
@@ -79,7 +80,7 @@ function oversikt(){
   document.title = 'Mikroskop · Kroppens Oppbygning og Funksjon';
   side.className = 'side';
   side.innerHTML = `<div class="sidehode"><h1>Vevet i mikroskopet</h1><p>Ekte bilder av vev, i én mappe per organsystem. Velg en mappe og ta ett preparat om gangen.</p></div>
-    <div class="mapper">${D.mapper.map((m, i) => { const l = iMappe(m.id); return kort('#mappe-' + m.id, m.bilde || l[0].id, m.no, m.la, m.om, l.length + ' preparater', i); }).join('')}</div>
+    <div class="mapper">${D.mapper.map((m, i) => { const l = iMappe(m.id); return kort('#mappe-' + m.id, m.bilde || l[0].id, m.no, m.la, m.om, l.length + (l.length === 1 ? ' preparat' : ' preparater'), i); }).join('')}</div>
     <section class="lesehjelp"><h2 class="overskrift">Slik leser du et snitt</h2><dl>${D.lesehjelp.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`;
 }
 
@@ -109,7 +110,7 @@ function preparat(s){
   <div class="om"><h1>${esc(s.no)}</h1><p class="la">${esc(s.la)}</p><p>${esc(s.f)}</p><p><strong>Kjennes igjen på:</strong> ${esc(s.kjenn)}</p>
     <h2>Finn i bildet</h2><ol class="strukturer" id="liste"></ol>
     <p class="farging">${esc(s.farging)}</p>
-    <p class="kilde">Bilde: <a href="${esc(k.url)}">${esc(k.tittel)}</a> av ${esc(k.av)}, <a href="${esc(k.lisensurl)}">${esc(k.lisens)}</a>. Bildet er skalert ned og navnene er lagt til her.</p>
+    <p class="kilde">Bilde: <a href="${esc(k.url)}">${esc(k.tittel)}</a> av ${esc(k.av)}, <a href="${esc(k.lisensurl)}">${esc(k.lisens)}</a>. Bildet er ${k.utsnitt ? 'beskåret og ' : ''}skalert ned, og navnene er lagt til her.</p>
   </div></div>`;
 
   const glass = document.getElementById('glass'), plan = document.getElementById('plan'), lag = document.getElementById('merker'), liste = document.getElementById('liste'), testKnapp = document.getElementById('test'), img = document.getElementById('bilde');
@@ -137,7 +138,7 @@ function preparat(s){
     plan.style.width = s.w + 'px'; plan.style.height = s.h + 'px'; plan.style.transform = `translate(${x}px,${y}px) scale(${v})`;
     s.merker.forEach((m, i) => { knapper[i].style.transform = `translate(${x + m.x * w}px,${y + m.y * h}px)`; });
     if (valgt >= 0){ const m = s.merker[valgt], px = x + m.x * w, py = y + m.y * h, bw = boble.offsetWidth, bh = boble.offsetHeight;
-      const tx = Math.min(B - bw - 8, Math.max(8, px - bw / 2)), ty = py - bh - 22 < 8 ? py + 22 : py - bh - 22; boble.style.transform = `translate(${tx}px,${ty}px)`; }
+      const tx = Math.min(B - bw - 8, Math.max(8, px - bw / 2)), ty = py - bh - 30 < 8 ? py + 30 : py - bh - 30; boble.style.transform = `translate(${tx}px,${ty}px)`; }
   }
   // Hele bildet fyller ruten. Er formen veldig ulik ruten, kan noe ligge utenfor til du drar
   function mal(forst){ const f = v / min; B = glass.clientWidth; H = glass.clientHeight; min = Math.min(B / s.w, H / s.h); v = forst ? min : min * f; sett(); }
@@ -150,20 +151,26 @@ function preparat(s){
   }
   liste.onclick = e => { const b = e.target.closest('button'); if (!b) return; velg(+b.dataset.i, true); liste.querySelector(`[data-i="${b.dataset.i}"]`).focus({preventScroll:true}); if (innerWidth <= 1000) glass.scrollIntoView({block:'nearest'}); };
   testKnapp.onclick = () => { test = !test; vist.clear(); valgt = -1; testKnapp.textContent = test ? 'Vis navnene' : 'Skjul navnene'; testKnapp.setAttribute('aria-pressed', test); tegnListe(); sett(); };
-  glass.addEventListener('click', e => { const z = e.target.closest('[data-z]'), b = e.target.closest('.merke'); if (z){ +z.dataset.z ? zoom(+z.dataset.z > 0 ? 1.5 : 1 / 1.5) : (v = min, sett()); } else if (b) velg(+b.dataset.i); });
+  glass.addEventListener('click', e => { const z = e.target.closest('[data-z]'), b = e.target.closest('.merke'); if (z){ +z.dataset.z ? zoom(+z.dataset.z > 0 ? 1.5 : 1 / 1.5) : (v = min, sett()); } else if (b && !(dratt && e.detail)) velg(+b.dataset.i); });
   glass.addEventListener('wheel', e => { e.preventDefault(); const r = glass.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
   glass.addEventListener('keydown', e => { const p = {ArrowLeft:[60, 0], ArrowRight:[-60, 0], ArrowUp:[0, 60], ArrowDown:[0, -60]}[e.key]; if (p){ x += p[0]; y += p[1]; sett(); } else if (e.key === '+' || e.key === '=') zoom(1.4); else if (e.key === '-') zoom(1 / 1.4); else return; e.preventDefault(); });
-  const F = new Map();
-  glass.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; F.set(e.pointerId, [e.clientX, e.clientY]); glass.setPointerCapture(e.pointerId); glass.classList.add('drar'); });
+  // Et drag eller klyp kan også starte på et merke, og da skal merket ikke velges når du slipper
+  const F = new Map(); let start = null, dratt = false;
+  glass.addEventListener('pointerdown', e => {
+    if (e.target.closest('.zoom')) return;
+    if (!F.size){ start = [e.clientX, e.clientY]; dratt = false; } else dratt = true;
+    F.set(e.pointerId, [e.clientX, e.clientY]);
+    if (!e.target.closest('.merke')){ glass.setPointerCapture(e.pointerId); glass.classList.add('drar'); }
+  });
   glass.addEventListener('pointermove', e => {
-    const a = F.get(e.pointerId); if (!a) return; const for_ = [...F.values()].map(p => [...p]);
+    const a = F.get(e.pointerId); if (!a) return; if (!dratt && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return; dratt = true; const for_ = [...F.values()].map(p => [...p]);
     F.set(e.pointerId, [e.clientX, e.clientY]);
     if (F.size === 1){ x += e.clientX - a[0]; y += e.clientY - a[1]; sett(); return; }
     const na = [...F.values()], av = p => Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) || 1, mi = p => [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], r = glass.getBoundingClientRect(), q = mi(na), o = mi(for_);
     x += q[0] - o[0]; y += q[1] - o[1]; zoom(av(na) / av(for_), q[0] - r.left, q[1] - r.top);
   });
   const slipp = e => { F.delete(e.pointerId); if (!F.size) glass.classList.remove('drar'); };
-  glass.addEventListener('pointerup', slipp); glass.addEventListener('pointercancel', slipp);
+  glass.addEventListener('pointerup', slipp); glass.addEventListener('pointercancel', slipp); glass.addEventListener('pointerleave', slipp);
   const ro = new ResizeObserver(() => mal()); tegnListe(); mal(true); ro.observe(glass);
   rydd = () => ro.disconnect();
 }

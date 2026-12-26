@@ -1,0 +1,45 @@
+# Kilder til mikroskopbildene
+
+Alle bildene er fra Wikimedia Commons. De er skalert ned og lagret som WebP, og noen er beskåret. Navnene ligger utenpå bildet på siden. Bilder under CC BY-SA deles videre under samme lisens.
+
+| Preparat | Bilde | Opphav | Lisens |
+|---|---|---|---|
+| Fettvev | [Connective Tissue Adipose (41066512834)](https://commons.wikimedia.org/wiki/File:Connective_Tissue_Adipose_%2841066512834%29.jpg) | Berkshire Community College Bioscience Image Library | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Tett bindevev i en sene | [Dense regular1](https://commons.wikimedia.org/wiki/File:Dense_regular1.jpg) | Echinaceapallida | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Hyalin brusk | [Hyaline cartilage (254 01) Mammal; section](https://commons.wikimedia.org/wiki/File:Hyaline_cartilage_%28254_01%29_Mammal%3B_section.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Kompakt bein | [Connective Tissue Compact Bone (39978304590)](https://commons.wikimedia.org/wiki/File:Connective_Tissue_Compact_Bone_%2839978304590%29.jpg) | Berkshire Community College Bioscience Image Library | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Skjelettmuskel | [Skeletal striated muscle](https://commons.wikimedia.org/wiki/File:Skeletal_striated_muscle.jpg) | Nephron | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Glatt muskel | [Intestinal smooth muscle (26 2 01) Longitudal section through the muscle, cross-section through intestine](https://commons.wikimedia.org/wiki/File:Intestinal_smooth_muscle_%2826_2_01%29_Longitudal_section_through_the_muscle%2C_cross-section_through_intestine.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Tykk hud | [Thick Skin Histological Section (epidermis, dermis and hypodermis)](https://commons.wikimedia.org/wiki/File:Thick_Skin_Histological_Section_%28epidermis%2C_dermis_and_hypodermis%29.jpg) | Iceclanl | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Hud med hår | [Insertion of sebaceous glands into hair shaft x10](https://commons.wikimedia.org/wiki/File:Insertion_of_sebaceous_glands_into_hair_shaft_x10.jpg) | Kilbad | [Falt i det fri](https://commons.wikimedia.org/wiki/File:Insertion_of_sebaceous_glands_into_hair_shaft_x10.jpg) |
+| Hjertemuskel | [Glanzstreifen](https://commons.wikimedia.org/wiki/File:Glanzstreifen.jpg) | Dr. S. Girod, Anton Becker | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
+| Arterie | [Artery](https://commons.wikimedia.org/wiki/File:Artery.png) | Lord of Konrad | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Blodutstryk | [Blood smear (265 21) Human](https://commons.wikimedia.org/wiki/File:Blood_smear_%28265_21%29_Human.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Neseslimhinnen | [Nasal mucosa - human (254 09)](https://commons.wikimedia.org/wiki/File:Nasal_mucosa_-_human_%28254_09%29.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Luftrøret | [Trachea](https://commons.wikimedia.org/wiki/File:Trachea.JPG), beskåret | Jpogi | [Falt i det fri](https://commons.wikimedia.org/wiki/File:Trachea.JPG) |
+| Lungevev | [Normal lung (3660695207)](https://commons.wikimedia.org/wiki/File:Normal_lung_%283660695207%29.jpg) | Yale Rosen | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| Tungen | [Human tongue (251 09) Section](https://commons.wikimedia.org/wiki/File:Human_tongue_%28251_09%29_Section.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Spiserøret | [Under the microscope Esophagus](https://commons.wikimedia.org/wiki/File:Under_the_microscope_Esophagus.jpg) | Photograper09 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Magesekken | [Normal gastric mucosa low mag](https://commons.wikimedia.org/wiki/File:Normal_gastric_mucosa_low_mag.jpg) | Nephron | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Tolvfingertarmen | [Duodenum-brunner's glands](https://commons.wikimedia.org/wiki/File:Duodenum-brunner%27s_glands.JPG), beskåret | Jpogi | [Falt i det fri](https://commons.wikimedia.org/wiki/File:Duodenum-brunner%27s_glands.JPG) |
+| Tynntarmen | [Jejunum histology](https://commons.wikimedia.org/wiki/File:Jejunum_histology.jpg) | Netha Hussain | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Tykktarmen | [Large intestine (254 15) Human large intestine](https://commons.wikimedia.org/wiki/File:Large_intestine_%28254_15%29_Human_large_intestine.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Leveren | [Liver (26 2 07) Cross-section](https://commons.wikimedia.org/wiki/File:Liver_%2826_2_07%29_Cross-section.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Bukspyttkjertelen | [The Endocrine and Exocrine Pancreas (47725286761)](https://commons.wikimedia.org/wiki/File:The_Endocrine_and_Exocrine_Pancreas_%2847725286761%29.jpg) | Berkshire Community College Bioscience Image Library | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Nyrebarken | [Benign kidney -- intermed mag](https://commons.wikimedia.org/wiki/File:Benign_kidney_--_intermed_mag.jpg) | Nephron | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Nyremargen | [Kidney-medulla](https://commons.wikimedia.org/wiki/File:Kidney-medulla.JPG), beskåret | Jpogi | [Falt i det fri](https://commons.wikimedia.org/wiki/File:Kidney-medulla.JPG) |
+| Urinlederen | [Ureter](https://commons.wikimedia.org/wiki/File:Ureter.JPG), beskåret | Jpogi | [Falt i det fri](https://commons.wikimedia.org/wiki/File:Ureter.JPG) |
+| Skjoldbruskkjertelen | [Colloid Filled Lumens in Human Thyroid Gland (32546734627)](https://commons.wikimedia.org/wiki/File:Colloid_Filled_Lumens_in_Human_Thyroid_Gland_%2832546734627%29.jpg) | Berkshire Community College Bioscience Image Library | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Binyren | [Adrenal gland (cortex)](https://commons.wikimedia.org/wiki/File:Adrenal_gland_%28cortex%29.JPG), beskåret | Jpogi | [Falt i det fri](https://commons.wikimedia.org/wiki/File:Adrenal_gland_%28cortex%29.JPG) |
+| Lymfeknuten | [Normal Lymph Node](https://commons.wikimedia.org/wiki/File:Normal_Lymph_Node.jpg) | Ed Uthman | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| Milten | [Spleen (254 07) Section; mammal](https://commons.wikimedia.org/wiki/File:Spleen_%28254_07%29_Section%3B_mammal.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Thymus | [Thymic corpuscle](https://commons.wikimedia.org/wiki/File:Thymic_corpuscle.jpg) | Nephron | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Ganemandelen | [Human tonsils (26 2 05) Cross-section; embedded in Epon](https://commons.wikimedia.org/wiki/File:Human_tonsils_%2826_2_05%29_Cross-section%3B_embedded_in_Epon.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Lillehjernen | [Cerebellar cortex - intermed mag](https://commons.wikimedia.org/wiki/File:Cerebellar_cortex_-_intermed_mag.jpg) | Nephron | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Ryggmargen | [Spinal cord (254 22) Mammal; cross-section](https://commons.wikimedia.org/wiki/File:Spinal_cord_%28254_22%29_Mammal%3B_cross-section.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Testikkelen | [Seminiferous tubule and sperm](https://commons.wikimedia.org/wiki/File:Seminiferous_tubule_and_sperm.jpg) | Nephron | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Eggstokken | [Human ovarian follicle](https://commons.wikimedia.org/wiki/File:Human_ovarian_follicle.jpg) | Jpogi | [Falt i det fri](https://commons.wikimedia.org/wiki/File:Human_ovarian_follicle.jpg) |
+| Egglederen | [Normal Fallopian Tube, Human](https://commons.wikimedia.org/wiki/File:Normal_Fallopian_Tube%2C_Human.jpg) | Ed Uthman | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| Livmorslimhinnen | [Proliferative phase endometrium -- very low mag](https://commons.wikimedia.org/wiki/File:Proliferative_phase_endometrium_--_very_low_mag.jpg) | Nephron | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Prostata | [Histology of normal prostate](https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg) | Mikael Häggström | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Morkaken | [Placenta (26 2 10) Cross-section of human placenta](https://commons.wikimedia.org/wiki/File:Placenta_%2826_2_10%29_Cross-section_of_human_placenta.jpg) | Doc. RNDr. Josef Reischig, CSc. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
