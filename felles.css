@@ -1,0 +1,103 @@
+/* Felles stil for hele nettstedet: farger, skrift, meny, sidehode, mapper og knapper.
+   Lastes først på alle sider. En side kan ha egen stil etterpå, men skal bruke fargene herfra.
+   Lys og ren flate, og mørk bakgrunn (--stage) bare bak 3D-modeller og bilder av dem. */
+@font-face{font-family:"Inter Tight";src:url(skrift/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(skrift/source-serif-kursiv.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+:root{color-scheme:light;
+  --bg:#f6f8f9;--card:#fff;--ink:#0f2126;--mute:#52646a;--line:#d9e1e4;--hover:#e9eff1;
+  --acc:#0c6470;--accInk:#0a5661;--stage:#12181b;
+  --ok:#18804a;--okBg:#e3f4ea;--feil:#c0282f;--feilBg:#fbe8e7;
+  --hdr:64px}
+:root:has(.meny-under){--hdr:109px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.la{font-family:"Source Serif 4",Georgia,serif;font-style:italic}
+
+/* Menyen (lages av meny.js) */
+.meny{position:relative;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+.meny-rad{display:flex;align-items:center;gap:8px 28px;height:64px;padding:0 max(3vw,16px)}
+.meny-logo{font-size:15px;line-height:1.15;font-weight:650;letter-spacing:-.01em;text-decoration:none;flex:none}
+.meny-logo span{display:block}
+.meny-hoved{display:flex;align-self:stretch;gap:2px;margin-left:auto}
+.meny-hoved a{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;text-decoration:none;color:var(--mute);box-shadow:inset 0 -3px transparent}
+.meny-hoved a:hover{color:var(--ink)}
+.meny-hoved a.her{color:var(--ink);font-weight:650;box-shadow:inset 0 -3px var(--ink)}
+.meny-knapp{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;color:var(--mute);cursor:pointer;flex:none}
+.meny-knapp:hover{color:var(--ink);border-color:var(--mute)}
+.meny-knapp svg{width:18px;height:18px;flex:none}
+.meny-knapp kbd{font:inherit;font-size:12px;opacity:.75}
+.meny-apne{display:none}
+.meny-under{display:flex;gap:4px;height:45px;align-items:center;padding:0 max(3vw,16px);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.meny-under::-webkit-scrollbar{display:none}
+.meny-under a{flex:none;font-size:14px;font-weight:500;line-height:32px;padding:0 12px;border-radius:8px;text-decoration:none;color:var(--mute)}
+.meny-under a:first-child{margin-left:-12px}
+.meny-under a:hover{background:var(--hover);color:var(--ink)}
+.meny-under a.her{background:var(--ink);color:#fff}
+.meny-under a:first-child.her{margin-left:0}
+.meny-alt{display:none}
+
+/* Sideoppsett */
+.side{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 72px}
+.sidehode{margin:0 0 32px;max-width:68ch}
+.sidehode h1{margin:0;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.025em;font-weight:650;text-wrap:balance}
+.sidehode p{margin:10px 0 0;font-size:18px;color:var(--mute);text-wrap:pretty}
+.sti{font-size:14px;color:var(--mute);margin:0 0 10px}
+.sti a{color:var(--accInk);text-underline-offset:3px}
+.overskrift{font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:650;margin:56px 0 18px}
+
+/* Mapper: bilde av det du finner inni, navn og én setning */
+.mapper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+.mapper.stor{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mappe{display:flex;flex-direction:column;text-decoration:none;border-radius:16px}
+.mappe-bilde{display:block;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:var(--stage)}
+.mapper.stor .mappe-bilde{aspect-ratio:16/9}
+.mappe-bilde img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+a.mappe:hover .mappe-bilde img{transform:scale(1.035)}
+.mappe b{margin-top:14px;font-size:21px;line-height:1.2;letter-spacing:-.015em;font-weight:650}
+.mapper.stor .mappe b{font-size:25px}
+a.mappe:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mappe span.t{margin-top:4px;color:var(--mute);max-width:52ch}
+.mappe span.m{margin-top:6px;font-size:14px;color:var(--accInk);font-weight:550;font-variant-numeric:tabular-nums}
+
+/* Knapper og felt */
+.knapp{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid var(--acc);border-radius:12px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.knapp:hover{background:var(--accInk)}
+.knapp.lys{background:var(--card);border-color:var(--line);color:var(--ink)}
+.knapp.lys:hover{border-color:var(--ink)}
+.kort{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.scene{position:relative;background:var(--stage);color:#e9eef0;border-radius:16px;overflow:hidden}
+
+footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);color:var(--mute);font-size:13px}
+footer p{margin:0 0 4px;max-width:110ch}
+
+@media(max-width:900px){
+  .mapper{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meny-hoved{display:none}
+  .meny-rad{height:56px;gap:8px}
+  :root{--hdr:56px}
+  :root:has(.meny-under){--hdr:101px}
+  .meny-logo{margin-right:auto;font-size:14px}
+  .meny-knapp kbd{display:none}
+  .meny-apne{display:inline-flex;background:var(--ink);border-color:var(--ink);color:#fff}
+  .meny-apne:hover{color:#fff;border-color:var(--ink)}
+  .meny-alt{position:absolute;left:0;right:0;top:56px;max-height:calc(100dvh - 56px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(15,33,38,.45);padding:6px max(4vw,16px) 20px}
+  .meny-alt.pa{display:block}
+  .meny-alt section{padding:12px 0;border-bottom:1px solid var(--line)}
+  .meny-alt section:last-child{border:0}
+  .meny-alt section>a{display:flex;align-items:center;min-height:44px;font-size:19px;font-weight:650;letter-spacing:-.01em;text-decoration:none}
+  .meny-alt div{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px}
+  .meny-alt div a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px;text-decoration:none}
+  .meny-alt div a.her{background:var(--ink);border-color:var(--ink);color:#fff}
+}
+@media(max-width:560px){
+  .mapper,.mapper.stor{grid-template-columns:minmax(0,1fr);gap:28px}
+  .meny-sok span{display:none}
+  .meny-sok{padding:0 11px}
+}
+@media(prefers-reduced-motion:reduce){.mappe-bilde img{transition:none}}

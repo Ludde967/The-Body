@@ -7,33 +7,14 @@
 <script>/* Gamle lenker til hjertesyklusen (fysiologi.html#hjertesyklus, #kort og #k3-2) går nå til leksjonssiden */
 (function(){ var h = location.hash; if (/^#(hjertesyklus|kort|k\d+-\d+)$/.test(h)) location.replace('leksjon.html?l=hjertesyklus' + (h === '#hjertesyklus' ? '' : h)); })();</script>
 <meta name="claude:search" content="Fysiologi på norsk, ordnet i mapper etter organsystem: cellen, nervesystemet, muskler, hjertet og sirkulasjonen, blodet og immunforsvaret, respirasjonen, nyrene og urinveiene, fordøyelsen, hormonsystemet og forplantningen. Fortalte leksjoner med 3D-modeller og diagrammer: hjertesyklusen, lungene og pusten, nyrene og nefronet. Repetisjonskort med norske og latinske navn.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="felles.css?v=dedcd072">
 <style>
 
 /* VOICE: et ryddig bibliotek, en mappe per organsystem.
    IDEA: finn temaet ditt raskt, se hva som er klart, og fortsett der du slapp.
    COLOUR and TYPE: fysiologiblått og én farge per organsystem; Inter Tight, latin i kursiv serif. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f3f4f6,#0e1114);--ink:light-dark(#14181d,#eceae4);--mute:light-dark(#5b626b,#9ea4ab);
-  --line:light-dark(#dcdfe4,#252a30);--card:light-dark(#ffffff,#161a1f);--stage:#10161f;--acc:#3b82d6;--accInk:light-dark(#1f5fae,#8dbdff);
-  --ok:#1f9d5a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-button,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
-.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
-.brand:hover span{color:var(--accInk)}
-.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.brand span{color:var(--mute);font-size:14px}
-nav.mods{display:flex;flex-wrap:wrap;gap:6px}
-nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
-nav.mods a:hover{border-color:var(--ink)}
-nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-nav.mods span{color:var(--mute)}
-nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
+:root{--acc:#3b82d6;--accInk:#1f5fae}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
 .intro{padding-block:22px 12px}
 .intro h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.04;letter-spacing:-.025em}
@@ -62,7 +43,7 @@ nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
 .folder ul{list-style:none;margin:0;padding:0}
 .folder li{border-top:1px solid var(--line)}
 .folder li a{display:flex;flex-direction:column;gap:5px;padding:10px 4px;text-decoration:none;color:inherit;border-radius:8px}
-.folder li a:hover{background:light-dark(#f3f6fa,#1b2027)}
+.folder li a:hover{background:#f3f6fa}
 .folder li a .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .folder li a b{font-size:16px;color:var(--accInk)}
 .folder li a .go{font-size:13px;background:var(--ok);color:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
@@ -86,10 +67,7 @@ footer p{margin:0 0 6px;max-width:110ch}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
-  <nav class="mods" id="mods" aria-label="Emner"></nav>
-</header>
+<script src="meny.js?v=a2d63915"></script>
 
 <div class="wrap">
   <div class="intro">
@@ -111,10 +89,9 @@ footer p{margin:0 0 6px;max-width:110ch}
 </div></footer>
 
 <script type="module">
-import { SYSTEMER, KLARE, modsHtml } from './fysiologi-data.js?v=dc6eeb9d';
+import { SYSTEMER, KLARE } from './fysiologi-data.js?v=5e2399d9';
 const $ = id => document.getElementById(id);
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } } };
-$('mods').innerHTML = modsHtml();
 const ICO = {
   celle:'<circle cx="12" cy="12" r="9"/><circle cx="13" cy="11" r="3.2"/><circle cx="7.5" cy="15" r="1"/><circle cx="16.5" cy="16.5" r="1"/>',
   nerve:'<circle cx="7" cy="8" r="3"/><path d="M9.5 9.5 18 18M18 18l2 1M18 18l1 2M4.5 6 3 4.5M7 5V3M4 8H2"/>',
@@ -151,6 +128,5 @@ const going = KLARE.map(x => ({...x, ...lessons[x.id]})).filter(x => x.seen && x
 if (going) { $('resume').classList.add('on'); $('resume').innerHTML = `<div><b>Fortsett: ${going.n}</b><br><span>${going.seen} av ${going.n} kapitler sett</span></div><a href="leksjon.html?l=${going.id}">Fortsett</a>`; }
 if (location.hash) { const f = document.getElementById(location.hash.slice(1)); if (f) { f.classList.add('hl'); f.scrollIntoView({block:'start'}); } }
 </script>
-<script type="module" src="sok.js?v=941f7dec"></script>
 </body>
 </html>

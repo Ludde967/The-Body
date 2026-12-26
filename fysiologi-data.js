@@ -34,8 +34,3 @@ export const SYSTEMER = [
 ];
 export const systemFor = id => SYSTEMER.find(s => s.l.some(x => x.id === id));
 export const KLARE = SYSTEMER.flatMap(s => s.l.filter(x => x.id).map(x => ({...x, sys:s})));
-export const MODULES = [
-  {navn:'Skjelett', href:'skjelett.html'}, {navn:'Muskler', href:'muskler.html'}, {navn:'Organer', href:'organer.html'}, {navn:'Blodårer', href:'blodarer.html'}, {navn:'Nerver', href:'nerver.html'}, {navn:'Oppgaver', href:'oppgaver.html'}, {navn:'Flashkort', href:'flashkort.html'},
-  {navn:'Fysiologi', href:'fysiologi.html', her:true}, {navn:'Farmakologi'}, {navn:'Sykdomslære'},
-];
-export const modsHtml = () => MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her ? 'aria-current="page"' : ''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');

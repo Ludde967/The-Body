@@ -3,10 +3,9 @@
    kommer fra en egen modul, oppgitt som "visual" i leksjonen. Den har dette grensesnittet:
      create(ctx) -> { modes:[{m,label}], sound?, credit, period(ch), applyView(ch, mode, now, force), home(),
                       frame({t, prev, dt, real, ch, sent, range, focus}), timeAt(e) -> t | null, ready } */
-import { systemFor, KLARE, modsHtml } from './fysiologi-data.js?v=dc6eeb9d';
+import { systemFor, KLARE } from './fysiologi-data.js?v=5e2399d9';
 const $ = id => document.getElementById(id);
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
-$('mods').innerHTML = modsHtml();
 
 const ID = (new URLSearchParams(location.search).get('l') || 'hjertesyklus').replace(/[^a-z0-9-]/g, '');
 let LESSON;

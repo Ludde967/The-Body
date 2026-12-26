@@ -3,13 +3,6 @@
 import { lager, status, sett, beregn, omTid, tell } from './lagring.js?v=9b0167ba';
 import { sjekkNavn } from './navn.js?v=6db1aba3';
 
-const MODULES = [
-  {navn:'Skjelett', href:'skjelett.html'}, {navn:'Muskler', href:'muskler.html'}, {navn:'Organer', href:'organer.html'}, {navn:'Blodårer', href:'blodarer.html'}, {navn:'Nerver', href:'nerver.html'},
-  {navn:'Fysiologi', href:'fysiologi.html'}, {navn:'Oppgaver', href:'oppgaver.html', her:true}, {navn:'Flashkort', href:'flashkort.html'},
-  {navn:'Farmakologi'}, {navn:'Sykdomslære'},
-];
-document.getElementById('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her ? 'aria-current="page"' : ''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
-
 // Rekkefølgen her er rekkefølgen på siden. Nytt tema: legg til en linje og en fil i fag/
 const TEMAER = [['hjerte', '#e5484d'], ['lunger', '#3b82d6'], ['nyrer', '#d9a23a'], ['fordoyelse', '#4fb37c'], ['nerve', '#a77be0'], ['hormoner', '#c2559b'], ['blod', '#5f7bd1'], ['bevegelse', '#1d9a8c'], ['kjonn', '#ef7d57']];
 const TYPER = {

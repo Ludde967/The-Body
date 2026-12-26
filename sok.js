@@ -1,8 +1,8 @@
 /* Felles søk for hele nettstedet.
-   Lager søkeknappen i toppen av siden og søkevinduet (Ctrl+K eller /). Innholdet hentes fra de samme datafilene som sidene bruker,
-   første gang søket åpnes, så det finnes ingen egen søkeindeks å holde ved like.
+   Lager søkevinduet. Knappen, snarveiene (Ctrl+K eller /) og lastingen av denne filen ligger i meny.js. Innholdet hentes fra de
+   samme datafilene som sidene bruker, første gang søket åpnes, så det finnes ingen egen søkeindeks å holde ved like.
 
-   Nytt innhold: legg til én linje i KILDER, og <script type="module" src="sok.js"></script> nederst på den nye siden.
+   Nytt innhold: legg til én linje i KILDER. En ny side uten egne data: legg den til i SIDER.
    - Modell: {id, navn, c, fil, liste, side, felt:[[etikett, nøkkel], …]} der hvert element har id, no, la og gjerne alt, sub og geo.
      Siden må kunne åpne «side#id» (med -h/-v når elementet finnes på begge sider).
    - Leksjon: {id:'fysiologi', navn, c, leksjon:'leksjoner/….json', side} der siden kan åpne «side#k» + kapittel-id. */
@@ -17,6 +17,7 @@ const KILDER = [
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/nyrer.json', side:'leksjon.html?l=nyrer'},
 ];
 const SIDER = [
+  ['Anatomi', 'anatomi.html', 'oversikt kroppen 3d'],
   ['Skjelettet i 3D', 'skjelett.html', 'bein knokler anatomi utforsk'], ['Oppgaver om skjelettet', 'skjelett.html#oppgaver', 'quiz test bein'],
   ['Musklene i 3D', 'muskler.html', 'anatomi utforsk'], ['Oppgaver om musklene', 'muskler.html#oppgaver', 'quiz test'],
   ['Organene i 3D', 'organer.html', 'anatomi utforsk'], ['Oppgaver om organene', 'organer.html#oppgaver', 'quiz test'],
@@ -26,7 +27,7 @@ const SIDER = [
   ...[['hjerte', 'Hjertet og sirkulasjonen'], ['lunger', 'Lungene og pusten'], ['nyrer', 'Nyrene og væskebalansen'], ['fordoyelse', 'Fordøyelsen og leveren'], ['hormoner', 'Hormonene'],
     ['nerve', 'Nervesystemet'], ['bevegelse', 'Skjelettet og musklene'], ['blod', 'Blodet og immunforsvaret'], ['kjonn', 'Kjønnsorganene og reproduksjonen']].map(([id, n]) => ['Oppgaver: ' + n, 'oppgaver.html#' + id, 'quiz test kasuistikk']),
   ['Flashkort', 'flashkort.html', 'repetisjon kort øve'], ['Fysiologi', 'fysiologi.html', 'leksjoner animasjoner'],
-  ['Repetisjonskort om hjertesyklusen', 'leksjon.html?l=hjertesyklus#kort', 'flashkort fysiologi'], ['Repetisjonskort om lungene', 'leksjon.html?l=lunger#kort', 'flashkort fysiologi respirasjon'], ['Repetisjonskort om nyrene', 'leksjon.html?l=nyrer#kort', 'flashkort fysiologi nefron'], ['Din fremgang', './#fremgang', 'resultater poeng'],
+  ['Repetisjonskort om hjertesyklusen', 'leksjon.html?l=hjertesyklus#kort', 'flashkort fysiologi'], ['Repetisjonskort om lungene', 'leksjon.html?l=lunger#kort', 'flashkort fysiologi respirasjon'], ['Repetisjonskort om nyrene', 'leksjon.html?l=nyrer#kort', 'flashkort fysiologi nefron'], ['Din fremgang', 'fremgang.html', 'resultater poeng'],
 ];
 const FORSLAG = ['lårbein', 'femoralis', 'hjerteklaff', 'biceps', 'trochanter major', 'systole'];
 const FAG = [...new Map([...KILDER, {id:'sider', navn:'Sider', c:'#6b7580'}].map(k => [k.id, k])).values()];
@@ -192,15 +193,8 @@ function utdrag(p, ord){
 /* ---------- Utseende ---------- */
 const stil = document.createElement('style');
 stil.textContent = `
-.sok-knapp{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;cursor:pointer}
-.sok-knapp:hover{border-color:currentColor}
-.sok-knapp svg,.sok-felt svg{width:18px;height:18px;flex:none}
-.sok-knapp kbd{font:inherit;font-size:12px;font-weight:500;opacity:.65}
-@media (pointer:coarse){.sok-knapp kbd{display:none}}
-@media (max-width:600px){header:has(>.sok-knapp){position:relative}header>.sok-knapp{position:absolute;top:8px;right:12px;margin:0;padding:6px 12px}header:has(>.sok-knapp) .brand{padding-right:92px}.sok-knapp kbd{display:none}}
-@media (min-width:601px) and (max-width:1500px){header>.sok-knapp{order:1}header:has(>.sok-knapp)>nav.mods{order:2}}
 html:has(dialog.sok[open]){overflow:hidden}
-dialog.sok{--b:light-dark(#fff,#171b1f);--i:light-dark(#15191c,#ecebe6);--m:light-dark(#596068,#a0a6ac);--l:light-dark(#e2ded5,#2b3036);--h:light-dark(#f1eee7,#22282d);
+dialog.sok{--b:#fff;--i:#0f2126;--m:#52646a;--l:#d9e1e4;--h:#e9eff1;
   width:min(720px,calc(100vw - 32px));max-width:none;height:min(680px,calc(100dvh - 12vh));max-height:none;margin:8vh auto auto;padding:0;border:1px solid var(--l);border-radius:18px;background:var(--b);color:var(--i);
   font:16px/1.45 "Inter Tight",system-ui,sans-serif;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);overflow:hidden}
 dialog.sok[open]{display:flex;flex-direction:column}
@@ -228,25 +222,18 @@ dialog.sok::backdrop{background:rgba(8,12,15,.6)}
 .sok-res .f{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--m);white-space:nowrap;align-self:start;padding-top:2px}
 .sok-res .u{grid-column:1/-1;font-size:14px;color:var(--m);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sok-res .u b{font-weight:600}
-.sok mark{background:light-dark(#ffe08a,#6b5310);color:inherit;border-radius:3px}
+.sok mark{background:#ffe08a;color:inherit;border-radius:3px}
 .sok h2{font-size:14px;font-weight:600;color:var(--m);margin:14px 12px 8px}
 .sok-tom{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px}
 .sok-tom button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--l);background:none;color:inherit;cursor:pointer}
 .sok-tom button:hover{background:var(--h)}
-.sok :focus-visible{outline:3px solid #ff6b4a;outline-offset:1px}
+.sok :focus-visible{outline:3px solid #0c6470;outline-offset:1px}
 .sok-felt input:focus-visible{outline:0}
 @media (max-width:600px){dialog.sok{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}.sok-felt{padding-left:14px}.sok-res .n em{display:block;margin-left:0}}
 `;
 document.head.append(stil);
 
 const LUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-const MAC = /Mac|iPhone|iPad/.test(navigator.platform || '');
-if (!document.querySelector('[data-sok]')){
-  const k = document.createElement('button');
-  k.type = 'button'; k.className = 'sok-knapp'; k.dataset.sok = '';
-  k.innerHTML = `${LUPE}<span>Søk</span><kbd>${MAC ? '⌘K' : 'Ctrl K'}</kbd>`; k.setAttribute('aria-label', 'Søk på hele nettsiden');
-  document.querySelector('header')?.append(k);
-}
 const dlg = document.createElement('dialog');
 dlg.className = 'sok'; dlg.setAttribute('aria-label', 'Søk på hele nettsiden');
 dlg.innerHTML = `<div class="sok-felt">${LUPE}<input type="search" role="combobox" aria-expanded="false" aria-controls="sokRes" aria-autocomplete="list" aria-label="Søk på hele nettsiden" placeholder="Søk på norsk eller latin" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button type="button" data-lukk>Lukk</button></div>
@@ -287,15 +274,9 @@ async function oppdater(){
     return `<a role="option" id="sok-${i}" tabindex="-1" href="${esc(p.lenke)}" style="--c:${f.c}"><span class="n">${uthev(p.no, ord)}${p.la && p.la !== p.no ? `<em lang="la">${uthev(p.la, ord)}</em>` : ''}</span><span class="f"><i></i>${f.navn}</span>${sted || u ? `<span class="u">${[sted, u].filter(Boolean).join(' · ')}</span>` : ''}</a>`; }).join('')}</div>`;
   kropp.scrollTop = 0; velg(0);
 }
-function apne(){ if (dlg.open) return; last(); dlg.showModal(); felt.select(); oppdater(); }
+export function apne(){ if (dlg.open) return; last(); dlg.showModal(); felt.select(); oppdater(); }
 function husk(){ const q = felt.value.trim(); if (q) try { localStorage.setItem(SIST, JSON.stringify([q, ...sist().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6))); } catch {} }
 
-document.addEventListener('click', e => { if (e.target.closest('[data-sok]')) apne(); });
-document.addEventListener('pointerover', e => { if (e.target.closest?.('[data-sok]')) last(); });      // forsprang når musepekeren er på vei
-addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k'){ e.preventDefault(); apne(); }
-  else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.target.closest?.('input,textarea,select,[contenteditable]')){ e.preventDefault(); apne(); }
-});
 felt.addEventListener('input', oppdater);
 dlg.addEventListener('keydown', e => {
   e.stopPropagation();                                          // sidens egne snarveier (Esc, piler, mellomrom) skal ikke slå inn bak vinduet
