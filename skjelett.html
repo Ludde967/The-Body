@@ -182,7 +182,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { Quiz } from './oppgaver.js';
+import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js';
 import { MotionQuality } from './rask.js';
 
 /* ---------- Emner i appen (nye moduler legges til her) ---------- */
@@ -485,17 +485,19 @@ function renderInfo(){
 }
 
 /* ---------- Utseende ---------- */
-const ACC = new THREE.Color('#ff5a4e'), HOV = new THREE.Color('#00a8ff'), OK = new THREE.Color('#1fbf5b'), NO = new THREE.Color('#ff2a1a'), BLACK = new THREE.Color(0);
+const ACC = new THREE.Color('#ff5a4e'), MARK = new THREE.Color('#ffc533'), HOV = new THREE.Color('#00a8ff'), OK = new THREE.Color('#1fbf5b'), NO = new THREE.Color('#ff2a1a'), BLACK = new THREE.Color(0);
 const flashes = new Map(); // bein-id -> {c: farge, until: tid}
-const extrasOn = () => $('bExtra').getAttribute('aria-pressed') === 'true' && !(isolate && selected) && !focusRegion && explode < .02;
+const extrasOn = () => $('bExtra').getAttribute('aria-pressed') === 'true' && !(isolate && selected) && !focusRegion && !isolerer(Q) && explode < .02;
 function paint(){
+  const solo = isolerer(Q), hov = kanPeke(Q) ? hovered : null; canvas.style.cursor = Q && hov ? 'pointer' : '';
   BONES.forEach(b => {
     const hidden = isolate && selected && b !== selected;
-    const ghost = !hidden && focusRegion && b.region !== focusRegion;
+    const ghost = !hidden && (solo ? b !== Q.target && !flashes.has(b.id) : focusRegion && b.region !== focusRegion);
     b.group.visible = !hidden;
     if (b.mat.transparent !== !!ghost){ b.mat.transparent = !!ghost; b.mat.needsUpdate = true; } b.mat.opacity = ghost ? .07 : 1; b.mat.depthWrite = !ghost;
+    b.group.children.forEach(m => { m.castShadow = !(solo && ghost); });
     const fl = flashes.get(b.id), qt = Q && Q.target === b && Q.mode === 'write';
-    const strong = fl ? fl.c : b === hovered ? HOV : qt ? ACC : null;
+    const strong = fl ? fl.c : b === hov ? HOV : qt ? MARK : null;
     if (!b.base) b.base = b.mat.color.clone();
     b.mat.color.copy(strong ? strong : b.base);
     b.mat.emissive.copy(strong ? strong : b === selected ? ACC : BLACK);
@@ -609,7 +611,7 @@ function flash(b, c, ms = 1100){ flashes.set(b.id, {c, until: performance.now() 
 const quizBones = (area, type) => BONES.filter(b => (area === 'alle' || b.region === area) && !(type === 'click' && !b.geo && b.type !== 'coccyx'));
 const frameRegion = area => { const bb = new THREE.Box3(); BONES.filter(b => b.region === area).forEach(b => bb.expandByObject(b.group)); flyTo(bb.getCenter(V(0,0,0)), Math.max(bb.getSize(V(0,0,0)).length()*1.7, .4)); };
 const quiz = new Quiz({
-  el: $('quiz'), prefix: 'kroppen-best', legacy: true, noun: ['bein', 'bein'],
+  el: $('quiz'), prefix: 'kroppen-best', legacy: true, noun: ['bein', 'bein', 'beinet'],
   areas: [...REGIONS, {id:'alle', navn:'Hele kroppen', big:true}],
   items: quizBones, count: (area, type) => quizBones(area, type).length,
   same: (a, b) => a === b, sidedClick: true, sideOf: b => b.side,
@@ -620,14 +622,14 @@ const quiz = new Quiz({
     return out;
   },
   menuNote: (type, lang) => type === 'click'
-    ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig bein i modellen. Hammeren, ambolten og stigbøylen er bare med i skriveoppgavene, fordi de ligger skjult inne i tinningbeinet.`
-    : `Et bein blir markert i modellen, og du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «os frontale» eller bare «frontale»' : 'på norsk'}. Små skrivefeil er greit. Side (venstre/høyre) kan du ta med eller la være.`,
+    ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig bein i modellen. Svarer du feil, blir det riktige beinet grønt. Hammeren, ambolten og stigbøylen er bare med i skriveoppgavene, fordi de ligger skjult inne i tinningbeinet.`
+    : `Ett bein vises i gult og resten av skjelettet blir gjennomsiktig. Du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «os frontale» eller bare «frontale»' : 'på norsk'}. Små skrivefeil er greit. Side (venstre/høyre) kan du ta med eller la være.`,
   onStart(area, type){ Q = quiz.state; select(null); setRegion(type === 'click' && area !== 'alle' ? area : null, false);
     if (type === 'click'){ if (area === 'alle') resetView(); else frameRegion(area); } },
-  onShow(t, mode){ paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*3.5, .2)); },
+  onShow(t, mode){ flashes.clear(); paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*3.5, t.size < .015 ? .06 : .2)); }, // øreknoklene er så små at vi må helt inntil
   onFlash: flash, colors: {OK, NO},
-  onReveal(t, mode){ if (mode === 'click') flyTo(centerOf(t), Math.max(t.size*4, .25)); },
-  onDone(){ paint(); },
+  onReveal(t, mode, feil){ if (mode === 'click') flyTo(...svarUtsnitt(t, feil, centerOf, Math.max(t.size*4, .25))); },
+  onDone(){ flashes.clear(); paint(); },
   onStop(){ Q = null; flashes.clear(); setRegion(null, false); paint(); resetView(); },
 });
 window.__quiz = quiz; // for testing
@@ -675,7 +677,7 @@ function loop(){
   if (explode !== explodeTarget){ explode += (explodeTarget - explode) * (reduce ? 1 : .08); if (Math.abs(explode - explodeTarget) <= .001) explode = explodeTarget; applyExplode(); }
   hoverStep(now); if (controls.update()) moving = true;
   if (moving){ lastMotion = now; aoDone = false; }
-  const wantAO = useAO && !focusRegion, settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
+  const wantAO = useAO && !focusRegion && !isolerer(Q), settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
   if (moving || dirty || settle){
     // under bevegelse: uten dybdeskygge (raskt); når bildet står stille: ett bilde med dybdeskygge
     if (moving) fast.render(now);

@@ -42,6 +42,14 @@ function geometri(buf, g, kind, innsiden){
   geo.computeVertexNormals(); geo.computeBoundingBox(); return geo;
 }
 
+// Legger en farge over vevsfargen, så grønt blir grønt også på en rød arterie
+function medFarge(mat){
+  const u = mat.userData.farge = {uFarge:{value:new THREE.Color(0)}, uMengde:{value:0}};
+  mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, u);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFarge; uniform float uMengde;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, uFarge, uMengde);'); };
+  mat.customProgramCacheKey = () => 'farge'; return mat;
+}
 const ID_RES = 320, FARGE = {valgt:lin('#ffc533'), ok:lin('#1fbf5b'), feil:lin('#ff2a1a'), pek:lin('#00a8ff')};
 
 export class Modell {
@@ -63,8 +71,11 @@ export class Modell {
     let ned = null;
     r.domElement.addEventListener('pointerdown', e => { ned = [e.clientX, e.clientY]; });
     r.domElement.addEventListener('pointerup', e => { if (!ned || Math.hypot(e.clientX - ned[0], e.clientY - ned[1]) > 7) return; ned = null; this.onPek?.(this.under(e.clientX, e.clientY)); });
+    // Peker du med mus på noe du kan velge, blir det blått. Treffsjekken kjøres høyst én gang per bilde
+    r.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') this.mus = e.buttons ? null : [e.clientX, e.clientY]; });
+    r.domElement.addEventListener('pointerleave', () => { this.mus = null; this.pekPa(null); });
     this.lag.addEventListener('click', e => { const n = e.target.closest('[data-nal]'); if (n) this.onNal?.(+n.dataset.nal); });
-    const loop = () => { this.raf = requestAnimationFrame(loop); if (this.ctl.update()) this.trenger = true; if (this.trenger){ this.trenger = false; this.tegn(); } };
+    const loop = () => { this.raf = requestAnimationFrame(loop); if (this.ctl.update()) this.trenger = true; if (this.mus){ const [x, y] = this.mus; this.mus = null; this.pekPa(this.kanPeke ? this.under(x, y) : null); } if (this.trenger){ this.trenger = false; this.tegn(); } };
     this.raf = requestAnimationFrame(loop);
   }
   tegnSnart(){ this.trenger = true; }
@@ -78,7 +89,7 @@ export class Modell {
     const M = await lastModeller(), m = M.modeller[id]; if (!m) throw new Error('Ukjent modell: ' + id);
     if (!cache.has(m.bunt)) cache.set(m.bunt, lastBunt(m.bunt).catch(e => { cache.delete(m.bunt); throw e; }));
     const buf = await cache.get(m.bunt); if (this.slutt) return m;
-    this.tom(); this.id = id; this.m = m;
+    this.tom(); this.id = id; this.m = m; this.pekt = null; this.mus = null;
     const planer = [];
     if (m.klipp) planer.push(new THREE.Plane(new THREE.Vector3(0, 1, 0), -m.klipp[0]), new THREE.Plane(new THREE.Vector3(0, -1, 0), m.klipp[1]));
     const snitt = m.snitt && new THREE.Plane(new THREE.Vector3(...m.snitt[0]).negate(), m.snitt[1]), bareSnitt = m.snitt ? m.snitt.slice(2) : [];
@@ -87,7 +98,7 @@ export class Modell {
     for (const navn of new Set([...m.spor.flatMap(s => s.deler), ...m.med])){
       const d = M.bunter[m.bunt][navn], geo = geometri(buf, d.geo, d.kind, snitt && d.kind === 'hjerte'), pl = [...planer];
       if (snitt && (!bareSnitt.length || bareSnitt.includes(navn))) pl.push(snitt);
-      const mat = new THREE.MeshStandardMaterial({vertexColors:true, roughness:(VEV[d.kind] || VEV.baand)[2], side:THREE.DoubleSide, clippingPlanes:pl});
+      const mat = medFarge(new THREE.MeshStandardMaterial({vertexColors:true, roughness:(VEV[d.kind] || VEV.baand)[2], side:THREE.DoubleSide, clippingPlanes:pl}));
       const mesh = new THREE.Mesh(geo, mat); mesh.userData = {navn, spor: eier.has(navn) ? eier.get(navn) : -1}; this.scene.add(mesh); this.deler.set(navn, mesh);
       const pos = geo.attributes.position, steg = Math.max(1, Math.floor(pos.count / 400));
       for (let i = 0; i < pos.count; i += steg){ const v = new THREE.Vector3().fromBufferAttribute(pos, i); if (pl.every(p => p.distanceToPoint(v) >= 0)){ boks.expandByPoint(v); punkt.push(v); } }
@@ -167,7 +178,7 @@ export class Modell {
   dempSkjulte(){
     const v = new THREE.Vector3();
     for (const x of this.naler){ if (!x?.e) continue; v.copy(x.p).project(this.kam); const t = this.treff(new THREE.Vector2(v.x, v.y));
-      x.e.classList.toggle('bak', !!t && t.distance < this.kam.position.distanceTo(x.p) * .985 && t.object.userData.spor !== x.k); }
+      x.e.classList.toggle('bak', !this.alene && !!t && t.distance < this.kam.position.distanceTo(x.p) * .985 && t.object.userData.spor !== x.k); }
   }
   treff(nd, bare){
     this.ray.setFromCamera(nd, this.kam); const deler = [...this.deler.values()].filter(m => bare === undefined || m.userData.spor === bare);
@@ -183,9 +194,13 @@ export class Modell {
     for (const x of this.naler){ if (!x?.e) continue; const d = Math.min(Math.hypot(x.sx + b.left - cx, x.sy + b.top - cy), Math.hypot(x.ax + b.left - cx, x.ay + b.top - cy)); if (d < bd){ bd = d; best = x.k; } }
     return best;
   }
-  // Farger: {strukturnummer: 'valgt' | 'ok' | 'feil'}
-  farg(kart = {}){
-    for (const m of this.deler.values()){ const f = FARGE[kart[m.userData.spor]]; m.material.emissive.copy(f || new THREE.Color(0)); m.material.emissiveIntensity = f ? .42 : 0; }
+  pekPa(k){ if (k === (this.pekt ?? null)) return; this.pekt = k; this.r.domElement.style.cursor = k === null ? '' : 'pointer'; this.farg(this.kart, this.alene); }
+  // Farger: {strukturnummer: 'valgt' | 'ok' | 'feil'}. alene: alt uten farge blir gjennomsiktig
+  farg(kart = {}, alene = false){
+    this.kart = kart; this.alene = alene;
+    for (const m of this.deler.values()){ const s = m.userData.spor, f = FARGE[kart[s] || (this.kanPeke && s >= 0 && s === this.pekt ? 'pek' : '')], svak = alene && !f, mat = m.material;
+      const u = mat.userData.farge; if (f) u.uFarge.value.copy(f); u.uMengde.value = f ? .75 : 0; mat.emissive.copy(f || new THREE.Color(0)); mat.emissiveIntensity = f ? .2 : 0;
+      if (mat.transparent !== svak){ mat.transparent = svak; mat.opacity = svak ? .1 : 1; mat.depthWrite = !svak; mat.needsUpdate = true; } }
     this.tegnSnart();
   }
   tegn(){

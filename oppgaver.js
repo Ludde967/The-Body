@@ -21,6 +21,18 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, v); } catch {} },
 };
 
+/* Når dette er sant, skal siden gjøre alt annet enn det det gjelder gjennomsiktig: hele tiden i skriveoppgavene,
+   og i klikkoppgavene når svaret vises. */
+export const isolerer = Q => !!(Q && Q.target && (Q.mode === 'write' || Q.revealed));
+/* Peking farger bare så lenge et klikk teller */
+export const kanPeke = Q => !Q || (Q.mode === 'click' && !Q.answered && !Q.done);
+/* Utsnitt som viser svaret: [midtpunkt, avstand]. Det du trykket på, kommer med så lenge svaret ikke blir for lite på skjermen */
+export function svarUtsnitt(t, feil, centerOf, dist){
+  const c = centerOf(t); if (!feil) return [c, dist];
+  const f = centerOf(feil), d = (c.distanceTo(f) + (t.size + feil.size) / 2) * 2;
+  return d > dist * 2 ? [c, dist] : [c.add(f).multiplyScalar(.5), Math.max(dist, d)];
+}
+
 export class Quiz {
   static norm = norm;
   constructor(o){
@@ -64,11 +76,11 @@ export class Quiz {
   }
   start(area, type, only){
     const list = only ? only : shuffle(this.o.items(area, type).filter(Boolean));
-    this.state = {area, mode:type, lang:this.lang, list, i:0, score:0, tries:0, wrong:[], answered:false, done:false, target:null};
+    this.state = {area, mode:type, lang:this.lang, list, i:0, score:0, tries:0, wrong:[], answered:false, revealed:false, done:false, target:null};
     this.o.onStart(area, type); this.show();
   }
   show(){
-    const Q = this.state; Q.target = Q.list[Q.i]; Q.tries = 0; Q.answered = false;
+    const Q = this.state; Q.target = Q.list[Q.i]; Q.tries = 0; Q.answered = Q.revealed = false;
     this.o.onShow(Q.target, Q.mode); this.render('');
     if (Q.mode === 'write') setTimeout(() => this.el.querySelector('#qIn')?.focus({preventScroll:true}), 50);
   }
@@ -107,7 +119,7 @@ export class Quiz {
   submit(){
     const Q = this.state; if (!Q || Q.done || Q.answered) return;
     const inp = this.el.querySelector('#qIn'), v = inp.value, r = this.check(Q.target, v);
-    if (r.ok){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; this.o.onFlash(Q.target, this.o.colors.OK); this.render(`<div class="fb ok">Riktig! ${this.full(Q.target)}</div>`); setTimeout(() => { if (this.state === Q && Q.answered) this.next(); }, 1300); return; }
+    if (r.ok){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; this.o.onFlash(Q.target, this.o.colors.OK, Infinity); this.render(`<div class="fb ok">Riktig! ${this.full(Q.target)}</div>`); this.nextSoon(1300); return; }
     if (r.wrongLang){ this.render(`<div class="fb no">Riktig ${this.o.noun[0]}, men svar på ${this.langName(Q.lang)}.</div>`); const ni = this.el.querySelector('#qIn'); ni.value = v; ni.select(); return; }
     Q.tries++; if (Q.tries >= 2) return this.reveal(false);
     this.render(`<div class="fb no">${r.side ? `Riktig ${this.o.noun[0]}, men feil side. Prøv igjen.` : 'Ikke helt. Prøv en gang til.'}</div>`);
@@ -115,15 +127,18 @@ export class Quiz {
   }
   click(b){
     const Q = this.state; if (!Q || Q.done || Q.answered || Q.mode !== 'click') return;
-    if (this.o.same(b, Q.target)){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; this.o.onFlash(b, this.o.colors.OK); this.render(`<div class="fb ok">Riktig! ${this.full(b)}</div>`); setTimeout(() => { if (this.state === Q && Q.answered) this.next(); }, 1100); }
-    else { Q.tries++; this.o.onFlash(b, this.o.colors.NO, 900);
-      if (Q.tries >= 3) return this.reveal(false);
-      this.render(`<div class="fb no">Det der er ${esc(this.o.name(b, Q.lang, true))}. Prøv igjen (${3 - Q.tries} forsøk igjen).</div>`); }
+    if (this.o.same(b, Q.target)){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; this.o.onFlash(b, this.o.colors.OK, Infinity); this.render(`<div class="fb ok">Riktig! ${this.full(b)}</div>`); this.nextSoon(1100); }
+    else { Q.tries++; this.reveal(false, b); }
   }
-  reveal(skipped){
-    const Q = this.state, t = Q.target; Q.answered = true; if (!Q.wrong.includes(t)) Q.wrong.push(t);
-    this.o.onFlash(t, this.o.colors.OK, 2600); this.o.onReveal(t, Q.mode);
-    this.render(`<div class="fb no">${skipped ? 'Svaret er' : 'Ikke riktig. Svaret er'} ${this.full(t)}${Q.mode==='click'?', markert i grønt.':'.'}</div>`);
+  // Går bare videre fra oppgaven den ble startet i. Et feil svar på neste oppgave skal bli stående
+  nextSoon(ms){ const Q = this.state, i = Q.i; setTimeout(() => { if (this.state === Q && Q.i === i && !Q.done) this.next(); }, ms); }
+  // b: det du trykket på. Det blir rødt og svaret grønt, og begge deler står til du går videre
+  reveal(skipped, b){
+    const Q = this.state, t = Q.target; Q.answered = Q.revealed = true; if (!Q.wrong.includes(t)) Q.wrong.push(t);
+    if (b) this.o.onFlash(b, this.o.colors.NO, Infinity);
+    this.o.onFlash(t, this.o.colors.OK, Infinity); this.o.onReveal(t, Q.mode, b);
+    this.render((b ? `<div class="fb no">Feil. Du trykket på ${esc(this.o.name(b, Q.lang, true))} (rød).</div>` : '')
+      + `<div class="fb ${b || skipped ? 'ok' : 'no'}">${b || skipped ? 'Riktig svar er grønt:' : 'Ikke riktig. Svaret er'} ${this.full(t)}</div>`);
   }
   next(){
     const Q = this.state; if (!Q) return; Q.i++;

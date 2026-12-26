@@ -64,7 +64,7 @@ async function modell(plass, mid, hendelser){
     visning.hend = {};
     if (visning.id !== mid) await visning.last(mid); else visning.hjem();
     if (nr !== laster) return null;
-    beskjed.remove(); visning.hend = hendelser || {}; visning.visNaler([]); visning.farg(); return visning;
+    beskjed.remove(); visning.hend = hendelser || {}; visning.visNaler([]); visning.kanPeke = !!visning.hend.pek; visning.farg(); return visning;
   } catch (e){ console.error(e); if (nr === laster) beskjed.textContent = 'Modellen kunne ikke lastes. Sjekk nettforbindelsen, eller gå videre til neste oppgave.'; vert.append(beskjed); return null; }
 }
 
@@ -195,14 +195,17 @@ const VIS = {
     };
   },
   async bygg(el, o, h){
-    const la = SPRAK === 'la'; let forsok = 0, ferdig = false;
+    const la = SPRAK === 'la'; let ferdig = false, M = null;
     el.innerHTML = `<div class="arbeid"><div id="plass" class="m3d"></div><div><p class="over">${esc(MODELLER[o.mid].navn)}. Trykk på</p><p class="spm ${la ? 'la' : ''}" lang="${la ? 'la' : 'nb'}">${esc(navnPa(o.s))}</p><div id="fb" aria-live="polite"></div></div></div>`;
     h.innerHTML = '<button class="btn ghost">Vis svaret</button>'; const fb = el.querySelector('#fb');
-    const slutt = r => { ferdig = true; svar(o, r); fb.innerHTML = melding(r > 1, r > 1 ? 'Riktig!' : 'Svaret er markert i grønt', begge(o.s)); M?.farg({[o.k]:'ok'}); nesteknapp(h); };
+    // Feil svar: det du trykket på blir rødt, det riktige grønt, og resten gjennomsiktig så begge synes
+    const slutt = (r, k) => { ferdig = true; svar(o, r); if (M) M.kanPeke = false;
+      fb.innerHTML = (k === undefined ? '' : melding(false, 'Feil', `Du trykket på ${begge(M.spor[k])} (rød).`)) + melding(true, r > 1 ? 'Riktig!' : 'Riktig svar er grønt', begge(o.s));
+      M?.farg(k === undefined ? {[o.k]:'ok'} : {[k]:'feil', [o.k]:'ok'}, r === 1); nesteknapp(h); };
     h.firstChild.onclick = () => slutt(1);
-    const M = await modell(el.querySelector('#plass'), o.mid, {pek(k){
-      if (ferdig || k === null) return; if (k === o.k) return slutt(forsok ? 2 : 3);
-      if (++forsok >= 3) return slutt(1); M.farg({[k]:'feil'}); fb.innerHTML = melding(false, 'Ikke helt', `Det der er ${begge(M.spor[k])}. Du har ${3 - forsok} forsøk igjen.`); }});
+    M = await modell(el.querySelector('#plass'), o.mid, {pek(k){
+      if (ferdig || k === null) return; k === o.k ? slutt(3) : slutt(1, k); }});
+    if (M && ferdig){ M.kanPeke = false; M.farg({[o.k]:'ok'}, true); } // «Vis svaret» før modellen var lastet
     if (!M && h.isConnected && !ferdig && okt?.ko[okt.i] === o && laster) nesteknapp(h, 'Gå videre');
   },
 };
@@ -279,7 +282,7 @@ async function settNavn(mid, mate){
         const n = v.type === 'pointerup' ? mal(v) : null; n === null ? tegn() : plasser(l, n); }; };
   } else {
     ruter.innerHTML = rek.map(k => `<li class="nr"><i>${nr.get(k)}</i><input data-inn="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${la ? 'la' : 'nb'}" aria-label="Navn på nummer ${nr.get(k)}"></li>`).join('');
-    const merk = k => { aktiv = k; ruter.querySelectorAll('.nr').forEach(li => li.classList.toggle('aktiv', li.querySelector('input')?.dataset.inn === String(k))); M.farg(k === null ? {} : {[k]:'valgt'}); naler(); };
+    const merk = k => { aktiv = k; ruter.querySelectorAll('.nr').forEach(li => li.classList.toggle('aktiv', li.querySelector('input')?.dataset.inn === String(k))); M.farg(k === null ? {} : {[k]:'valgt'}, k !== null); naler(); };
     ruter.addEventListener('focusin', e => { if (!ferdig && e.target.dataset.inn) merk(+e.target.dataset.inn); });
     ruter.addEventListener('input', e => { const k = +e.target.dataset.inn; e.target.value.trim() ? svarK.set(k, e.target.value) : svarK.delete(k); });
     ruter.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const n = e.target.closest('li').nextElementSibling?.querySelector('input'); n ? n.focus() : h.firstChild.focus(); });
@@ -352,7 +355,7 @@ function eksamenVis(){
     const la = SPRAK === 'la', pek = s.type === 'pek';
     el.innerHTML = `<div class="arbeid"><div id="plass" class="m3d"></div><div><p class="over">${esc(MODELLER[o.mid].navn)}. ${pek ? 'Trykk på' : ''}</p>${pek ? `<p class="spm ${la ? 'la' : ''}">${esc(navnPa(o.s))}</p><p class="note">Det du har valgt, er gult. Du kan ombestemme deg.</p>` : `<p class="spm">Hva heter den gule delen på ${la ? 'latin' : 'norsk'}?</p><input class="enlinje" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Navnet">`}</div></div>`;
     const inn = el.querySelector('input'); if (inn){ inn.value = s.svar || ''; inn.oninput = () => satt(inn.value.trim() ? inn.value : null); }
-    modell(el.querySelector('#plass'), o.mid, pek ? {pek(k){ if (k === null) return; satt(k); visning.farg({[k]:'valgt'}); }} : {}).then(M => { if (!M) return; if (!pek) M.farg({[o.k]:'valgt'}); else if (s.svar !== null) M.farg({[s.svar]:'valgt'}); });
+    modell(el.querySelector('#plass'), o.mid, pek ? {pek(k){ if (k === null) return; satt(k); visning.farg({[k]:'valgt'}); }} : {}).then(M => { if (!M) return; if (!pek) M.farg({[o.k]:'valgt'}, true); else if (s.svar !== null) M.farg({[s.svar]:'valgt'}); });
   }
 }
 function eksamenBekreft(){
