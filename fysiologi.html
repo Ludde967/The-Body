@@ -151,5 +151,6 @@ const going = KLARE.map(x => ({...x, ...lessons[x.id]})).filter(x => x.seen && x
 if (going) { $('resume').classList.add('on'); $('resume').innerHTML = `<div><b>Fortsett: ${going.n}</b><br><span>${going.seen} av ${going.n} kapitler sett</span></div><a href="leksjon.html?l=${going.id}">Fortsett</a>`; }
 if (location.hash) { const f = document.getElementById(location.hash.slice(1)); if (f) { f.classList.add('hl'); f.scrollIntoView({block:'start'}); } }
 </script>
+<script type="module" src="sok.js"></script>
 </body>
 </html>

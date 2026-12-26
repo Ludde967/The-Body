@@ -47,3 +47,15 @@ Blodårene på blodåresiden (`vessels.json` og `vessels.bin`) kommer fra samme 
 - De andre årene er slått sammen per område og vises uten navn. Noen svært små årer er tatt bort.
 - Rørene er forenklet, koordinatene kvantisert til 16 bit og pakket med gzip. Akser er gjort om fra Z opp til Y opp.
 - Hjertet, nyrene og skjelettet er tatt med som bakgrunn.
+
+## Nervemodellen
+
+Nervene på nervesiden (`nerves.json` og `nerves.bin`) kommer fra samme kilde, Z-Anatomy (`Startup.blend`), og deles under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Endringer gjort i dette prosjektet:
+
+- 72 nerver og strukturer er valgt ut og har fått norske navn og forklaringer. Grener av samme nerve er slått sammen. Resten vises uten navn.
+- Rørene er laget på nytt fra senterlinjene med en tykkelse som gjør nervene synlige. De er tykkere enn i virkeligheten.
+- N. phrenicus, n. laryngeus recurrens og n. gluteus inferior mangler i Z-Anatomy og er tegnet for dette prosjektet (`tools/nerver_pakk.py`).
+- Starten av n. musculocutaneus er ført opp til fasciculus lateralis, og venstre n. vagus er ført utenfor aortabuen i stedet for gjennom den.
+- Koordinatene er kvantisert til 16 bit og pakket med gzip. Akser er gjort om fra Z opp til Y opp.
+- Hjernen, hjertet, aorta og skjelettet er tatt med som forenklet bakgrunn.

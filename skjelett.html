@@ -187,7 +187,8 @@ import { MotionQuality } from './rask.js';
 
 /* ---------- Emner i appen (nye moduler legges til her) ---------- */
 const MODULES = [
-  {id:'skjelett', navn:'Skjelett', href:'skjelett.html', her:true}, {id:'muskler', navn:'Muskler', href:'muskler.html'}, {id:'organer', navn:'Organer', href:'organer.html'}, {id:'blodarer', navn:'Blodårer', href:'blodarer.html'},
+  {id:'skjelett', navn:'Skjelett', href:'skjelett.html', her:true}, {id:'muskler', navn:'Muskler', href:'muskler.html'}, {id:'organer', navn:'Organer', href:'organer.html'}, {id:'blodarer', navn:'Blodårer', href:'blodarer.html'}, {id:'nerver', navn:'Nerver', href:'nerver.html'},
+  {id:'oppgavedel', navn:'Oppgaver', href:'oppgaver.html'},
   {id:'flashkort', navn:'Flashkort', href:'flashkort.html'},
   {id:'fysiologi', navn:'Fysiologi', href:'fysiologi.html'}, {id:'farmakologi', navn:'Farmakologi'}, {id:'sykdom', navn:'Sykdomslære'},
 ];
@@ -692,5 +693,6 @@ build().then(() => {
 }).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
 </script>
 <script type="module" src="mobil.js"></script>
+<script type="module" src="sok.js"></script>
 </body>
 </html>
