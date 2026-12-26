@@ -1,7 +1,7 @@
 /* Oppgavedelen: flashkort, flervalg, kasuistikker, rekkefølge, skriveoppgaver, navn på modellen, pek på modellen,
    repetisjon, eksamensmodus og fremgang. Fagstoffet ligger i fag/<tema>.json, modellene i modeller/. */
-import { lager, status, sett, beregn, omTid, tell } from './lagring.js';
-import { sjekkNavn } from './navn.js';
+import { lager, status, sett, beregn, omTid, tell } from './lagring.js?v=9b0167ba';
+import { sjekkNavn } from './navn.js?v=6db1aba3';
 
 const MODULES = [
   {navn:'Skjelett', href:'skjelett.html'}, {navn:'Muskler', href:'muskler.html'}, {navn:'Organer', href:'organer.html'}, {navn:'Blodårer', href:'blodarer.html'}, {navn:'Nerver', href:'nerver.html'},
@@ -57,7 +57,7 @@ async function modell(plass, mid, hendelser){
   const nr = laster = {}; const beskjed = document.createElement('div'); beskjed.className = 'laster'; beskjed.textContent = 'Laster modellen …';
   try {
     if (!visning || visning.id !== mid) vert.append(beskjed);
-    const { Modell } = await import('./modell.js');
+    const { Modell } = await import('./modell.js?v=f19cb412');
     if (nr !== laster) return null;
     if (!visning){ visning = new Modell(vert, {onPek:k => visning.hend.pek?.(k), onNal:k => visning.hend.nal?.(k)});
       const b = document.createElement('button'); b.type = 'button'; b.className = 'nullstill'; b.textContent = 'Rett opp'; b.onclick = () => visning.hjem(); vert.append(b); }
