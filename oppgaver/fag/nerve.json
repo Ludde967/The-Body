@@ -1,0 +1,63 @@
+{"id":"nerve","navn":"Nervesystemet",
+"kort":[
+["Pannelappen","Lobus frontalis","Planlegging, viljestyrte bevegelser og personlighet. Den motoriske barken ligger rett foran sentralfuren."],
+["Isselappen","Lobus parietalis","Tar imot berøring, smerte og leddsans. Den sensoriske barken ligger rett bak sentralfuren."],
+["Tinninglappen","Lobus temporalis","Hørsel, språkforståelse og hukommelse. Hippocampus ligger på innsiden."],
+["Bakhodelappen","Lobus occipitalis","Synsbarken. Venstre side ser høyre synsfelt, og omvendt."],
+["Lillehjernen","Cerebellum","Samordner bevegelser og balanse. Skade gir ustøhet på samme side som skaden."],
+["Hjernestammen","Truncus encephali","Midthjernen, pons og den forlengede marg. Styrer pust, blodtrykk og våkenhet."],
+["Hypothalamus","Hypothalamus","Styrer temperatur, sult, tørst, døgnrytme og hypofysen."],
+["Thalamus","Thalamus","Omkoblingsstasjon for nesten alle sanser på vei til hjernebarken. Unntaket er lukt."],
+["Basalgangliene","Nuclei basales","Hjelper til å starte og dempe bevegelser. Mangel på dopamin her gir Parkinsons sykdom."],
+["Hippocampus","Hippocampus","Trengs for å lage nye minner. Rammes tidlig ved Alzheimers sykdom."],
+["Hjernebjelken","Corpus callosum","Tykk bunt av nervefibre som binder de to hjernehalvdelene sammen."],
+["Ryggmargen","Medulla spinalis","Leder signaler mellom hjernen og kroppen og har egne reflekser. Ender omtrent ved L1 til L2 hos voksne."],
+["Hjernehinnene","Meninges","Dura mater ytterst, arachnoidea i midten og pia mater innerst."],
+["Myelin","Myelinum","Fettrikt lag rundt aksonet. Lages av oligodendrocytter i hjernen og ryggmargen og av schwannceller i nervene."],
+["Ranviers innsnøringer","Nodi interruptionis myelini","Hull i myelinet med mange natriumkanaler. Signalet hopper fra innsnøring til innsnøring."],
+["Synapsen","Synapsis","Kontaktstedet der signalstoffer overfører beskjeden til neste celle."],
+["Vagusnerven","Nervus vagus (X)","Den viktigste parasympatiske nerven. Går til hjertet, lungene og tarmen helt til venstre del av tykktarmen."]
+],
+"sporsmal":[
+["Hva er hvilemembranpotensialet i en nervecelle, og hva skaper det?","Omtrent −70 mV. Det skyldes særlig at kalium lekker ut gjennom åpne kanaler, og at natrium-kalium-pumpen holder gradientene ved like."],
+["Hvilke signalstoffer bruker det autonome nervesystemet?","Alle preganglionære nerver bruker acetylkolin. Parasympatiske postganglionære bruker acetylkolin, og de fleste sympatiske bruker noradrenalin. Svettekjertlene er et unntak og får acetylkolin."],
+["Hva er refraktærtiden?","Tiden etter et aksjonspotensial da cellen ikke kan, eller vanskelig kan, fyre igjen. Den gjør at signalet bare går én vei."],
+["Hva er de viktigste signalstoffene i hjernen for å øke og dempe aktivitet?","Glutamat øker aktiviteten. GABA demper den."],
+["Hvor krysser den motoriske hovedbanen (tractus corticospinalis) over?","I pyramidekrysningen nederst i den forlengede marg. Derfor styrer venstre hjernehalvdel høyre side av kroppen."],
+["Hvor dannes ryggmargsvæsken, og hvor tas den opp?","Den dannes i plexus choroideus i ventriklene og tas opp i venøse sinuser gjennom arachnoidale granulasjoner."]
+],
+"flervalg":[
+["Hva utløser den raske depolariseringen i et aksjonspotensial?",["Natrium strømmer inn","Kalium strømmer ut","Klorid strømmer inn","Natrium-kalium-pumpen snur"],"Spenningsstyrte natriumkanaler åpnes ved omtrent −55 mV. Kalium ut av cellen gir så repolariseringen."],
+["Hva får vesiklene i nerveenden til å slippe ut signalstoff?",["Kalsium inn i nerveenden","Natrium ut av nerveenden","Magnesium i synapsespalten","ATP i synapsespalten"],"Aksjonspotensialet åpner kalsiumkanaler. Kalsium får vesiklene til å smelte sammen med membranen."],
+["Hvilken virkning har sympatikus?",["Pupillene og bronkiene utvides","Pupillene blir små","Fordøyelsen øker","Hjertet slår saktere"],"Sympatikus gjør kroppen klar til innsats. De tre andre er virkninger av parasympatikus."],
+["En pasient kan ikke lage flytende setninger, men forstår det som blir sagt. Hvor er skaden?",["Brocas område i pannelappen","Wernickes område i tinninglappen","Synsbarken","Lillehjernen"],"Broca-afasi gir hakkete tale med god forståelse. Skade i Wernickes område gir flytende tale uten mening og dårlig forståelse."],
+["Hvilken bane leder smerte og temperatur?",["Tractus spinothalamicus","Bakstrengene","Tractus corticospinalis","Tractus spinocerebellaris"],"Den krysser i ryggmargen nær der den kommer inn. Bakstrengene, som leder fin berøring og leddsans, krysser først i den forlengede marg."],
+["Hva skjer når myelinet skades, som ved MS?",["Signalene går langsommere eller stopper","Signalene går raskere","Nervecellen lager mer signalstoff","Muskelen vokser"],"Strømmen lekker ut mellom innsnøringene, så neste innsnøring ikke når terskelen."],
+["Hvilken hjernenerve styrer ansiktsmimikken?",["N. facialis (VII)","N. trigeminus (V)","N. oculomotorius (III)","N. hypoglossus (XII)"],"N. trigeminus gir følelse i ansiktet og styrer tyggemusklene, men ikke mimikken."],
+["Hva er riktig om patellarrefleksen?",["Den har bare én synapse i ryggmargen","Den går gjennom hjernebarken","Den starter i smertereseptorer","Den hemmer lårmuskelen"],"Muskelspolen strekkes, og det sensoriske nevronet er koblet direkte til det motoriske nevronet i L2 til L4."],
+["Hva slipper lettest gjennom blod-hjerne-barrieren?",["Fettløselige stoffer og gasser","Store proteiner","Antistoffer","Ladde ioner"],"Endotelet har tette forbindelser. Glukose og aminosyrer trenger egne transportører."]
+],
+"rekke":[
+["Fasene i et aksjonspotensial",["Membranen når terskelen på omtrent −55 mV","Natriumkanalene åpnes, og cellen depolariseres","Natriumkanalene inaktiveres","Kaliumkanalene er åpne, og cellen repolariseres","Etterhyperpolarisering","Hvilepotensialet er tilbake"],"Natrium-kalium-pumpen vedlikeholder gradientene, men er ikke det som gir selve repolariseringen."],
+["Signaloverføring i en kjemisk synapse",["Aksjonspotensialet når nerveenden","Kalsiumkanaler åpnes","Vesikler smelter sammen med membranen","Signalstoffet diffunderer over spalten","Signalstoffet bindes til reseptorer","Ionekanaler åpnes i mottakercellen","Signalstoffet fjernes eller brytes ned"],"Det tar omtrent et halvt millisekund."],
+["Ryggmargsvæskens vei",["Sideventriklene","Foramen interventriculare","Tredje ventrikkel","Aqueductus mesencephali","Fjerde ventrikkel","Subaraknoidalrommet","Venøse sinuser"],"Stopper væsken på veien, øker trykket og ventriklene utvides (hydrocephalus)."]
+],
+"kasus":[
+{"id":"hjerneslag","tittel":"Plutselig lammelse","historie":"En kvinne på 70 år med atrieflimmer får plutselig lammelse i høyre arm og høyre side av ansiktet. Hun finner ikke ordene. Høyre bein er mindre påvirket.",
+"spm":[["Hvilken arterie er mest sannsynlig tett?",["Venstre a. cerebri media","Høyre a. cerebri media","Venstre a. cerebri anterior","A. basilaris"],"A. cerebri media forsyner området for arm, ansikt og språk. Banene krysser, så skaden er på venstre side."],
+["Hvorfor er beinet mindre rammet?",["Området for beinet forsynes av a. cerebri anterior","Beinet styres fra lillehjernen","Beinet styres ikke fra hjernebarken","Beinet styres fra høyre hjernehalvdel"],"Beinet ligger på innsiden av hjernehalvdelen i den motoriske barken."],
+["Hvorfor øker atrieflimmer risikoen for slag?",["Blodet står stille i forkammeret og kan danne propper","Blodtrykket blir for lavt i hjernen hele tiden","Flimmeret gir blødning i hjernen","Forkammeret presser på halspulsåren"],"Proppen dannes ofte i venstre aurikkel og følger blodet ut i aorta og opp til hjernen."],
+["Hva må gjøres før hun kan få medisin som løser opp proppen?",["Bildeundersøkelse av hodet for å utelukke blødning","Lungerøntgen","EEG","Ryggmargsprøve"],"Slag kan skyldes propp eller blødning, og de ser like ut utenfra. Proppløsende medisin ved blødning kan være dødelig."]],
+"lering":"Prate, smile, løfte. Ring 113 ved mistanke om slag, for hvert minutt teller."},
+{"id":"parkinson","tittel":"Skjelving i hvile","historie":"En mann på 68 år har fått skjelving i høyre hånd når den hviler. Han går med små skritt, er stiv og har lite mimikk. Skjelvingen blir mindre når han griper etter noe.",
+"spm":[["Hvilke celler har han mistet?",["Dopaminproduserende celler i substantia nigra","Motoriske nevroner i ryggmargen","Purkinjeceller i lillehjernen","Celler i hippocampus"],"Når symptomene merkes, er en stor del av disse cellene allerede borte."],
+["Hvorfor gis levodopa og ikke dopamin?",["Dopamin går ikke over blod-hjerne-barrieren","Dopamin er for dyrt å lage","Levodopa virker i ryggmargen","Dopamin ødelegger leveren"],"Levodopa tas inn med en aminosyretransportør og gjøres om til dopamin i hjernen."],
+["Hvordan skiller skjelvingen seg fra skade i lillehjernen?",["Lillehjerneskade gir skjelving under målrettet bevegelse","Lillehjerneskade gir skjelving bare i hvile","Lillehjerneskade gir aldri skjelving","De er helt like"],"Intensjonstremor øker når hånden nærmer seg målet. Skjelvingen ved Parkinson er størst i hvile."]],
+"lering":"Hvileskjelving, stivhet og langsomme bevegelser er kjernen i Parkinsons sykdom."}
+],
+"skriv":[
+{"id":"aksjonspotensial","q":"Forklar hvordan et aksjonspotensial oppstår og ledes langs et akson.","fasit":"I hvile er innsiden av cellen omtrent −70 mV. Når membranen depolariseres til terskelen på rundt −55 mV, åpnes spenningsstyrte natriumkanaler, og natrium strømmer inn. Potensialet stiger raskt til omtrent +30 mV. Så inaktiveres natriumkanalene, og spenningsstyrte kaliumkanaler er åpne, slik at kalium strømmer ut og cellen repolariseres. Kaliumkanalene lukkes langsomt, og det gir en kort hyperpolarisering. Aksjonspotensialet følger alt eller intet-regelen, og styrken på stimuleringen vises i frekvensen. Strømmen sprer seg til naboområdet og depolariserer det. Refraktærtiden gjør at signalet bare går én vei. I myeliniserte aksoner hopper signalet mellom Ranviers innsnøringer (saltatorisk ledning), og det går mye raskere. Tykke aksoner leder også raskere.",
+"punkter":["Hvilepotensial omtrent −70 mV","Terskel omtrent −55 mV","Natrium inn gir depolarisering","Natriumkanalene inaktiveres og kalium ut gir repolarisering","Hyperpolarisering etterpå","Alt eller intet, styrken vises i frekvensen","Refraktærtiden gir ledning én vei","Saltatorisk ledning i myeliniserte aksoner","Tykke aksoner leder raskere"]},
+{"id":"autonom","q":"Sammenlign det sympatiske og det parasympatiske nervesystemet.","fasit":"Begge er deler av det autonome nervesystemet og styrer glatt muskulatur, hjertet og kjertler. Sympatikus går ut fra ryggmargen fra T1 til L2, og gangliene ligger nær ryggraden. Parasympatikus går ut fra hjernenervene III, VII, IX og X og fra S2 til S4, og gangliene ligger nær eller i organet. Preganglionære nerver i begge bruker acetylkolin på nikotinreseptorer. Postganglionære sympatiske nerver bruker mest noradrenalin på α- og β-reseptorer, mens parasympatiske bruker acetylkolin på muskarinreseptorer. Binyremargen skiller ut adrenalin som del av sympatikus. Sympatikus gir raskere og kraftigere hjerteslag, videre bronkier og pupiller, mindre blod til tarmen og høyere blodsukker. Parasympatikus gir langsommere puls, trange pupiller, mer spytt og mer aktivitet i tarmen, og tømmer blæren.",
+"punkter":["Sympatikus går ut fra T1 til L2, med ganglier nær ryggraden","Parasympatikus går ut fra hjernenervene III, VII, IX, X og S2 til S4","Parasympatiske ganglier ligger nær organet","Preganglionære bruker acetylkolin","Postganglionære sympatiske bruker noradrenalin, parasympatiske acetylkolin","Binyremargen skiller ut adrenalin","Sympatikus: puls opp, bronkier og pupiller utvides","Parasympatikus: puls ned og fordøyelsen øker"]}
+]}

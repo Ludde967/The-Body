@@ -1,0 +1,58 @@
+{"id":"blod","navn":"Blodet og immunforsvaret",
+"kort":[
+["Røde blodceller","Erythrocyti","Frakter oksygen med hemoglobin. Mangler cellekjerne og lever omtrent 120 dager."],
+["Blodplater","Thrombocyti","Små cellebiter fra megakaryocytter i beinmargen. Lager den første pluggen når en åre skades. Lever 7 til 10 dager."],
+["Hvite blodceller","Leucocyti","Fellesnavn for immuncellene i blodet: granulocytter, lymfocytter og monocytter."],
+["Nøytrofile granulocytter","Granulocyti neutrophilici","De vanligste hvite blodcellene. Kommer først til en bakterieinfeksjon og spiser bakteriene."],
+["Makrofagene","Macrophagocyti","Spiser mikrober og døde celler i vevet og viser biter av dem til T-celler. Utvikles fra monocytter."],
+["Dendrittiske celler","Cellulae dendriticae","De viktigste cellene for å vise antigen til T-celler og starte det spesifikke immunforsvaret."],
+["B-lymfocytter","Lymphocyti B","Modnes i beinmargen. Blir til plasmaceller som lager antistoffer, og til hukommelsesceller."],
+["T-hjelpeceller","Lymphocyti T (CD4+)","Styrer immunforsvaret med cytokiner. Angripes av hiv."],
+["T-drepeceller","Lymphocyti T (CD8+)","Dreper celler som er infisert av virus, og kreftceller. Kjenner igjen antigen på MHC klasse I."],
+["Rød beinmarg","Medulla ossium rubra","Her lages alle blodcellene fra stamceller. Hos voksne særlig i bekkenet, brystbeinet og virvlene."],
+["Milten","Splen","Fjerner gamle røde blodceller og filtrerer blodet for bakterier, særlig bakterier med kapsel."],
+["Brisselen","Thymus","Her modnes T-cellene og lærer å skille eget fra fremmed. Krymper etter puberteten."],
+["Lymfeknutene","Nodi lymphoidei","Filtrerer lymfen. Her møter lymfocytter antigen fra vevet."],
+["Fibrin","Fibrinum","Trådene som gjør blodpluggen fast. Dannes fra fibrinogen av trombin."]
+],
+"sporsmal":[
+["Hva er hematokrit?","Hvor stor del av blodvolumet som er røde blodceller. Omtrent 40 til 50 prosent hos menn og 35 til 45 prosent hos kvinner."],
+["Hva er forskjellen på IgM og IgG?","IgM lages først ved en ny infeksjon. IgG kommer senere, varer lenge og går over morkaken til fosteret."],
+["Hvilken blodtype kan gis til nesten alle i en nødsituasjon, og hvorfor?","O Rh-negativ, fordi cellene mangler A-, B- og D-antigen som mottakeren kan ha antistoffer mot."],
+["Hvilke levringsfaktorer trenger vitamin K?","Faktor II, VII, IX og X, og også protein C og S. Warfarin hindrer at de blir ferdige."],
+["Hva er forskjellen på MHC klasse I og II?","Klasse I finnes på nesten alle celler med kjerne og viser antigen til CD8-celler. Klasse II finnes på antigenpresenterende celler og viser antigen til CD4-celler."],
+["Hva gjør komplementsystemet?","Plasmaproteiner som merker mikrober, lokker til seg immunceller og kan lage hull i bakteriemembraner."]
+],
+"flervalg":[
+["Hvilken celle kommer først i stort antall til en akutt bakterieinfeksjon?",["Nøytrofile granulocytter","B-lymfocytter","Eosinofile granulocytter","T-drepeceller"],"De er på plass i løpet av timer. Det spesifikke immunforsvaret bruker dager første gang."],
+["Hva kjennetegner det spesifikke (adaptive) immunforsvaret?",["Det har hukommelse","Det er like raskt hver gang","Det gjenkjenner bare generelle mønstre","Det består bare av huden"],"Hukommelsesceller gjør svaret raskere og sterkere neste gang. Vaksiner bygger på dette."],
+["En pasient har små og bleke røde blodceller. Hva er vanligste årsak?",["Jernmangel","Mangel på vitamin B12","Mangel på folat","For mye erytropoietin"],"Uten nok jern lages det for lite hemoglobin, og cellene blir små (mikrocytære). Mangel på B12 eller folat gir store celler."],
+["Hva binder blodplatene til kollagen når en åre skades?",["Von Willebrand-faktor","Fibrin","Albumin","Plasmin"],"Von Willebrand-faktor fester seg til kollagenet og fanger blodplatene. Von Willebrands sykdom er den vanligste arvelige blødningssykdommen."],
+["Hvilket antistoff er viktigst ved allergi med det samme (type I)?",["IgE","IgG","IgA","IgM"],"IgE sitter på mastceller. Når allergenet binder, slippes histamin ut."],
+["Hvilken type antistoff finnes mest i slimhinner og morsmelk?",["IgA","IgE","IgM","IgD"],"IgA stopper mikrober før de fester seg i slimhinnen."],
+["Hva løser opp en blodpropp?",["Plasmin","Trombin","Vitamin K","Faktor VIII"],"tPA aktiverer plasminogen til plasmin, som klipper i stykker fibrin. D-dimer er en av bitene."],
+["Hvorfor er Rh-uforlikelighet sjelden et problem i første svangerskap?",["Moren har ikke rukket å lage nok IgG mot D","Fosteret har ikke blod","IgM går lett over morkaken","Morkaken ødelegger alle antistoffer"],"Moren blir oftest immunisert ved fødselen. I neste svangerskap kan IgG gå over morkaken. Anti-D forebygger dette."]
+],
+"rekke":[
+["Fra skadet blodåre til fast blodplugg",["Åren trekker seg sammen","Blodplatene fester seg til kollagen","Blodplatene aktiveres og klumper seg sammen","Levringsfaktorene aktiveres","Trombin gjør fibrinogen om til fibrin","Fibrinet kryssbindes og pluggen blir fast"],"De tre første trinnene er primær hemostase, resten er sekundær hemostase."],
+["Første møte med et virus",["Viruset infiserer celler i slimhinnen","Dendrittiske celler tar opp antigen","De vandrer til lymfeknuten","T-hjelpeceller aktiveres","B-celler og T-drepeceller deler seg","Antistoffer og drepeceller når infeksjonsstedet","Hukommelsesceller blir igjen"],"Dette tar omtrent en til to uker første gang."],
+["Nedbrytning av en gammel rød blodcelle",["Makrofager i milten spiser cellen","Hem deles i jern og biliverdin","Biliverdin blir til ukonjugert bilirubin","Albumin frakter bilirubinet til leveren","Leveren konjugerer bilirubinet","Det skilles ut med gallen"],"Jernet brukes på nytt i beinmargen."]
+],
+"kasus":[
+{"id":"jernmangel","tittel":"Sliten student","historie":"En kvinne på 22 år er sliten, blek og får hjertebank i trapper. Hun har kraftige menstruasjoner. Hemoglobin er 8,9 g/dl, MCV er lav og ferritin er svært lavt.",
+"spm":[["Hva slags anemi har hun?",["Jernmangelanemi","Anemi på grunn av B12-mangel","Hemolytisk anemi","Anemi ved nyresvikt"],"Lav MCV betyr små celler, og lavt ferritin viser at jernlageret er tomt."],
+["Hvorfor får hun hjertebank?",["Hjertet øker minuttvolumet fordi blodet frakter mindre oksygen","Jernmangel skader sinusknuten","Blodtrykket er for høyt","Blodet er blitt tykkere"],"Vevet trenger like mye oksygen, så hjertet må pumpe mer blod."],
+["Hva bør en mann på 65 år med samme funn undersøkes for?",["Blødning fra tarmen, for eksempel kreft","For mye jern i kosten","Nyrestein","Lungebetennelse"],"Menn og kvinner etter overgangsalderen har ingen naturlig forklaring på jerntapet. Da må blødning fra tarmen utelukkes."]],
+"lering":"Anemi er et funn, ikke en diagnose. Finn alltid årsaken."},
+{"id":"anafylaksi","tittel":"Reaksjon etter nøtter","historie":"En mann på 25 år med nøtteallergi får kløe, elveblest, hovne lepper og pipende pust få minutter etter en kake. Blodtrykket er 75/40 og pulsen 130.",
+"spm":[["Hva er den viktigste behandlingen nå?",["Adrenalin i muskelen på utsiden av låret","Kortison i tablett","Antihistamin i tablett","Vente og se"],"Adrenalin trekker sammen årene, åpner luftveiene og demper mastcellene. Ring 113. De andre medisinene virker for langsomt."],
+["Hvorfor faller blodtrykket?",["Årene utvides og lekker væske","Hjertet stopper å slå","Han har mistet blod","Nyrene skiller ut for mye"],"Histamin og andre stoffer utvider arterioler og gjør kapillærene lekke. Blodvolumet i årene faller."],
+["Hvilke celler slipper ut histaminet?",["Mastceller","T-drepeceller","Røde blodceller","Plasmaceller"],"Mastcellene har IgE på overflaten fra tidligere møter med allergenet."]],
+"lering":"Anafylaksi rammer flere organer på en gang: hud, luftveier, sirkulasjon og ofte mage. Adrenalin først."}
+],
+"skriv":[
+{"id":"hemostase","q":"Forklar hvordan kroppen stopper en blødning, og hvordan blodpluggen fjernes igjen.","fasit":"Først trekker åren seg sammen. I primær hemostase fester blodplatene seg til kollagen gjennom von Willebrand-faktor. De aktiveres, slipper ut ADP og tromboksan A2 og klumper seg sammen med fibrinogen som bro. I sekundær hemostase aktiveres levringsfaktorene. Vevsfaktor og faktor VII starter kaskaden, og den forsterkes av faktor VIII, IX og XI. Faktor X blir aktivert, gjør protrombin om til trombin, og trombin gjør fibrinogen om til fibrin. Faktor XIII kryssbinder trådene. Kalsium og vitamin K-avhengige faktorer er nødvendige. Antitrombin, protein C og protein S hindrer at levringen sprer seg. Når åren er leget, gjør tPA plasminogen om til plasmin, som løser opp fibrinet. Da dannes D-dimer.",
+"punkter":["Åren trekker seg sammen","Blodplatene fester seg med von Willebrand-faktor","Blodplatene aktiveres og klumper seg sammen","Vevsfaktor starter levringen","Trombin gjør fibrinogen om til fibrin","Vitamin K og kalsium trengs","Antitrombin og protein C bremser","Plasmin løser opp pluggen"]},
+{"id":"immunforsvar","q":"Sammenlign det medfødte og det adaptive immunforsvaret, og forklar hvordan de samarbeider.","fasit":"Det medfødte immunforsvaret virker med en gang og likt hver gang. Det består av hud og slimhinner, nøytrofile, makrofager, NK-celler og komplement, og gjenkjenner felles mønstre på mikrober. Det adaptive immunforsvaret bruker dager til uker første gang, men er svært spesifikt og har hukommelse. B-celler lager antistoffer som nøytraliserer og merker mikrober. T-hjelpeceller styrer svaret, og T-drepeceller dreper infiserte celler. De samarbeider ved at dendrittiske celler og makrofager tar opp mikrober og viser antigen på MHC til T-celler i lymfeknutene. Cytokiner fra det medfødte forsvaret hjelper lymfocyttene i gang. Antistoffer gjør det lettere for fagocytter og komplement å angripe. Vaksiner bruker hukommelsen i det adaptive forsvaret.",
+"punkter":["Medfødt: raskt og uten hukommelse","Hud, nøytrofile, makrofager, NK-celler og komplement","Adaptivt: langsomt første gang, spesifikt og med hukommelse","B-celler lager antistoffer","T-hjelpeceller styrer og T-drepeceller dreper","Dendrittiske celler viser antigen på MHC","Cytokiner og antistoffer binder systemene sammen","Vaksiner bruker hukommelsen"]}
+]}

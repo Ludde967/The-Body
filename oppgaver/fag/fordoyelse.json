@@ -1,0 +1,62 @@
+{"id":"fordoyelse","navn":"Fordøyelsen og leveren",
+"kort":[
+["Spiserøret","Oesophagus","Muskelrør på omtrent 25 cm som presser maten ned til magesekken med peristaltikk."],
+["Nedre lukkemuskel i spiserøret","Sphincter oesophageus inferior","Holder magesyren nede. Når den er slapp, får man halsbrann."],
+["Magesekken","Gaster","Lagrer maten, blander den med syre og enzymer og slipper den ut litt etter litt."],
+["Portneren","Pylorus","Lukkemuskelen mellom magesekken og tolvfingertarmen. Slipper gjennom små porsjoner om gangen."],
+["Parietalcellene","Exocrinocyti parietales","Lager saltsyre og intrinsisk faktor, som trengs for å ta opp vitamin B12."],
+["Hovedcellene","Exocrinocyti principales","Lager pepsinogen, som syren gjør om til pepsin. Pepsin spalter proteiner."],
+["Tolvfingertarmen","Duodenum","Første del av tynntarmen. Her kommer galle og bukspytt inn."],
+["Jejunum","Jejunum","Midtre del av tynntarmen, der mest næring tas opp."],
+["Ileum","Ileum","Siste del av tynntarmen. Tar opp vitamin B12 og gallesalter."],
+["Tarmtottene","Villi intestinales","Fingerformede utposninger som gjør overflaten i tynntarmen svært stor. Har mikrovilli på cellene."],
+["Tykktarmen","Colon","Tar opp vann og salter. Bakteriene her lager blant annet vitamin K og kortkjedede fettsyrer."],
+["Leveren","Hepar","Lager galle og plasmaproteiner, lagrer glykogen, omdanner medisiner og gjør ammoniakk om til urinstoff."],
+["Levercellene","Hepatocyti","Cellene som gjør det meste av leverens arbeid. Ligger i plater langs sinusoidene."],
+["Galleblæren","Vesica biliaris","Lagrer og konsentrerer galle. Trekker seg sammen når det kommer fett i tolvfingertarmen."],
+["Bukspyttkjertelen","Pancreas","Lager enzymer og bikarbonat til tarmen, og insulin og glukagon til blodet."],
+["Portåren","Vena portae hepatis","Leder næringsrikt blod fra tarmen, magesekken og milten til leveren."],
+["Papilla Vateri","Papilla duodeni major","Åpningen der gallegangen og bukspyttgangen munner ut i tolvfingertarmen."]
+],
+"sporsmal":[
+["Hva gjør kolecystokinin (CCK)?","Frigis når det kommer fett og protein i tolvfingertarmen. Får galleblæren til å trekke seg sammen og bukspyttkjertelen til å slippe ut enzymer, og gir metthet."],
+["Hva gjør sekretin?","Frigis når det kommer syre i tolvfingertarmen. Får bukspyttkjertelen til å skille ut bikarbonat."],
+["Hva gjør gastrin?","Øker produksjonen av magesyre. Frigis fra G-cellene nederst i magesekken."],
+["Hvordan tas fett opp?","Gallesalter lager miceller. Fettsyrer og monoglyserider tas opp i tarmcellene, settes sammen til triglyserider og går som kylomikroner ut i lymfen."],
+["Hva er første passasje-metabolisme?","At leveren bryter ned en del av en medisin fra tarmen før den når resten av kroppen."],
+["Hvor brytes karbohydrater ned?","Amylase i spytt og bukspytt spalter stivelse. Enzymer på mikrovilli, som laktase og sukrase, gjør resten."]
+],
+"flervalg":[
+["Hvor tas vitamin B12 opp?",["Ileum","Magesekken","Tolvfingertarmen","Tykktarmen"],"B12 bindes til intrinsisk faktor fra magesekken og tas opp i siste del av ileum."],
+["Hvordan kommer glukose inn i tarmcellen fra tarmen?",["Sammen med natrium gjennom SGLT1","Gjennom GLUT4 styrt av insulin","Med fri diffusjon gjennom membranen","I miceller"],"SGLT1 bruker natriumgradienten. Derfor inneholder drikke mot uttørking både salt og sukker."],
+["Hvorfor fordøyer ikke bukspyttkjertelen seg selv?",["Enzymene lages som inaktive forstadier","Den lager ingen enzymer som spalter protein","Den har svært lav pH","Den er dekket av slim fra magesekken"],"Trypsinogen blir først til trypsin av enteropeptidase i tolvfingertarmen. Trypsin aktiverer så de andre."],
+["Hva stimulerer parietalcellene til å lage syre?",["Gastrin, histamin og acetylkolin","Sekretin og somatostatin","CCK og insulin","Adrenalin alene"],"Alle tre øker aktiviteten i protonpumpen. Protonpumpehemmere stopper siste ledd."],
+["Hvilket stoff gir avføringen brun farge?",["Sterkobilin","Biliverdin","Hemoglobin","Karoten"],"Bakterier i tarmen gjør bilirubin om til blant annet sterkobilin. Kommer det ikke galle til tarmen, blir avføringen lys."],
+["Hva frakter det meste av næringen fra tynntarmen til leveren?",["Portåren","Leverarterien","Nedre hulvene","Lymfen"],"Sukker og aminosyrer går i portåren. Lange fettsyrer er unntaket og går i lymfen."],
+["Hvilken virkning har parasympatikus på tarmen?",["Øker bevegelser og sekresjon","Stopper peristaltikken","Strammer lukkemusklene","Senker blodstrømmen"],"Vagusnerven setter i gang fordøyelsen. Sympatikus gjør det motsatte."],
+["En pasient mangler gallesalter. Hvilket vitamin får han lettest for lite av?",["Vitamin K","Vitamin C","Vitamin B1","Folat"],"A, D, E og K er fettløselige og trenger galle for å tas opp. Mangel på vitamin K gir økt blødning."]
+],
+"rekke":[
+["Matens vei gjennom fordøyelseskanalen",["Munnen","Svelget","Spiserøret","Magesekken","Tolvfingertarmen","Jejunum","Ileum","Blindtarmen","Tykktarmen","Endetarmen"],"Det tar vanligvis ett til tre døgn fra maten spises til restene kommer ut."],
+["Gallens vei fra levercellen til tarmen",["Gallekapillærene mellom levercellene","Høyre og venstre levergang","Felles levergang","Galleblæregangen og galleblæren","Gallegangen (ductus choledochus)","Papilla Vateri","Tolvfingertarmen"],"Mellom måltidene er åpningen lukket, og gallen går til galleblæren."],
+["Fett fra maten til blodet",["Gallesalter deler fettet i små dråper","Lipase spalter triglyseridene","Fettsyrer og monoglyserider samles i miceller","De tas opp i tarmcellene og settes sammen igjen","Kylomikroner dannes og slippes ut i lymfen","Lymfen tømmes i venen under venstre kragebein"],"Fettet går altså utenom leveren i første omgang."]
+],
+"kasus":[
+{"id":"gallestein","tittel":"Smerter etter fet mat","historie":"En kvinne på 45 år får kraftige smerter øverst til høyre i magen en time etter et fett måltid. Dagen etter er hun gul i øynene, urinen er mørk og avføringen er lys.",
+"spm":[["Hvorfor kom smertene etter fet mat?",["CCK fikk galleblæren til å trekke seg sammen mot en stein","Fettet irriterte magesekken direkte","Insulin fikk leveren til å hovne opp","Gastrin stoppet tarmen"],"Fett i tolvfingertarmen frigir CCK. Når en stein sperrer utløpet, øker trykket og det gjør vondt."],
+["Hvor sitter steinen mest sannsynlig nå?",["I gallegangen (ductus choledochus)","I galleblæregangen","I bukspyttgangen","I galleblæren"],"Gulfarge og lys avføring betyr at gallen fra leveren ikke kommer ut i tarmen. En stein i galleblæren eller galleblæregangen sperrer ikke for leveren."],
+["Hvilken type bilirubin gjør urinen mørk?",["Konjugert bilirubin","Ukonjugert bilirubin","Biliverdin","Sterkobilin"],"Konjugert bilirubin er vannløselig og kan skilles ut i nyrene. Ukonjugert er bundet til albumin og filtreres ikke."]],
+"lering":"Gulsott deles i prehepatisk, hepatisk og posthepatisk. Lys avføring og mørk urin peker mot sperret galleavløp."},
+{"id":"cirrhose","tittel":"Stor mage og blodig oppkast","historie":"En mann på 58 år har drukket mye alkohol i mange år. Magen har vokst selv om armene er tynne. I natt kastet han opp friskt blod. Huden er gul, og han er forvirret.",
+"spm":[["Hvor kommer blodet mest sannsynlig fra?",["Utvidede vener i spiserøret","Kransarteriene","Hemoroider","Galleblæren"],"Arrvevet i leveren gir høyt trykk i portåren. Blodet finner andre veier, blant annet venene i spiserøret, som utvides og kan sprekke."],
+["Hvorfor har han væske i bukhulen (ascites)?",["Høyt trykk i portåren og lite albumin","For mye albumin","Tarmen lekker mat","Høyt trykk i lungevenene"],"Høyt hydrostatisk trykk presser væske ut, og leveren lager for lite albumin til å holde på den. RAAS gjør det verre."],
+["Hva bidrar mest til forvirringen?",["Ammoniakk som leveren ikke gjør om til urinstoff","For mye vitamin K","Høyt blodsukker","For mye galle i tarmen"],"Ammoniakk fra tarmen går utenom leveren og når hjernen. Blod i tarmen gir enda mer protein å bryte ned."],
+["Hvorfor blør han lett?",["Leveren lager for få levringsfaktorer","Benmargen lager for mange blodplater","Han har for mye fibrin","Milten er for liten"],"De fleste levringsfaktorene lages i leveren. I tillegg samles blodplater i den forstørrede milten."]],
+"lering":"Følgene av skrumplever kan deles i to: høyt trykk i portåren og sviktende levercellefunksjon."}
+],
+"skriv":[
+{"id":"lever","q":"Gjør rede for leverens viktigste funksjoner.","fasit":"Leveren regulerer blodsukkeret ved å lagre glukose som glykogen, bryte det ned igjen og lage ny glukose fra aminosyrer, laktat og glyserol. Den lager fett, kolesterol og lipoproteiner, og ketonlegemer ved faste. Den lager de fleste plasmaproteinene, som albumin og levringsfaktorer. Aminosyrer brytes ned, og den giftige ammoniakken gjøres om til urinstoff. Leveren lager galle, som trengs for å ta opp fett og skille ut kolesterol og bilirubin. Bilirubin konjugeres så det blir vannløselig. Medisiner, alkohol og hormoner omdannes, særlig av cytokrom P450-enzymer. Leveren lagrer også jern og vitamin A, D og B12, og Kupffercellene fjerner bakterier og gamle blodceller.",
+"punkter":["Regulerer blodsukkeret: glykogen og nydannelse av glukose","Fettstoffskifte: kolesterol, lipoproteiner og ketonlegemer","Lager plasmaproteiner, som albumin og levringsfaktorer","Gjør ammoniakk om til urinstoff","Lager galle","Konjugerer bilirubin","Omdanner medisiner og alkohol","Lagrer jern og vitaminer","Kupfferceller fjerner bakterier"]},
+{"id":"magesekk","q":"Forklar hvordan magesekken lager syre, hvordan det reguleres, og hvordan slimhinnen beskytter seg.","fasit":"Parietalcellene skiller ut hydrogenioner med H⁺/K⁺-ATPase, også kalt protonpumpen, og klorid følger etter. Tre signaler øker produksjonen: acetylkolin fra vagusnerven, gastrin fra G-cellene og histamin fra ECL-cellene. Den kefaliske fasen starter når vi ser, lukter og smaker mat. Den gastriske fasen starter når magesekken utvides og det kommer protein. I tarmfasen dempes produksjonen av blant annet sekretin og somatostatin. Slimhinnen beskyttes av et slimlag med bikarbonat, tette celleforbindelser, rask fornyelse av cellene og god blodstrøm. Prostaglandiner øker slim, bikarbonat og blodstrøm. Derfor kan NSAID gi magesår. Helicobacter pylori er den andre vanlige årsaken.",
+"punkter":["Parietalcellene bruker protonpumpen (H⁺/K⁺-ATPase)","Stimuleres av acetylkolin, gastrin og histamin","Kefalisk, gastrisk og intestinal fase","Hemmes av somatostatin og sekretin","Slim med bikarbonat beskytter","Rask cellefornyelse og god blodstrøm","Prostaglandiner beskytter, derfor kan NSAID gi sår","Helicobacter pylori kan gi sår"]}
+]}
