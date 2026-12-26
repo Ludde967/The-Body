@@ -1,0 +1,57 @@
+{"id":"hormoner","navn":"Hormonene",
+"kort":[
+["Hypofysen","Hypophysis","Ligger under hypothalamus i tyrkersalen. Forlappen lager hormoner selv, baklappen slipper ut hormoner fra hypothalamus."],
+["Hypofysens forlapp","Adenohypophysis","Lager TSH, ACTH, FSH, LH, veksthormon og prolaktin."],
+["Hypofysens baklapp","Neurohypophysis","Slipper ut ADH og oksytocin, som lages i hypothalamus."],
+["Skjoldbruskkjertelen","Glandula thyroidea","Lager T4 og T3, som styrer stoffskiftet, og kalsitonin. Trenger jod."],
+["Biskjoldbruskkjertlene","Glandulae parathyroideae","Oftest fire små kjertler bak skjoldbruskkjertelen. Lager paratyroideahormon (PTH), som øker kalsium i blodet."],
+["Binyrebarken","Cortex glandulae suprarenalis","Lager aldosteron ytterst, kortisol i midten og androgener innerst."],
+["Binyremargen","Medulla glandulae suprarenalis","Lager adrenalin og noradrenalin når sympatikus aktiveres."],
+["De langerhanske øyer","Insulae pancreaticae","Cellegrupper i bukspyttkjertelen med hormonproduserende celler."],
+["Betacellene","Endocrinocyti beta","Lager insulin når blodsukkeret stiger. Ødelegges av immunforsvaret ved diabetes type 1."],
+["Alfacellene","Endocrinocyti alpha","Lager glukagon når blodsukkeret er lavt."],
+["Epifysen","Glandula pinealis","Lager melatonin når det er mørkt, og hjelper døgnrytmen."],
+["Tyrkersalen","Sella turcica","Gropen i kilebeinet der hypofysen ligger. Synsnervekrysningen ligger rett over."]
+],
+"sporsmal":[
+["Hva er negativ tilbakekobling?","At et hormon demper sin egen produksjon. T4 og T3 hemmer for eksempel både TRH i hypothalamus og TSH i hypofysen."],
+["Hvordan virker steroidhormoner og peptidhormoner ulikt?","Steroidhormoner går gjennom cellemembranen og påvirker genene, så virkningen kommer langsomt. Peptidhormoner bindes til reseptorer på overflaten og virker raskere gjennom budbringere i cellen."],
+["Hva gjør insulin?","Senker blodsukkeret. Øker opptaket av glukose i muskler og fettvev gjennom GLUT4, øker lagringen av glykogen, fett og protein og demper glukoseproduksjonen i leveren."],
+["Hva gjør kortisol?","Øker blodsukkeret, bryter ned protein, demper immunforsvaret og hjelper til å holde blodtrykket oppe. Er høyest om morgenen."],
+["Hvordan øker PTH kalsium i blodet?","Frigjør kalsium fra skjelettet, øker opptaket i nyrene og aktiverer vitamin D, som øker opptaket fra tarmen."],
+["Hva gjør veksthormon?","Øker veksten av skjelett og muskler, mye av det gjennom IGF-1 fra leveren. Skilles mest ut om natten."]
+],
+"flervalg":[
+["Hvilke prøvesvar passer med lavt stoffskifte på grunn av feil i selve skjoldbruskkjertelen?",["Høy TSH og lav fritt T4","Lav TSH og lav fritt T4","Lav TSH og høy fritt T4","Høy TSH og høy fritt T4"],"Når kjertelen lager for lite, forsvinner bremsen på hypofysen, og TSH stiger."],
+["Hvilket hormon gjør at glukose tas opp i muskelceller gjennom GLUT4?",["Insulin","Glukagon","Kortisol","Adrenalin"],"Insulin flytter GLUT4 til cellemembranen. Muskelarbeid gjør det samme uten insulin."],
+["Hvor lages ADH?",["Hypothalamus","Hypofysens forlapp","Binyrebarken","Nyrene"],"ADH lages i hypothalamus og transporteres i aksoner til hypofysens baklapp, der det slippes ut."],
+["Hva styrer først og fremst utskillelsen av aldosteron?",["Angiotensin II og kalium","TSH","Blodsukkeret","Kalsium"],"ACTH har bare en liten virkning på aldosteron. Høyt kalium stimulerer direkte."],
+["En svulst i hypofysen presser på synsnervekrysningen. Hva merker pasienten?",["Tap av synsfeltet ut mot begge sider","Blindhet på ett øye","Dobbeltsyn i alle retninger","Tap av fargesyn på høyre side"],"Fibrene fra den indre halvdelen av hver netthinne krysser midt i krysningen, og de ser utover. Det kalles bitemporal hemianopsi."],
+["Hva skjer hvis en pasient brått slutter med kortison etter lang tids bruk?",["Binyrene lager for lite kortisol","Binyrene lager for mye kortisol","Blodsukkeret blir svært høyt","Skjoldbruskkjertelen slutter å virke"],"Kortison utenfra har dempet ACTH, og binyrebarken har krympet. Det kan gi livstruende binyrebarksvikt."],
+["Hvilket hormon fremmer dannelsen av ketonlegemer når det er lite insulin?",["Glukagon","Kalsitonin","Oksytocin","Melatonin"],"Lite insulin gir økt fettnedbrytning, og glukagon får leveren til å gjøre fettsyrene om til ketonlegemer."],
+["Hva er riktig om T4 og T3?",["T3 er mest aktivt, og det meste dannes fra T4 i vevet","T4 er mest aktivt, og T3 er et avfallsstoff","Begge virker bare på hjertet","De lagres i binyrene"],"Kjertelen skiller mest ut T4. Dejodaser i vevet fjerner ett jodatom og lager T3."]
+],
+"rekke":[
+["Kroppens svar på et måltid",["Glukose tas opp fra tarmen","Blodsukkeret stiger","Betacellene slipper ut insulin","GLUT4 flyttes til membranen i muskel- og fettceller","Glukose tas opp og lagres","Blodsukkeret faller mot normalt"],"Tarmhormoner som GLP-1 gjør at insulin kommer raskere etter mat enn etter sukker rett i blodet."],
+["Stressaksen fra hjernen til kortisol",["Stress aktiverer hypothalamus","CRH slippes ut","Hypofysens forlapp slipper ut ACTH","Binyrebarken lager kortisol","Kortisol øker blodsukkeret","Kortisol demper CRH og ACTH"],"Siste ledd er negativ tilbakekobling."],
+["Slik slipper betacellen ut insulin",["Glukose kommer inn gjennom transportører","Glukose brytes ned og ATP øker","ATP-følsomme kaliumkanaler lukkes","Membranen depolariseres","Kalsium strømmer inn","Vesikler med insulin tømmes"],"Sulfonylurea lukker den samme kaliumkanalen og øker insulin uansett blodsukker."]
+],
+"kasus":[
+{"id":"ketoacidose","tittel":"Tørst, trett og rar pust","historie":"En gutt på 12 år har vært svært tørst og tisset mye i tre uker. Han har gått ned 5 kg. Nå kaster han opp, puster dypt og raskt, og pusten lukter søtt. Blodsukkeret er 28 mmol/l.",
+"spm":[["Hva er mest sannsynlig?",["Diabetes type 1 med ketoacidose","Diabetes insipidus","Diabetes type 2 uten komplikasjoner","Lavt stoffskifte"],"Ung alder, vekttap, svært høyt blodsukker og ketonlukt passer med mangel på insulin."],
+["Hvorfor tisser han så mye?",["Glukose i urinen trekker med seg vann","Han mangler ADH","Han drikker for mye kaffe","Nyrene lager for mye renin"],"Når blodsukkeret er over omtrent 10 mmol/l, rekker ikke nyrene å ta opp all glukosen. Det gir osmotisk diurese."],
+["Hvorfor puster han dypt og raskt?",["For å lufte ut CO₂ og heve pH","For å få mer oksygen til hjernen","Fordi han har lungebetennelse","For å kjøle ned kroppen"],"Ketonlegemene er syrer. Lungene kompenserer for den metabolske acidosen med dyp pust (Kussmaul-respirasjon)."],
+["Hva må man passe særlig på når han får insulin?",["At kalium i blodet faller","At kalsium i blodet stiger","At natrium forsvinner ut i lungene","At blodtrykket blir for høyt"],"Insulin flytter kalium inn i cellene. Kroppen har allerede mistet mye kalium i urinen, så nivået kan falle farlig lavt."]],
+"lering":"Tørst, tretthet, tisse mye og vekttap hos barn: mål blodsukkeret samme dag."},
+{"id":"hypertyreose","tittel":"Hjertebank og vekttap","historie":"En kvinne på 32 år har gått ned 7 kg selv om hun spiser mer. Hun er varm, svett og urolig, skjelver på hendene og har puls på 110. Øynene virker litt utstående.",
+"spm":[["Hvilke prøvesvar venter du?",["Lav TSH og høy fritt T4","Høy TSH og lav fritt T4","Høy TSH og høy fritt T4","Lav TSH og lav fritt T4"],"Mye T4 bremser hypofysen, så TSH blir svært lav."],
+["Hva er mest sannsynlig årsak?",["Antistoffer som stimulerer TSH-reseptoren","Jodmangel","Svulst i binyrene","For lite TRH"],"Graves sykdom er vanligst, og utstående øyne er typisk for den."],
+["Hvorfor hjelper betablokkere mot plagene?",["De demper den økte virkningen av sympatikus","De ødelegger skjoldbruskkjertelen","De øker TSH","De binder T4 i blodet"],"Høyt stoffskifte gjør kroppen mer følsom for adrenalin, fordi det lages flere β-reseptorer."]],
+"lering":"Høyt stoffskifte setter opp farten i nesten alle organer. Lavt stoffskifte gjør det motsatte."}
+],
+"skriv":[
+{"id":"blodsukker","q":"Forklar hvordan kroppen holder blodsukkeret stabilt etter et måltid og ved faste.","fasit":"Normalt fastende blodsukker er omtrent 4 til 6 mmol/l. Etter et måltid stiger blodsukkeret, og betacellene i bukspyttkjertelen slipper ut insulin. Tarmhormonene GLP-1 og GIP forsterker dette. Insulin øker opptaket av glukose i muskler og fettvev gjennom GLUT4, får lever og muskler til å lage glykogen, øker lagringen av fett og protein og stopper leverens produksjon av glukose. Ved faste faller insulin, og alfacellene slipper ut glukagon. Leveren bryter ned glykogen, og når lageret er tomt etter omtrent et døgn, lager den ny glukose fra aminosyrer, laktat og glyserol. Fettvevet slipper fettsyrer, og leveren lager ketonlegemer som hjernen kan bruke. Adrenalin, kortisol og veksthormon øker også blodsukkeret.",
+"punkter":["Insulin fra betacellene når blodsukkeret stiger","GLP-1 og GIP forsterker insulin","GLUT4 i muskler og fettvev","Lagring som glykogen og fett","Glukagon fra alfacellene når blodsukkeret faller","Leveren bryter ned glykogen","Leveren lager ny glukose","Fettsyrer og ketonlegemer ved lengre faste","Adrenalin, kortisol og veksthormon øker blodsukkeret"]},
+{"id":"kalsium","q":"Forklar hvordan kalsium i blodet reguleres.","fasit":"Kalsium i blodet holdes stabilt, med ionisert kalsium på omtrent 1,2 mmol/l. Når det faller, merker biskjoldbruskkjertlene det med kalsiumfølsomme reseptorer og skiller ut PTH. PTH får osteoblastene til å aktivere osteoklaster, så kalsium og fosfat frigjøres fra skjelettet. I nyrene øker PTH opptaket av kalsium i distale tubulus, øker utskillelsen av fosfat og aktiverer vitamin D. Aktivt vitamin D (kalsitriol) øker opptaket av kalsium og fosfat fra tarmen. Når kalsium stiger, dempes PTH. Kalsitonin fra skjoldbruskkjertelen senker kalsium, men betyr lite hos voksne. Lavt kalsium gjør nerver og muskler lettere å aktivere og kan gi prikking og kramper.",
+"punkter":["PTH fra biskjoldbruskkjertlene øker når kalsium faller","PTH frigjør kalsium fra skjelettet","PTH øker opptaket i nyrene og utskillelsen av fosfat","PTH aktiverer vitamin D i nyrene","Vitamin D øker opptaket fra tarmen","Negativ tilbakekobling når kalsium stiger","Kalsitonin senker kalsium, men betyr lite hos voksne","Lavt kalsium gir prikking og kramper"]}
+]}

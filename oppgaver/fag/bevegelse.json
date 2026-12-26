@@ -1,0 +1,61 @@
+{"id":"bevegelse","navn":"Skjelettet og musklene",
+"kort":[
+["Muskelfiberen","Myofibra","En muskelcelle. Den er lang, har mange kjerner og er full av myofibriller."],
+["Sarkomeren","Sarcomerum","Den minste enheten som trekker seg sammen, fra en Z-skive til den neste."],
+["Aktin","Actinum","De tynne trådene i sarkomeren. Dekkes av tropomyosin i hvile."],
+["Myosin","Myosinum","De tykke trådene, med hoder som griper tak i aktin og drar."],
+["Sarkoplasmatisk retikulum","Reticulum sarcoplasmicum","Lagrer kalsium i muskelcellen og slipper det ut når signalet kommer."],
+["Endeplaten","Terminatio neuromuscularis","Synapsen mellom nerve og muskel. Signalstoffet er acetylkolin."],
+["Motorisk enhet","Unitas motoria","Ett motorisk nevron og alle muskelfibrene det styrer. Små enheter gir fin kontroll."],
+["Muskelspolen","Fusus neuromuscularis","Måler hvor lang muskelen er og hvor raskt den strekkes. Gir strekkrefleksen."],
+["Senen","Tendo","Bindevev av kollagen som fester muskelen til knokkelen."],
+["Leddbåndet","Ligamentum","Bindevev som binder knokler sammen og gjør leddet stabilt."],
+["Leddbrusken","Cartilago articularis","Glatt brusk som dekker leddflatene. Har ikke egne blodårer og gror dårlig."],
+["Leddhinnen","Membrana synovialis","Lager leddvæsken, som smører leddet og gir brusken næring."],
+["Osteoblastene","Osteoblasti","Bygger nytt beinvev."],
+["Osteoklastene","Osteoclasti","Bryter ned beinvev. Aktiveres av osteoblaster gjennom RANKL."],
+["Vekstskiven","Cartilago epiphysialis","Bruskskive der lange knokler vokser i lengden. Lukkes etter puberteten på grunn av østrogen."],
+["Beinhinnen","Periosteum","Hinnen utenpå knokkelen, med årer og nerver. Det er den som gjør så vondt ved slag på leggen."]
+],
+"sporsmal":[
+["Hva binder kalsium til i skjelettmuskel?","Troponin C. Da flytter tropomyosin seg, og myosinhodene kan gripe aktin."],
+["Hva trenger muskelen ATP til?","For at myosinhodet skal slippe aktin og spennes på nytt, for å pumpe kalsium tilbake og for å drive natrium-kalium-pumpen."],
+["Hva er forskjellen på type I- og type II-fibre?","Type I er langsomme, utholdende og har mange mitokondrier. Type II er raske og sterke, men blir fortere slitne."],
+["Hvilke tre energisystemer bruker muskelen?","Kreatinfosfat de første sekundene, anaerob glykolyse i opptil et par minutter og aerob forbrenning ved lengre arbeid."],
+["Hvordan øker kroppen kraften i en muskel?","Flere motoriske enheter kobles inn, og de fyrer oftere."],
+["Hva er de fire musklene i rotatorcuffen?","M. supraspinatus, m. infraspinatus, m. teres minor og m. subscapularis."]
+],
+"flervalg":[
+["Hva skjer med båndene i sarkomeren når muskelen trekker seg sammen?",["I-båndet blir smalere, mens A-båndet er uendret","A-båndet blir smalere, mens I-båndet er uendret","Begge blir smalere","Begge blir bredere"],"Trådene glir over hverandre uten å bli kortere. A-båndet er like langt som myosintrådene."],
+["Hva forklarer dødsstivhet?",["Uten ATP kan ikke myosin slippe aktin","Musklene fryser","Kalsium forsvinner fra cellene","Nervene fortsetter å sende signaler"],"ATP må bindes for at myosinhodet skal slippe. Stivheten går over når proteinene brytes ned."],
+["Hva fjerner acetylkolin fra endeplaten?",["Acetylkolinesterase","Monoaminoksidase","Kreatinkinase","Adenylatsyklase"],"Enzymet bryter det ned i løpet av et millisekund. Nervegasser hemmer det, så musklene ikke slapper av."],
+["Hvilken nerve er i fare ved brudd midt på overarmsbeinet?",["N. radialis","N. ulnaris","N. medianus","N. axillaris"],"N. radialis ligger inntil knokkelen bak på overarmen. Skade gir dropphånd."],
+["Hvilken muskel starter bevegelsen når armen løftes ut til siden (abduksjon)?",["M. supraspinatus","M. deltoideus","M. teres major","M. biceps brachii"],"M. supraspinatus er viktigst de første 15 gradene. Så tar m. deltoideus over."],
+["Hva kjennetegner glatt muskulatur sammenlignet med skjelettmuskel?",["Kalsium binder seg til kalmodulin","Den har sarkomerer på rekke","Den styres av viljen","Den har mange kjerner i hver celle"],"Kalsium og kalmodulin aktiverer et enzym som fosforylerer myosin. Glatt muskulatur mangler troponin."],
+["Hva reduserer beintapet etter overgangsalderen?",["Styrketrening og belastning","Sengeleie","Røyking","Lavt inntak av vitamin D"],"Osteocyttene merker belastning og øker beinbyggingen. Fall i østrogen øker aktiviteten i osteoklastene."],
+["Hvilket korsbånd hindrer at leggen glir framover under lårbeinet?",["Det fremre","Det bakre","Det mediale leddbåndet","Det laterale leddbåndet"],"Fremre korsbånd testes med Lachmans test og skades ofte ved vridning."]
+],
+"rekke":[
+["Fra nervesignal til muskelsammentrekning",["Aksjonspotensialet når nerveenden","Acetylkolin slippes ut","Muskelcellen depolariseres","Signalet går ned i T-rørene","Kalsium slippes ut fra sarkoplasmatisk retikulum","Kalsium binder seg til troponin C","Myosinhodene griper aktin og drar"],"Muskelen slapper av når kalsium pumpes tilbake."],
+["Et beinbrudd gror",["Blødning og betennelse","Myk kallus av brusk og bindevev","Hard kallus av umodent bein","Remodellering til vanlig bein"],"Hele prosessen tar uker til måneder, og remodelleringen kan ta år."],
+["Myosinets kryssbrosyklus, fra ATP binder seg",["ATP binder seg, og myosin slipper aktin","ATP spaltes, og hodet spennes","Hodet binder seg til aktin","Fosfat slippes, og hodet drar i aktinet","ADP slippes"],"Syklusen går rundt så lenge det er kalsium og ATP."]
+],
+"kasus":[
+{"id":"myasteni","tittel":"Hengende øyelokk om kvelden","historie":"En kvinne på 30 år får hengende øyelokk og dobbeltsyn mot kvelden. Hun blir sliten når hun tygger. Om morgenen er hun nesten bra. Refleksene og følelsen i huden er normale.",
+"spm":[["Hva er mest sannsynlig?",["Myasthenia gravis","Hjerneslag","Multippel sklerose","Muskeldystrofi"],"Svakhet som øker ved bruk og blir bedre av hvile, særlig i øyemusklene, er typisk."],
+["Hva er feilen?",["Antistoffer mot acetylkolinreseptoren på muskelen","For lite kalsium i muskelen","Skade på myelinet","For mye acetylkolin i nerven"],"Med færre reseptorer blir signalet for svakt, særlig når muskelen brukes flere ganger på rad."],
+["Hvorfor hjelper pyridostigmin?",["Det hemmer acetylkolinesterase, så acetylkolin virker lenger","Det ødelegger antistoffene","Det øker antall muskelfibre","Det blokkerer reseptoren"],"Mer acetylkolin i spalten gjør det lettere å nå terskelen."],
+["Hvilket organ bør undersøkes med CT?",["Brisselen (thymus)","Milten","Leveren","Nyrene"],"Mange har forandringer i thymus, og noen har en svulst der (tymom)."]],
+"lering":"Svakhet uten tap av følelse og med normale reflekser peker mot muskelen eller endeplaten."},
+{"id":"hoftebrudd","tittel":"Fall på isen","historie":"En kvinne på 82 år falt på isen. Hun kan ikke gå, og høyre bein er kortere enn det andre og vridd utover. Hun har tidligere brukket håndleddet.",
+"spm":[["Hva er mest sannsynlig brukket?",["Lårhalsen","Leggbeinet","Halebeinet","Kneskålen"],"Et kort og utoverrotert bein etter fall er typisk for hoftebrudd."],
+["Hvilken grunnsykdom bør du tenke på?",["Beinskjørhet (osteoporose)","Leddgikt","Muskeldystrofi","Urinsyregikt"],"Brudd i håndledd og hofte etter lette fall er typisk for osteoporose. Den måles med beintetthetsmåling (DXA)."],
+["Hvorfor kan lårhodet dø etter bruddet?",["Årene til lårhodet går langs lårhalsen og kan rives av","Lårhodet har for mange nerver","Leddvæsken løser opp beinet","Muskelen klemmer på nyrene"],"Det meste av blodet kommer fra a. circumflexa femoris medialis, som går opp langs lårhalsen."]],
+"lering":"Hoftebrudd hos eldre bør opereres raskt, og beinskjørheten må behandles etterpå."}
+],
+"skriv":[
+{"id":"kontraksjon","q":"Forklar trinn for trinn hvordan et nervesignal fører til at en skjelettmuskel trekker seg sammen og slapper av.","fasit":"Aksjonspotensialet når nerveenden og åpner kalsiumkanaler. Acetylkolin slippes ut og binder seg til nikotinreseptorer på endeplaten. Natrium strømmer inn, muskelcellen depolariseres, og et aksjonspotensial sprer seg langs membranen og ned i T-rørene. Der endrer DHP-reseptoren form og åpner ryanodinreseptoren i sarkoplasmatisk retikulum, så kalsium strømmer ut i cellen. Kalsium binder seg til troponin C, tropomyosin flytter seg, og bindingsstedene på aktin blir fri. Myosinhodene binder seg til aktin og drar de tynne trådene mot midten av sarkomeren, som blir kortere. ATP trengs for at myosin skal slippe. Muskelen slapper av når acetylkolin brytes ned av acetylkolinesterase og kalsium pumpes tilbake med SERCA.",
+"punkter":["Acetylkolin slippes ut ved endeplaten","Nikotinreseptorer åpnes og muskelcellen depolariseres","Signalet går ned i T-rørene","Kalsium slippes ut fra sarkoplasmatisk retikulum","Kalsium binder troponin C og tropomyosin flytter seg","Myosin griper aktin og drar","ATP trengs for at myosin skal slippe","Avslapning: acetylkolin brytes ned og kalsium pumpes tilbake"]},
+{"id":"beinvev","q":"Forklar hvordan beinvev bygges opp og brytes ned hele livet, og hva som påvirker balansen.","fasit":"Beinvev består av kollagen og mineral, særlig hydroksyapatitt med kalsium og fosfat. Det fornyes hele tiden. Osteoklaster bryter ned gammelt bein med syre og enzymer. Osteoblaster lager ny matriks som så mineraliseres. Noen blir innestengt og blir til osteocytter, som merker belastning og styrer prosessen. Osteoblastene lager RANKL, som aktiverer osteoklaster, og osteoprotegerin, som bremser dem. PTH øker nedbrytningen når det er høyt over tid. Østrogen og testosteron bremser osteoklastene. Vitamin D og kalsium trengs for mineraliseringen. Belastning øker oppbyggingen. Kortison, røyking, lite aktivitet og lavt østrogen gir tap av beinvev. Størst beinmasse har vi rundt 20- til 30-årene, og for stort tap gir osteoporose.",
+"punkter":["Kollagen og mineral (hydroksyapatitt)","Osteoklaster bryter ned","Osteoblaster bygger opp","Osteocytter merker belastning","RANKL og osteoprotegerin styrer osteoklastene","PTH øker nedbrytningen","Østrogen bremser nedbrytningen","Vitamin D og kalsium trengs","Belastning bygger opp, kortison og inaktivitet bryter ned"]}
+]}

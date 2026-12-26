@@ -27,6 +27,10 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `hjerte.json` og `hjerte.bin` – hjertet og de store karene hentet ut av organmodellen med `tools/hjerte_pakk.py`
 - `tools/lag_lyd.py` – lager lydfiler med naturlig norsk stemme (Google Cloud Text-to-Speech) til `lyd/<leksjon>/`
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
+- `oppgaver.html` – oppgavedelen for fysiologi og organer: flashkort, flervalg, kasuistikker, sett i rekkefølge, skriveoppgaver (studenten ser fasiten og avgjør selv om svaret er bestått), navn og pek på 3D-modellen (norsk og latin), eksamensmodus, repetisjon og fremgang
+- `oppgaver/fag/*.json` – innholdet i oppgavene, én fil per tema. Rett eller legg til oppgaver her. I flervalg står riktig svar først, siden rekkefølgen stokkes på siden
+- `oppgaver/app.js`, `lagring.js`, `navn.js`, `modell.js` – sidene og øktene, repetisjonen (localStorage `kroppen-ov`), retting av skrevne navn, og 3D-visningen
+- `oppgaver/modeller/` – 3D-modellene til oppgavene, pakket fra de andre datafilene med `tools/oppgave_modeller.py`
 - `flashkort.html` – flashkort for bein, muskler, organer og blodårer med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
 
 ## Lisens og kilder

@@ -1,0 +1,58 @@
+{"id":"kjonn","navn":"Kjønnsorganene og reproduksjonen",
+"kort":[
+["Eggstokken","Ovarium","Lagrer og modner egg, og lager østrogen og progesteron."],
+["Egglederen","Tuba uterina","Fører egget til livmoren. Befruktningen skjer oftest i den ytre delen (ampulla)."],
+["Livmoren","Uterus","Hul muskel der fosteret vokser. Veggen har tre lag: endometriet innerst, det tykke myometriet av glatt muskulatur, og perimetriet ytterst."],
+["Livmorslimhinnen","Endometrium","Bygges opp og støtes ut i menstruasjonssyklusen."],
+["Livmorhalsen","Cervix uteri","Den nederste delen av livmoren, mot skjeden. Her oppstår livmorhalskreft, oftest på grunn av HPV."],
+["Skjeden","Vagina","Muskelrør fra livmorhalsen til de ytre kjønnsorganene. Melkesyrebakterier holder pH lav."],
+["Follikkelen","Folliculus ovaricus","Egget med cellene rundt. Granulosacellene lager østrogen."],
+["Det gule legemet","Corpus luteum","Det som er igjen av follikkelen etter eggløsning. Lager progesteron i omtrent 14 dager hvis egget ikke befruktes."],
+["Testikkelen","Testis","Lager sædceller i sædrørene og testosteron i Leydig-cellene."],
+["Leydig-cellene","Endocrinocyti interstitiales","Lager testosteron når de stimuleres av LH."],
+["Sertoli-cellene","Epitheliocyti sustentantes","Støtter og nærer sædcellene. Stimuleres av FSH og lager inhibin."],
+["Bitestikkelen","Epididymis","Her modnes og lagres sædcellene."],
+["Sædlederen","Ductus deferens","Fører sædcellene fra bitestikkelen til urinrøret. Kuttes ved sterilisering."],
+["Blærehalskjertelen","Prostata","Lager en del av sædvæsken. Ligger rundt urinrøret, så forstørrelse gir svak stråle."],
+["Morkaken","Placenta","Gir fosteret oksygen og næring, og lager hormoner som hCG og progesteron."]
+],
+"sporsmal":[
+["Hva utløser eggløsningen?","En kraftig topp av LH. Den kommer fordi høyt østrogen over tid snur tilbakekoblingen fra negativ til positiv."],
+["Hva gjør progesteron?","Gjør livmorslimhinnen klar til å ta imot et egg, gjør slimet i livmorhalsen tykt og øker kroppstemperaturen litt."],
+["Hva måles i en graviditetstest?","hCG, som lages av cellene som blir til morkaken. Det holder det gule legemet i live."],
+["Hvor lang tid tar det å lage en sædcelle?","Omtrent 70 dager, pluss 10 til 14 dager med modning i bitestikkelen."],
+["Hvorfor ligger testiklene utenfor buken?","Dannelsen av sædceller trenger en temperatur som er 2 til 4 grader lavere enn i kroppen ellers."],
+["Hva gjør oksytocin?","Får livmoren til å trekke seg sammen under fødselen og melken til å drives ut ved amming."]
+],
+"flervalg":[
+["Hvilken del av menstruasjonssyklusen har mest fast lengde?",["Lutealfasen, etter eggløsningen","Follikkelfasen, før eggløsningen","Menstruasjonen","Alle deler er like"],"Det gule legemet lever i omtrent 14 dager. Ulik lengde på syklusen skyldes mest follikkelfasen."],
+["Hvordan hindrer kombinerte p-piller graviditet, først og fremst?",["De hemmer eggløsningen","De ødelegger sædcellene","De løsner et befruktet egg","De lukker egglederne"],"Østrogen og gestagen demper FSH og LH, så LH-toppen uteblir. Tykt slim i livmorhalsen hjelper også."],
+["Hvor skjer befruktningen vanligvis?",["I egglederen","I livmoren","I eggstokken","I skjeden"],"Egget kan bare befruktes i omtrent et døgn, og er da i ampulla. Det fester seg i livmoren seks til ti dager senere."],
+["Hva starter menstruasjonen?",["Progesteron og østrogen faller","LH stiger brått","hCG stiger","FSH faller til null"],"Når det gule legemet går til grunne, trekker spiralarteriene seg sammen, og slimhinnen støtes ut."],
+["Hva gjør FSH hos menn?",["Stimulerer Sertoli-cellene","Stimulerer Leydig-cellene","Hemmer testosteron","Forstørrer prostata"],"Leydig-cellene styres av LH. FSH og testosteron støtter sammen dannelsen av sædceller."],
+["Hvor går blodet fra morkaken inn i fosteret?",["Gjennom navlevenen","Gjennom navlearteriene","Gjennom fosterets lungevener","Gjennom ductus arteriosus"],"Navlevenen har oksygenrikt blod. De to navlearteriene fører oksygenfattig blod tilbake til morkaken."],
+["En kvinne med magesmerter har positiv graviditetstest, men tom livmor på ultralyd. Hva må utelukkes?",["Graviditet utenfor livmoren","Overgangsalder","Livmorhalskreft","Tvillinger"],"Egget kan sette seg i egglederen. Den kan sprekke og gi livstruende blødning."]
+],
+"rekke":[
+["Hendelsene i menstruasjonssyklusen",["Menstruasjon","FSH får follikler til å vokse","Østrogen stiger og bygger opp slimhinnen","LH-topp","Eggløsning","Det gule legemet lager progesteron","Det gule legemet går til grunne"],"Dag 1 er første blødningsdag."],
+["Sædcellens vei",["Sædrørene i testikkelen","Bitestikkelen","Sædlederen","Utsprøytningsgangen gjennom prostata","Urinrøret"],"Sædblærene og prostata tilfører væske på veien."],
+["Fra eggløsning til feste i livmoren",["Egget slippes fra eggstokken","Fimbriene fanger egget","Befruktning i ampulla","Celledeling på vei gjennom egglederen","Blastocysten når livmoren","Blastocysten fester seg i slimhinnen","hCG holder det gule legemet i live"],"Det tar omtrent en uke fra befruktning til feste."]
+],
+"kasus":[
+{"id":"pcos","tittel":"Sjeldne menstruasjoner","historie":"En kvinne på 26 år har menstruasjon bare tre til fire ganger i året. Hun har fått mer hår i ansiktet og kviser. Ultralyd viser mange små follikler i eggstokkene.",
+"spm":[["Hva er mest sannsynlig?",["Polycystisk ovariesyndrom (PCOS)","Tidlig overgangsalder","Graviditet","Lavt stoffskifte"],"Sjeldne blødninger, tegn på mye androgener og mange follikler passer med PCOS."],
+["Hvorfor kommer menstruasjonen sjelden?",["Eggløsningen uteblir ofte","Slimhinnen mangler","Livmorhalsen er tett","Hun har for mye progesteron"],"Uten eggløsning dannes ikke det gule legemet, og da mangler progesteronfallet som gir en regelmessig blødning."],
+["Hvilken stoffskifteforstyrrelse er vanlig ved PCOS?",["Nedsatt følsomhet for insulin","For lite insulin","For lite kortisol","For mye kalsium"],"Høyt insulin får eggstokkene til å lage mer androgener. Risikoen for diabetes type 2 er økt."]],
+"lering":"Graviditet må alltid utelukkes når menstruasjonen uteblir."},
+{"id":"prostata","tittel":"Svak stråle","historie":"En mann på 72 år må opp fire ganger hver natt for å tisse. Strålen er svak, og blæren føles ikke tom etterpå. I dag har han ikke fått tisset på ti timer og har vondt nederst i magen.",
+"spm":[["Hva er mest sannsynlig årsak?",["Forstørret prostata","Nyrebekkenbetennelse","Diabetes insipidus","Lammelse i blærens lukkemuskel"],"Prostata ligger rundt urinrøret. Når den vokser, klemmes urinrøret sammen."],
+["Hva kan skje med nyrene hvis dette ikke behandles?",["Postrenal nyresvikt","Prerenal nyresvikt","Nefrotisk syndrom","Nyrene påvirkes ikke"],"Trykket forplanter seg bakover til nyrebekkenet og Bowmans kapsel, og filtrasjonen faller."],
+["Hvordan kan en alfablokker hjelpe?",["Glatt muskulatur i prostata og blærehalsen slapper av","Den gjør prostata til fettvev","Den øker urinmengden","Den dreper bakterier"],"α1-reseptorer strammer muskulaturen der. Bivirkningen er lavt blodtrykk når han reiser seg."]],
+"lering":"Akutt urinretensjon gjør vondt og behandles med kateter. Årsaken utredes etterpå."}
+],
+"skriv":[
+{"id":"menstruasjon","q":"Forklar menstruasjonssyklusen med hormonene fra hypofysen og eggstokkene.","fasit":"GnRH fra hypothalamus får hypofysen til å skille ut FSH og LH. I follikkelfasen får FSH flere follikler til å vokse, og én blir ledende. Follikkelen lager østrogen, som bygger opp livmorslimhinnen (proliferasjonsfasen). Østrogen demper først FSH, men når nivået er høyt i omtrent to døgn, blir tilbakekoblingen positiv. Det gir en LH-topp som utløser eggløsning, rundt dag 14 i en syklus på 28 dager. I lutealfasen blir resten av follikkelen til det gule legemet, som lager progesteron og østrogen. Progesteron gjør slimhinnen klar til å ta imot et egg (sekresjonsfasen) og demper FSH og LH. Blir ikke egget befruktet, går det gule legemet til grunne etter omtrent 14 dager. Progesteron og østrogen faller, og slimhinnen støtes ut. Blir egget befruktet, holder hCG det gule legemet i live.",
+"punkter":["GnRH styrer FSH og LH","FSH får follikler til å vokse","Østrogen bygger opp slimhinnen","Høyt østrogen gir positiv tilbakekobling og LH-topp","LH-toppen utløser eggløsning","Det gule legemet lager progesteron","Progesteron gjør slimhinnen klar","Fall i hormonene gir menstruasjon","hCG redder det gule legemet ved graviditet"]},
+{"id":"fosterkretslop","q":"Forklar hvordan blodomløpet hos fosteret skiller seg fra det etter fødselen, og hva som skjer når barnet begynner å puste.","fasit":"Fosteret får oksygen fra morkaken, ikke lungene. Oksygenrikt blod kommer i navlevenen, og mye av det går utenom leveren gjennom ductus venosus til nedre hulvene. Fra høyre forkammer går mye blod rett til venstre forkammer gjennom foramen ovale. Det meste av blodet som når lungearterien, går gjennom ductus arteriosus til aorta, fordi motstanden i lungene er høy. To navlearterier fører blodet tilbake til morkaken. Når barnet puster, utvides lungene, oksygenet stiger og motstanden i lungekretsløpet faller. Mer blod kommer til venstre forkammer, og trykket der blir høyere enn på høyre side, så foramen ovale lukkes. Når navlestrengen klemmes, øker motstanden i kroppen. Ductus arteriosus trekker seg sammen fordi oksygenet stiger og prostaglandinene faller.",
+"punkter":["Morkaken gir oksygen, ikke lungene","Navlevenen har oksygenrikt blod","Ductus venosus går utenom leveren","Foramen ovale går fra høyre til venstre forkammer","Ductus arteriosus går fra lungearterien til aorta","Motstanden i lungene faller når barnet puster","Foramen ovale lukkes når trykket i venstre forkammer stiger","Ductus arteriosus lukkes av mer oksygen og mindre prostaglandiner"]}
+]}
