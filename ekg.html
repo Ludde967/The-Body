@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EKG · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Tolke EKG på norsk: puls, rytme, akse, PQ, QRS, ST og QT steg for steg, og tretten ekte EKG å øve på: atrieflimmer, flutter, AV-blokk, grenblokk, infarkt, WPW.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="felles.css?v=dedcd072">
+<link rel="stylesheet" href="tolkning/stil.css?v=e9b67226">
+</head>
+<body>
+<script src="meny.js?v=f16903c1"></script>
+<main class="side">
+  <div class="sidehode"><p class="sti"><a href="tolkning.html">Tolkning av undersøkelser</a></p><h1>EKG</h1><p>Åtte steg i fast rekkefølge, og så tretten ekte opptak.</p></div>
+  <nav class="faner" id="faner" aria-label="EKG"></nav>
+  <div id="innhold"></div>
+</main>
+<footer><p>Til læring, ikke klinisk bruk. Svarene lagres bare i denne nettleseren.</p><p>Opptakene: Wagner mfl., <a href="https://doi.org/10.13026/kfzx-aw45">PTB-XL</a>, PhysioNet, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></footer>
+<script type="module">
+import { start, el } from './tolkning/kjerne.js?v=9fb7a6b9';
+import { ekg } from './tolkning/ekg.js?v=8b9f9390';
+import { LAER, KASUS } from './tolkning/data-ekg.js?v=0729f84c';
+start({id:'ekg', bred:true, laer:LAER, kasus:KASUS,
+  visSteg(s, over){ let v; over.append(el('<div class="ekg" style="height:300px"></div>')); ekg(s.ekg.fil, s.ekg).then(x => { v = x; if (over.isConnected) over.replaceChildren(v); }); return () => v?.lukk(); },
+  visKasus(k, over){ let v; const vent = {fasit(){ v?.lys(k.lys, k.omr); }, addEventListener(){}, lukk(){ v?.lukk(); }};
+    over.append(el('<div class="ekg" style="height:560px"></div>')); ekg(k.fil).then(x => { v = x; if (over.isConnected) over.replaceChildren(v); }); return vent; }});
+</script>
+</body>
+</html>
