@@ -11,6 +11,7 @@ const KILDER = [
   {id:'muskler', navn:'Muskler', c:'#e5484d', fil:'muscles.json', liste:'muscles', side:'muskler.html', felt:[['Funksjon', 'f'], ['Utspring', 'o'], ['Feste', 'e'], ['Nerve', 'n']]},
   {id:'organer', navn:'Organer', c:'#e05c8a', fil:'organs.json?v=2', liste:'organs', side:'organer.html', felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Visste du', 'x']]},
   {id:'blodarer', navn:'Blodårer', c:'#b8324f', fil:'vessels.json?v=1', liste:'vessels', side:'blodarer.html', felt:[['Hva den gjør', 'f'], ['Kommer fra eller går til', 'u'], ['Hvor', 'p'], ['Verdt å vite', 'x']]},
+  {id:'nerver', navn:'Nerver', c:'#5b7f2b', fil:'nerves.json?v=1', liste:'nerves', side:'nerver.html', felt:[['Hva den gjør', 'f'], ['Muskler', 'm'], ['Følelse', 's'], ['Utspring', 'u'], ['Forløp', 'p'], ['Verdt å vite', 'x']]},
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/hjertesyklus.json', side:'fysiologi.html'},
 ];
 const SIDER = [
@@ -18,6 +19,7 @@ const SIDER = [
   ['Musklene i 3D', 'muskler.html', 'anatomi utforsk'], ['Oppgaver om musklene', 'muskler.html#oppgaver', 'quiz test'],
   ['Organene i 3D', 'organer.html', 'anatomi utforsk'], ['Oppgaver om organene', 'organer.html#oppgaver', 'quiz test'],
   ['Blodårene i 3D', 'blodarer.html', 'arterier vener anatomi utforsk'], ['Oppgaver om blodårene', 'blodarer.html#oppgaver', 'quiz test arterier vener'],
+  ['Nervene i 3D', 'nerver.html', 'anatomi utforsk'], ['Oppgaver om nervene', 'nerver.html#oppgaver', 'quiz test'],
   ['Flashkort', 'flashkort.html', 'repetisjon kort øve'], ['Fysiologi', 'fysiologi.html', 'leksjoner animasjoner'],
   ['Repetisjonskort om hjertesyklusen', 'fysiologi.html#kort', 'flashkort fysiologi'], ['Din fremgang', './#fremgang', 'resultater poeng'],
 ];

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nervene i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="En interaktiv 3D-modell av nervene i menneskekroppen på norsk: hjernenervene, plexus brachialis, nervene i armen, brystet, bekkenet og beinet, og ryggmargen. De viktigste nervene for medisinstudenter har navn på norsk og latin, med muskler, hudområde, forløp og hva som skjer ved skade. Farget etter motorisk, sensorisk, blandet og autonom. Med søk, filter og oppgaver der du klikker eller skriver navnet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rolig, klinisk og presis, som et godt anatomiatlas.
+   IDEA: samme utstillingsskap som skjelettet, musklene, organene og blodårene, nå med nervesystemet synlig.
+   PICTURE: 3D-modellen, stor og roterbar, lysende nerver mot grafitt med svakt skjelett, hjerne og ryggmarg.
+   COLOUR and TYPE: grafitt-scene; gult for blandede nerver, blått for sensoriske, oransje for motoriske, grønt for autonome, rosa for valgt nerve, turkis for musepekeren; Inter Tight + Source Serif kursiv for latin.
+   LAYOUT: som blodåresiden: områder øverst, scene til venstre, infokort og liste til høyre; stables under 860px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f2ee,#0f1113);--ink:light-dark(#15171a,#eceae4);--mute:light-dark(#5d6168,#9ca0a6);
+  --line:light-dark(#dcdad3,#262a2f);--card:light-dark(#ffffff,#16191d);--stage:#1a1d22;--bone:#ebe3cd;--acc:#6b9436;--accInk:light-dark(#476a1c,#b7dd86);
+  --orig:#2fd39b;--ins:#b77cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
+.brand:hover span{color:var(--accInk)}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand span{color:var(--mute);font-size:14px}
+nav.mods{display:flex;flex-wrap:wrap;gap:6px}
+nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+nav.mods a:hover{border-color:var(--ink)}
+nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+nav.mods span{color:var(--mute)}
+nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100vh - var(--hdr,70px))}
+.stage{position:relative;background:var(--stage);min-height:560px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.loading{position:absolute;inset:0;display:grid;place-content:center;gap:10px;color:#c9c5ba;font-size:15px;text-align:center;pointer-events:none;padding:20px}
+.bar{width:220px;height:4px;border-radius:2px;background:#2c3037;overflow:hidden;margin:auto}
+.bar i{display:block;height:100%;width:0;background:#6b9436;transition:width .2s}
+.tools{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.tools>*{pointer-events:auto}
+.chip{border:1px solid #3a3f47;background:rgba(20,23,27,.8);color:#e8e5dc;border-radius:999px;padding:9px 14px;min-height:44px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
+.chip[aria-pressed=true]{background:var(--bone);color:#16181b;border-color:var(--bone);font-weight:600}
+.chip:hover{border-color:#6a707a}
+.chip:disabled{opacity:.45;cursor:default}
+.layers{display:flex;border:1px solid #3a3f47;background:rgba(20,23,27,.8);border-radius:999px;padding:3px;gap:2px;backdrop-filter:blur(6px);align-items:center}
+.layers b{font-size:13px;color:#a9adb3;font-weight:500;padding:0 6px 0 10px}
+.layers button{border:0;background:transparent;color:#e8e5dc;border-radius:999px;padding:7px 12px;min-height:38px;font-size:13px;cursor:pointer}
+.layers button[aria-pressed=true]{background:var(--bone);color:#16181b;font-weight:600}
+.layers button:disabled{opacity:.5;cursor:default}
+.regions{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.regions .chip{pointer-events:auto;min-height:38px;padding:7px 12px;font-size:13px}
+.tip{position:absolute;pointer-events:none;background:#0d0f12;color:#f2efe6;border:1px solid #3a3f47;border-radius:8px;padding:5px 9px;font-size:13px;white-space:nowrap;transform:translate(12px,12px);display:none}
+.tip i{font-family:"Source Serif 4",Georgia,serif;color:#b9b4a6;margin-left:6px}
+.marks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mk{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:#f4efe2}
+.mk::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);border:2px solid #fff;flex:none;transform:translateX(-50%)}
+.mk span{background:rgba(13,15,18,.85);border:1px solid var(--c);border-radius:6px;padding:2px 7px;margin-left:-4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px;min-height:48px;font-weight:600;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.quiz{padding:20px 22px;overflow-y:auto;flex:1}
+.quiz h2{font-size:26px;line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.quiz .sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.qgrid{display:grid;gap:8px;margin-bottom:18px}
+.qopt{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer}
+.qopt:hover{border-color:var(--acc)}
+.qopt small{color:var(--mute);font-size:13px;white-space:nowrap}
+.qopt.big{border-width:2px;font-weight:600}
+.seglabel{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.qbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.qbar i{display:block;height:100%;background:var(--acc)}
+.qhead{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.ask{font-size:15px;color:var(--mute);margin:8px 0 2px}
+.target{font-size:30px;font-weight:800;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
+.target.la{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:600}
+.qform{display:flex;gap:8px;margin:14px 0 6px}
+.qform input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:46px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;min-height:46px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:light-dark(#e3f6ea,#123323);color:light-dark(#11622f,#7fe0a2)}
+.fb.no{background:light-dark(#fde8e6,#3a1714);color:light-dark(#a3231a,#ff9a90)}
+.fb i{font-family:"Source Serif 4",Georgia,serif}
+.score{font-size:52px;font-weight:800;line-height:1}
+.wrongs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:2px;font-size:14px}
+.wrongs i{font-family:"Source Serif 4",Georgia,serif;color:var(--mute);margin-left:6px}
+.stage.quizzing .hint,.stage.quizzing .regions,.stage.quizzing #bIso,.stage.quizzing #bHide,.stage.quizzing #bUnhide{display:none}
+.hint{position:absolute;right:16px;top:60px;color:#8d9097;font-size:13px;text-align:right;pointer-events:none;max-width:300px}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:calc(100vh - var(--hdr,70px));position:sticky;top:0}
+.info{padding:22px 22px 18px;border-bottom:1px solid var(--line);overflow-y:auto;max-height:58vh}
+.info h1{font-size:32px;line-height:1.05;margin:0 0 4px;letter-spacing:-.02em;text-wrap:balance}
+.latin{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:19px;color:var(--mute);margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mute)}
+.tag.on{border-color:var(--accInk);color:var(--accInk)}
+.tag.k{border-color:var(--k)}.tag.k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k);margin-right:6px}
+.k-blandet{--k:#e0b423}.k-sensorisk{--k:#3f8fe8}.k-motorisk{--k:#ee6a2c}.k-autonom{--k:#35b06a}.k-sentral{--k:#b9ae98}
+.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;flex:none;align-self:center}
+.sw{background:var(--k)}
+.info p{margin:0 0 8px;max-width:62ch}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:12px 0 4px;font-size:15px}
+.facts dt{font-weight:600;color:var(--mute);font-size:13px;padding-top:2px;display:flex;align-items:center;gap:6px}
+.facts dd{margin:0}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.note{font-size:13px;color:var(--mute)}
+.lmh{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats b{display:block;font-size:26px;line-height:1.1}
+.stats span{font-size:13px;color:var(--mute)}
+.list{position:relative;overflow-y:auto;padding:14px 22px 22px;flex:1}
+.search{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.list details{border-bottom:1px solid var(--line)}
+.list summary{cursor:pointer;padding:12px 2px;font-weight:600;display:flex;gap:10px;list-style:none;min-height:44px;align-items:center}
+.list summary::-webkit-details-marker{display:none}
+.list summary span{color:var(--mute);font-weight:400;font-size:14px;margin-left:auto}
+.list summary::after{content:"+";color:var(--mute);font-weight:400;width:12px;text-align:center}
+.list details[open] summary::after{content:"−"}
+.list h3{font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+.list ul{list-style:none;margin:0 0 8px;padding:0}
+.list li button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;min-height:38px;cursor:pointer;display:flex;gap:0;align-items:baseline}
+.list li button i:last-child{margin-left:auto;padding-left:10px}
+.list li button:hover{background:var(--card)}
+.list li button[aria-current=true]{background:var(--acc);color:#fff}
+.list li button[aria-current=true] i{color:#ffe3e0}
+.list li i{font-family:"Source Serif 4",Georgia,serif;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+footer{padding:16px max(3vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer p{margin:0 0 4px;max-width:110ch}
+footer a{color:inherit}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;max-height:none;position:static}.info{max-height:none}.stage{min-height:64vh}.hint{display:none}}
+@media(max-width:600px){.info h1{font-size:28px}.regions .chip{font-size:12px;padding:6px 10px}.chip{font-size:13px;padding:8px 12px}.layers b{display:none}}
+</style>
+<link rel="stylesheet" href="mobil.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
+  <nav class="mods" id="mods" aria-label="Emner"></nav>
+</header>
+<main>
+  <section class="stage" id="stage" aria-label="3D-modell av nervene">
+    <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av nervene …</span><div class="bar"><i id="loadBar"></i></div></div>
+    <div class="regions" id="regions" role="group" aria-label="Fokus på område"></div>
+    <div class="hint">Klikk på en nerve for å zoome inn, klikk igjen for å gå nærmere · dra for å rotere · rull for å zoome</div>
+    <div class="tools">
+      <div class="layers" id="types" role="group" aria-label="Vis"><b>Vis</b>
+        <button data-t="" aria-pressed="true">Alle</button><button data-t="motorisk" aria-pressed="false"><i class="sw k-motorisk"></i>Motoriske</button><button data-t="sensorisk" aria-pressed="false"><i class="sw k-sensorisk"></i>Sensoriske</button><button data-t="blandet" aria-pressed="false"><i class="sw k-blandet"></i>Blandede</button><button data-t="autonom" aria-pressed="false"><i class="sw k-autonom"></i>Autonome</button></div>
+      <button class="chip" id="bIso" aria-pressed="false" disabled>Vis bare valgt nerve</button>
+      <button class="chip" id="bHide" disabled>Skjul valgt nerve</button>
+      <button class="chip" id="bUnhide" hidden>Vis skjulte</button>
+      <button class="chip" id="bSmall" aria-pressed="true">Små nerver</button>
+      <button class="chip" id="bBrain" aria-pressed="true">Hjerne</button>
+      <button class="chip" id="bHeart" aria-pressed="true">Hjerte og aorta</button>
+      <button class="chip" id="bBones" aria-pressed="true">Skjelett</button>
+      <button class="chip" id="bSpin" aria-pressed="false">Roter</button>
+      <button class="chip" id="bReset">Nullstill</button>
+    </div>
+    <div class="tip" id="tip"></div>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist" aria-label="Visning">
+      <button role="tab" id="tabExplore" aria-selected="true">Utforsk</button>
+      <button role="tab" id="tabQuiz" aria-selected="false">Oppgaver</button>
+    </div>
+    <div class="quiz" id="quiz" hidden aria-live="polite"></div>
+    <div class="info" id="info" aria-live="polite"></div>
+    <div class="list" id="explore">
+      <input class="search" id="q" type="search" placeholder="Søk, f.eks. medianus, isjias eller dropphånd" aria-label="Søk etter nerve">
+      <div id="list"></div>
+    </div>
+  </aside>
+</main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut nervene, gjort dem tykkere enn i virkeligheten så de synes, og skrevet norske navn og forklaringer. N. phrenicus, n. laryngeus recurrens, n. gluteus inferior og starten av n. musculocutaneus mangler i Z-Anatomy og er tegnet for dette prosjektet. Den tilpassede modellen (<code>nerves.json</code> og <code>nerves.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Utvalget av nerver med navn bygger på de åpne læringsmålene for medisinstudiet ved <a href="https://www.uio.no/studier/emner/medisin/med/MED2200/leringsutbytte/">UiO</a> og <a href="https://www.uib.no/emne/MED3">UiB</a>. Målene lister sjelden enkeltnerver, så listen er vår vurdering og ikke et offisielt pensum. Nerver varierer fra person til person, og lærebøker kan oppgi litt ulike segmenter. 3D-motoren er <a href="https://threejs.org">Three.js</a> (MIT-lisens). Til læring, ikke klinisk bruk.</p>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast; // rask treffsjekk
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Quiz } from './oppgaver.js';
+import { MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js';
+
+/* ---------- Emner i appen ---------- */
+const MODULES = [
+  {id:'skjelett', navn:'Skjelett', href:'skjelett.html'}, {id:'muskler', navn:'Muskler', href:'muskler.html'}, {id:'organer', navn:'Organer', href:'organer.html'}, {id:'blodarer', navn:'Blodårer', href:'blodarer.html'}, {id:'nerver', navn:'Nerver', href:'nerver.html', her:true},
+  {id:'flashkort', navn:'Flashkort', href:'flashkort.html'},
+  {id:'fysiologi', navn:'Fysiologi', href:'fysiologi.html'}, {id:'farmakologi', navn:'Farmakologi'}, {id:'sykdom', navn:'Sykdomslære'},
+];
+const $ = id => document.getElementById(id);
+$('mods').innerHTML = MODULES.map(m => m.href ? `<a href="${m.href}" ${m.her?'aria-current="page"':''}>${m.navn}</a>` : `<span>${m.navn}<small>kommer</small></span>`).join('');
+
+const REGIONS = [
+  {id:'hode', navn:'Hjernenervene'}, {id:'plexus', navn:'Plexus brachialis'}, {id:'arm', navn:'Armen'}, {id:'bryst', navn:'Ryggmarg og bryst'},
+  {id:'bekken', navn:'Buk og bekken'}, {id:'bein', navn:'Beinet'},
+];
+const SIDE = {v:'venstre', h:'høyre'};
+const KIND = {blandet:'Blandet nerve', sensorisk:'Sensorisk', motorisk:'Motorisk', autonom:'Autonom', sentral:'Sentralnervesystemet'};
+const typeOf = kind => kind;
+const wrongType = b => showType && b.type !== showType && b.type !== 'sentral'; // ryggmargen vises alltid, så man ser hvor nervene kommer fra
+
+/* ---------- 3D-oppsett ---------- */
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias:false, stencil:true});
+const BASE_PR = Math.min(devicePixelRatio, 1.5); renderer.setPixelRatio(BASE_PR);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#1a1d22');
+const camera = new THREE.PerspectiveCamera(32, 1, 0.005, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = .02; controls.maxDistance = 5; controls.autoRotateSpeed = 1.2;
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; // skygger tegnes bare når noe endrer seg
+scene.add(new THREE.HemisphereLight('#fff4ea', '#30262a', .8));
+const key = new THREE.DirectionalLight('#fff6ec', 2.4); key.position.set(1, 3.2, 2.4); scene.add(key);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.normalBias = .001;
+Object.assign(key.shadow.camera, {left:-.4, right:.4, top:.6, bottom:-.6, near:1.5, far:6}); key.target.position.set(0, 1.2, 0); scene.add(key.target);
+const fill = new THREE.DirectionalLight('#ffe6d6', .8); fill.position.set(-2, 1.4, 2); scene.add(fill);
+const rim = new THREE.DirectionalLight('#a9bcff', 1.2); rim.position.set(-1.5, 2, -2.5); scene.add(rim);
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+
+/* ---------- Farger ----------
+   Nervene er farget etter hva de fører: blandet gult, sensorisk blått, motorisk oransje, autonomt grønt. Hjernen, hjertet og aorta er dempet bakgrunn. */
+const KINDS = { // farge, ruhet
+  blandet:['#e0ac1c', .42], sensorisk:['#2f80e0', .42], motorisk:['#e8591c', .42], autonom:['#27a55c', .42], sentral:['#d6c9a8', .5], liten:['#8d8468', .5],
+  hjerne:['#a98a80', .62], lillehjerne:['#96786f', .62], hjernestamme:['#c9b697', .55], hjerte:['#6b3f39', .62], aorta:['#7c3a34', .55],
+};
+function nerveMat(kind){
+  const k = KINDS[kind], c = new THREE.Color(k[0]);
+  const m = new THREE.MeshStandardMaterial({color:c, roughness:k[1], metalness:0, side:THREE.DoubleSide,
+    stencilWrite:true, stencilRef:1, stencilFunc:THREE.AlwaysStencilFunc, stencilZPass:THREE.ReplaceStencilOp});
+  m.userData.base = c.clone(); return m;
+}
+// Skjelettet vises bare der det ikke ligger en nerve foran eller bak (stensil), så det aldri legger et slør over nervene
+const boneMat = new THREE.MeshStandardMaterial({color:'#e7dcc2', roughness:.7, transparent:true, opacity:.17, depthWrite:false,
+  stencilWrite:true, stencilRef:1, stencilFunc:THREE.NotEqualStencilFunc, stencilZPass:THREE.KeepStencilOp});
+
+/* ---------- Laste geometri ---------- */
+async function fetchBytes(url, onProgress){
+  const res = await fetch(url); if (!res.ok) throw new Error(url + ': ' + res.status);
+  const total = +res.headers.get('content-length') || 0, reader = res.body.getReader(), parts = []; let got = 0;
+  for (;;){ const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, total); }
+  const out = new Uint8Array(got); let o = 0; for (const p of parts){ out.set(p, o); o += p.length; } return out;
+}
+async function gunzipIfNeeded(u8){
+  if (u8[0] !== 0x1f || u8[1] !== 0x8b) return u8.buffer;
+  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+function geometry(buf, g){
+  const q = new Uint16Array(buf, g.p, g.v*3), pos = new Float32Array(g.v*3);
+  for (let i=0;i<g.v*3;i++){ const k = i%3; pos[i] = g.mn[k] + q[i]/65535*(g.mx[k]-g.mn[k]); }
+  const idx = (g.i32 ? new Uint32Array(buf, g.i, g.n) : new Uint16Array(buf, g.i, g.n)).slice();
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/* ---------- Bygg nervene ---------- */
+const root = new THREE.Group(), bonesGroup = new THREE.Group(), decorGroup = new THREE.Group();
+scene.add(root, bonesGroup, decorGroup);
+const ORG = [], byId = new Map(), DEF = new Map(), DECOR = [];
+const nameOf = (d, side, lang = 'no') => { const base = lang === 'la' ? d.la : d.no; return side ? `${base}, ${SIDE[side]}` : base; };
+async function build(){
+  const upd = (txt, f) => { $('loadTxt').textContent = txt; $('loadBar').style.width = Math.round(f*100) + '%'; };
+  const DATA_V = '1'; // øk når nerves.json/nerves.bin endres, så nettleseren ikke blander gamle og nye filer
+  const data = await (await fetch('nerves.json?v=' + DATA_V)).json();
+  const bytes = await fetchBytes('nerves.bin?v=' + DATA_V, (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
+  upd('Bygger nervene …', .95); await new Promise(r => setTimeout(r, 20));
+  const buf = await gunzipIfNeeded(bytes);
+  const bm = new THREE.Mesh(geometry(buf, data.bones), boneMat); bm.renderOrder = 5; bonesGroup.add(bm);
+  const BTN = {hjerne:'bBrain', lillehjerne:'bBrain', hjernestamme:'bBrain', hjerte:'bHeart', aorta:'bHeart'};
+  for (const d of [...data.small, ...data.decor]){
+    const m = new THREE.Mesh(geometry(buf, d.geo), nerveMat(d.kind || 'liten')); m.castShadow = m.receiveShadow = true;
+    decorGroup.add(m); DECOR.push({mesh:m, region:d.region, mat:m.material, btn:BTN[d.kind] || 'bSmall'});
+  }
+  for (const d of data.nerves){
+    DEF.set(d.id, d);
+    for (const side of d.geo.p === undefined ? ['h', 'v'] : [null]){
+      const mat = nerveMat(d.kind), id = side ? `${d.id}-${side}` : d.id;
+      const geo = geometry(buf, side ? d.geo[side] : d.geo), mesh = new THREE.Mesh(geo, mat); geo.computeBoundingBox();
+      mesh.userData.id = id; mesh.castShadow = mesh.receiveShadow = true; root.add(mesh);
+      const bb = geo.boundingBox, b = {id, def:d, base:d.id, side, no:d.no, la:d.la, region:d.region, sub:d.sub, type:typeOf(d.kind), group:mesh, mat,
+        center: bb.getCenter(V(0,0,0)), size: Math.max(bb.getSize(V(0,0,0)).length(), .015), name: nameOf(d, side)};
+      ORG.push(b); byId.set(id, b);
+    }
+  }
+}
+
+/* ---------- Grensesnitt ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let selected = null, focusRegion = null, hovered = null, isolate = false, showType = ''; const hiddenSet = new Set();
+$('regions').innerHTML = `<button class="chip" data-r="" aria-pressed="true">Hele kroppen</button>` +
+  REGIONS.map(r => `<button class="chip" data-r="${r.id}" aria-pressed="false">${r.navn}</button>`).join('');
+$('regions').addEventListener('click', e => { const btn = e.target.closest('button'); if (btn) setRegion(btn.dataset.r || null, true); });
+
+const openRegions = new Set();
+function renderList(){
+  const q = $('q').value.trim().toLowerCase();
+  const html = REGIONS.map(r => {
+    const all = ORG.filter(b => b.region === r.id);
+    const items = all.filter(b => !q || `${b.name} ${b.la} ${b.sub} ${b.def.alt.join(' ')} ${b.def.x}`.toLowerCase().includes(q));
+    if (!items.length) return '';
+    const subs = [...new Set(items.map(b => b.sub))];
+    const open = q || openRegions.has(r.id) || (selected && selected.region === r.id);
+    const count = new Set(all.map(b => b.base)).size;
+    return `<details data-r="${r.id}" ${open?'open':''}><summary>${r.navn}<span>${q ? items.length + ' treff' : count + ' nerver'}</span></summary>` +
+      subs.map(s => `<h3>${esc(s)}</h3><ul>` + items.filter(b => b.sub === s).map(b =>
+        `<li><button data-id="${b.id}" ${b===selected?'aria-current="true"':''}><i class="sw k-${b.type}"></i><span>${esc(b.name)}</span><i>${esc(b.la)}</i></button></li>`).join('') + '</ul>').join('') + '</details>';
+  }).join('');
+  $('list').innerHTML = html || `<p class="empty">Ingen av nervene med navn passer søket.</p>`;
+}
+$('q').addEventListener('input', renderList);
+$('list').addEventListener('click', e => { const btn = e.target.closest('button[data-id]'); if (btn) select(byId.get(btn.dataset.id), true); });
+$('list').addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.r){ d.open ? openRegions.add(d.dataset.r) : openRegions.delete(d.dataset.r); } }, true);
+
+function renderInfo(){
+  const b = selected;
+  if (!b){
+    const defs = [...DEF.values()], n = defs.length || 72;
+    $('info').innerHTML = `<h1>Nervene</h1><p class="latin">Systema nervosum periphericum</p>
+      <p>Nervene fører signaler mellom hjernen, ryggmargen og resten av kroppen. Motoriske nerver får muskler til å trekke seg sammen, sensoriske nerver fører følelse og sanser inn, og blandede nerver gjør begge deler.</p>
+      <p>Bare nervene du bør kunne som medisinstudent har navn. Klikk på dem i modellen eller finn dem i listen. Under hver nerve står det hva som skjer når den skades. Nervene er tegnet tykkere enn i virkeligheten, så de synes.</p>
+      <div class="meta">${['blandet','motorisk','sensorisk','autonom'].map(k => `<span class="tag k k-${k}">${KIND[k]}</span>`).join('')}</div>
+      <div class="stats"><div><b>${n}</b><span>strukturer med navn</span></div><div><b>12</b><span>par hjernenerver</span></div><div><b>31</b><span>par spinalnerver i kroppen</span></div></div>`;
+    return;
+  }
+  const d = b.def, reg = REGIONS.find(r => r.id === b.region).navn, row = (t, v) => v ? `<dt>${t}</dt><dd>${esc(v)}</dd>` : '';
+  $('info').innerHTML = `<h1>${esc(b.no)}</h1><p class="latin">${esc(b.la)}</p>
+    <div class="meta"><span class="tag k k-${b.type}">${KIND[b.type]}</span><span class="tag">${esc(reg)}</span>${b.side?`<span class="tag">${SIDE[b.side]} side</span>`:''}</div>
+    <p>${esc(d.f)}</p>
+    <dl class="facts">${row('Utspring', d.u)}${row(d.kind === 'autonom' ? 'Virker på' : 'Muskler', d.m)}${row('Følelse', d.s)}${row('Forløp', d.p)}${row('Verdt å vite', d.x)}</dl>`;
+}
+
+/* ---------- Utseende ---------- */
+const SEL = new THREE.Color('#ff3fb4'), HOV = new THREE.Color('#19d3c5'), OK = new THREE.Color('#1fbf5b'), NO = new THREE.Color('#ff2a1a'), BLACK = new THREE.Color(0);
+// Den valgte nerven skinner svakt gjennom det som ligger foran, så du finner den selv om den ligger dypt
+const glow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color:'#ff3fb4', transparent:true, opacity:.5, depthTest:false, depthWrite:false}));
+glow.renderOrder = 10; glow.visible = false; scene.add(glow);
+const flashes = new Map(); let shadowKey = '';
+function isHidden(b){
+  if (isolate && selected) return b !== selected;
+  return hiddenSet.has(b.id) || wrongType(b);
+}
+function ghostMat(mat, ghost){
+  if (mat.transparent !== !!ghost){ mat.transparent = !!ghost; mat.needsUpdate = true; } mat.opacity = ghost ? .06 : 1; mat.depthWrite = !ghost; mat.stencilWrite = !ghost;
+}
+const on = id => $(id).getAttribute('aria-pressed') === 'true';
+function paint(){
+  let shown = null;
+  ORG.forEach(b => {
+    const hidden = isHidden(b);
+    const ghost = !hidden && focusRegion && b.region !== focusRegion;
+    b.group.visible = !hidden; ghostMat(b.mat, ghost);
+    const fl = flashes.get(b.id) || flashes.get(b.base), qt = Q && Q.target === b && Q.mode === 'write';
+    if ((b === selected || qt) && b.group.visible) shown = b;
+    const strong = fl ? fl.c : b === hovered ? HOV : (b === selected || qt) ? SEL : null;
+    b.mat.color.copy(b.mat.userData.base); if (strong) b.mat.color.lerp(strong, .85);
+    b.mat.emissive.copy(strong || BLACK); b.mat.emissiveIntensity = strong ? .3 : 0;
+    b.ghost = !!(ghost || hidden);
+  });
+  DECOR.forEach(d => {
+    const hidden = (isolate && selected) || !on(d.btn) || (showType && d.btn === 'bSmall');
+    d.mesh.visible = !hidden; ghostMat(d.mat, !hidden && focusRegion && d.region !== focusRegion);
+  });
+  glow.visible = !!shown; if (shown) glow.geometry = shown.group.geometry;
+  bonesGroup.visible = on('bBones');
+  $('bUnhide').hidden = !hiddenSet.size; $('bUnhide').textContent = `Vis skjulte (${hiddenSet.size})`;
+  // skyggene tegnes på nytt bare når noe blir synlig eller usynlig (ikke ved hover og markering)
+  const sk = [...ORG.map(b => b.group), ...DECOR.map(d => d.mesh)].map(m => m.visible ? (m.material.transparent ? 2 : 1) : 0).join('');
+  if (sk !== shadowKey){ shadowKey = sk; renderer.shadowMap.needsUpdate = true; }
+  invalidate();
+}
+function setType(t){
+  showType = t; $('types').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.t === t)));
+  if (selected && wrongType(selected)) select(null);
+  paint();
+}
+$('types').addEventListener('click', e => { const btn = e.target.closest('button[data-t]'); if (btn) setType(btn.dataset.t); });
+function setRegion(r, frame){
+  focusRegion = r;
+  $('regions').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.r||null) === r)));
+  if (selected && r && selected.region !== r) select(null);
+  paint();
+  if (frame){ if (r) frameRegion(r); else resetView(); }
+}
+const LONG = new Set(['vagus', 'accessorius', 'laryngeus-recurrens']); // går langt ut av området sitt, så de er ikke med når vi zoomer til hjernenervene
+function regionBox(r){ const bb = new THREE.Box3(); ORG.filter(b => b.region === r && !LONG.has(b.base)).forEach(b => bb.expandByObject(b.group)); return bb; }
+function frameRegion(r){ const bb = regionBox(r); const s = bb.getSize(V(0,0,0)), f = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  flyTo(bb.getCenter(V(0,0,0)), Math.max(s.y/2/f, s.x/2/(f*camera.aspect), .2) * 1.22 + s.z/2); } // plass til knapperadene over og under
+const centerOf = b => b.center.clone();
+function select(b, frame){
+  selected = b || null;
+  if (b && focusRegion && b.region !== focusRegion) setRegion(null, false);
+  if (b && isHidden(b) && !isolate){ hiddenSet.delete(b.id); if (wrongType(b)) setType(''); }
+  $('bIso').disabled = !b; $('bHide').disabled = !b; if (!b && isolate){ isolate = false; $('bIso').setAttribute('aria-pressed', 'false'); }
+  paint(); renderInfo(); renderList();
+  if (b && frame) flyTo(centerOf(b), Math.max(b.size*(isolate ? 2.2 : 2.6), isolate ? .04 : .09));
+  if (b){ try { localStorage.setItem('kroppen-sist', JSON.stringify({id: b.id, name: b.name, page: 'nerver.html'})); } catch {} }
+  const h = b ? b.id : '';
+  if (location.hash.slice(1) !== h) history.replaceState(null, '', h ? '#'+h : location.pathname + location.search);
+  if (b){ const el = $('list').querySelector(`[data-id="${b.id}"]`), L = document.querySelector('.list');
+    if (el && L.scrollHeight > L.clientHeight + 4) L.scrollTop = el.offsetTop - L.clientHeight/2; }
+}
+
+/* ---------- Kamera ---------- */
+let fly = null;
+function flyTo(target, dist){
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  fly = {t0:performance.now(), fromP:camera.position.clone(), fromT:controls.target.clone(), toT:target.clone(), toP:target.clone().add(dir.multiplyScalar(dist))};
+}
+function homeDistance(){ const f = Math.tan(THREE.MathUtils.degToRad(camera.fov/2)); return Math.max(.88/f, .36/(f*camera.aspect)) * 1.14; }
+function homePose(){ const t = V(0,.86,0); return {t, p: t.clone().add(V(.3,.08,1).normalize().multiplyScalar(homeDistance()))}; }
+function resetView(){ const h = homePose(); fly = {t0:performance.now(), fromP:camera.position.clone(), fromT:controls.target.clone(), toT:h.t, toP:h.p}; }
+
+/* ---------- Klikk i modellen: fly til gruppen av nerver først, deretter til selve nerven ---------- */
+const areaOf = b => b.region + '/' + b.sub + '/' + (b.side || '');
+function areaView(k){
+  const bb = new THREE.Box3(); ORG.filter(o => areaOf(o) === k && !o.ghost).forEach(o => bb.expandByObject(o.group));
+  if (bb.isEmpty()) return null;
+  return {c: bb.getCenter(V(0,0,0)), d: Math.max(bb.getSize(V(0,0,0)).length() * 1.5, .14)};
+}
+function focusClick(b){
+  const a = areaView(areaOf(b)), dist = camera.position.distanceTo(controls.target);
+  if (a && (dist > a.d * 1.35 || controls.target.distanceTo(a.c) > a.d * .6)) flyTo(a.c, a.d);
+  else flyTo(centerOf(b), Math.max(b.size * 2.6, .09));
+}
+
+/* ---------- Peking og klikk ---------- */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); ray.firstHitOnly = true; let down = null, lastMove = null;
+const canvas = renderer.domElement, tip = $('tip');
+function pick(e){
+  const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ptr, camera);
+  const vis = ORG.filter(b => !b.ghost).map(b => b.group);
+  const hit = ray.intersectObjects(vis, false)[0];
+  return hit ? byId.get(hit.object.userData.id) : null;
+}
+canvas.addEventListener('pointerdown', e => { down = e.isPrimary ? {x:e.clientX, y:e.clientY, touch:e.pointerType === 'touch'} : null; });
+canvas.addEventListener('pointercancel', () => { down = null; });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-down.x, e.clientY-down.y) < (down.touch ? 12 : 6)){ const b = pick(e); if (Q){ if (b) quiz.click(b); } else { select(b, false); if (b) focusClick(b); } } down = null; });
+canvas.addEventListener('pointermove', e => { lastMove = e; });
+canvas.addEventListener('pointerleave', () => { lastMove = null; if (hovered){ hovered = null; paint(); } tip.style.display = 'none'; });
+let hoverT = 0;
+let bvhReady = false;
+function hoverStep(now){
+  if (!bvhReady || !lastMove || lastMove.pointerType === 'touch' || down || now - hoverT < 50) return;
+  hoverT = now; const e = lastMove; lastMove = null; const b = pick(e);
+  if (b !== hovered){ hovered = b; paint(); }
+  if (b && !Q){ const r = stage.getBoundingClientRect(); tip.style.display = 'block'; tip.style.left = (e.clientX-r.left)+'px'; tip.style.top = (e.clientY-r.top)+'px';
+    tip.innerHTML = `${esc(b.name)}<i>${esc(b.la)}</i>`; } else tip.style.display = 'none';
+}
+
+/* ---------- Oppgaver (felles kode i oppgaver.js) ---------- */
+let Q = null;
+function flash(b, c, ms = 1100){ flashes.set(b.id, {c, until: performance.now() + ms}); paint(); }
+const quiz = new Quiz({
+  el: $('quiz'), prefix: 'kroppen-n-best', noun: ['nerve', 'nerver', 'nerven'],
+  areas: [...REGIONS, {id:'alle', navn:'Hele kroppen', big:true}],
+  // én oppgave per nerve; for nerver på begge sider velges en tilfeldig side
+  items: area => [...DEF.values()].filter(d => area === 'alle' || d.region === area).map(d => byId.get(d.geo.p === undefined ? `${d.id}-${Math.random() < .5 ? 'h' : 'v'}` : d.id)),
+  count: area => [...DEF.values()].filter(d => area === 'alle' || d.region === area).length,
+  same: (a, b) => a.base === b.base, // begge sider godtas når du klikker
+  name: (b, lang, withSide) => withSide ? nameOf(b.def, b.side, lang) : (lang === 'la' ? b.la : b.no),
+  // På norsk godtas også det latinske navnet, siden det er det vanlige i medisinen
+  answers: (b, lang) => {
+    const d = b.def, norsk = a => /[æøå]|nerve|streng|fletning|rot$|røtt|rygg|isjias|halen|balanse/i.test(a);
+    const full = d.la.replace(/^N\. /, 'nervus ').replace(/^Nn\. /, 'nervi ').replace(/^R\. /, 'ramus ').replace(/ n\. radialis$/, ' nervi radialis');
+    const la = [d.la, full, d.la.replace(/^(N|Nn|R)\. /, ''), ...d.alt.filter(a => !norsk(a))], no = d.no.replace(/ \([IVX]+\d?\)$/, ''); // «(VII)» trengs ikke i svaret
+    return lang === 'la' ? la : [d.no, no, ...d.alt, ...la];
+  },
+  rivals: t => ORG.filter(b => b.base !== t.base),
+  sideOf: b => b.side, sidedClick: false,
+  menuNote: (type, lang) => type === 'click'
+    ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig nerve i modellen. Begge sider godtas. Bruk knappene under modellen, for eksempel «Motoriske», for å se bedre.`
+    : `En nerve blir markert i rosa, og du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «n. medianus»' : 'på norsk, for eksempel «isjiasnerven». Det vanlige latinske navnet er også godkjent'}. Små skrivefeil er greit, og side kan du ta med eller la være.`,
+  onStart(area, type){ Q = quiz.state; select(null); hiddenSet.clear(); isolate = false; setType(''); setRegion(type === 'click' && area !== 'alle' ? area : null, false);
+    if (type === 'click'){ if (area === 'alle') resetView(); else frameRegion(area); } },
+  onShow(t, mode){ if (wrongType(t)) setType(''); paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*2.4, .16)); },
+  onFlash: flash, colors: {OK, NO},
+  onReveal(t, mode){ if (mode === 'click') flyTo(centerOf(t), Math.max(t.size*3.2, .2)); },
+  onDone(){ paint(); },
+  onStop(){ Q = null; flashes.clear(); setRegion(null, false); setType(''); paint(); resetView(); },
+});
+window.__quiz = quiz; window.__pickAt = (x, y) => { const r = canvas.getBoundingClientRect(); const b = pick({clientX:r.left+x*r.width, clientY:r.top+y*r.height}); return b && b.id; }; window.__view = (t, p) => { fly = null; controls.target.set(...t); camera.position.set(...p); controls.update(); invalidate(); }; // for testing
+function setTab(isQuiz){
+  $('tabExplore').setAttribute('aria-selected', String(!isQuiz)); $('tabQuiz').setAttribute('aria-selected', String(isQuiz));
+  $('quiz').hidden = !isQuiz; $('info').hidden = isQuiz; $('explore').hidden = isQuiz; stage.classList.toggle('quizzing', isQuiz);
+  if (isQuiz){ isolate = false; toggle($('bIso'), false); select(null); quiz.menu(); }
+  else if (Q){ quiz.stop(true); }
+  if (!isQuiz) $('quiz').innerHTML = '';
+}
+$('tabExplore').addEventListener('click', () => setTab(false));
+$('tabQuiz').addEventListener('click', () => setTab(true));
+
+/* ---------- Knapper ---------- */
+const toggle = (btn, on) => btn.setAttribute('aria-pressed', String(on));
+$('bSpin').addEventListener('click', e => { controls.autoRotate = !controls.autoRotate; toggle(e.currentTarget, controls.autoRotate); });
+$('bIso').addEventListener('click', e => { if (!selected) return; isolate = !isolate; toggle(e.currentTarget, isolate); paint(); flyTo(centerOf(selected), isolate ? Math.max(selected.size*2.2, .04) : Math.max(selected.size*2.6, .09)); });
+$('bHide').addEventListener('click', () => { if (!selected) return; const b = selected; select(null); hiddenSet.add(b.id); paint(); });
+$('bUnhide').addEventListener('click', () => { hiddenSet.clear(); paint(); });
+for (const id of ['bSmall', 'bBrain', 'bHeart', 'bBones']) $(id).addEventListener('click', () => { toggle($(id), !on(id)); paint(); });
+$('bReset').addEventListener('click', () => { select(null); hiddenSet.clear(); setType(''); setRegion(null, false); resetView(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !Q) select(null); });
+addEventListener('hashchange', () => { if (location.hash === '#oppgaver'){ setTab(true); return; } const b = byId.get(location.hash.slice(1)); if (b && b !== selected)select(b, true); });
+
+/* ---------- Størrelse og løkke ---------- */
+let dirty = true; function invalidate(){ dirty = true; }
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, stencilBuffer:true, samples:4}));
+composer.addPass(new RenderPass(scene, camera));
+const ao = new GTAOPass(scene, camera, 1, 1); ao.updateGtaoMaterial({radius:.02, distanceExponent:1.4, thickness:1, scale:1.2, samples:12}); ao.blendIntensity = .85;
+{ const r0 = ao.render.bind(ao); ao.render = (...a) => { const v = bonesGroup.visible, g = glow.visible; bonesGroup.visible = glow.visible = false; r0(...a); bonesGroup.visible = v; glow.visible = g; }; } // skjelettet skal ikke gi skygge i AO
+composer.addPass(ao); composer.addPass(new OutputPass());
+const useAO = !matchMedia('(pointer: coarse)').matches;
+const allMeshes = () => [...root.children, ...decorGroup.children, ...bonesGroup.children];
+const updateControls = dampedUpdate(controls, camera);
+const fastComposer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, stencilBuffer:true, samples:4}));
+fastComposer.addPass(new RenderPass(scene, camera)); fastComposer.addPass(new OutputPass());
+const fast = new MotionQuality(fastComposer, {meshes: allMeshes, basePR: BASE_PR, key: 'kvalitet-nerver'});
+function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(BASE_PR); composer.setSize(w, h); fast.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+{ const h = homePose(); controls.target.copy(h.t); camera.position.copy(h.p); }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastMotion = 0, aoDone = false;
+controls.addEventListener('change', () => { lastMotion = performance.now(); aoDone = false; });
+function loop(){
+  const now = performance.now(); let moving = !!fly;
+  if (fly){ const k = reduce ? 1 : Math.min((now - fly.t0)/700, 1), s = k<.5 ? 4*k*k*k : 1-((-2*k+2)**3)/2;
+    camera.position.lerpVectors(fly.fromP, fly.toP, s); controls.target.lerpVectors(fly.fromT, fly.toT, s); if (k >= 1) fly = null; }
+  if (flashes.size){ let ch = false; for (const [k, f] of flashes) if (now > f.until){ flashes.delete(k); ch = true; } if (ch) paint(); }
+  hoverStep(now); if (updateControls(now)) moving = true;
+  if (moving){ lastMotion = now; aoDone = false; }
+  const wantAO = useAO && !focusRegion, settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
+  if (moving || dirty || settle){
+    if (moving) fast.render(now);                                   // samme bilde uten dybdeskygge mens det beveger seg
+    else { fast.end(); ao.enabled = wantAO; composer.render(); aoDone = true; } // stillbilde i full kvalitet
+    dirty = false;
+  }
+  requestAnimationFrame(loop);
+}
+renderInfo(); requestAnimationFrame(loop);
+build().then(async () => {
+  renderList(); renderInfo(); paint(); $('loading').remove(); window.__ready = true;
+  if (location.hash === '#oppgaver') setTab(true);
+  const start = byId.get(location.hash.slice(1)); if (start)select(start, true);
+  // etter første bilde: forbered det lette bildet og treffsjekken i ledig tid
+  await new Promise(r => setTimeout(r, 300));
+  await fast.warm(renderer, scene, camera); await buildBvhs(root.children); bvhReady = true; await buildLods(allMeshes()); window.__fastReady = true;
+}).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
+</script>
+<script type="module" src="mobil.js"></script>
+<script type="module" src="sok.js"></script>
+</body>
+</html>
