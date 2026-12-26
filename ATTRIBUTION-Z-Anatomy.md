@@ -37,3 +37,13 @@ Organene på organsiden (`organs.json` og `organs.b64.txt`) kommer fra samme kil
 - Endetarmen og analkanalen er skilt ut fra objektet «Sigmoid colon», og sigmoideum fra den nederste delen av «Descending colon».
 - De kvinnelige kjønnsorganene finnes ikke i Z-Anatomy. De er modellert for dette prosjektet (`tools/organer_kvinne.py`) og plassert i det samme bekkenet.
   I kvinnemodellen er urinblæren, endetarmen og sigmoideum presset litt til side der livmoren og skjeden trenger plass.
+
+## Blodåremodellen
+
+Blodårene på blodåresiden (`vessels.json` og `vessels.bin`) kommer fra samme kilde, Z-Anatomy (`Startup.blend`), og deles under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Endringer gjort i dette prosjektet:
+
+- 104 arterier og vener er valgt ut og har fått norske navn og forklaringer. Deler av samme åre er slått sammen.
+- De andre årene er slått sammen per område og vises uten navn. Noen svært små årer er tatt bort.
+- Rørene er forenklet, koordinatene kvantisert til 16 bit og pakket med gzip. Akser er gjort om fra Z opp til Y opp.
+- Hjertet, nyrene og skjelettet er tatt med som bakgrunn.
