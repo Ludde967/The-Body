@@ -20,6 +20,9 @@ const SIDER = [
   ['Organene i 3D', 'organer.html', 'anatomi utforsk'], ['Oppgaver om organene', 'organer.html#oppgaver', 'quiz test'],
   ['Blodårene i 3D', 'blodarer.html', 'arterier vener anatomi utforsk'], ['Oppgaver om blodårene', 'blodarer.html#oppgaver', 'quiz test arterier vener'],
   ['Nervene i 3D', 'nerver.html', 'anatomi utforsk'], ['Oppgaver om nervene', 'nerver.html#oppgaver', 'quiz test'],
+  ['Oppgaver i fysiologi og organlære', 'oppgaver.html', 'quiz test kasuistikk flervalg skriveoppgaver'], ['Eksamensmodus', 'oppgaver.html#eksamen', 'eksamen oppgaver på tid'],
+  ...[['hjerte', 'Hjertet og sirkulasjonen'], ['lunger', 'Lungene og pusten'], ['nyrer', 'Nyrene og væskebalansen'], ['fordoyelse', 'Fordøyelsen og leveren'], ['hormoner', 'Hormonene'],
+    ['nerve', 'Nervesystemet'], ['bevegelse', 'Skjelettet og musklene'], ['blod', 'Blodet og immunforsvaret'], ['kjonn', 'Kjønnsorganene og reproduksjonen']].map(([id, n]) => ['Oppgaver: ' + n, 'oppgaver.html#' + id, 'quiz test kasuistikk']),
   ['Flashkort', 'flashkort.html', 'repetisjon kort øve'], ['Fysiologi', 'fysiologi.html', 'leksjoner animasjoner'],
   ['Repetisjonskort om hjertesyklusen', 'fysiologi.html#kort', 'flashkort fysiologi'], ['Din fremgang', './#fremgang', 'resultater poeng'],
 ];
@@ -193,6 +196,7 @@ stil.textContent = `
 .sok-knapp kbd{font:inherit;font-size:12px;font-weight:500;opacity:.65}
 @media (pointer:coarse){.sok-knapp kbd{display:none}}
 @media (max-width:600px){header:has(>.sok-knapp){position:relative}header>.sok-knapp{position:absolute;top:8px;right:12px;margin:0;padding:6px 12px}header:has(>.sok-knapp) .brand{padding-right:92px}.sok-knapp kbd{display:none}}
+@media (min-width:601px) and (max-width:1500px){header>.sok-knapp{order:1}header:has(>.sok-knapp)>nav.mods{order:2}}
 html:has(dialog.sok[open]){overflow:hidden}
 dialog.sok{--b:light-dark(#fff,#171b1f);--i:light-dark(#15191c,#ecebe6);--m:light-dark(#596068,#a0a6ac);--l:light-dark(#e2ded5,#2b3036);--h:light-dark(#f1eee7,#22282d);
   width:min(720px,calc(100vw - 32px));max-width:none;height:min(680px,calc(100dvh - 12vh));max-height:none;margin:8vh auto auto;padding:0;border:1px solid var(--l);border-radius:18px;background:var(--b);color:var(--i);
