@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fremgang · Kroppens Oppbygning og Funksjon</title>
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<style>
+.side{max-width:960px}
+.tall{display:flex;flex-wrap:wrap;gap:20px 56px;margin:0 0 8px}
+.tall b{display:block;font-size:44px;line-height:1.05;letter-spacing:-.03em;font-weight:650;font-variant-numeric:tabular-nums}
+.tall span{color:var(--mute)}
+.overskrift{margin-top:44px;margin-bottom:12px}
+.liste{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.liste>*+*{border-top:1px solid var(--line)}
+.rad{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em 20px;gap:16px;align-items:center;min-height:58px;padding:10px 20px;text-decoration:none}
+a.rad:hover,summary.rad:hover{background:var(--hover)}
+.rad b{font-weight:600}
+.rad small{font-size:14px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.strek{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.strek i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.pil{width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(-45deg);justify-self:center}
+details[open] .pil{transform:rotate(45deg)}
+.omrader{padding:4px 20px 18px}
+.omrader table{width:100%;border-collapse:collapse;font-size:15px}
+.omrader th{font-weight:500;color:var(--mute);font-size:13px;text-align:right;padding:6px 0}
+.omrader td{padding:8px 0;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.omrader td:first-child,.omrader th:first-child{text-align:left}
+.omrader .ingen{color:var(--mute)}
+.omrader .knapp{margin-top:14px}
+@media(max-width:560px){.rad{grid-template-columns:minmax(0,1fr) auto 14px;gap:6px 12px;padding:12px 16px}.rad .strek{grid-column:1/-1;grid-row:2}.omrader{padding-inline:16px}.omrader table{font-size:14px}}
+</style>
+</head>
+<body>
+<script src="meny.js?v=f81995bd"></script>
+<main class="side">
+  <div class="sidehode"><h1>Fremgang</h1><p id="ingress">Alt lagres bare i denne nettleseren.</p></div>
+  <div class="tall" id="tall"></div>
+  <h2 class="overskrift">Anatomi i 3D</h2><div class="liste" id="anatomi"></div>
+  <h2 class="overskrift">Flashkort</h2><div class="liste" id="flashkort"></div>
+  <h2 class="overskrift">Oppgaver i fysiologi og organer</h2><div class="liste" id="oppgaver"></div>
+</main>
+<script>
+{
+  const les = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const json = k => { try { return JSON.parse(les(k) || '{}') || {}; } catch { return {}; } };
+  const $ = id => document.getElementById(id), pst = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const strek = (p, tekst) => `<span class="strek" role="img" aria-label="${tekst}"><i style="width:${p}%"></i></span>`;
+  // Anatomi: beste resultat per område, oppgavetype og språk, lagret av oppgaver.js
+  const TEMA = [
+    ['skjelett', 'Skjelett', 'kroppen-best', 120, [['hode','Hode og hals'],['rygg','Ryggsøyle'],['bryst','Brystkasse'],['arm','Skulder, arm og hånd'],['bein','Bekken, bein og fot'],['alle','Hele kroppen']]],
+    ['muskler', 'Muskler', 'kroppen-m-best', 186, [['hode','Hode og hals'],['rygg','Rygg og nakke'],['bryst','Bryst, mage og bekkenbunn'],['arm','Skulder, arm og hånd'],['bein','Hofte, bein og fot'],['alle','Hele kroppen']]],
+    ['organer', 'Organer', 'kroppen-o-best', 88, [['hjerne','Hjernen'],['hals','Munn og hals'],['bryst','Brysthulen'],['buk','Bukhulen'],['bekken','Bekkenet'],['alle','Hele kroppen']]],
+    ['blodarer', 'Blodårer', 'kroppen-b-best', 104, [['hode','Hode og hals'],['hjerne','Hjernen'],['bryst','Brystet'],['buk','Buken'],['bekken','Bekkenet'],['arm','Armen'],['bein','Beinet'],['alle','Hele kroppen']]],
+    ['nerver', 'Nerver', 'kroppen-n-best', 72, [['hode','Hjernenervene'],['plexus','Plexus brachialis'],['arm','Armen'],['bryst','Ryggmarg og bryst'],['bekken','Buk og bekken'],['bein','Beinet'],['alle','Hele kroppen']]],
+  ];
+  const TYPER = [['click','no','Klikk, norsk'],['click','la','Klikk, latin'],['write','no','Skriv, norsk'],['write','la','Skriv, latin']];
+  const best = (p, o, t, l) => les(`${p}-${o}-${t}-${l}`) || (p === 'kroppen-best' && l === 'no' ? les(`${p}-${o}-${t}`) : null);
+  let tatt = 0, sum = 0;
+  $('anatomi').innerHTML = TEMA.map(([id, navn, p, , omr]) => {
+    let n = 0;
+    const rader = omr.map(([o, on]) => `<tr><td>${on}</td>${TYPER.map(([t, l]) => { const m = /^(\d+)\/(\d+)$/.exec(best(p, o, t, l) || ''); if (m){ n++; tatt++; sum += m[1] / m[2] * 100; }
+      return m ? `<td>${pst(+m[1], +m[2])} %</td>` : '<td class="ingen">–</td>'; }).join('')}</tr>`).join('');
+    const alle = omr.length * 4;
+    return `<details><summary class="rad"><b>${navn}</b>${strek(pst(n, alle), `${n} av ${alle} oppgaver tatt`)}<small>${n} av ${alle} tatt</small><span class="pil"></span></summary>
+      <div class="omrader"><table><thead><tr><th>Beste resultat</th>${TYPER.map(t => `<th>${t[2]}</th>`).join('')}</tr></thead><tbody>${rader}</tbody></table><a class="knapp lys" href="${id}.html#oppgaver">Ta en oppgave</a></div></details>`;
+  }).join('');
+  // Flashkort: {kortnøkkel: [boks, forfall, …]}, lagret av flashkort.html. Et kort i boks 3 eller høyere kan du
+  const tell = (lager, id) => { let kan = 0, klar = 0; for (const [k, v] of Object.entries(lager)) if (k.split(':')[0] === id && Array.isArray(v)){ if (v[0] >= 3) kan++; if (v[1] <= Date.now()) klar++; } return {kan, klar}; };
+  const rad = (href, navn, t, alle) => `<a class="rad" href="${href}"><b>${navn}</b>${strek(pst(t.kan, alle), `${t.kan} av ${alle} kan du`)}<small>${t.klar ? `${t.klar} å repetere` : `${t.kan} av ${alle}`}</small><span class="pil"></span></a>`;
+  const K = json('kroppen-kort'), KT = json('kroppen-kort-tall'), O = json('kroppen-ov'), OT = json('kroppen-ov-tall');
+  let kan = 0, klar = 0; const med = t => (kan += t.kan, klar += t.klar, t);
+  $('flashkort').innerHTML = TEMA.map(([id, navn, , n]) => rad('flashkort.html#' + id, navn, med(tell(K, id)), +KT[id] || n)).join('');
+  $('oppgaver').innerHTML = Object.entries(OT).map(([id, [navn, n]]) => rad('oppgaver.html#' + id, navn, med(tell(O, id)), n)).join('') || '<a class="rad" href="oppgaver.html"><b>Gå til oppgavene</b><span></span><span></span><span class="pil"></span></a>';
+  $('tall').innerHTML = tatt || kan || klar ? `<div><b>${kan}</b><span>kort og oppgaver du kan</span></div><div><b>${klar}</b><span>klare til repetisjon</span></div>${tatt ? `<div><b>${Math.round(sum / tatt)} %</b><span>i snitt på 3D-oppgavene</span></div>` : ''}` : '';
+  if (!tatt && !kan && !klar) $('ingress').textContent = 'Her ser du hva du kan, og hva det er på tide å repetere. Ta din første oppgave, så fylles siden ut. Alt lagres bare i denne nettleseren.';
+}
+</script>
+</body>
+</html>
