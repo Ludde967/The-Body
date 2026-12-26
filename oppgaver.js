@@ -119,7 +119,7 @@ export class Quiz {
   submit(){
     const Q = this.state; if (!Q || Q.done || Q.answered) return;
     const inp = this.el.querySelector('#qIn'), v = inp.value, r = this.check(Q.target, v);
-    if (r.ok){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; this.o.onFlash(Q.target, this.o.colors.OK, Infinity); this.render(`<div class="fb ok">Riktig! ${this.full(Q.target)}</div>`); setTimeout(() => { if (this.state === Q && Q.answered) this.next(); }, 1300); return; }
+    if (r.ok){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; this.o.onFlash(Q.target, this.o.colors.OK, Infinity); this.render(`<div class="fb ok">Riktig! ${this.full(Q.target)}</div>`); this.nextSoon(1300); return; }
     if (r.wrongLang){ this.render(`<div class="fb no">Riktig ${this.o.noun[0]}, men svar på ${this.langName(Q.lang)}.</div>`); const ni = this.el.querySelector('#qIn'); ni.value = v; ni.select(); return; }
     Q.tries++; if (Q.tries >= 2) return this.reveal(false);
     this.render(`<div class="fb no">${r.side ? `Riktig ${this.o.noun[0]}, men feil side. Prøv igjen.` : 'Ikke helt. Prøv en gang til.'}</div>`);
@@ -127,9 +127,11 @@ export class Quiz {
   }
   click(b){
     const Q = this.state; if (!Q || Q.done || Q.answered || Q.mode !== 'click') return;
-    if (this.o.same(b, Q.target)){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; this.o.onFlash(b, this.o.colors.OK, Infinity); this.render(`<div class="fb ok">Riktig! ${this.full(b)}</div>`); setTimeout(() => { if (this.state === Q && Q.answered) this.next(); }, 1100); }
+    if (this.o.same(b, Q.target)){ Q.score += Q.tries === 0 ? 1 : 0; Q.answered = true; this.o.onFlash(b, this.o.colors.OK, Infinity); this.render(`<div class="fb ok">Riktig! ${this.full(b)}</div>`); this.nextSoon(1100); }
     else { Q.tries++; this.reveal(false, b); }
   }
+  // Går bare videre fra oppgaven den ble startet i. Et feil svar på neste oppgave skal bli stående
+  nextSoon(ms){ const Q = this.state, i = Q.i; setTimeout(() => { if (this.state === Q && Q.i === i && !Q.done) this.next(); }, ms); }
   // b: det du trykket på. Det blir rødt og svaret grønt, og begge deler står til du går videre
   reveal(skipped, b){
     const Q = this.state, t = Q.target; Q.answered = Q.revealed = true; if (!Q.wrong.includes(t)) Q.wrong.push(t);
