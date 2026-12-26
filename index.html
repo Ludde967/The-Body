@@ -32,6 +32,9 @@ header.top{background:var(--hero);color:var(--heroInk)}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;padding-block:24px 48px}
 .hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.02;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
 .hero p.lead{font-size:18px;color:#c4dcd7;max-width:52ch;margin:0 0 26px}
+.hsok{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;min-height:54px;margin:0 0 12px;padding:10px 16px;border:0;border-radius:14px;background:#fff;color:#4c585c;font:inherit;text-align:left;cursor:text}
+.hsok svg{flex:none;color:#0d3b40}
+.hsok:hover{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
 .short{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px}
 .sc{display:flex;flex-direction:column;gap:2px;text-decoration:none;border-radius:14px;padding:14px 16px;min-height:76px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
 .sc:hover{background:rgba(255,255,255,.12)}
@@ -104,6 +107,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     <div>
       <h1>Kroppens Oppbygning og Funksjon</h1>
       <p class="lead">Lær hvordan kroppen er bygd og hvordan den virker, fra skjelettet og musklene til organer, blodårer, legemidler og sykdom. Utforsk i 3D, og test deg selv med oppgaver.</p>
+      <button class="hsok" type="button" data-sok aria-label="Søk på hele nettsiden"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Søk i bein, muskler, organer, blodårer og fysiologi</span></button>
       <div class="short">
         <a class="sc main" id="continue" href="skjelett.html"><small>Start her</small><b>Utforsk skjelettet</b></a>
         <a class="sc" href="blodarer.html"><small>Nytt</small><b>Utforsk blodårene</b></a>
@@ -346,5 +350,6 @@ footer p{margin:0 0 4px;max-width:110ch}
     : `<p class="empty">Du har ikke tatt noen oppgaver ennå. Ta din første i <a href="skjelett.html#oppgaver">skjelettet</a>, <a href="muskler.html#oppgaver">musklene</a>, <a href="organer.html#oppgaver">organene</a> eller <a href="blodarer.html#oppgaver">blodårene</a>, så dukker resultatet opp her.</p>`;
 }
 </script>
+<script type="module" src="sok.js"></script>
 </body>
 </html>

@@ -26,6 +26,7 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `hjerte3d.js` – 3D-hjertet som slår (sammentrekning, klaffer, blodstrøm og ledningssystem regnes ut i skyggeprogrammet)
 - `hjerte.json` og `hjerte.bin` – hjertet og de store karene hentet ut av organmodellen med `tools/hjerte_pakk.py`
 - `tools/lag_lyd.py` – lager lydfiler med naturlig norsk stemme (Google Cloud Text-to-Speech) til `lyd/<leksjon>/`
+- `sok.js` – søket på hele nettstedet (knapp i toppen, Ctrl+K eller /). Leser de samme datafilene som sidene og finner navn på norsk og latin, landemerker, forklaringer og leksjonskapitler. Nytt innhold legges til med én linje i `KILDER` øverst i filen
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
 - `flashkort.html` – flashkort for bein, muskler, organer og blodårer med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
 
