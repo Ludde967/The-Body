@@ -1,0 +1,774 @@
+{
+  "id": "lunger",
+  "title": "Lungene og pusten",
+  "visual": "vis-lunger.js",
+  "lead": "Først en kort oversikt over hvordan vi puster, så punkt for punkt: pustemekanikk, lungevolumer, gassutveksling, transport av oksygen og regulering av pusten.",
+  "parts": [
+    {
+      "n": "Slik puster vi",
+      "stage": "Oversikt",
+      "ch": [
+        {
+          "id": "1-1",
+          "title": "Luftveiene og lungene",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger",
+            "hi": ["luftroret", "bronkiene", "hoyre-overlapp", "midtlappen", "hoyre-underlapp", "venstre-overlapp", "venstre-underlapp"]
+          },
+          "focus": [],
+          "rate": 0.6,
+          "text": [
+            "Hver gang du puster inn, strømmer luft gjennom luftrøret og ned i lungene.",
+            "Luftrøret deler seg i to hovedbronkier, én til hver lunge, og bronkiene deler seg videre over tjue ganger.",
+            "Høyre lunge har tre lapper, og venstre lunge har to, fordi hjertet tar plass på venstre side.",
+            "Du kan dra i modellen for å snu den, og zoome med to fingre eller musehjulet."
+          ]
+        },
+        {
+          "id": "1-2",
+          "title": "Hvorfor vi puster",
+          "panel": "pust",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["membran"],
+          "rate": 0.6,
+          "text": [
+            "Cellene trenger oksygen for å lage energi, og de lager karbondioksid som må ut av kroppen.",
+            "Helt ytterst i luftveiene ligger alveolene, små luftblærer med tynne vegger.",
+            "Det finnes rundt tre hundre millioner av dem, og til sammen har de en flate på omtrent sytti kvadratmeter.",
+            "Der går oksygen over i blodet, og karbondioksid går motsatt vei."
+          ]
+        },
+        {
+          "id": "1-3",
+          "title": "Slik leser du diagrammet",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": [],
+          "rate": 0.6,
+          "text": [
+            "Diagrammet viser én rolig pust på fem sekunder: to sekunder inn og tre sekunder ut.",
+            "Øverst ser du volumet, rundt en halv liter luft per pust.",
+            "Under ser du luftstrømmen, og nederst trykket i alveolene og trykket i pleura, hinnen rundt lungene.",
+            "Den gule streken viser hvor vi er i pusten, og du kan dra i den når du vil."
+          ]
+        },
+        {
+          "id": "1-4",
+          "title": "Hele pusten kort fortalt",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": [],
+          "seg": [
+            [0, 1.2],
+            [0.8, 2],
+            [2, 5],
+            [0, 5]
+          ],
+          "rate": 0.8,
+          "text": [
+            "Innånding: mellomgulvet trekker seg sammen og flater seg ut, og brystkassen blir større.",
+            "Lungene følger med, trykket i alveolene faller litt under lufttrykket, og luft strømmer inn.",
+            "Utånding: mellomgulvet slapper av, lungene trekker seg sammen av seg selv, og lufta strømmer ut.",
+            "Nå går vi gjennom dette punkt for punkt."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Innånding og utånding",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "2-1",
+          "title": "Mellomgulvet",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger",
+            "hi": ["mellomgulvet"]
+          },
+          "focus": [],
+          "pin": 1.0,
+          "rate": 0.6,
+          "text": [
+            "Mellomgulvet, diafragma på latin, er hovedmuskelen for pusten.",
+            "Det er formet som en kuppel under lungene.",
+            "Når det trekker seg sammen, flater kuppelen seg ut og senkes et par centimeter, og brystkassen blir høyere.",
+            "De ytre interkostalmusklene mellom ribbeina løfter samtidig ribbeina litt opp og ut."
+          ]
+        },
+        {
+          "id": "2-2",
+          "title": "Trykket i pleura",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger",
+            "hi": ["hoyre-overlapp", "midtlappen", "hoyre-underlapp", "venstre-overlapp", "venstre-underlapp"]
+          },
+          "focus": ["ppl"],
+          "pin": 1.6,
+          "rate": 0.6,
+          "text": [
+            "Lungene er festet til brystveggen med en tynn væskefilm mellom to hinner, pleura.",
+            "Lungene vil trekke seg sammen, og brystveggen vil utvide seg, så trykket i pleura er negativt, rundt minus en halv kilopascal.",
+            "Når brystkassen utvides, blir trykket i pleura enda mer negativt, ned mot minus null komma åtte kilopascal.",
+            "Det drar lungene med seg utover."
+          ]
+        },
+        {
+          "id": "2-3",
+          "title": "Luften strømmer inn",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": [],
+          "pin": 1.0,
+          "rate": 0.6,
+          "text": [
+            "Når lungene blir større, fordeles lufta i dem på et større volum, og trykket i alveolene faller.",
+            "Bare litt under lufttrykket, rundt en tidel kilopascal, er nok.",
+            "Lufta strømmer fra høyt mot lavt trykk, altså inn, til trykket er utlignet på slutten av innåndingen.",
+            "Se at luftstrømmen er størst midt i innåndingen, og at den stopper når trykket i alveolene er null."
+          ]
+        },
+        {
+          "id": "2-4",
+          "title": "Utånding er passiv",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": [],
+          "pin": 3.2,
+          "rate": 0.6,
+          "text": [
+            "I hvile er utåndingen passiv. Mellomgulvet slapper bare av.",
+            "Lungene er elastiske, som en ballong som er blåst opp, og trekker seg sammen av seg selv.",
+            "Da stiger trykket i alveolene litt over lufttrykket, og lufta strømmer ut.",
+            "Etterpå er vi tilbake ved den funksjonelle residualkapasiteten, volumet som alltid er igjen etter en rolig utånding."
+          ]
+        },
+        {
+          "id": "2-5",
+          "title": "Når vi puster tungt",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger",
+            "hi": ["mellomgulvet", "skjelett"]
+          },
+          "focus": [],
+          "rate": 1.4,
+          "text": [
+            "Under hard trening eller ved sykdom hjelper flere muskler til.",
+            "Halsmusklene og brystmusklene kan løfte brystkassen enda mer ved innånding.",
+            "Da blir også utåndingen aktiv: magemusklene og de indre interkostalmusklene presser lufta ut.",
+            "Ved alvorlig pustebesvær kan du se at pasienten bruker disse hjelpemusklene."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Elastisitet og surfaktant",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "3-1",
+          "title": "Compliance",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger",
+            "hi": ["hoyre-overlapp", "midtlappen", "hoyre-underlapp", "venstre-overlapp", "venstre-underlapp"]
+          },
+          "focus": [],
+          "rate": 0.7,
+          "text": [
+            "Compliance betyr hvor lett lungene lar seg blåse opp: hvor mye volumet øker for hver kilopascal trykket endres.",
+            "Ved lungefibrose blir lungene stive, compliance faller, og det blir tungt å puste inn.",
+            "Ved emfysem er de elastiske fibrene ødelagt. Lungene blir slappe og lette å fylle, men vanskelige å tømme.",
+            "Begge deler gjør pustearbeidet større."
+          ]
+        },
+        {
+          "id": "3-2",
+          "title": "Surfaktant",
+          "panel": "gass",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["surfaktant"],
+          "rate": 0.2,
+          "text": [
+            "Innsiden av alveolene er dekket av en tynn væskefilm, og overflatespenningen i den vil få alveolene til å klappe sammen.",
+            "Type II-cellene i alveoleveggen lager surfaktant, et stoff som senker overflatespenningen.",
+            "Det gjør lungene lettere å blåse opp, og hindrer at små alveoler tømmer seg inn i store.",
+            "For tidlig fødte barn kan mangle surfaktant og få pustevansker, og får det derfor tilført."
+          ]
+        },
+        {
+          "id": "3-3",
+          "title": "Pneumothorax",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger",
+            "hi": ["hoyre-overlapp", "midtlappen", "hoyre-underlapp", "venstre-overlapp", "venstre-underlapp"]
+          },
+          "focus": ["ppl"],
+          "rate": 0.6,
+          "text": [
+            "Hvis luft kommer inn i pleurahulen, for eksempel etter et stikk eller når en liten blære brister, forsvinner det negative trykket.",
+            "Da trekker lungen seg sammen av sin egen elastisitet. Det kalles pneumothorax, eller punktert lunge.",
+            "Pasienten får brått brystsmerter og blir tungpustet.",
+            "Det viser hvor viktig det negative trykket i pleura er."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Lungevolumer",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "4-1",
+          "title": "Tidalvolumet",
+          "panel": "volum",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": ["tv"],
+          "range": [0, 10],
+          "rate": 1.2,
+          "text": [
+            "Diagrammet viser nå et spirogram, slik det måles ved en lungefunksjonstest.",
+            "Først puster vi rolig. Hver pust er tidalvolumet, rundt fem hundre milliliter.",
+            "Med tolv pust i minuttet blir det seks liter luft i minuttet. Det kalles minuttventilasjonen."
+          ]
+        },
+        {
+          "id": "4-2",
+          "title": "Inspiratorisk reservevolum",
+          "panel": "volum",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": ["irv", "ic"],
+          "range": [9, 14],
+          "pin": 13.6,
+          "rate": 1.0,
+          "text": [
+            "Så puster vi inn så mye vi klarer.",
+            "Det ekstra volumet over en vanlig innånding er det inspiratoriske reservevolumet, rundt tre liter.",
+            "Tidalvolumet og reservevolumet til sammen kalles inspirasjonskapasiteten."
+          ]
+        },
+        {
+          "id": "4-3",
+          "title": "Ekspiratorisk reservevolum og residualvolum",
+          "panel": "volum",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": ["erv", "rv"],
+          "range": [14, 19],
+          "pin": 18.8,
+          "rate": 1.0,
+          "text": [
+            "Deretter puster vi ut alt vi klarer.",
+            "Det vi kan presse ut etter en vanlig utånding, er det ekspiratoriske reservevolumet, rundt én liter.",
+            "Men lungene blir aldri tomme. Rundt en liter blir alltid igjen, residualvolumet.",
+            "Residualvolumet kan ikke måles med vanlig spirometri, fordi det aldri kommer ut."
+          ]
+        },
+        {
+          "id": "4-4",
+          "title": "Vitalkapasitet og total lungekapasitet",
+          "panel": "volum",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": ["vc", "tlc"],
+          "rate": 1.2,
+          "text": [
+            "Vitalkapasiteten er alt du kan puste ut etter en maksimal innånding, rundt fire og en halv liter hos en voksen.",
+            "Legger du til residualvolumet, får du den totale lungekapasiteten, rundt seks liter.",
+            "Volumene varierer med kjønn, høyde og alder."
+          ]
+        },
+        {
+          "id": "4-5",
+          "title": "Funksjonell residualkapasitet",
+          "panel": "volum",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": ["frc", "erv", "rv"],
+          "range": [19, 24],
+          "rate": 1.0,
+          "text": [
+            "Den funksjonelle residualkapasiteten er lufta som er igjen etter en rolig utånding, rundt to komma tre liter.",
+            "Her er lungenes ønske om å trekke seg sammen og brystveggens ønske om å utvide seg like store.",
+            "Lufta som blir igjen, holder alveolene åpne og jevner ut gassene i blodet mellom hvert pust."
+          ]
+        },
+        {
+          "id": "4-6",
+          "title": "Dødrommet",
+          "panel": "volum",
+          "view": {
+            "mode": "lunger",
+            "hi": ["luftroret", "bronkiene"]
+          },
+          "focus": ["tv"],
+          "range": [0, 10],
+          "rate": 1.2,
+          "text": [
+            "Ikke all lufta når fram til alveolene.",
+            "Rundt hundre og femti milliliter av hvert pust blir stående i luftrøret og bronkiene. Det kalles det anatomiske dødrommet.",
+            "Den alveolære ventilasjonen blir derfor fem hundre minus hundre og femti, ganger tolv, rundt fire liter i minuttet.",
+            "Derfor er dype, rolige pust mer effektive enn raske, overfladiske pust."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Gassutveksling",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "5-1",
+          "title": "Partialtrykk",
+          "panel": "gass",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": [],
+          "rate": 0.12,
+          "text": [
+            "Hver gass i en blanding har sitt eget trykk, partialtrykket.",
+            "Lufta er rundt tjueen prosent oksygen, så ved havnivå er partialtrykket av oksygen rundt tjueen kilopascal.",
+            "I alveolene blandes ny luft med vanndamp og med lufta som var igjen, så der er partialtrykket av oksygen bare rundt tretten kilopascal.",
+            "Gassene beveger seg alltid fra høyt mot lavt partialtrykk."
+          ]
+        },
+        {
+          "id": "5-2",
+          "title": "Diffusjon over membranen",
+          "panel": "gass",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["membran"],
+          "rate": 0.12,
+          "text": [
+            "Mellom lufta i alveolen og blodet ligger respirasjonsmembranen, bare en halv mikrometer tykk.",
+            "Blod fra lungearterien kommer inn med lavt oksygentrykk, rundt fem kilopascal.",
+            "Forskjellen driver oksygen over membranen og inn i blodet.",
+            "Jo større flate, jo tynnere membran og jo større trykkforskjell, desto raskere går det. Dette er Ficks lov."
+          ]
+        },
+        {
+          "id": "5-3",
+          "title": "Likevekt på en tredjedel av tiden",
+          "panel": "gass",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["likevekt", "trening"],
+          "pin": 0.25,
+          "rate": 0.12,
+          "text": [
+            "Blodet bruker rundt tre kvart sekund gjennom en lungekapillær i hvile.",
+            "Men oksygentrykket i blodet når alveolens nivå allerede etter omtrent et kvart sekund.",
+            "Det gir en stor reserve. Under hard trening går blodet raskere, men rekker likevel å bli mettet."
+          ]
+        },
+        {
+          "id": "5-4",
+          "title": "Karbondioksid",
+          "panel": "gass",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": [],
+          "rate": 0.12,
+          "text": [
+            "Karbondioksid går motsatt vei, fra blodet og ut i alveolen.",
+            "Trykkforskjellen er liten, fra rundt seks til fem komma tre kilopascal.",
+            "Men karbondioksid løser seg mye bedre i vann, og diffunderer rundt tjue ganger lettere enn oksygen.",
+            "Derfor er det oksygenopptaket som svikter først når membranen blir skadet."
+          ]
+        },
+        {
+          "id": "5-5",
+          "title": "Når membranen blir tykk",
+          "panel": "gass",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["tykk", "trening"],
+          "rate": 0.12,
+          "text": [
+            "Ved lungefibrose blir membranen tykkere, og oksygen går saktere over.",
+            "Den stiplede kurven viser at blodet da så vidt rekker å bli mettet i hvile.",
+            "Ved trening har blodet kortere tid, og oksygentrykket faller. Pasienten blir tungpustet ved anstrengelse."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Transport i blodet",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "6-1",
+          "title": "Hemoglobin bærer oksygenet",
+          "panel": "o2",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["hb"],
+          "rate": 0.6,
+          "text": [
+            "Oksygen løser seg dårlig i blod. Bare rundt halvannen prosent av oksygenet er løst i plasma.",
+            "Resten er bundet til hemoglobin i de røde blodcellene.",
+            "Hvert hemoglobinmolekyl har fire plasser for oksygen, og ett gram hemoglobin kan binde rundt én komma tre milliliter oksygen.",
+            "Med normal hemoglobin blir det rundt to hundre milliliter oksygen per liter blod."
+          ]
+        },
+        {
+          "id": "6-2",
+          "title": "Dissosiasjonskurven",
+          "panel": "o2",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["p50", "hb"],
+          "rate": 0.6,
+          "text": [
+            "Diagrammet viser hvor mettet hemoglobinet er ved ulike partialtrykk av oksygen.",
+            "Kurven er S-formet, fordi hver oksygen som bindes, gjør det lettere for den neste å binde seg.",
+            "Ved halvmetning er partialtrykket rundt tre og en halv kilopascal. Det kalles P50."
+          ]
+        },
+        {
+          "id": "6-3",
+          "title": "Arterielt og venøst blod",
+          "panel": "o2",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["punkter", "reserve", "hb"],
+          "rate": 0.6,
+          "text": [
+            "I lungene er partialtrykket rundt tretten kilopascal, og hemoglobinet er rundt nittisyv prosent mettet.",
+            "Den flate toppen gjør at metningen holder seg høy selv om oksygentrykket faller en del.",
+            "I vevet faller trykket til rundt fem kilopascal. Der er kurven bratt, og hemoglobinet slipper mye oksygen.",
+            "Venøst blod er fortsatt rundt sytti-fem prosent mettet. Det er en reserve når musklene trenger mer."
+          ]
+        },
+        {
+          "id": "6-4",
+          "title": "Høyreforskyvning",
+          "panel": "o2",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["hoyre", "venstre", "punkter"],
+          "rate": 0.6,
+          "text": [
+            "Kurven kan flytte seg.",
+            "Mer karbondioksid, surere blod, høyere temperatur og mer 2,3-BPG flytter den mot høyre.",
+            "Da slipper hemoglobinet oksygenet lettere, akkurat der vevet arbeider hardt. Det kalles Bohr-effekten.",
+            "Det motsatte, en venstreforskyvning, ser vi for eksempel ved fosterhemoglobin. Da binder hemoglobinet oksygen hardere."
+          ]
+        },
+        {
+          "id": "6-5",
+          "title": "Karbondioksid i blodet",
+          "panel": "gass",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": [],
+          "rate": 0.12,
+          "text": [
+            "Karbondioksid fraktes på tre måter.",
+            "Rundt sytti prosent blir til bikarbonat inne i de røde blodcellene, med hjelp av enzymet karboanhydrase.",
+            "Rundt tjue prosent binder seg til hemoglobin, og resten er løst i plasma.",
+            "I lungene går alt dette baklengs, og karbondioksid slippes ut i alveolen."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Regulering av pusten",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "7-1",
+          "title": "Pustesenteret",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger",
+            "hi": ["mellomgulvet"]
+          },
+          "focus": [],
+          "rate": 1,
+          "text": [
+            "Pusten styres automatisk fra pustesenteret i hjernestammen, i den forlengede margen og i pons.",
+            "Nervecellene der sender rytmiske signaler gjennom nervus phrenicus til mellomgulvet.",
+            "Vi kan også styre pusten med vilje, for eksempel når vi snakker eller holder pusten."
+          ]
+        },
+        {
+          "id": "7-2",
+          "title": "Karbondioksid styrer pusten",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": [],
+          "rate": 1,
+          "text": [
+            "Det viktigste signalet er karbondioksid, ikke oksygen.",
+            "Sentrale kjemoreseptorer i hjernestammen kjenner surheten i hjernevæsken, som følger karbondioksidnivået i blodet.",
+            "Stiger karbondioksid litt, puster vi raskt dypere og oftere."
+          ]
+        },
+        {
+          "id": "7-3",
+          "title": "Perifere kjemoreseptorer",
+          "panel": "o2",
+          "view": {
+            "mode": "alveole"
+          },
+          "focus": ["punkter"],
+          "rate": 0.6,
+          "text": [
+            "Perifere kjemoreseptorer ligger i halspulsåren og i aortabuen, glomus caroticum og glomus aorticum.",
+            "De reagerer på lavt oksygentrykk, særlig når det faller under rundt åtte kilopascal, og på surt blod.",
+            "Hos noen med kronisk lungesykdom og høyt karbondioksid blir oksygenmangelen et viktigere signal for å puste."
+          ]
+        },
+        {
+          "id": "7-4",
+          "title": "Under trening",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger",
+            "hi": ["mellomgulvet", "skjelett"]
+          },
+          "focus": [],
+          "rate": 1.6,
+          "text": [
+            "Når du trener, øker ventilasjonen fra rundt seks til over hundre liter i minuttet.",
+            "Signaler fra hjernen og fra musklene øker pusten allerede fra starten.",
+            "Både dybden og frekvensen øker, og hjelpemusklene tar del i arbeidet."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Oppsummering",
+      "stage": "Til slutt",
+      "ch": [
+        {
+          "id": "8-1",
+          "title": "Veien for et oksygenmolekyl",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger",
+            "hi": ["luftroret", "bronkiene", "hoyre-overlapp", "midtlappen", "hoyre-underlapp", "venstre-overlapp", "venstre-underlapp"]
+          },
+          "focus": [],
+          "sound": true,
+          "text": [
+            "Et oksygenmolekyl strømmer inn gjennom luftrøret og bronkiene når mellomgulvet trekker seg sammen.",
+            "I alveolen går det over den tynne membranen og binder seg til hemoglobin.",
+            "Blodet fører det til vevet, der trykket er lavt, og hemoglobinet slipper det.",
+            "Karbondioksid tar samme vei tilbake, mest som bikarbonat, og pustes ut."
+          ]
+        },
+        {
+          "id": "8-2",
+          "title": "Det viktigste å huske",
+          "panel": "pust",
+          "view": {
+            "mode": "lunger"
+          },
+          "focus": [],
+          "rate": 0.8,
+          "text": [
+            "Innånding er aktiv, rolig utånding er passiv.",
+            "Det negative trykket i pleura holder lungene utspent.",
+            "Oksygen går over på en tredjedel av tiden blodet har, og fraktes nesten bare med hemoglobin.",
+            "Karbondioksid er det viktigste signalet for å puste. Repeter gjerne med kortene under."
+          ]
+        }
+      ]
+    }
+  ],
+  "cards": [
+    [
+      "Hvilken muskel er viktigst for innånding?",
+      "Mellomgulvet (diaphragma). Det trekker seg sammen, flates ut og senkes, så brystkassen blir høyere."
+    ],
+    [
+      "Hvorfor er trykket i pleura negativt?",
+      "Lungene vil trekke seg sammen og brystveggen vil utvide seg. Mellom dem blir trykket rundt −0,5 kPa i hvile, og rundt −0,8 kPa på slutten av innåndingen."
+    ],
+    [
+      "Er rolig utånding aktiv eller passiv?",
+      "Passiv. Mellomgulvet slapper av, og lungenes elastisitet presser lufta ut."
+    ],
+    ["Hva er tidalvolumet?", "Luft per rolige pust, rundt 500 ml."],
+    [
+      "Hva er vitalkapasiteten?",
+      "Alt du kan puste ut etter en maksimal innånding: IRV + TV + ERV, rundt 4,6 liter."
+    ],
+    [
+      "Hva er residualvolumet, og kan det måles med spirometri?",
+      "Lufta som alltid er igjen etter maksimal utånding, rundt 1,2 liter. Nei, fordi den aldri kommer ut."
+    ],
+    [
+      "Hva er funksjonell residualkapasitet (FRC)?",
+      "Lufta som er igjen etter en rolig utånding (ERV + RV), rundt 2,3 liter. Her er lungenes og brystveggens krefter like store."
+    ],
+    [
+      "Hvordan regner du ut alveolær ventilasjon?",
+      "(Tidalvolum − dødrom) × frekvens, for eksempel (500 − 150) × 12 ≈ 4,2 liter per minutt."
+    ],
+    [
+      "Hva gjør surfaktant, og hvem lager det?",
+      "Senker overflatespenningen i alveolene så de ikke klapper sammen. Lages av type II-cellene i alveoleveggen."
+    ],
+    [
+      "Hva er partialtrykket av O₂ og CO₂ i alveolene?",
+      "Omtrent 13,3 kPa O₂ og 5,3 kPa CO₂."
+    ],
+    [
+      "Hvor lang tid trenger blodet for å bli mettet med oksygen i lungekapillæren?",
+      "Rundt 0,25 s, av de 0,75 s blodet bruker i hvile. Det gir en reserve ved trening."
+    ],
+    [
+      "Hvorfor svikter oksygenopptaket før CO₂-utskillelsen ved skadet membran?",
+      "CO₂ diffunderer rundt 20 ganger lettere enn O₂, fordi den løser seg mye bedre i vann."
+    ],
+    [
+      "Hva er P50?",
+      "Partialtrykket av oksygen der hemoglobinet er 50 % mettet, rundt 3,5 kPa."
+    ],
+    [
+      "Hva flytter dissosiasjonskurven mot høyre?",
+      "Mer CO₂, lavere pH (mer H⁺), høyere temperatur og mer 2,3-BPG. Hemoglobinet slipper da oksygenet lettere (Bohr-effekten)."
+    ],
+    [
+      "Hvordan fraktes CO₂ i blodet?",
+      "Rundt 70 % som bikarbonat (karboanhydrase i de røde blodcellene), rundt 20–23 % bundet til hemoglobin og rundt 7 % løst i plasma."
+    ],
+    [
+      "Hva er det viktigste signalet for å puste?",
+      "CO₂, via de sentrale kjemoreseptorene i hjernestammen som kjenner pH i hjernevæsken."
+    ],
+    [
+      "Når reagerer de perifere kjemoreseptorene kraftig?",
+      "Når PO₂ i arterieblodet faller under rundt 8 kPa, og ved surt blod."
+    ],
+    {
+      "no": "Luftrøret",
+      "la": "Trachea",
+      "d": "Røret fra strupehodet ned til delingen i to hovedbronkier. Holdes åpent av hesteskoformede bruskringer."
+    },
+    {
+      "no": "Hovedbronkien",
+      "la": "Bronchus principalis",
+      "d": "Én til hver lunge. Den høyre er kortere, bredere og mer loddrett."
+    },
+    {
+      "no": "Bronkiolene",
+      "la": "Bronchioli",
+      "d": "De minste luftveiene uten brusk. Glatt muskulatur i veggen styrer hvor åpne de er."
+    },
+    {
+      "no": "Alveolene",
+      "la": "Alveoli pulmonis",
+      "d": "Små luftblærer der gassutvekslingen skjer."
+    },
+    {
+      "no": "Mellomgulvet",
+      "la": "Diaphragma",
+      "d": "Kuppelformet muskel under lungene, hovedmuskelen for innånding."
+    },
+    {
+      "no": "Lungehinnen og brysthinnen",
+      "la": "Pleura visceralis et parietalis",
+      "d": "To hinner rundt lungene med en tynn væskefilm imellom."
+    },
+    {
+      "no": "Pleurahulen",
+      "la": "Cavitas pleuralis",
+      "d": "Det tynne rommet mellom de to pleurabladene. Her er trykket negativt."
+    },
+    {
+      "no": "Øvre lungelapp",
+      "la": "Lobus superior",
+      "d": "Øverste lapp i begge lungene."
+    },
+    {
+      "no": "Midtre lungelapp",
+      "la": "Lobus medius",
+      "d": "Finnes bare i høyre lunge."
+    },
+    {
+      "no": "Nedre lungelapp",
+      "la": "Lobus inferior",
+      "d": "Nederste lapp i begge lungene, ligger mot mellomgulvet."
+    },
+    {
+      "no": "Lungeporten",
+      "la": "Hilum pulmonis",
+      "d": "Der bronkien, lungearterien og lungevenene går inn og ut av lungen."
+    },
+    {
+      "no": "De ytre interkostalmusklene",
+      "la": "Musculi intercostales externi",
+      "d": "Løfter ribbeina ved innånding."
+    },
+    {
+      "no": "Strupehodet",
+      "la": "Larynx",
+      "d": "Ligger over luftrøret og inneholder stemmebåndene."
+    },
+    {
+      "no": "Strupelokket",
+      "la": "Epiglottis",
+      "d": "Lukker strupehodet når vi svelger."
+    },
+    {
+      "no": "Den forlengede margen",
+      "la": "Medulla oblongata",
+      "d": "Del av hjernestammen med pustesenteret."
+    },
+    {
+      "no": "Mellomgulvsnerven",
+      "la": "Nervus phrenicus",
+      "d": "Nerven som styrer mellomgulvet (fra C3–C5)."
+    },
+    {
+      "no": "Halspulsåreknuten",
+      "la": "Glomus caroticum",
+      "d": "Perifer kjemoreseptor ved delingen av halspulsåren. Reagerer på lavt O₂."
+    },
+    {
+      "no": "Brystbenet",
+      "la": "Sternum",
+      "d": "Benet foran i brystkassen der ribbeina festes."
+    }
+  ]
+}

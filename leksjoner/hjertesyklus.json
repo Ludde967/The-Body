@@ -1,6 +1,9 @@
 {
   "id": "hjertesyklus",
   "title": "Hjertesyklusen",
+  "visual": "vis-hjerte.js",
+  "lead": "Først en kort oversikt over hele syklusen, så punkt for punkt. Stemmen forklarer, og 3D-hjertet og kurvene viser deg hva som skjer.",
+  "cardsKey": "kroppen-kort-hjertesyklus",
   "parts": [
     {
       "n": "Slik virker hjertet",
@@ -8,10 +11,7 @@
         {
           "id": "1-1",
           "title": "To pumper i ett",
-          "range": [
-            0,
-            0.8
-          ],
+          "range": [0, 0.8],
           "rate": 0.45,
           "view": {
             "mode": "hel"
@@ -27,24 +27,11 @@
         {
           "id": "1-2",
           "title": "Veien gjennom hjertet",
-          "range": [
-            0,
-            0.8
-          ],
+          "range": [0, 0.8],
           "rate": 0.4,
           "view": {
             "mode": "delt",
-            "hi": [
-              "ovre-hulvene",
-              "nedre-hulvene",
-              "hoyre-forkammer",
-              "hoyre-hjertekammer",
-              "lungearterien",
-              "lungevenene",
-              "venstre-forkammer",
-              "venstre-hjertekammer",
-              "aorta"
-            ]
+            "hi": ["ovre-hulvene", "nedre-hulvene", "hoyre-forkammer", "hoyre-hjertekammer", "lungearterien", "lungevenene", "venstre-forkammer", "venstre-hjertekammer", "aorta"]
           },
           "focus": [],
           "text": [
@@ -57,10 +44,7 @@
         {
           "id": "1-3",
           "title": "Systole og diastole",
-          "range": [
-            0,
-            0.8
-          ],
+          "range": [0, 0.8],
           "rate": 0.45,
           "view": {
             "mode": "hel"
@@ -75,10 +59,7 @@
         {
           "id": "1-4",
           "title": "Slik leser du diagrammet",
-          "range": [
-            0,
-            0.8
-          ],
+          "range": [0, 0.8],
           "rate": 0.35,
           "view": {
             "mode": "hel"
@@ -93,17 +74,12 @@
         {
           "id": "1-5",
           "title": "Hele syklusen kort fortalt",
-          "range": [
-            0,
-            0.8
-          ],
+          "range": [0, 0.8],
           "rate": 0.22,
           "view": {
             "mode": "delt"
           },
-          "focus": [
-            "valves"
-          ],
+          "focus": ["valves"],
           "text": [
             "Kort fortalt skjer dette i hvert eneste hjerteslag.",
             "Først trekker forkamrene seg sammen og fyller ventriklene helt.",
@@ -113,30 +89,12 @@
             "Nå går vi gjennom dette punkt for punkt."
           ],
           "seg": [
-            [
-              0,
-              0.8
-            ],
-            [
-              0,
-              0.16
-            ],
-            [
-              0.16,
-              0.45
-            ],
-            [
-              0.42,
-              0.56
-            ],
-            [
-              0.53,
-              0.8
-            ],
-            [
-              0,
-              0.8
-            ]
+            [0, 0.8],
+            [0, 0.16],
+            [0.16, 0.45],
+            [0.42, 0.56],
+            [0.53, 0.8],
+            [0, 0.8]
           ]
         }
       ],
@@ -148,17 +106,12 @@
         {
           "id": "2-1",
           "title": "Sinusknuten",
-          "range": [
-            0,
-            0.2
-          ],
+          "range": [0, 0.2],
           "rate": 0.1,
           "view": {
             "mode": "xray"
           },
-          "focus": [
-            "electric"
-          ],
+          "focus": ["electric"],
           "text": [
             "Alt starter i sinusknuten, hjertets naturlige pacemaker, øverst i høyre forkammer.",
             "Impulsen sprer seg over begge forkamrene og gir P-bølgen på EKG."
@@ -168,17 +121,12 @@
         {
           "id": "2-2",
           "title": "AV-knuten",
-          "range": [
-            0,
-            0.2
-          ],
+          "range": [0, 0.2],
           "rate": 0.1,
           "view": {
             "mode": "xray"
           },
-          "focus": [
-            "electric"
-          ],
+          "focus": ["electric"],
           "text": [
             "I AV-knuten bremses impulsen i omtrent en tidel av et sekund.",
             "Pausen gir forkamrene tid til å tømme seg før ventriklene trekker seg sammen."
@@ -188,17 +136,12 @@
         {
           "id": "2-3",
           "title": "His-bunten og Purkinje-fibrene",
-          "range": [
-            0,
-            0.2
-          ],
+          "range": [0, 0.2],
           "rate": 0.1,
           "view": {
             "mode": "xray"
           },
-          "focus": [
-            "electric"
-          ],
+          "focus": ["electric"],
           "text": [
             "Så løper impulsen raskt gjennom His-bunten ned skilleveggen, og ut i Purkinje-fibrene i ventrikkelveggene.",
             "Det gir QRS-komplekset, og like etter begynner ventriklene å trekke seg sammen."
@@ -214,21 +157,13 @@
         {
           "id": "3-1",
           "title": "Passiv fylling",
-          "range": [
-            0,
-            0.17
-          ],
+          "range": [0, 0.17],
           "rate": 0.14,
           "view": {
             "mode": "delt",
-            "hi": [
-              "trikuspidalklaffen",
-              "mitralklaffen"
-            ]
+            "hi": ["trikuspidalklaffen", "mitralklaffen"]
           },
-          "focus": [
-            "valves"
-          ],
+          "focus": ["valves"],
           "text": [
             "Mot slutten av diastolen er ventriklene allerede nesten fulle.",
             "Det meste av blodet har strømmet passivt fra forkamrene gjennom de åpne AV-klaffene, trikuspidalklaffen på høyre side og mitralklaffen på venstre."
@@ -238,21 +173,13 @@
         {
           "id": "3-2",
           "title": "Atriekicket",
-          "range": [
-            0,
-            0.17
-          ],
+          "range": [0, 0.17],
           "rate": 0.14,
           "view": {
             "mode": "delt",
-            "hi": [
-              "hoyre-forkammer",
-              "venstre-forkammer"
-            ]
+            "hi": ["hoyre-forkammer", "venstre-forkammer"]
           },
-          "focus": [
-            "valves"
-          ],
+          "focus": ["valves"],
           "text": [
             "Når forkamrene trekker seg sammen, presser de inn den siste delen. Dette kalles atriekicket.",
             "I hvile står det for omtrent 10 til 20 prosent av fyllingen, men det blir viktigere ved høy puls og stive ventrikler."
@@ -262,17 +189,12 @@
         {
           "id": "3-3",
           "title": "a-bølgen og endediastolisk volum",
-          "range": [
-            0,
-            0.17
-          ],
+          "range": [0, 0.17],
           "rate": 0.14,
           "view": {
             "mode": "delt"
           },
-          "focus": [
-            "acv"
-          ],
+          "focus": ["acv"],
           "text": [
             "Trykkøkningen i forkammeret ser du som a-bølgen på den lilla kurven.",
             "Nå er ventrikkelen på sitt største. Dette kalles endediastolisk volum, omtrent 120 milliliter."
@@ -288,21 +210,13 @@
         {
           "id": "4-1",
           "title": "Seilklaffene lukkes",
-          "range": [
-            0.13,
-            0.23
-          ],
+          "range": [0.13, 0.23],
           "rate": 0.06,
           "view": {
             "mode": "delt",
-            "hi": [
-              "trikuspidalklaffen",
-              "mitralklaffen"
-            ]
+            "hi": ["trikuspidalklaffen", "mitralklaffen"]
           },
-          "focus": [
-            "valves"
-          ],
+          "focus": ["valves"],
           "text": [
             "Ventriklene begynner å trekke seg sammen.",
             "Trykket i ventrikkelen stiger raskt over trykket i forkammeret, og mitral- og trikuspidalklaffen slår igjen.",
@@ -313,24 +227,13 @@
         {
           "id": "4-2",
           "title": "Alle klaffer lukket",
-          "range": [
-            0.13,
-            0.23
-          ],
+          "range": [0.13, 0.23],
           "rate": 0.06,
           "view": {
             "mode": "delt",
-            "hi": [
-              "trikuspidalklaffen",
-              "mitralklaffen",
-              "pulmonalklaffen",
-              "aortaklaffen"
-            ]
+            "hi": ["trikuspidalklaffen", "mitralklaffen", "pulmonalklaffen", "aortaklaffen"]
           },
-          "focus": [
-            "valves",
-            "acv"
-          ],
+          "focus": ["valves", "acv"],
           "text": [
             "Nå er alle de fire klaffene lukket. Blodet har ingen vei ut, så volumet står stille mens trykket stiger bratt.",
             "Derfor kalles fasen isovolumetrisk, som betyr med likt volum.",
@@ -347,21 +250,13 @@
         {
           "id": "5-1",
           "title": "Aortaklaffen åpnes",
-          "range": [
-            0.19,
-            0.47
-          ],
+          "range": [0.19, 0.47],
           "rate": 0.12,
           "view": {
             "mode": "delt",
-            "hi": [
-              "aortaklaffen",
-              "aorta"
-            ]
+            "hi": ["aortaklaffen", "aorta"]
           },
-          "focus": [
-            "valves"
-          ],
+          "focus": ["valves"],
           "text": [
             "Når trykket i venstre ventrikkel passerer trykket i aorta, rundt 80 millimeter kvikksølv, åpnes aortaklaffen.",
             "Blodet skytes ut i aorta, og trykket når en topp på rundt 120. Det er det systoliske blodtrykket."
@@ -371,21 +266,13 @@
         {
           "id": "5-2",
           "title": "Høyre side",
-          "range": [
-            0.19,
-            0.47
-          ],
+          "range": [0.19, 0.47],
           "rate": 0.12,
           "view": {
             "mode": "delt",
-            "hi": [
-              "pulmonalklaffen",
-              "lungearterien"
-            ]
+            "hi": ["pulmonalklaffen", "lungearterien"]
           },
-          "focus": [
-            "valves"
-          ],
+          "focus": ["valves"],
           "text": [
             "Samtidig åpnes pulmonalklaffen, og høyre ventrikkel pumper like mye blod til lungene.",
             "Trykket er mye lavere enn på venstre side, rundt 25 millimeter kvikksølv."
@@ -395,17 +282,12 @@
         {
           "id": "5-3",
           "title": "Slagvolum og ejeksjonsfraksjon",
-          "range": [
-            0.19,
-            0.47
-          ],
+          "range": [0.19, 0.47],
           "rate": 0.12,
           "view": {
             "mode": "hel"
           },
-          "focus": [
-            "sv"
-          ],
+          "focus": ["sv"],
           "text": [
             "Ventrikkelen tømmes ikke helt. Rundt 50 milliliter blir igjen. Dette er det endesystoliske volumet.",
             "Det som ble pumpet ut, rundt 70 milliliter, er slagvolumet.",
@@ -416,10 +298,7 @@
         {
           "id": "5-4",
           "title": "T-bølgen",
-          "range": [
-            0.19,
-            0.47
-          ],
+          "range": [0.19, 0.47],
           "rate": 0.12,
           "view": {
             "mode": "hel"
@@ -440,22 +319,13 @@
         {
           "id": "6-1",
           "title": "Aortaklaffen lukkes",
-          "range": [
-            0.42,
-            0.56
-          ],
+          "range": [0.42, 0.56],
           "rate": 0.07,
           "view": {
             "mode": "delt",
-            "hi": [
-              "aortaklaffen",
-              "pulmonalklaffen"
-            ]
+            "hi": ["aortaklaffen", "pulmonalklaffen"]
           },
-          "focus": [
-            "valves",
-            "incisur"
-          ],
+          "focus": ["valves", "incisur"],
           "text": [
             "Ventrikkelen slapper av, og trykket faller under trykket i aorta.",
             "Blodet i aorta presser tilbake og slår igjen aortaklaffen. Pulmonalklaffen lukkes samtidig.",
@@ -466,18 +336,12 @@
         {
           "id": "6-2",
           "title": "Trykket faller",
-          "range": [
-            0.42,
-            0.56
-          ],
+          "range": [0.42, 0.56],
           "rate": 0.07,
           "view": {
             "mode": "delt"
           },
-          "focus": [
-            "valves",
-            "acv"
-          ],
+          "focus": ["valves", "acv"],
           "text": [
             "Igjen er alle klaffene lukket. Trykket i ventrikkelen faller bratt, mens volumet står stille.",
             "I mellomtiden har forkamrene fylt seg opp. Det ser du som v-bølgen."
@@ -493,21 +357,13 @@
         {
           "id": "7-1",
           "title": "Rask fylling",
-          "range": [
-            0.5,
-            0.8
-          ],
+          "range": [0.5, 0.8],
           "rate": 0.18,
           "view": {
             "mode": "delt",
-            "hi": [
-              "trikuspidalklaffen",
-              "mitralklaffen"
-            ]
+            "hi": ["trikuspidalklaffen", "mitralklaffen"]
           },
-          "focus": [
-            "valves"
-          ],
+          "focus": ["valves"],
           "text": [
             "Når trykket i ventrikkelen faller under trykket i forkammeret, åpnes mitral- og trikuspidalklaffen.",
             "Blodet som har samlet seg i forkamrene, strømmer raskt inn. Dette er den raske fyllingsfasen."
@@ -517,10 +373,7 @@
         {
           "id": "7-2",
           "title": "Diastase og aortatrykket",
-          "range": [
-            0.5,
-            0.8
-          ],
+          "range": [0.5, 0.8],
           "rate": 0.18,
           "view": {
             "mode": "hel"
@@ -536,10 +389,7 @@
         {
           "id": "7-3",
           "title": "Når pulsen stiger",
-          "range": [
-            0.5,
-            0.8
-          ],
+          "range": [0.5, 0.8],
           "rate": 0.18,
           "view": {
             "mode": "hel"
@@ -560,17 +410,12 @@
         {
           "id": "8-1",
           "title": "I sanntid med hjertelyd",
-          "range": [
-            0,
-            0.8
-          ],
+          "range": [0, 0.8],
           "rate": 1,
           "view": {
             "mode": "hel"
           },
-          "focus": [
-            "valves"
-          ],
+          "focus": ["valves"],
           "sound": true,
           "text": [
             "Her er hele syklusen i sanntid.",
@@ -581,17 +426,12 @@
         {
           "id": "8-2",
           "title": "Test deg selv",
-          "range": [
-            0,
-            0.8
-          ],
+          "range": [0, 0.8],
           "rate": 0.5,
           "view": {
             "mode": "delt"
           },
-          "focus": [
-            "valves"
-          ],
+          "focus": ["valves"],
           "text": [
             "Prøv nå å følge den gule streken gjennom diagrammet, og si fasene for deg selv.",
             "Når du er klar, kan du teste deg med kortene under."
@@ -599,6 +439,144 @@
         }
       ],
       "stage": "Til slutt"
+    }
+  ],
+  "cards": [
+    [
+      "Hva gir første hjertetone?",
+      "At AV-klaffene (mitral- og trikuspidalklaffen) lukkes i starten av systolen."
+    ],
+    [
+      "Hva gir andre hjertetone?",
+      "At aorta- og pulmonalklaffen lukkes i starten av diastolen."
+    ],
+    [
+      "Hva skjer i den isovolumetriske kontraksjonen?",
+      "Alle klaffene er lukket. Ventrikkelen trekker seg sammen, trykket stiger bratt, men volumet er uendret."
+    ],
+    [
+      "Når åpnes aortaklaffen?",
+      "Når trykket i venstre ventrikkel blir høyere enn trykket i aorta, rundt 80 mmHg i hvile."
+    ],
+    [
+      "Hva er slagvolumet, og hva er det normalt i hvile?",
+      "Endediastolisk minus endesystolisk volum: omtrent 120 − 50 = 70 ml."
+    ],
+    [
+      "Hvordan regner du ut ejeksjonsfraksjonen?",
+      "Slagvolum delt på endediastolisk volum. Normalt rundt 55–70 %. Over 50 % regnes som bevart."
+    ],
+    [
+      "Hva er atriekicket, og når blir det viktig?",
+      "Fyllingen som kommer fra at forkamrene trekker seg sammen. 10–20 % av fyllingen i hvile, men viktigere ved høy puls og stive ventrikler. Ved atrieflimmer går det tapt."
+    ],
+    [
+      "Hva er incisuren på aortakurven?",
+      "Et lite hakk når aortaklaffen lukkes og blodet et øyeblikk strømmer tilbake mot klaffen."
+    ],
+    [
+      "Hvilken del av hjertesyklusen blir mest forkortet når pulsen øker?",
+      "Diastolen. Derfor blir det mindre tid til fylling (og til blodforsyning av venstre ventrikkel) ved høy puls."
+    ],
+    [
+      "Hvorfor forsinkes impulsen i AV-knuten?",
+      "Forsinkelsen på omtrent 0,1 s gir forkamrene tid til å tømme seg før ventriklene trekker seg sammen."
+    ],
+    [
+      "Hva betyr a-, c- og v-bølgen i trykket i forkammeret?",
+      "a: forkammeret trekker seg sammen. c: den lukkede AV-klaffen buler opp mot forkammeret. v: forkammeret fylles mens AV-klaffen er lukket."
+    ],
+    [
+      "Hvilken del av EKG viser repolarisering av ventriklene, og når kommer den?",
+      "T-bølgen, mot slutten av utdrivningsfasen."
+    ],
+    [
+      "Hva er systolisk og diastolisk blodtrykk i aorta?",
+      "Systolisk er det høyeste trykket under utdrivningen, rundt 120 mmHg. Diastolisk er det laveste, like før aortaklaffen åpnes, rundt 80 mmHg."
+    ],
+    [
+      "Hvilke klaffer er åpne i den raske fyllingsfasen?",
+      "Bare AV-klaffene (mitral og trikuspidal). Aorta- og pulmonalklaffen er lukket."
+    ],
+    {
+      "no": "Høyre forkammer",
+      "la": "Atrium dextrum",
+      "d": "Tar imot oksygenfattig blod fra hulvenene."
+    },
+    {
+      "no": "Venstre ventrikkel",
+      "la": "Ventriculus sinister",
+      "d": "Pumper blodet ut i aorta og hele kroppen. Har den tykkeste veggen."
+    },
+    {
+      "no": "Høyre ventrikkel",
+      "la": "Ventriculus dexter",
+      "d": "Pumper blodet ut i lungearterien til lungene."
+    },
+    {
+      "no": "Venstre forkammer",
+      "la": "Atrium sinistrum",
+      "d": "Tar imot oksygenrikt blod fra lungevenene."
+    },
+    {
+      "no": "Mitralklaffen",
+      "la": "Valva mitralis",
+      "d": "AV-klaffen mellom venstre forkammer og venstre ventrikkel. Har to seil."
+    },
+    {
+      "no": "Trikuspidalklaffen",
+      "la": "Valva tricuspidalis",
+      "d": "AV-klaffen mellom høyre forkammer og høyre ventrikkel. Har tre seil."
+    },
+    {
+      "no": "Aortaklaffen",
+      "la": "Valva aortae",
+      "d": "Halvmåneklaffen mellom venstre ventrikkel og aorta."
+    },
+    {
+      "no": "Pulmonalklaffen",
+      "la": "Valva trunci pulmonalis",
+      "d": "Halvmåneklaffen mellom høyre ventrikkel og lungearterien."
+    },
+    {
+      "no": "Sinusknuten",
+      "la": "Nodus sinuatrialis",
+      "d": "Hjertets naturlige pacemaker i veggen av høyre forkammer."
+    },
+    {
+      "no": "AV-knuten",
+      "la": "Nodus atrioventricularis",
+      "d": "Leder impulsen fra forkamrene til ventriklene, med en kort forsinkelse."
+    },
+    {
+      "no": "His’ bunt",
+      "la": "Fasciculus atrioventricularis",
+      "d": "Fører impulsen ned i skilleveggen mellom ventriklene."
+    },
+    {
+      "no": "Skilleveggen mellom ventriklene",
+      "la": "Septum interventriculare",
+      "d": "Muskelveggen som skiller høyre og venstre ventrikkel."
+    },
+    {
+      "no": "Senetrådene",
+      "la": "Chordae tendineae",
+      "d": "Holder AV-klaffenes seil så de ikke slår tilbake inn i forkamrene."
+    },
+    {
+      "no": "Papillemusklene",
+      "la": "Musculi papillares",
+      "d": "Små muskler i ventriklene som strammer senetrådene under systolen."
+    },
+    {
+      "no": "Lungearterien",
+      "la": "Truncus pulmonalis",
+      "d": "Fører oksygenfattig blod fra høyre ventrikkel til lungene."
+    },
+    {
+      "no": "Øvre hulvene",
+      "la": "Vena cava superior",
+      "d": "Fører blod fra hodet, halsen og armene til høyre forkammer."
     }
   ]
 }
