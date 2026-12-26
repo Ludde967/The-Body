@@ -1,7 +1,7 @@
 /* Utforsk for CT og MR: bla fritt med navneliste, og øvelsen «Finn organet» på CT */
-import { el, $, lager } from './kjerne.js?v=9fb7a6b9';
-import { snittviser } from './snitt.js?v=c98cf9e0';
-import { PUNKTER, SAG } from './data-mr.js?v=9116ba56';
+import { el, $, lager } from './kjerne.js?v=733d99b5';
+import { snittviser } from './snitt.js?v=b2079d87';
+import { PUNKTER, SAG } from './data-mr.js?v=da79e8c0';
 
 const TEKST = {buk:['Buken', 'Tatt med kontrast, fra mellomgulvet til under nyrene.'], bryst:['Brystet', 'Tatt uten kontrast, fra halsen til øverst i buken.']};
 // Tydelige organer som det er rimelig å lete etter
@@ -43,6 +43,7 @@ export function utforskCT(rot){
     };
     neste(); if (matchMedia('(max-width:900px)').matches) v.scrollIntoView({block:'start'});
   }
+  p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => vis(b.dataset.k));
   vis('buk');
   return () => { na = null; };
 }
@@ -56,7 +57,7 @@ export function utforskMR(rot){
   }
   function sag(){
     const s = el(`<div class="scene bilde"><div class="flate"><span class="ark"><img src="tolkning/snitt/hode-sag-${lag.toLowerCase()}.webp" alt="Hjernen fra siden, midt i hodet"></span></div><div class="verktoy"><span class="bildeval">${['T1', 'T2', 'FLAIR'].map(l => `<button type="button" class="mork" aria-pressed="${l === lag}">${l}</button>`).join('')}</span></div></div>`), ark = $('.ark', s);
-    const pkt = l => { ark.querySelectorAll('.punkt').forEach(x => x.remove()); l.forEach(q => ark.append(el(`<span class="punkt${q.p[0] > 62 ? ' v' : ''}" style="left:${q.p[0]}%;top:${q.p[1]}%"><span>${q.n}</span></span>`))); }; pkt(SAG);
+    const pkt = l => { ark.querySelectorAll('.punkt').forEach(x => x.remove()); l.forEach(q => ark.append(el(`<span class="punkt${q.side ? ' ' + q.side : q.p[0] > 62 ? ' v' : ''}" style="left:${q.p[0]}%;top:${q.p[1]}%"><span>${q.n}</span></span>`))); }; pkt(SAG);
     s.querySelectorAll('.mork').forEach(b => b.onclick = () => { lag = b.textContent; $('img', s).src = `tolkning/snitt/hode-sag-${lag.toLowerCase()}.webp`; s.querySelectorAll('.mork').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     $('.fast', p).replaceChildren(s); meny(SAG.map(q => q.n), n => pkt(SAG.filter(q => q.n === n)), () => pkt(SAG));
   }

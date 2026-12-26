@@ -1,7 +1,7 @@
 /* Snittviseren for CT og MR: bla gjennom ekte snitt med musehjul, dra, piltaster eller stripen til høyre.
    Bildene ligger tolv og tolv i ark (tolkning/snitt/*.webp) og hentes når du nærmer deg dem.
    CT har en maske med tallet til organet i hvert punkt, så navnet vises der du peker. MR har faste punkter. */
-import { el, $ } from './kjerne.js?v=9fb7a6b9';
+import { el, $ } from './kjerne.js?v=733d99b5';
 let info = null;
 export const hentInfo = () => info ||= fetch('tolkning/snitt/snitt.json').then(r => r.json());
 const ark = new Map();
@@ -36,7 +36,7 @@ export async function snittviser(navn, {lag, snitt, uthev = null, punkter = null
     rng.value = na; strek.style.top = M.z[na] * 100 + '%';
     v.querySelectorAll('[data-l]').forEach(k => k.setAttribute('aria-pressed', k.dataset.l === l));
     lerret.querySelectorAll('.punkt').forEach(p => p.remove());
-    for (const p of punkter || []) if (Math.abs(p.s - na) <= (p.r ?? 1)) lerret.append(el(`<span class="punkt${p.x > 65 ? ' v' : ''}" style="left:${p.x}%;top:${p.y}%"><span>${p.n}</span></span>`));
+    for (const p of punkter || []) if (Math.abs(p.s - na) <= (p.r ?? 1)) lerret.append(el(`<span class="punkt${p.side ? ' ' + p.side : p.x > 65 ? ' v' : ''}" style="left:${p.x}%;top:${p.y}%"><span>${p.n}</span></span>`));
     [a - 1, a + 1].forEach(q => M.lag[l][q] && hentArk(M.lag[l][q]));
   }
   const til = s => { s = Math.max(0, Math.min(M.n - 1, Math.round(s))); if (s !== na) { na = s; pek = 0; merk(); tegn(); v.dispatchEvent(new Event('snitt')); } };

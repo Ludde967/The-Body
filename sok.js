@@ -28,6 +28,8 @@ const SIDER = [
     ['nerve', 'Nervesystemet'], ['bevegelse', 'Skjelettet og musklene'], ['blod', 'Blodet og immunforsvaret'], ['kjonn', 'Kjønnsorganene og reproduksjonen']].map(([id, n]) => ['Oppgaver: ' + n, 'oppgaver.html#' + id, 'quiz test kasuistikk']),
   ['Flashkort', 'flashkort.html', 'repetisjon kort øve'], ['Fysiologi', 'fysiologi.html', 'leksjoner animasjoner'],
   ['Repetisjonskort om hjertesyklusen', 'leksjon.html?l=hjertesyklus#kort', 'flashkort fysiologi'], ['Repetisjonskort om lungene', 'leksjon.html?l=lunger#kort', 'flashkort fysiologi respirasjon'], ['Repetisjonskort om nyrene', 'leksjon.html?l=nyrer#kort', 'flashkort fysiologi nefron'], ['Din fremgang', 'fremgang.html', 'resultater poeng'],
+  ['Tolkning av undersøkelser', 'tolkning.html', 'oversikt bilder prøver'], ['Røntgen', 'rontgen.html', 'tolke bilde thorax lunger brudd pneumothorax lungebetennelse hjertesvikt'], ['CT', 'ct.html', 'tolke snitt bilde buk bryst hode blødning lungeemboli blindtarm'],
+  ['MR', 'mr.html', 'tolke snitt bilde hjerne slag prolaps korsbånd t1 t2 flair'], ['EKG', 'ekg.html', 'tolke hjerterytme atrieflimmer infarkt grenblokk av-blokk'], ['Blodprøver', 'blodprover.html', 'tolke crp hemoglobin kreatinin kalium leverprøver troponin tsh'], ['Blodgass', 'blodprover.html#utforsk', 'syre base ph acidose alkalose'],
 ];
 const FORSLAG = ['lårbein', 'femoralis', 'hjerteklaff', 'biceps', 'trochanter major', 'systole'];
 const FAG = [...new Map([...KILDER, {id:'sider', navn:'Sider', c:'#6b7580'}].map(k => [k.id, k])).values()];

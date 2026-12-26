@@ -61,7 +61,7 @@ export function start(side){
     const S = side.laer, i = Math.min(Math.max(0, nr), S.length - 1), s = S[i];
     const p = el(`<div><ol class="steg" aria-label="Steg">${S.map((x, j) => `<li><button type="button"${j === i ? ' class="her" aria-current="step"' : ''}>${j + 1}. ${x.kort}</button></li>`).join('')}</ol>
       <div class="tosp${side.bred ? ' bred' : ''}"><div class="fast"></div><div class="panel"><p class="teller">Steg ${i + 1} av ${S.length}</p><h2>${s.tittel}</h2>${s.html}<div class="utenpa"></div>
-      <div class="rad">${i ? '<button type="button" class="knapp lys" data-g="-1">Tilbake</button>' : ''}${i < S.length - 1 ? '<button type="button" class="knapp" data-g="1">Neste steg</button>' : '<a class="knapp" href="#ov">Øv på ekte kasus</a>'}</div></div></div></div>`);
+      <div class="rad">${i ? '<button type="button" class="knapp lys" data-g="-1">Tilbake</button>' : ''}${i < S.length - 1 ? '<button type="button" class="knapp" data-g="1">Neste steg</button>' : '<a class="knapp" href="#ov">Øv på kasus</a>'}</div></div></div></div>`);
     p.querySelectorAll('.steg button').forEach((k, j) => k.onclick = () => { location.hash = `laer-${j + 1}`; });
     p.querySelectorAll('[data-g]').forEach(k => k.onclick = () => { location.hash = `laer-${i + 1 + +k.dataset.g}`; });
     rot.replaceChildren(p);

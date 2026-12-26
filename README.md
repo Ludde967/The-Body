@@ -38,6 +38,10 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `oppgaver/fag/*.json` – innholdet i oppgavene, én fil per tema. Rett eller legg til oppgaver her. I flervalg står riktig svar først, siden rekkefølgen stokkes på siden
 - `oppgaver/app.js`, `lagring.js`, `navn.js`, `modell.js` – sidene og øktene, repetisjonen (localStorage `kroppen-ov`), retting av skrevne navn, og 3D-visningen
 - `oppgaver/modeller/` – 3D-modellene til oppgavene, pakket fra de andre datafilene med `tools/oppgave_modeller.py`
+- `tolkning.html` med `rontgen.html`, `ct.html`, `mr.html`, `ekg.html` og `blodprover.html` – tolkning av undersøkelser. Hver side har Lær (fast rekkefølge) og Øv (kasus med fasit), de fleste også Utforsk
+- `tolkning/data-*.js` – innholdet på de fem sidene. Nye kasus legges til der, med riktig svar først i `valg` og kilden i `kilde`. Merkene i bildene er i prosent av bildet
+- `tolkning/kjerne.js`, `snitt.js`, `finn.js`, `ekg.js`, `blod.js` – fanene og kasusene, visningen av CT- og MR-snitt, «Finn organet», EKG-papiret og blodprøvene. Fremgangen ligger i localStorage (`kroppen-tolk`)
+- `tolkning/bilder/`, `tolkning/snitt/`, `tolkning/ekg/` – ekte bilder, snitt og EKG-opptak med åpen lisens. Kildene står i `ATTRIBUTION-Tolkning.md`
 - `flashkort.html` – flashkort for bein, muskler, organer, blodårer og nerver med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på `fremgang.html`.
 - `tools/versjoner.py` – kjør denne etter hver endring i en `.js`- eller `.css`-fil. Den setter versjon på filene, så nettleseren ikke blander nye sider med gamle filer den husker
 
@@ -50,3 +54,5 @@ Three.js er MIT-lisensiert.
 
 Muskelmodellen er fra Z-Anatomy (CC BY-SA 4.0), som bygger på BodyParts3D. Se `ATTRIBUTION-Z-Anatomy.md`. De tilpassede muskel- og organfilene deles under CC BY-SA 4.0.
 Organmodellen er også fra Z-Anatomy. Den er en mannskropp, så de kvinnelige kjønnsorganene (livmor, livmorhals, eggstokker, eggledere, bånd, skjede, klitoris, vestibulærløker, Bartholins kjertler, og kjønnslepper) er modellert for dette prosjektet i `tools/organer_kvinne.py` og lagt inn i det samme bekkenet. På organsiden velger du mann eller kvinne. Endetarmen og analkanalen er skilt ut fra Z-Anatomys «Sigmoid colon».
+
+Bildene, snittene og EKG-ene i `tolkning/` er ekte og avidentifiserte, med åpne lisenser (CC0 og CC BY). Se `ATTRIBUTION-Tolkning.md`.

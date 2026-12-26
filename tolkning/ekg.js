@@ -1,6 +1,6 @@
 /* EKG på millimeterpapir, tegnet fra ekte målinger. Hver fil har åtte avledninger (I, II, V1–V6) som int16 i µV, 250 per sekund i ti sekunder.
    III, aVR, aVL og aVF regnes ut fra I og II, slik EKG-apparatet også gjør. Dra på papiret for å måle. */
-import { el, $ } from './kjerne.js?v=9fb7a6b9';
+import { el, $ } from './kjerne.js?v=733d99b5';
 const N = 2500, HZ = 250, REKKE = [['I', 'V1'], ['II', 'V2'], ['III', 'V3'], ['aVR', 'V4'], ['aVL', 'V5'], ['aVF', 'V6']];
 const lager = new Map();
 export const hent = f => { if (!lager.has(f)) lager.set(f, fetch(`tolkning/ekg/${f}.bin`).then(r => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); }).then(b => {

@@ -6,11 +6,11 @@
 <title>Røntgen · Kroppens Oppbygning og Funksjon</title>
 <meta name="claude:search" content="Tolke røntgenbilder på norsk: A til E for brystkassen, brudd, og ti ekte kasus med fasit.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="felles.css?v=dedcd072">
-<link rel="stylesheet" href="tolkning/stil.css?v=e9b67226">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="tolkning/stil.css?v=6f30f6c0">
 </head>
 <body>
-<script src="meny.js?v=f16903c1"></script>
+<script src="meny.js?v=5b715f11"></script>
 <main class="side">
   <div class="sidehode"><p class="sti"><a href="tolkning.html">Tolkning av undersøkelser</a></p><h1>Røntgen</h1><p>Lær én fast rekkefølge, og bruk den på ekte bilder.</p></div>
   <nav class="faner" id="faner" aria-label="Røntgen"></nav>
@@ -18,10 +18,10 @@
 </main>
 <footer><p>Til læring, ikke klinisk bruk. Svarene lagres bare i denne nettleseren.</p><p>Bildene er ekte og avidentifiserte, fra åpne forskningsarkiver. Kilden står under hvert bilde.</p></footer>
 <script type="module">
-import { start, bilde, funnliste, kildeHtml, el } from './tolkning/kjerne.js?v=9fb7a6b9';
-import { LAER, KASUS, FRONT, NAVN, LIDC_KILDE } from './tolkning/data-rontgen.js?v=908ad00e';
+import { start, bilde, funnliste, kildeHtml, el } from './tolkning/kjerne.js?v=733d99b5';
+import { LAER, KASUS, FRONT, NAVN, LIDC_KILDE } from './tolkning/data-rontgen.js?v=d342d8b0';
 start({id:'rontgen', laer:LAER, kasus:KASUS, utforskNavn:'Navn',
-  visSteg(s, venstre, under){ const b = bilde(s.bilde || [FRONT[0]]); venstre.append(b); if (s.funn.length) under.append(funnliste(s.funn, b)); if (!s.bilde) under.insertAdjacentHTML('beforeend', kildeHtml(LIDC_KILDE)); return b.lukk; },
+  visSteg(s, venstre, under){ const b = bilde(s.bilde || [FRONT[0]]); venstre.append(b); if (s.funn.length) under.append(funnliste(s.funn, b)); under.insertAdjacentHTML('beforeend', kildeHtml(s.kilde || LIDC_KILDE)); return b.lukk; },
   visKasus(k, venstre){ const b = bilde(k.bilder); venstre.append(b); return b; },
   utforsk(rot){
     const b = bilde(FRONT), p = el('<div class="tosp"><div class="fast"></div><div class="panel"><h2>Hva heter det du ser?</h2><p>Trykk på et tall i bildet eller et navn i listen. Prøv å si navnet før du ser etter.</p><div class="navn-her"></div></div></div>');

@@ -1,5 +1,5 @@
 /* Blodprøver: forklaringene i Lær, prøvesvaret i Øv og blodgassen i Utforsk. Tallene og tekstene ligger i data-blod.js */
-import { el, $ } from './kjerne.js?v=9fb7a6b9';
+import { el, $ } from './kjerne.js?v=733d99b5';
 import { REF } from './data-blod.js?v=b883b47e';
 const no = x => String(x).replace('.', ',').replace('-', '−');
 const grense = (r, kj) => kj === 'm' && r.length > 4 ? [r[4], r[5]] : [r[2], r[3]];

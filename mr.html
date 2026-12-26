@@ -6,11 +6,11 @@
 <title>MR · Kroppens Oppbygning og Funksjon</title>
 <meta name="claude:search" content="Tolke MR på norsk: T1, T2, FLAIR og diffusjon av en frisk hjerne du kan bla i, med navn, og ekte kasus: hjerneslag, multippel sklerose, skiveprolaps og korsbånd.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="felles.css?v=dedcd072">
-<link rel="stylesheet" href="tolkning/stil.css?v=e9b67226">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="tolkning/stil.css?v=6f30f6c0">
 </head>
 <body>
-<script src="meny.js?v=f16903c1"></script>
+<script src="meny.js?v=5b715f11"></script>
 <main class="side">
   <div class="sidehode"><p class="sti"><a href="tolkning.html">Tolkning av undersøkelser</a></p><h1>MR</h1><p>Bla gjennom en frisk hjerne, og se det samme snittet i fire serier.</p></div>
   <nav class="faner" id="faner" aria-label="MR"></nav>
@@ -18,10 +18,10 @@
 </main>
 <footer><p>Til læring, ikke klinisk bruk. Svarene lagres bare i denne nettleseren.</p><p>Hjernen: Nugent mfl., <a href="https://doi.org/10.1038/s41597-022-01623-9">The NIMH intramural healthy volunteer dataset</a>, OpenNeuro ds005752, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Ansiktet er fjernet av personvernhensyn. Navnene er satt på for denne siden.</p></footer>
 <script type="module">
-import { start, bilde, el } from './tolkning/kjerne.js?v=9fb7a6b9';
-import { snittviser } from './tolkning/snitt.js?v=c98cf9e0';
-import { LAER, KASUS, PUNKTER } from './tolkning/data-mr.js?v=9116ba56';
-import { utforskMR } from './tolkning/finn.js?v=9fe340e3';
+import { start, bilde, el } from './tolkning/kjerne.js?v=733d99b5';
+import { snittviser } from './tolkning/snitt.js?v=b2079d87';
+import { LAER, KASUS, PUNKTER } from './tolkning/data-mr.js?v=da79e8c0';
+import { utforskMR } from './tolkning/finn.js?v=139e5601';
 start({id:'mr', laer:LAER, kasus:KASUS, utforsk:utforskMR,
   visSteg(s, venstre){
     venstre.append(el('<div class="scene" style="aspect-ratio:1"></div>'));

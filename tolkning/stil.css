@@ -87,8 +87,9 @@
 .punkt::after{content:"";position:absolute;inset:-13px}
 .punkt span{position:absolute;left:14px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 14px/1.2 "Inter Tight",system-ui,sans-serif;color:#fff;background:rgba(10,14,16,.78);padding:3px 7px;border-radius:6px;pointer-events:none}
 .punkt.v span{left:auto;right:14px}
+.punkt.o span{left:50%;top:-23px;transform:translate(-50%,-50%)}
 .punkt.pa{background:#fff}
-.navneliste{columns:2;column-gap:12px;margin:6px 0 0;padding:0;list-style:none}
+.panel ul.navneliste{columns:2;column-gap:12px;margin:6px 0 0;padding:0;list-style:none}
 .navneliste button{width:100%;text-align:left;border:0;background:none;border-radius:8px;min-height:40px;padding:6px 8px;cursor:pointer;line-height:1.25}
 .navneliste button:hover,.navneliste button.pa{background:var(--hover)}
 
@@ -144,7 +145,9 @@
   .faner{width:100%}.faner a{flex:1;justify-content:center;padding:0 8px}
   .bilde img{max-height:62vh}
   .steg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
-  .steg button{flex:none}
+  .steg li{flex:none}
+  .steg button{white-space:nowrap}
+  .punkt span{font-size:11.5px;padding:2px 5px}
   .snitt .midt{grid-template-columns:minmax(0,1fr)}
   .snitt .overs{display:none}
 }
