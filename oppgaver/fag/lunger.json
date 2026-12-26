@@ -1,0 +1,64 @@
+{"id":"lunger","navn":"Lungene og pusten",
+"kort":[
+["Luftrøret","Trachea","Rør på 10 til 12 cm med hesteskoformede bruskringer som holder det åpent. Åpningen i bruskringene vender bakover mot spiserøret."],
+["Hovedbronkiene","Bronchi principales","Luftrørets to greiner. Den høyre er videre, kortere og går brattere ned, så fremmedlegemer havner oftest der."],
+["Bronkiolene","Bronchioli","Små luftveier uten brusk. Glatt muskulatur i veggen bestemmer hvor vide de er."],
+["Alveolene","Alveoli pulmonis","Små lungeblærer der gassutvekslingen skjer. Vi har flere hundre millioner, med en samlet flate på rundt 70 kvadratmeter eller mer."],
+["Type I-pneumocytter","Pneumocyti typi I","Tynne, flate celler som dekker det meste av alveoleveggen. Gassene diffunderer gjennom dem."],
+["Type II-pneumocytter","Pneumocyti typi II","Lager surfaktant og kan dele seg og erstatte skadde type I-celler."],
+["Lungehinnen","Pleura visceralis","Det innerste bladet av pleura, som dekker selve lungen."],
+["Brysthinnen","Pleura parietalis","Det ytterste bladet av pleura, på innsiden av brystveggen. Har smertenerver, i motsetning til lungehinnen."],
+["Lungesekken","Cavitas pleuralis","Det smale rommet mellom de to hinnene. Trykket er lavere enn i luften ute og holder lungene utspilt."],
+["Mellomgulvet","Diaphragma","Den viktigste pustemuskelen. Styres av n. phrenicus fra C3 til C5 og går ned når du puster inn."],
+["Ytre ribbeinsmuskler","Musculi intercostales externi","Løfter ribbeina og utvider brystkassen når du puster inn."],
+["Strupelokket","Epiglottis","Bøyes ned over strupeinngangen når du svelger, så maten ikke havner i luftveiene."],
+["Strupehodet","Larynx","Inneholder stemmebåndene og beskytter de nedre luftveiene."],
+["Lungeporten","Hilum pulmonis","Der hovedbronkien, årene, nervene og lymfeårene går inn og ut av lungen."],
+["Flimmerhårene","Cilia","Frakter slim med støv og bakterier opp mot svelget. Røyking lammer dem."],
+["Carina","Carina tracheae","Kammen der luftrøret deler seg i to. Svært følsom, og berøring gir kraftig hoste."]
+],
+"sporsmal":[
+["Hva er tidevolumet, og hvor stort er det i hvile?","Luften du puster inn og ut i ett vanlig åndedrag, omtrent 500 ml."],
+["Hva er vitalkapasiteten?","Den største luftmengden du kan puste ut etter å ha pustet helt inn. Tidevolum pluss inspiratorisk og ekspiratorisk reservevolum, ofte 4 til 5 liter."],
+["Hva er residualvolumet?","Luften som er igjen etter at du har pustet ut alt du kan, omtrent 1,2 liter. Det kan ikke måles med vanlig spirometri."],
+["Hva gjør surfaktant?","Senker overflatespenningen i alveolene. Lungene blir lettere å utvide, og de små alveolene klapper ikke sammen."],
+["Hva er det anatomiske dødrommet?","Luftveiene der det ikke skjer gassutveksling, omtrent 150 ml."],
+["Hva er normale verdier for PaO₂ og PaCO₂ i arterieblod?","PaO₂ omtrent 11 til 13 kPa og PaCO₂ omtrent 4,7 til 6,0 kPa."]
+],
+"flervalg":[
+["Hva skjer med trykket i alveolene når du puster inn?",["Det blir litt lavere enn i luften ute","Det blir litt høyere enn i luften ute","Det er hele tiden likt som ute","Det blir høyere enn i lungekapillærene"],"Brystkassen utvides, volumet øker og trykket faller med omtrent 0,1 kPa. Da strømmer luften inn."],
+["Hva er den viktigste drivkraften for pusten i hvile hos friske?",["CO₂ og pH ved de sentrale kjemoreseptorene","Lavt oksygen ved perifere kjemoreseptorer","Strekk i lungene","Laktat i muskelen"],"CO₂ går over blod-hjerne-barrieren og endrer pH ved den forlengede marg. Oksygen driver pusten sterkt først når PaO₂ kommer under omtrent 8 kPa."],
+["Hva forskyver oksygendissosiasjonskurven mot høyre?",["Høyere temperatur og lavere pH","Lavere temperatur og høyere pH","Mindre 2,3-BPG","Karbonmonoksid"],"Varme, syre, CO₂ og 2,3-BPG gjør at hemoglobinet slipper oksygenet lettere. Det passer godt i arbeidende muskler."],
+["Hvordan fraktes det meste av CO₂ i blodet?",["Som bikarbonat i plasma","Fritt oppløst i plasma","Bundet til hemoglobin","Bundet til albumin"],"Rundt 70 prosent fraktes som bikarbonat. Karboanhydrase i de røde blodcellene gjør omdanningen rask."],
+["Hva skjer med blodårene i en del av lungen som får lite oksygen?",["De trekker seg sammen","De utvider seg","De åpner nye shunter til venstre forkammer","Ingenting"],"Hypoksisk vasokonstriksjon sender blodet til bedre ventilerte områder. I resten av kroppen gir oksygenmangel tvert imot utvidelse."],
+["Hvilket mønster ved spirometri passer med obstruktiv lungesykdom?",["Lav FEV1/FVC","Normal FEV1/FVC og lav FVC","Høy FEV1/FVC","Høy FEV1"],"Trange luftveier gjør at det tar lengre tid å tømme lungene, så FEV1 faller mer enn FVC."],
+["Hvorfor får for tidlig fødte lett pustevansker?",["De har for lite surfaktant","De mangler alveoler helt","De har for mye hemoglobin","De har ikke mellomgulv"],"Produksjonen av surfaktant kommer først ordentlig i gang rundt uke 34 til 35. Uten den klapper alveolene sammen."],
+["Du puster raskt og dypt uten grunn (hyperventilerer). Hva skjer i blodet?",["CO₂ faller og pH stiger","CO₂ stiger og pH faller","CO₂ faller og pH faller","Oksygenmetningen dobles"],"Du lufter ut mer CO₂ enn du lager. Det gir respiratorisk alkalose, med prikking i fingre og rundt munnen."],
+["Hvilke muskler brukes i rolig utpust?",["Ingen, den er passiv","Mellomgulvet","De ytre ribbeinsmusklene","Magemusklene"],"Lungene trekker seg sammen av seg selv fordi de er elastiske. Ved tung pust hjelper magemusklene og de indre ribbeinsmusklene til."]
+],
+"rekke":[
+["Luftens vei fra nesen til alveolene",["Nesehulen","Svelget","Strupehodet","Luftrøret","Hovedbronkien","Lappebronkien","Bronkiolene","Alveolegangene","Alveolene"],"Gassutvekslingen begynner i de respiratoriske bronkiolene."],
+["Hva skjer når du puster inn",["Hjernestammen sender signal gjennom n. phrenicus","Mellomgulvet trekker seg sammen og går ned","Volumet i brysthulen øker","Trykket i lungesekken blir lavere","Lungene utvides, og trykket i alveolene faller","Luften strømmer inn"],"Trykket faller fordi volumet øker, etter Boyles lov."],
+["Oksygenets vei fra alveolen til hemoglobinet",["Væskelaget med surfaktant","Alveoleepitelet","Basalmembranen","Kapillærendotelet","Plasma","Den røde blodcellens membran","Hemoglobinet"],"Hele barrieren mellom luft og blod er bare rundt en halv mikrometer tykk."]
+],
+"kasus":[
+{"id":"astma","tittel":"Pipende pust etter løpetur","historie":"En jente på 14 år får hoste, tung pust og pipelyder etter at hun har løpt ute i kulden. Hun har hatt det slik flere ganger før, og har også pollenallergi.",
+"spm":[["Hva er årsaken til pipelydene?",["Trange bronkier og bronkioler","Væske i alveolene","Luft i lungesekken","Betennelse i luftrøret alene"],"Glatt muskulatur trekker seg sammen, slimhinnen hovner opp og det kommer slim. Luften gir pipelyd når den presses gjennom."],
+["Når høres pipelydene best?",["Når hun puster ut","Når hun puster inn","Når hun holder pusten","Like mye hele tiden"],"Under utpust øker trykket rundt de små luftveiene, så de blir enda trangere."],
+["Hvordan virker salbutamol?",["Stimulerer β2-reseptorer så glatt muskulatur slapper av","Blokkerer β2-reseptorer","Løser opp slimet","Dreper bakterier"],"β2-reseptorene øker cAMP i muskelcellene, og luftveiene utvider seg i løpet av minutter."]],
+"lering":"Astma er en obstruktiv sykdom som svinger og kan gå tilbake. Betennelsen i luftveiene er grunnen til at kortison på inhalator er viktig."},
+{"id":"lungeemboli","tittel":"Plutselig tungpust etter operasjon","historie":"En kvinne på 55 år ble operert i hoften for ti dager siden. Hun får plutselig tung pust og stikkende smerter i brystet. Pulsen er 115, og den ene leggen er hoven og øm.",
+"spm":[["Hva er mest sannsynlig?",["Lungeemboli","Astmaanfall","Lungebetennelse","Hjerteinfarkt"],"Operasjon, lite bevegelse og en hoven legg peker mot blodpropp i en dyp vene som har løsnet og satt seg i lungearterien."],
+["Hva skjer med ventilasjon og perfusjon i det rammede området?",["Ventileres, men får lite blod","Får blod, men ventileres ikke","Får mer av begge deler","Er uendret"],"Området blir alveolært dødrom, med høyt V/Q-forhold."],
+["Hvilken side av hjertet får mest å gjøre?",["Høyre ventrikkel","Venstre ventrikkel","Venstre forkammer","Begge like mye"],"Proppen øker motstanden i lungekretsløpet. Høyre ventrikkel har tynn vegg og tåler dårlig en brå trykkøkning."],
+["Hvilken vei tar proppen fra leggen?",["Lårvenen, nedre hulvene, høyre hjertehalvdel, lungearterien","Lårarterien, aorta, venstre hjertehalvdel, lungevenen","Portåren, leveren, øvre hulvene, lungevenen","Lårvenen, øvre hulvene, venstre forkammer, aorta"],"Venene leder alltid tilbake til høyre side av hjertet, og neste filter er lungene."]],
+"lering":"Virchows triade forklarer hvorfor propper dannes: langsom blodstrøm, skade på åreveggen og økt levringsevne."}
+],
+"skriv":[
+{"id":"oksygenkurve","q":"Forklar formen på oksygendissosiasjonskurven, og hva som forskyver den.","fasit":"Kurven viser hvor stor del av hemoglobinet som er mettet med oksygen ved ulike partialtrykk. Den er S-formet fordi hemoglobin har fire bindingsseter som samarbeider: når ett oksygenmolekyl er bundet, bindes de neste lettere. Det flate øvre partiet gjør at metningen holder seg høy i lungene, selv om partialtrykket faller noe. Det bratte partiet gjør at mye oksygen slippes løs i vevet ved et lite fall i trykket. Høy temperatur, lav pH, mye CO₂ og 2,3-BPG forskyver kurven mot høyre, så oksygenet slippes lettere. Virkningen av CO₂ og pH kalles Bohr-effekten. Lav temperatur, høy pH, fosterhemoglobin og karbonmonoksid forskyver kurven mot venstre, så oksygenet bindes sterkere.",
+"punkter":["Metning mot partialtrykk av oksygen","S-formet på grunn av samarbeid mellom fire bindingsseter","Flatt parti: høy metning i lungene","Bratt parti: lett avgivelse i vevet","Høyreforskyvning: varme, lav pH, CO₂ og 2,3-BPG","Bohr-effekten","Venstreforskyvning: kulde, høy pH, fosterhemoglobin og CO"]},
+{"id":"pustestyring","q":"Forklar hvordan pusten reguleres.","fasit":"Grunnrytmen lages i respirasjonssenteret i den forlengede marg og pons. Signalene går gjennom n. phrenicus til mellomgulvet og gjennom interkostalnervene til ribbeinsmusklene. Sentrale kjemoreseptorer på overflaten av den forlengede marg reagerer på pH i ryggmargsvæsken, som endres når CO₂ diffunderer over blod-hjerne-barrieren. Det er den viktigste reguleringen i hvile. Stiger CO₂, øker ventilasjonen til verdien er normal igjen. Perifere kjemoreseptorer i glomus caroticum og glomus aorticum reagerer på lav PaO₂, særlig under 8 kPa, og også på CO₂ og pH. I tillegg virker strekkreseptorer i lungene, signaler fra muskler og ledd, følelser og viljestyrt kontroll fra hjernebarken.",
+"punkter":["Rytmen lages i hjernestammen (den forlengede marg og pons)","N. phrenicus styrer mellomgulvet","Sentrale kjemoreseptorer reagerer på CO₂ gjennom pH","CO₂ er viktigst i hvile","Perifere kjemoreseptorer reagerer på lavt oksygen, særlig under 8 kPa","Strekkreseptorer, muskler, følelser og vilje påvirker også"]},
+{"id":"vq","q":"Hva menes med forholdet mellom ventilasjon og perfusjon (V/Q)? Forklar shunt og dødrom med eksempler.","fasit":"V/Q er forholdet mellom luften som når alveolene og blodet som strømmer forbi dem. For god gassutveksling må de passe sammen, og gjennomsnittet i hvile er omtrent 0,8. Når du står, er V/Q høyest øverst i lungene og lavest nederst, fordi tyngdekraften øker blodstrømmen mer enn ventilasjonen nedover. Lavt V/Q betyr at blodet strømmer forbi alveoler med lite luft. Er V/Q null, kalles det shunt, for eksempel ved lungebetennelse eller sammenklappet lunge. Oksygen hjelper da dårlig. Høyt V/Q betyr at alveolene får luft, men lite blod. Det kalles alveolært dødrom, for eksempel ved lungeemboli. Lungene motvirker lavt V/Q med hypoksisk vasokonstriksjon.",
+"punkter":["Forholdet mellom luft til alveolene og blod forbi dem","Omtrent 0,8 i gjennomsnitt","Høyest øverst og lavest nederst når du står","Shunt: blod uten luft, for eksempel lungebetennelse","Dødrom: luft uten blod, for eksempel lungeemboli","Hypoksisk vasokonstriksjon forbedrer forholdet"]}
+]}

@@ -31,6 +31,10 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `tools/lag_lyd.py` – lager lydfiler med naturlig norsk stemme (Google Cloud Text-to-Speech) til `lyd/<leksjon>/`
 - `sok.js` – søket på hele nettstedet (knapp i toppen, Ctrl+K eller /). Leser de samme datafilene som sidene og finner navn på norsk og latin, landemerker, forklaringer og leksjonskapitler. Nytt innhold legges til med én linje i `KILDER` øverst i filen
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
+- `oppgaver.html` – oppgavedelen for fysiologi og organer: flashkort, flervalg, kasuistikker, sett i rekkefølge, skriveoppgaver (studenten ser fasiten og avgjør selv om svaret er bestått), navn og pek på 3D-modellen (norsk og latin), eksamensmodus, repetisjon og fremgang
+- `oppgaver/fag/*.json` – innholdet i oppgavene, én fil per tema. Rett eller legg til oppgaver her. I flervalg står riktig svar først, siden rekkefølgen stokkes på siden
+- `oppgaver/app.js`, `lagring.js`, `navn.js`, `modell.js` – sidene og øktene, repetisjonen (localStorage `kroppen-ov`), retting av skrevne navn, og 3D-visningen
+- `oppgaver/modeller/` – 3D-modellene til oppgavene, pakket fra de andre datafilene med `tools/oppgave_modeller.py`
 - `flashkort.html` – flashkort for bein, muskler, organer, blodårer og nerver med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
 
 ## Lisens og kilder

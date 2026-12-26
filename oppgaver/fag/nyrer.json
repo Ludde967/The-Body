@@ -1,0 +1,63 @@
+{"id":"nyrer","navn":"Nyrene og væskebalansen",
+"kort":[
+["Nyrebarken","Cortex renalis","Den ytre delen av nyren. Her ligger glomerulene og det meste av de proksimale og distale tubuli."],
+["Nyremargen","Medulla renalis","Den indre delen, formet som pyramider. Her ligger Henles sløyfe og samlerørene, og her er vevet svært salt."],
+["Nefronet","Nephronum","Nyrens arbeidsenhet: glomerulus og tubulus. Hver nyre har rundt én million."],
+["Glomerulus","Glomerulus corpusculi renalis","Kapillærnøstet der blodet filtreres."],
+["Bowmans kapsel","Capsula glomerularis","Omslutter glomerulus og samler opp filtratet (primærurinen)."],
+["Podocyttene","Podocyti","Celler med fotutløpere rundt glomeruluskapillærene. Spaltene mellom dem hindrer at proteiner slipper ut."],
+["Proksimale tubulus","Tubulus proximalis","Tar opp igjen omtrent to tredeler av salt og vann, og normalt all glukose og alle aminosyrer."],
+["Henles sløyfe","Ansa nephroni","Lager det salte miljøet i margen. Det nedadgående beinet slipper gjennom vann, det tykke oppadgående beinet pumper ut salt."],
+["Distale tubulus","Tubulus distalis","Finjusterer salt og kalsium. Paratyroideahormon øker opptaket av kalsium her."],
+["Samlerøret","Tubulus renalis colligens","Her bestemmer ADH hvor mye vann som tas opp igjen, og aldosteron hvor mye natrium."],
+["Tilførende arteriole","Arteriola glomerularis afferens","Leder blod inn i glomerulus. Utvides av prostaglandiner."],
+["Fraførende arteriole","Arteriola glomerularis efferens","Leder blod ut av glomerulus. Trekkes sammen av angiotensin II, som holder filtrasjonen oppe."],
+["Det juxtaglomerulære apparatet","Complexus juxtaglomerularis","Der den distale tubulus møter arteriolene. Macula densa måler salt, og cellene i arteriolen frigir renin."],
+["Nyrebekkenet","Pelvis renalis","Samler urinen fra nyrekalkene og leder den til urinlederen."],
+["Urinlederen","Ureter","Muskelrør som presser urinen ned til blæren med peristaltikk."],
+["Blæremuskelen","Musculus detrusor vesicae","Trekker seg sammen når blæren tømmes. Styres av parasympatiske nerver fra S2 til S4."]
+],
+"sporsmal":[
+["Hva er GFR, og hva er den normalt?","Glomerulær filtrasjonsrate, volumet som filtreres per minutt. Omtrent 100 til 125 ml per minutt hos unge voksne, altså rundt 180 liter i døgnet."],
+["Hvorfor brukes kreatinin til å anslå GFR?","Det lages i jevn mengde i musklene, filtreres fritt og tas ikke opp igjen. Når GFR faller, stiger kreatinin i blodet."],
+["Hva gjør ADH?","Setter akvaporin-2 inn i samlerørets celler, så mer vann tas opp og urinen blir konsentrert."],
+["Hva gjør aldosteron i nyrene?","Øker opptaket av natrium og utskillelsen av kalium og hydrogenioner i samlerøret."],
+["Hva betyr klirens?","Volumet av plasma som blir helt renset for et stoff per minutt."],
+["Hvorfor kommer det sukker i urinen ved diabetes?","Når blodsukkeret er over omtrent 10 mmol/l, er transportørene i proksimale tubulus mettet, og resten blir igjen i urinen."]
+],
+"flervalg":[
+["Hvor i nefronet tas mest natrium opp igjen?",["Proksimale tubulus","Henles sløyfe","Distale tubulus","Samlerøret"],"Omtrent 65 prosent tas opp i proksimale tubulus, 25 prosent i Henles sløyfe og resten lenger ut."],
+["Hva skjer med GFR hvis den fraførende arteriolen trekker seg litt sammen?",["Den øker","Den faller til null","Den faller litt","Den påvirkes ikke"],"Trykket i glomerulus øker når utløpet blir trangere. Dette er en viktig virkning av angiotensin II."],
+["Hvilket stoff finnes normalt nesten ikke i filtratet?",["Albumin","Glukose","Natrium","Urinstoff"],"Filteret stopper store og negativt ladde molekyler som albumin. Små molekyler slipper fritt gjennom."],
+["Hva virker slyngediuretika, som furosemid, på?",["Na-K-2Cl-transportøren i det tykke oppadgående beinet","Natriumkanalene i samlerøret","Akvaporin-2","Na-Cl-transportøren i distale tubulus"],"De hindrer at margen blir salt, så nyren verken kan konsentrere eller holde på vannet."],
+["Hva får nyrene til å frigi renin?",["Lavt trykk i den tilførende arteriolen","Høyt salt ved macula densa","ANP","Høyt blodvolum"],"Lavt trykk, lite salt ved macula densa og sympatikus gjennom β1-reseptorer øker renin."],
+["Hva gjør nyrene ved metabolsk acidose?",["Skiller ut mer H⁺ og lager nytt bikarbonat","Skiller ut mer bikarbonat","Øker pustefrekvensen","Slutter å lage ammonium"],"Nyrene bruker dager på dette. Lungene hjelper raskere ved å lufte ut CO₂."],
+["Hvilket hormon lager nyrene for å øke dannelsen av røde blodceller?",["Erytropoietin","Renin","Aldosteron","Kalsitonin"],"Celler i nyrebarken lager erytropoietin når de får for lite oksygen. Derfor gir kronisk nyresvikt ofte anemi."],
+["Hva skjer hvis en person mangler ADH?",["Stor mengde tynn urin","Liten mengde konsentrert urin","Sukker i urinen","Protein i urinen"],"Uten ADH er samlerøret tett for vann. Det kalles diabetes insipidus og kan gi mange liter urin i døgnet."],
+["Hvilken av disse er hyperkalemi farligst for?",["Hjerterytmen","Synet","Pustemusklene alene","Huden"],"Høyt kalium depolariserer hjertecellene og kan gi livstruende rytmeforstyrrelser. EKG kan vise høye, spisse T-bølger."]
+],
+"rekke":[
+["Filtratets vei gjennom nyren",["Bowmans kapsel","Proksimale tubulus","Henles sløyfe","Distale tubulus","Samlerøret","Nyrekalkene","Nyrebekkenet","Urinlederen","Urinblæren"],"Etter samlerøret endres ikke urinen mer."],
+["Blodets vei gjennom nyren",["Nyrearterien","Interlobære arterier","Bueformede arterier","Tilførende arteriole","Glomerulus","Fraførende arteriole","Peritubulære kapillærer","Nyrevenen"],"Nyren har to kapillærnett etter hverandre: ett for filtrasjon og ett for opptak."],
+["Renin-angiotensin-aldosteron-systemet ved lavt blodtrykk",["Nyrene frigir renin","Renin spalter angiotensinogen til angiotensin I","ACE omdanner angiotensin I til angiotensin II","Angiotensin II trekker sammen årene og stimulerer binyrebarken","Aldosteron øker opptaket av natrium og vann","Blodvolumet og blodtrykket øker"],"ACE sitter særlig på endotelet i lungene."]
+],
+"kasus":[
+{"id":"dehydrering","tittel":"Omgangssyke og lite urin","historie":"En mann på 80 år har hatt diaré og oppkast i tre døgn. Han er svimmel når han reiser seg, har tørre slimhinner og har nesten ikke tisset. Kreatinin er 210 µmol/l, og var normalt for en måned siden.",
+"spm":[["Hvorfor har kreatinin steget?",["Nyrene får for lite blod, så GFR faller","Musklene brytes ned av viruset","Urinen er sperret av en nyrestein","Nyrene filtrerer for mye"],"Lavt blodvolum gir lavt filtrasjonstrykk. Det kalles prerenal nyresvikt og kan gå tilbake hvis væsken erstattes tidlig."],
+["Hvordan er urinen mest sannsynlig?",["Konsentrert, med lite natrium","Tynn, med mye natrium","Full av protein","Full av glukose"],"Friske tubuli svarer på ADH og aldosteron og holder på både vann og salt."],
+["Han bruker en ACE-hemmer og ibuprofen. Hvorfor er det uheldig nå?",["Begge svekker nyrenes evne til å holde filtrasjonen oppe","De gir sukker i urinen","De øker blodtrykket for mye","De stopper diaréen"],"NSAID fjerner prostaglandinene som utvider den tilførende arteriolen. ACE-hemmeren fjerner angiotensin II, som holder den fraførende arteriolen trang. Da faller trykket i glomerulus."]],
+"lering":"Akutt nyresvikt deles i prerenal (for lite blod), renal (skade i nyren) og postrenal (hindret avløp)."},
+{"id":"nefrotisk","tittel":"Skummende urin og hovne øyelokk","historie":"En gutt på 5 år er hoven rundt øynene om morgenen og i beina om kvelden. Urinen skummer. Prøver viser mye protein i urinen og lavt albumin i blodet. Blodtrykket er normalt.",
+"spm":[["Hvor ligger feilen mest sannsynlig?",["I filteret i glomerulus","I samlerøret","I urinblæren","I nyrebekkenet"],"Podocyttene er skadet, så albumin lekker ut i urinen. Hos små barn er minimal change-sykdom vanligst."],
+["Hvorfor er han hoven?",["Lavt albumin gir lavt kolloidosmotisk trykk","Hjertet er for svakt","Lymfeårene er tette","Han drikker for lite"],"Når det er for lite albumin, holder ikke årene på væsken. I tillegg holder nyrene på salt."],
+["Hvilken komplikasjon har han økt risiko for?",["Blodpropp","Blødning","Lavt kolesterol","Nyrestein"],"Han mister også proteiner som hemmer levringen, som antitrombin. Leveren lager samtidig mer av levringsfaktorene."]],
+"lering":"Nefrotisk syndrom: mye protein i urinen, lavt albumin, ødem og ofte høyt kolesterol."}
+],
+"skriv":[
+{"id":"filtrasjon","q":"Forklar hvordan blodet filtreres i glomerulus, og hva som bestemmer GFR.","fasit":"Blodet presses gjennom et filter med tre lag: endotel med porer, basalmembran og podocytter med spalter mellom fotutløperne. Vann og små molekyler slipper gjennom, mens blodceller og de fleste proteiner holdes tilbake på grunn av størrelse og negativ ladning. Drivkraften er netto filtrasjonstrykk: hydrostatisk trykk i kapillæret minus trykket i Bowmans kapsel og det kolloidosmotiske trykket i plasma. GFR avhenger av dette trykket, filterets flate og hvor gjennomtrengelig det er. Sammentrekning av den tilførende arteriolen senker GFR, mens moderat sammentrekning av den fraførende øker den. Autoregulering med myogen respons og tubuloglomerulær feedback holder GFR stabil når blodtrykket varierer mellom omtrent 80 og 180 mmHg.",
+"punkter":["Tre lag: endotel, basalmembran og podocytter","Holder tilbake celler og proteiner etter størrelse og ladning","Hydrostatisk trykk i kapillæret driver filtrasjonen","Trykket i kapselen og kolloidosmotisk trykk virker imot","Flate og gjennomtrengelighet betyr også noe","Tilførende og fraførende arteriole regulerer trykket","Autoregulering: myogen respons og tubuloglomerulær feedback"]},
+{"id":"konsentrering","q":"Forklar hvordan nyrene kan lage konsentrert urin.","fasit":"Det krever et salt miljø i nyremargen og ADH. Det tykke oppadgående beinet av Henles sløyfe pumper natrium, kalium og klorid ut i margen, men er tett for vann. Det nedadgående beinet slipper ut vann, så væsken blir stadig mer konsentrert nedover. Denne motstrømsmultiplikasjonen gir en gradient fra omtrent 300 mosmol/kg i barken til omtrent 1200 innerst i margen. Urinstoff bidrar også. Vasa recta er formet som en hårnål og bytter salt og vann uten å vaske bort gradienten. Når kroppen mangler vann, registrerer osmoreseptorer i hypothalamus høy osmolalitet, og hypofysens baklapp frigir ADH. ADH setter akvaporin-2 inn i samlerøret, og vann trekkes ut i den salte margen. Uten ADH blir urinen tynn.",
+"punkter":["Krever salt marg og ADH","Oppadgående bein pumper ut salt, men er tett for vann","Nedadgående bein slipper ut vann","Motstrømsmultiplikasjon gir gradient fra 300 til 1200","Vasa recta bevarer gradienten","Urinstoff bidrar","Osmoreseptorer i hypothalamus styrer ADH","ADH setter akvaporin-2 inn i samlerøret"]},
+{"id":"syre-base","q":"Forklar hvordan kroppen holder pH i blodet stabil.","fasit":"Normal pH i arterieblod er 7,35 til 7,45. Tre systemer samarbeider. Bufferne virker med en gang. Det viktigste er bikarbonat, men også hemoglobin og andre proteiner og fosfat binder hydrogenioner. Lungene virker i løpet av minutter ved å endre hvor mye CO₂ som luftes ut. CO₂ danner karbonsyre, så raskere pust gir høyere pH. Nyrene bruker timer til dager. De tar opp igjen filtrert bikarbonat, skiller ut hydrogenioner som ammonium og fosfat, og lager nytt bikarbonat. Er årsaken metabolsk, prøver lungene å kompensere. Er årsaken respiratorisk, kompenserer nyrene.",
+"punkter":["Normal pH 7,35 til 7,45","Bufferne virker straks, særlig bikarbonat","Lungene endrer CO₂ i løpet av minutter","Nyrene bruker timer til dager","Nyrene tar opp bikarbonat og skiller ut H⁺","H⁺ skilles ut som ammonium og fosfat","Lungene kompenserer for metabolske feil, nyrene for respiratoriske"]}
+]}
