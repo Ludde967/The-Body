@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fysiologi · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Fortalt fysiologileksjon på norsk: en stemme forklarer mens et 3D-organ og diagrammer viser hva som skjer. Korte kapitler, teksting, et diagram du kan dra i, og repetisjonskort med norske og latinske navn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+/* VOICE: en rolig forelesning der du ser det som skjer mens det blir forklart.
+   IDEA: en fortalt animasjon i korte kapitler, med tekst som følger stemmen.
+   PICTURE: et ekte 3D-organ (eller en tegnet nærbilde-scene) side om side med et diagram, og en markør du kan dra som binder dem sammen.
+   COLOUR and TYPE: fysiologiblått, mørk scene; rødt og blått blod, gult for elektrisk ledning; Inter Tight.
+   LAYOUT: spiller øverst (hjerte | kurver), under: tekst, fremdrift og knapper til venstre, innholdsliste til høyre; på mobil ligger innholdet i en skuff. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f4f6,#0e1114);--ink:light-dark(#14181d,#eceae4);--mute:light-dark(#5b626b,#9ea4ab);
+  --line:light-dark(#dcdfe4,#252a30);--card:light-dark(#ffffff,#161a1f);--stage:#10161f;--acc:#3b82d6;--accInk:light-dark(#1f5fae,#8dbdff);
+  --ok:#1f9d5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:inherit}
+.brand:hover span{color:var(--accInk)}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand span{color:var(--mute);font-size:14px}
+nav.mods{display:flex;flex-wrap:wrap;gap:6px}
+nav.mods a,nav.mods span{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+nav.mods a:hover{border-color:var(--ink)}
+nav.mods a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+nav.mods span{color:var(--mute)}
+nav.mods small{font-size:12px;margin-left:4px;opacity:.8}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
+.intro{padding-block:22px 12px}
+.intro h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.04;letter-spacing:-.025em}
+.intro p{margin:6px 0 0;color:var(--mute);max-width:66ch}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accInk)}
+/* Spilleren */
+.player{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ptitle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.ptitle h2{margin:0;font-size:24px;letter-spacing:-.015em}
+.ptitle small{color:var(--mute);font-size:14px}
+.stage{background:var(--stage);color:#e9edf2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);position:relative}
+.p3d{position:relative;height:min(68vh,600px);min-height:380px;overflow:hidden}
+.p3d canvas{position:absolute;inset:0}
+.pchart{padding:12px;border-left:1px solid #222b36;display:flex;flex-direction:column;justify-content:center}
+.pchart svg{display:block;width:100%;height:auto}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;z-index:2}
+.tag{font-size:12.5px;border-radius:999px;padding:4px 10px;background:rgba(20,28,38,.85);border:1px solid #2c3746;color:#cfd8e3;white-space:nowrap;backdrop-filter:blur(4px)}
+.tag b{font-weight:600;color:#fff}
+.tag.phase{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.tag.open{border-color:#2f8f5b}.tag.shut{border-color:#8a3b3b}
+.vtools{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}
+.vtools>*{pointer-events:auto}
+.seg3{display:flex;border:1px solid #3a4554;background:rgba(16,22,31,.85);border-radius:999px;padding:3px;gap:2px;backdrop-filter:blur(6px)}
+.seg3 button,.chip{border:0;background:transparent;color:#e3e8ee;border-radius:999px;padding:7px 12px;min-height:38px;font-size:13px;cursor:pointer}
+.seg3 button[aria-pressed=true]{background:#e9edf2;color:#10161f;font-weight:600}
+.chip{border:1px solid #3a4554;background:rgba(16,22,31,.85);backdrop-filter:blur(6px)}
+.chip[aria-pressed=true]{background:#e9edf2;color:#10161f;font-weight:600}
+.hint3d{position:absolute;right:12px;bottom:58px;font-size:12px;color:#8e9aa8;z-index:1;pointer-events:none;text-align:right}
+.h3labels{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.h3labels span{position:absolute;left:0;top:0;font-size:12px;color:#f1f4f8;background:rgba(10,14,20,.72);border:1px solid rgba(255,255,255,.14);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.h3labels span.v{color:#ffe6b8;border-color:rgba(255,220,150,.4)}
+.loading{position:absolute;inset:0;display:grid;place-content:center;gap:10px;color:#c9d2dc;font-size:15px;text-align:center;z-index:3;padding:20px}
+.loading[hidden]{display:none}
+.drag{display:flex;align-items:center;gap:6px;margin:6px 4px 0;font-size:13px;color:#9fb0c2}
+#chart{touch-action:none;cursor:ew-resize}
+.drag svg{width:16px;height:16px;flex:none}
+.drag[hidden]{display:none}
+.setwrap{position:relative}
+.setpop{position:absolute;right:0;bottom:calc(100% + 8px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-width:250px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+.setpop .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;font-size:15px;border-top:1px solid var(--line)}
+.setpop .row:first-child{border-top:0}
+.setpop select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 8px;font-size:14px;max-width:150px}
+.sw{width:46px;height:28px;border-radius:14px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.sw[aria-checked=true]{background:var(--acc)}
+.sw[aria-checked=true]::after{transform:translateX(18px)}
+.sw:disabled{opacity:.4}
+.toc .stage-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accInk);margin:14px 10px 4px}
+.toc .stage-h:first-child{margin-top:4px}
+.read{display:none}
+.read div{background:#18202a;border:1px solid #253040;border-radius:10px;padding:6px 9px}
+.read span{display:block;font-size:11.5px;color:#93a0af}
+.read b{font-size:17px;font-variant-numeric:tabular-nums}
+.start{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:rgba(9,13,19,.5);z-index:4;padding:20px}
+.start[hidden]{display:none}
+.start button{justify-self:center;display:flex;align-items:center;gap:12px;border:0;border-radius:999px;background:var(--acc);color:#fff;padding:14px 26px 14px 20px;font-size:18px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px -10px rgba(59,130,214,.8)}
+.start button:hover{background:#4c90e0}
+.start button svg{width:26px;height:26px}
+.start p{margin:0;color:#d4dce5;font-size:14px;max-width:40ch;text-shadow:0 1px 3px #000}
+/* Under scenen: tekst og knapper | innhold */
+.below{display:grid;grid-template-columns:minmax(0,1fr) 330px}
+.main2{display:flex;flex-direction:column;min-width:0}
+.caption{padding:14px 18px 8px;min-height:120px}
+.caption .where{font-size:13px;color:var(--mute);margin-bottom:2px;font-weight:600}
+.caption h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+.caption p{margin:0;font-size:18px;line-height:1.55;max-width:75ch}
+.caption p span{color:var(--mute);transition:color .2s}
+.caption p span.done{color:var(--ink);opacity:.75}
+.caption p span.cur{color:var(--ink);background:light-dark(#e4efff,#1b2b42);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}
+.prog{display:flex;gap:3px;padding:6px 18px 4px;align-items:center}
+.prog button{flex:var(--w) 1 0;height:16px;border:0;padding:0;background:transparent;cursor:pointer;display:flex;align-items:center}
+.prog button i{display:block;width:100%;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.prog button i b{position:absolute;inset:0;width:var(--f,0%);background:var(--acc);border-radius:3px}
+.prog button.sec{margin-left:6px}
+.prog button:hover i{background:light-dark(#c5ccd6,#3a434e)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px 14px;background:var(--card)}
+.btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;min-width:44px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;padding-inline:18px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.controls .sp{flex:1}
+.controls select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px;max-width:220px}
+.btn.toc-open{display:none}
+.vnote{font-size:13px;color:var(--mute);padding:0 18px 12px;margin:0}
+aside.toc{border-left:1px solid var(--line);max-height:430px;overflow:auto;padding:10px 10px 14px}
+.toc h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:6px 8px 8px;display:flex;justify-content:space-between;align-items:center}
+.toc .close{display:none}
+.toc details{border-radius:12px}
+.toc summary{list-style:none;cursor:pointer;padding:8px 10px;border-radius:10px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .2s}
+.toc details[open] summary::after{transform:rotate(45deg)}
+.toc summary:hover{background:light-dark(#f0f3f7,#1c2128)}
+.toc summary i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);font-size:12px;flex:none}
+.toc details.done summary i{background:var(--ok);color:#fff}
+.toc details.cur summary i{background:var(--acc);color:#fff}
+.toc ol{list-style:none;margin:0 0 6px;padding:0 0 0 18px}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:7px 10px;min-height:40px;font-size:14.5px;cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--ink)}
+.toc li button:hover{background:light-dark(#f0f3f7,#1c2128)}
+.toc li button small{color:var(--mute);font-variant-numeric:tabular-nums;width:2.2em;flex:none}
+.toc li button[aria-current=step]{background:light-dark(#e4efff,#172a44);font-weight:600}
+.toc li button.seen small{color:var(--ok)}
+.scrim{display:none}
+/* Kort */
+section.band{padding-block:34px 10px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px;margin-bottom:16px}
+.head h2{font-size:28px;line-height:1.1;margin:0;letter-spacing:-.02em}
+.head p{margin:0;color:var(--mute);max-width:62ch}
+.fc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px;align-items:start}
+.card3d{perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card3d .in{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d;display:grid}
+.card3d.flip .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.face.back{transform:rotateY(180deg);background:light-dark(#f2f7ff,#14202f);border-color:light-dark(#c9dcf6,#243a57)}
+.face small{color:var(--mute);font-size:13px;font-weight:600}
+.face p{margin:0;font-size:20px;line-height:1.45}
+.face.back p{font-size:18px}
+.face .hint{margin-top:auto;color:var(--mute);font-size:13px}
+.fcbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn.yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.no{border-color:#d08a2e}
+.fcside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.fcside h3{margin:0 0 6px;font-size:17px}
+.fcside p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.pbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.pbar i{display:block;height:100%;background:var(--ok);border-radius:5px;transition:width .3s}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--mute);font-size:13px;margin-top:34px}
+footer p{margin:0 0 6px;max-width:110ch}
+@media(max-width:1060px){.below{grid-template-columns:minmax(0,1fr) 280px}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .p3d{height:52vh;min-height:300px}
+  .pchart{border-left:0;border-top:1px solid #222b36}
+  .below{grid-template-columns:minmax(0,1fr)}
+  .fc{grid-template-columns:minmax(0,1fr)}
+  .controls{position:sticky;bottom:0;z-index:5;box-shadow:0 -8px 20px -12px rgba(0,0,0,.35);border-top:1px solid var(--line)}
+  .caption p{font-size:17px}
+  .btn.toc-open{display:inline-flex}
+  aside.toc{position:fixed;left:0;right:0;bottom:0;max-height:78vh;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;box-shadow:0 -20px 40px -20px rgba(0,0,0,.5);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  aside.toc.open{transform:none;visibility:visible;transition:transform .25s}
+  .toc .close{display:inline-flex}
+  .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:29}
+  .hint3d{display:none}
+}
+@media(max-width:560px){
+  .topics{grid-template-columns:minmax(0,1fr)}
+  .player{border-radius:0;border-inline:0;margin-inline:calc(-1 * max(3vw,16px))}
+  .controls{padding:8px 10px;gap:6px}
+  .controls .lbl,.controls .hide-s{display:none}
+  .controls{flex-wrap:nowrap}
+  .controls .btn{padding-inline:11px}
+  .controls select{max-width:120px}
+  .read b{font-size:15px}
+  .caption{padding:12px 14px 4px}
+  .prog{padding:6px 14px 2px}
+  .seg3 button,.chip{padding:6px 10px;font-size:12.5px;min-height:36px}
+  .tag{font-size:11.5px;padding:3px 8px}
+}
+@media(prefers-reduced-motion:reduce){.card3d .in,aside.toc{transition:none}}
+.scene2d{position:absolute;inset:0;display:grid;place-items:center;padding:52px 14px 62px;z-index:1;background:var(--stage)}
+.scene2d[hidden]{display:none}
+.scene2d svg{width:100%;height:100%;max-height:100%;display:block}
+.pchart h4{margin:2px 4px 6px;font-size:13px;font-weight:600;color:#c9d3de;letter-spacing:.01em}
+.crumbs{font-size:14px;color:var(--mute);padding-top:16px}
+.crumbs a{color:var(--accInk);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.face .la{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accInk)}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.more a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;text-decoration:none;color:inherit;font-size:15px}
+.more a:hover{border-color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><b>Kroppens Oppbygning og Funksjon</b><span>← Forsiden</span></a>
+  <nav class="mods" id="mods" aria-label="Emner"></nav>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="fysiologi.html">Fysiologi</a> <span aria-hidden="true">›</span> <a id="crumbSys" href="fysiologi.html"></a></div>
+  <div class="intro">
+    <div class="kicker" id="lKicker">Fysiologi · fortalt leksjon</div>
+    <h1 id="lH1">Laster leksjonen …</h1>
+    <p id="lLead">Først en kort oversikt, så punkt for punkt. Stemmen forklarer, og modellen og kurvene viser deg hva som skjer.</p>
+  </div>
+
+  <section class="player" id="leksjon" aria-labelledby="lTitle">
+    <div class="ptitle"><h2 id="lTitle"></h2><small id="lMeta"></small></div>
+    <div class="stage">
+      <div class="p3d" id="p3d">
+        <div class="hud"><span class="tag phase" id="hPhase"></span></div>
+        <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen …</span></div>
+        <div class="hint3d" id="hint3d">Dra for å snu · rull eller knip for å zoome</div>
+        <div class="vtools">
+          <div class="seg3" id="seg3" role="group" aria-label="Visning"></div>
+          <button class="chip" id="bHome" aria-label="Nullstill visningen" title="Nullstill visningen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="start" id="startBox">
+          <button id="bStart" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.18)"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></svg>Spill av forklaringen</button>
+          <p id="startNote"></p>
+        </div>
+      </div>
+      <div class="pchart" id="pchart">
+        <h4 id="chartTitle"></h4>
+        <svg id="chart" viewBox="0 0 420 392" role="img"></svg>
+        <p class="drag" id="dragHint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 12h8M5 12l3-3M5 12l3 3M19 12l-3-3M19 12l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="dragTxt"></span></p>
+      </div>
+    </div>
+    <div class="below">
+      <div class="main2">
+        <div class="caption" aria-live="polite"><div class="where" id="capWhere"></div><h3 id="capTitle"></h3><p id="capText"></p></div>
+        <div class="prog" id="prog" aria-label="Fremdrift, trykk for å hoppe til et kapittel"></div>
+        <div class="controls">
+          <button class="btn" id="bPrev" type="button" aria-label="Forrige kapittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="btn main" id="bPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" id="iPlay"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span id="tPlay">Spill av</span></button>
+          <button class="btn" id="bNext" type="button" aria-label="Neste kapittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="btn toc-open" id="bToc" type="button" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Kapitler</span></button>
+          <span class="sp"></span>
+          <div class="setwrap">
+            <button class="btn" id="bSet" type="button" aria-expanded="false" aria-controls="setPop" aria-label="Innstillinger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="hide-s">Innstillinger</span></button>
+            <div class="setpop" id="setPop" hidden>
+              <label class="row"><span>Stemme</span><button class="sw" id="bVoice" type="button" role="switch" aria-checked="true"></button></label>
+              <label class="row" id="soundRow" hidden><span id="soundLbl">Lyd</span><button class="sw" id="bSound" type="button" role="switch" aria-checked="false"></button></label>
+              <label class="row"><span>Frys animasjonen</span><button class="sw" id="bAnim" type="button" role="switch" aria-checked="false"></button></label>
+              <label class="row"><span>Tempo</span><select id="sRate"><option value=".8">Rolig</option><option value="1" selected>Normal</option><option value="1.2">Rask</option></select></label>
+              <label class="row" id="voiceRow" hidden><span>Stemme</span><select id="sVoice"></select></label>
+            </div>
+          </div>
+        </div>
+        <p class="vnote" id="vNote" hidden></p>
+      </div>
+      <aside class="toc" id="toc" aria-label="Kapitler"><h3>Innhold <button class="btn close" id="bTocClose" type="button" aria-label="Lukk">✕</button></h3><div id="tocList"></div></aside>
+      <div class="scrim" id="scrim"></div>
+    </div>
+  </section>
+
+  <section class="band" id="kort" aria-labelledby="kTitle">
+    <div class="head"><h2 id="kTitle">Repeter med kort</h2><p>Les spørsmålet, svar i hodet, og snu kortet. Kortene du ikke kunne, kommer igjen til du kan dem. Navnekortene har både norsk og latin.</p></div>
+    <div class="fc">
+      <div>
+        <div class="card3d" id="fcCard" role="button" tabindex="0" aria-label="Snu kortet">
+          <div class="in"><div class="face"><small id="fcNum"></small><p id="fcQ"></p><span class="hint">Trykk for å se svaret</span></div>
+          <div class="face back"><small>Svar</small><p id="fcA"></p><span class="hint">Trykk for å snu tilbake</span></div></div>
+        </div>
+        <div class="fcbtns"><button class="btn no" id="fcNo" type="button">Øv mer</button><button class="btn yes" id="fcYes" type="button">Kunne det</button><span style="flex:1"></span><button class="btn" id="fcReset" type="button">Start på nytt</button></div>
+      </div>
+      <div class="fcside">
+        <h3 id="fcTitle"></h3>
+        <p id="fcStat"></p>
+        <div class="pbar"><i id="fcBar" style="width:0"></i></div>
+        <p style="margin-top:10px">Fremgangen lagres i denne nettleseren.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="mTitle">
+    <div class="head"><h2 id="mTitle">Flere leksjoner</h2></div>
+    <div class="more" id="more"></div>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p id="credit"></p>
+  <p>Kurvene er skjematiske og viser typiske verdier hos en frisk voksen i hvile. De er ment for læring, ikke for klinisk bruk.</p>
+  <p id="voiceCredit">Stemmen er talesyntesen i nettleseren eller telefonen din, så den kan låte litt forskjellig fra enhet til enhet. Teksten vises alltid, også uten lyd.</p>
+</div></footer>
+
+<script type="module" src="leksjon.js"></script>
+<script type="module" src="sok.js"></script>
+</body>
+</html>

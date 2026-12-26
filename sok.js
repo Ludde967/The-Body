@@ -12,7 +12,9 @@ const KILDER = [
   {id:'organer', navn:'Organer', c:'#e05c8a', fil:'organs.json?v=2', liste:'organs', side:'organer.html', felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Visste du', 'x']]},
   {id:'blodarer', navn:'Blodårer', c:'#b8324f', fil:'vessels.json?v=1', liste:'vessels', side:'blodarer.html', felt:[['Hva den gjør', 'f'], ['Kommer fra eller går til', 'u'], ['Hvor', 'p'], ['Verdt å vite', 'x']]},
   {id:'nerver', navn:'Nerver', c:'#5b7f2b', fil:'nerves.json?v=1', liste:'nerves', side:'nerver.html', felt:[['Hva den gjør', 'f'], ['Muskler', 'm'], ['Følelse', 's'], ['Utspring', 'u'], ['Forløp', 'p'], ['Verdt å vite', 'x']]},
-  {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/hjertesyklus.json', side:'fysiologi.html'},
+  {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/hjertesyklus.json', side:'leksjon.html?l=hjertesyklus'},
+  {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/lunger.json', side:'leksjon.html?l=lunger'},
+  {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/nyrer.json', side:'leksjon.html?l=nyrer'},
 ];
 const SIDER = [
   ['Skjelettet i 3D', 'skjelett.html', 'bein knokler anatomi utforsk'], ['Oppgaver om skjelettet', 'skjelett.html#oppgaver', 'quiz test bein'],
@@ -24,7 +26,7 @@ const SIDER = [
   ...[['hjerte', 'Hjertet og sirkulasjonen'], ['lunger', 'Lungene og pusten'], ['nyrer', 'Nyrene og væskebalansen'], ['fordoyelse', 'Fordøyelsen og leveren'], ['hormoner', 'Hormonene'],
     ['nerve', 'Nervesystemet'], ['bevegelse', 'Skjelettet og musklene'], ['blod', 'Blodet og immunforsvaret'], ['kjonn', 'Kjønnsorganene og reproduksjonen']].map(([id, n]) => ['Oppgaver: ' + n, 'oppgaver.html#' + id, 'quiz test kasuistikk']),
   ['Flashkort', 'flashkort.html', 'repetisjon kort øve'], ['Fysiologi', 'fysiologi.html', 'leksjoner animasjoner'],
-  ['Repetisjonskort om hjertesyklusen', 'fysiologi.html#kort', 'flashkort fysiologi'], ['Din fremgang', './#fremgang', 'resultater poeng'],
+  ['Repetisjonskort om hjertesyklusen', 'leksjon.html?l=hjertesyklus#kort', 'flashkort fysiologi'], ['Repetisjonskort om lungene', 'leksjon.html?l=lunger#kort', 'flashkort fysiologi respirasjon'], ['Repetisjonskort om nyrene', 'leksjon.html?l=nyrer#kort', 'flashkort fysiologi nefron'], ['Din fremgang', './#fremgang', 'resultater poeng'],
 ];
 const FORSLAG = ['lårbein', 'femoralis', 'hjerteklaff', 'biceps', 'trochanter major', 'systole'];
 const FAG = [...new Map([...KILDER, {id:'sider', navn:'Sider', c:'#6b7580'}].map(k => [k.id, k])).values()];

@@ -1,0 +1,698 @@
+{
+  "id": "nyrer",
+  "title": "Nyrene og nefronet",
+  "visual": "vis-nyrer.js",
+  "lead": "Først en oversikt over nyrene og nefronet, så punkt for punkt: filtrasjon, proksimale tubulus, Henles sløyfe, samlerøret og hormonene som styrer blodtrykket.",
+  "parts": [
+    {
+      "n": "Slik virker nyrene",
+      "stage": "Oversikt",
+      "ch": [
+        {
+          "id": "1-1",
+          "title": "Nyrene og urinveiene",
+          "panel": "nefron",
+          "view": {
+            "mode": "nyrer",
+            "hi3d": ["nyren-h", "nyren-v", "nyrebekkenet-h", "nyrebekkenet-v", "urinlederen-h", "urinlederen-v", "urinblaeren"]
+          },
+          "focus": [],
+          "range": [0, 10],
+          "rate": 0.8,
+          "text": [
+            "Nyrene ligger bakerst i buken, på hver side av ryggraden, omtrent ved de nederste ribbeina.",
+            "Hver nyre er på størrelse med en knyttneve, og den høyre ligger litt lavere enn den venstre, fordi leveren ligger over.",
+            "Urinen renner fra nyrebekkenet gjennom urinlederne ned til urinblæren.",
+            "Du kan dra i modellen for å snu den, og zoome med to fingre eller musehjulet."
+          ]
+        },
+        {
+          "id": "1-2",
+          "title": "Hva nyrene gjør",
+          "panel": "nefron",
+          "view": {
+            "mode": "nyrer",
+            "hi3d": ["nyren-h", "nyren-v", "aorta", "nedre-hulvene"]
+          },
+          "focus": [],
+          "range": [0, 10],
+          "rate": 0.8,
+          "text": [
+            "Nyrene renser blodet for avfallsstoffer, som urea og kreatinin.",
+            "De styrer mengden vann og salt i kroppen, og dermed blodvolumet og blodtrykket.",
+            "De holder syre–base-balansen og kaliumnivået stabilt, og lager hormonene renin og erytropoietin.",
+            "For å klare dette får nyrene rundt en femtedel av blodet hjertet pumper ut, over én liter i minuttet."
+          ]
+        },
+        {
+          "id": "1-3",
+          "title": "Nyren i snitt",
+          "panel": "nefron",
+          "view": {
+            "mode": "snitt"
+          },
+          "focus": ["nefron"],
+          "range": [0, 10],
+          "rate": 0.8,
+          "text": [
+            "Skjærer vi nyren i to, ser vi en ytre bark og en indre marg.",
+            "Margen er delt i pyramider. Spissen av hver pyramide munner ut i et lite nyrebeger.",
+            "Nyrebegrene samles i nyrebekkenet, som går over i urinlederen.",
+            "Nyrearterien og nyrevenen går inn og ut ved nyreporten."
+          ]
+        },
+        {
+          "id": "1-4",
+          "title": "Nefronet",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["glom", "pt", "dl", "atl", "tal", "dt", "cd"]
+          },
+          "focus": [],
+          "rate": 0.8,
+          "text": [
+            "Hver nyre har rundt én million nefroner. Det er de som lager urinen.",
+            "Et nefron starter med glomerulus, et nøste av kapillærer inne i Bowmans kapsel.",
+            "Så følger proksimale tubulus, Henles sløyfe og distale tubulus, før nefronet munner ut i et samlerør.",
+            "Samlerørene går gjennom margen og ut i nyrebegrene."
+          ]
+        },
+        {
+          "id": "1-5",
+          "title": "Hele veien kort fortalt",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron"
+          },
+          "focus": [],
+          "seg": [
+            [0, 0.8],
+            [0.8, 3.2],
+            [3.2, 6.3],
+            [6.3, 10]
+          ],
+          "rate": 0.8,
+          "text": [
+            "I glomerulus presses en del av plasmaet ut som filtrat, rundt hundre og åtti liter i døgnet.",
+            "Proksimale tubulus tar tilbake det meste av vann, salt og alt det nyttige.",
+            "Henles sløyfe bygger opp en saltgradient i margen.",
+            "Til slutt finjusterer distale tubulus og samlerøret salt og vann, styrt av hormoner. Igjen blir halvannen liter urin."
+          ]
+        },
+        {
+          "id": "1-6",
+          "title": "Slik leser du diagrammet",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron"
+          },
+          "focus": [],
+          "rate": 0.8,
+          "text": [
+            "Diagrammet følger en dråpe filtrat fra glomerulus til nyrebekkenet.",
+            "Øverst ser du hvor salt dråpen er, osmolaliteten, og den stiplede linjen viser vevet rundt.",
+            "Nederst ser du hvor mye av filtratet som er igjen. Skalaen er logaritmisk, så hvert trinn er ti ganger mindre.",
+            "Dra den gule streken for å flytte dråpen selv."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Filtrasjon",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "2-1",
+          "title": "Glomerulus",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["glom"]
+          },
+          "focus": [],
+          "range": [0, 0.8],
+          "rate": 0.3,
+          "text": [
+            "Glomerulus er et nøste av kapillærer mellom to arterioler: en tilførende og en fraførende.",
+            "Fordi blodet må ut gjennom en ny arteriole, er trykket i glomerulus høyt, rundt femtifem millimeter kvikksølv.",
+            "Det høye trykket presser væske ut i Bowmans kapsel."
+          ]
+        },
+        {
+          "id": "2-2",
+          "title": "Filtrasjonsbarrieren",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["glom"]
+          },
+          "focus": [],
+          "range": [0, 0.8],
+          "rate": 0.3,
+          "text": [
+            "Filtratet må gjennom tre lag: kapillærveggen med små hull, basalmembranen og podocyttene med sine fotutløpere.",
+            "Vann, salter, glukose og små molekyler slipper gjennom.",
+            "Blodceller og de fleste proteiner holdes tilbake, både fordi de er store og fordi de er negativt ladet.",
+            "Protein i urinen er derfor et tegn på at barrieren er skadet."
+          ]
+        },
+        {
+          "id": "2-3",
+          "title": "Kreftene som driver filtrasjonen",
+          "panel": "filtrasjon",
+          "view": {
+            "mode": "nefron",
+            "hi": ["glom"]
+          },
+          "focus": [],
+          "steps": [0, 1, 2, 3],
+          "text": [
+            "Blodtrykket i glomerulus, rundt femtifem millimeter kvikksølv, presser væske ut.",
+            "Trykket i Bowmans rom, rundt femten, og det onkotiske trykket fra proteinene i blodet, rundt tretti, holder igjen.",
+            "Netto blir det rundt ti millimeter kvikksølv som driver filtrasjonen.",
+            "Det er ikke mye, men filterflaten er stor og svært gjennomtrengelig."
+          ]
+        },
+        {
+          "id": "2-4",
+          "title": "Glomerulær filtrasjonshastighet",
+          "panel": "filtrasjon",
+          "view": {
+            "mode": "nefron",
+            "hi": ["glom"]
+          },
+          "focus": [],
+          "steps": [3, 3, 3],
+          "text": [
+            "Glomerulær filtrasjonshastighet, GFR, er hvor mye filtrat begge nyrene lager til sammen.",
+            "Normalt er den rundt hundre og tjuefem milliliter i minuttet, eller hundre og åtti liter i døgnet.",
+            "Hele plasmaet blir altså filtrert rundt seksti ganger hver dag."
+          ]
+        },
+        {
+          "id": "2-5",
+          "title": "Autoregulering",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["glom", "tal"]
+          },
+          "focus": ["jga"],
+          "range": [0, 0.8],
+          "rate": 0.3,
+          "text": [
+            "GFR holder seg stabil selv om blodtrykket varierer mellom rundt åtti og hundre og åtti.",
+            "Når trykket stiger, trekker den tilførende arteriolen seg sammen av seg selv. Det kalles den myogene responsen.",
+            "I tillegg kjenner macula densa i distale tubulus saltmengden. Får den for mye salt, strammes den tilførende arteriolen. Det kalles tubuloglomerulær feedback."
+          ]
+        },
+        {
+          "id": "2-6",
+          "title": "Clearance og kreatinin",
+          "panel": "filtrasjon",
+          "view": {
+            "mode": "nefron",
+            "hi": ["glom"]
+          },
+          "focus": [],
+          "steps": [3, 3, 3],
+          "text": [
+            "Clearance er hvor mye plasma nyrene renser for et stoff per minutt.",
+            "Kreatinin kommer fra musklene, filtreres fritt og tas nesten ikke tilbake. Derfor brukes det til å anslå GFR.",
+            "Når GFR faller, stiger kreatinin i blodet. Det er grunnlaget for eGFR i blodprøvesvarene."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Proksimale tubulus",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "3-1",
+          "title": "Arbeidshesten",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["pt"]
+          },
+          "focus": [],
+          "range": [0.8, 3.2],
+          "pin": 2.4,
+          "rate": 0.4,
+          "text": [
+            "Proksimale tubulus tar tilbake rundt to tredjedeler av natrium og vann.",
+            "Natrium-kalium-pumpen på baksiden av cellene holder natrium lavt inne i cellen, og natrium strømmer inn fra filtratet.",
+            "Vann følger etter med osmose, så væsken blir verken mer eller mindre konsentrert.",
+            "Se at volumet faller til rundt trettifem prosent, mens osmolaliteten holder seg på tre hundre."
+          ]
+        },
+        {
+          "id": "3-2",
+          "title": "Glukose og transportmaksimum",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["pt"]
+          },
+          "focus": ["glukose"],
+          "range": [0.8, 3.2],
+          "rate": 0.4,
+          "text": [
+            "All glukosen og alle aminosyrene tas tilbake her, med natrium som drivkraft, gjennom transportøren SGLT2.",
+            "Men transportørene har en grense. Over rundt ti millimol per liter i blodet blir de mettet.",
+            "Da kommer glukose i urinen, slik vi ser ved ubehandlet diabetes.",
+            "Legemidler som hemmer SGLT2 bruker dette til å senke blodsukkeret."
+          ]
+        },
+        {
+          "id": "3-3",
+          "title": "Sekresjon",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["pt"]
+          },
+          "focus": [],
+          "range": [0.8, 3.2],
+          "rate": 0.4,
+          "text": [
+            "Proksimale tubulus skiller også ut stoffer aktivt fra blodet til filtratet.",
+            "Det gjelder mange legemidler, som penicillin, og organiske syrer og baser.",
+            "Her tas også det meste av bikarbonatet tilbake, og syre skilles ut."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Henles sløyfe",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "4-1",
+          "title": "Den nedadgående delen",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["dl"]
+          },
+          "focus": [],
+          "range": [3.2, 4.6],
+          "pin": 4.5,
+          "rate": 0.3,
+          "text": [
+            "Den nedadgående delen går dypt ned i margen, der vevet er saltere.",
+            "Veggen slipper vann gjennom, men lite salt.",
+            "Vann trekkes derfor ut, og filtratet blir mer og mer konsentrert, opp mot tolv hundre milliosmol helt nederst."
+          ]
+        },
+        {
+          "id": "4-2",
+          "title": "Den tykke oppadgående delen",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["atl", "tal"]
+          },
+          "focus": [],
+          "range": [4.6, 6.3],
+          "pin": 5.8,
+          "rate": 0.3,
+          "text": [
+            "På vei opp igjen blir veggen tett for vann.",
+            "I den tykke delen pumper transportøren NKCC2 natrium, kalium og klorid ut i vevet.",
+            "Filtratet blir da fortynnet, ned mot hundre milliosmol, mens vevet rundt blir saltere.",
+            "Vanndrivende legemidler som furosemid hemmer NKCC2, og gir mye urin."
+          ]
+        },
+        {
+          "id": "4-3",
+          "title": "Motstrømsprinsippet",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["dl", "atl", "tal"]
+          },
+          "focus": ["alle"],
+          "range": [3.2, 6.3],
+          "rate": 0.4,
+          "text": [
+            "De to delene av sløyfen går i hver sin retning tett inntil hverandre.",
+            "Saltet som pumpes ut fra den oppadgående delen, trekker vann ut av den nedadgående. Slik forsterkes gradienten trinn for trinn.",
+            "Urea bidrar også til den høye konsentrasjonen innerst i margen.",
+            "Blodårene i margen, vasa recta, går også i sløyfer, så blodet ikke vasker bort gradienten."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Distale tubulus og samlerøret",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "5-1",
+          "title": "Distale tubulus",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["dt"]
+          },
+          "focus": [],
+          "range": [6.3, 7.4],
+          "rate": 0.3,
+          "text": [
+            "Distale tubulus tar tilbake rundt fem prosent av natriumet, med transportøren NCC.",
+            "Tiazider, en vanlig blodtrykksmedisin, hemmer NCC.",
+            "Her tas også kalsium tilbake, styrt av parathyreoideahormon."
+          ]
+        },
+        {
+          "id": "5-2",
+          "title": "Aldosteron",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["cd"]
+          },
+          "focus": [],
+          "range": [7.4, 10],
+          "rate": 0.4,
+          "text": [
+            "I samlerøret finjusteres natrium og kalium.",
+            "Aldosteron fra binyrebarken øker antallet natriumkanaler, ENaC, i hovedcellene.",
+            "Mer natrium tas tilbake, og kalium skilles ut i urinen.",
+            "Spironolakton blokkerer aldosteron, og sparer kalium."
+          ]
+        },
+        {
+          "id": "5-3",
+          "title": "ADH og konsentrert urin",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["cd"]
+          },
+          "focus": [],
+          "range": [7.4, 10],
+          "pin": 9.8,
+          "rate": 0.4,
+          "text": [
+            "Antidiuretisk hormon, ADH, kommer fra baklappen av hypofysen når vi mangler vann.",
+            "ADH setter vannkanaler, akvaporin 2, inn i samlerøret.",
+            "Samlerøret går gjennom den salte margen, og vann trekkes ut.",
+            "Urinen kan bli opptil fire ganger så konsentrert som blodet, og under én prosent av filtratet blir igjen."
+          ]
+        },
+        {
+          "id": "5-4",
+          "title": "Uten ADH",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["cd"]
+          },
+          "focus": ["utenADH", "begge"],
+          "range": [6.3, 10],
+          "rate": 0.4,
+          "text": [
+            "Når vi har drukket mye, stopper ADH-utskillelsen.",
+            "Da er samlerøret tett for vann, og den fortynnede væsken fra Henles sløyfe renner rett ut.",
+            "Urinen kan bli helt ned mot femti milliosmol, og mengden kan bli flere liter.",
+            "Ved diabetes insipidus mangler ADH eller virkningen av det, og pasienten tisser store mengder fortynnet urin."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Hormoner og blodtrykk",
+      "stage": "Punkt for punkt",
+      "ch": [
+        {
+          "id": "6-1",
+          "title": "Renin",
+          "panel": "raas",
+          "view": {
+            "mode": "nefron",
+            "hi": ["glom", "tal"]
+          },
+          "focus": ["jga"],
+          "steps": [0, 0, 1],
+          "text": [
+            "Ved nyreporten til hvert nefron ligger det juxtaglomerulære apparatet, der distale tubulus berører arteriolene.",
+            "Cellene der skiller ut renin når blodtrykket faller, når macula densa merker lite salt, eller når sympatikus stimulerer.",
+            "Renin setter i gang en kjede som ender med høyere blodtrykk."
+          ]
+        },
+        {
+          "id": "6-2",
+          "title": "Angiotensin II",
+          "panel": "raas",
+          "view": {
+            "mode": "nyrer",
+            "hi3d": ["nyren-h", "nyren-v"]
+          },
+          "focus": ["ace"],
+          "fs": [
+            [],
+            [],
+            [],
+            ["ace"]
+          ],
+          "steps": [1, 1, 2, 3],
+          "text": [
+            "Renin gjør angiotensinogen fra leveren om til angiotensin I.",
+            "Enzymet ACE, mest i lungene, gjør det om til angiotensin II.",
+            "Angiotensin II trekker sammen blodårene, og får binyrebarken til å skille ut aldosteron. Det øker også ADH og tørste.",
+            "Til sammen stiger blodtrykket. ACE-hemmere, en vanlig blodtrykksmedisin, stopper dette trinnet."
+          ]
+        },
+        {
+          "id": "6-3",
+          "title": "ANP er motvekten",
+          "panel": "raas",
+          "view": {
+            "mode": "nyrer",
+            "hi3d": ["nyren-h", "nyren-v"]
+          },
+          "focus": ["anp"],
+          "steps": [3, 3, 3],
+          "text": [
+            "Når forkamrene i hjertet strekkes av for mye blod, skiller de ut atrialt natriuretisk peptid, ANP.",
+            "ANP øker GFR og hemmer reabsorpsjonen av natrium.",
+            "Mer salt og vann går ut i urinen, og blodvolumet faller."
+          ]
+        },
+        {
+          "id": "6-4",
+          "title": "Erytropoietin og vitamin D",
+          "panel": "nefron",
+          "view": {
+            "mode": "nyrer",
+            "hi3d": ["nyren-h", "nyren-v"]
+          },
+          "focus": [],
+          "range": [0, 10],
+          "rate": 0.6,
+          "text": [
+            "Nyrene kjenner oksygeninnholdet i blodet. Ved lite oksygen lager de erytropoietin, EPO, som gir flere røde blodceller.",
+            "Nyrene gjør også vitamin D om til den aktive formen, kalsitriol, som øker opptaket av kalsium.",
+            "Ved kronisk nyresvikt får pasienten derfor ofte blodmangel og svake bein."
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Oppsummering",
+      "stage": "Til slutt",
+      "ch": [
+        {
+          "id": "7-1",
+          "title": "Fra plasma til urin",
+          "panel": "nefron",
+          "view": {
+            "mode": "nefron",
+            "hi": ["glom", "pt", "dl", "atl", "tal", "dt", "cd"]
+          },
+          "focus": [],
+          "rate": 0.8,
+          "text": [
+            "Rundt hundre og åtti liter filtrat blir til halvannen liter urin hvert døgn.",
+            "Over nittini prosent av vannet tas altså tilbake.",
+            "Proksimale tubulus gjør grovarbeidet, Henles sløyfe lager gradienten, og samlerøret bestemmer den endelige urinen."
+          ]
+        },
+        {
+          "id": "7-2",
+          "title": "Det viktigste å huske",
+          "panel": "nefron",
+          "view": {
+            "mode": "nyrer",
+            "hi3d": ["nyren-h", "nyren-v", "nyrebekkenet-h", "nyrebekkenet-v", "urinlederen-h", "urinlederen-v", "urinblaeren"]
+          },
+          "focus": [],
+          "range": [0, 10],
+          "rate": 0.8,
+          "text": [
+            "GFR er rundt hundre og tjuefem milliliter i minuttet, drevet av et netto filtrasjonstrykk på rundt ti.",
+            "To tredjedeler tas tilbake i proksimale tubulus, sammen med all glukosen.",
+            "Aldosteron styrer natrium, og ADH styrer vann.",
+            "Repeter gjerne med kortene under."
+          ]
+        }
+      ]
+    }
+  ],
+  "cards": [
+    [
+      "Hva er normal GFR?",
+      "Rundt 125 ml/min, eller rundt 180 liter i døgnet."
+    ],
+    [
+      "Hvilke krefter bestemmer filtrasjonen i glomerulus?",
+      "Blodtrykket i glomerulus (~55 mmHg) ut, mot trykket i Bowmans rom (~15) og onkotisk trykk (~30). Netto ~10 mmHg."
+    ],
+    [
+      "Hvilke tre lag har filtrasjonsbarrieren?",
+      "Endotelet med fenestrasjoner, basalmembranen og podocyttene med fotutløpere og filtrasjonsspalter."
+    ],
+    [
+      "Hvor mye natrium og vann tas tilbake i proksimale tubulus?",
+      "Rundt 65 %, og væsken forblir isoosmotisk (~300 mOsm/kg)."
+    ],
+    [
+      "Når kommer det glukose i urinen?",
+      "Når blodsukkeret er over rundt 10 mmol/L og transportørene (SGLT2) i proksimale tubulus blir mettet."
+    ],
+    [
+      "Hva er spesielt med den nedadgående og den tykke oppadgående delen av Henles sløyfe?",
+      "Den nedadgående slipper vann ut, men lite salt. Den tykke oppadgående pumper NaCl ut med NKCC2, men er tett for vann."
+    ],
+    [
+      "Hvor virker furosemid, tiazider og spironolakton?",
+      "Furosemid: NKCC2 i den tykke oppadgående delen. Tiazider: NCC i distale tubulus. Spironolakton: blokkerer aldosteron i samlerøret."
+    ],
+    [
+      "Hva gjør aldosteron i nyren?",
+      "Øker reabsorpsjonen av natrium (ENaC) og utskillelsen av kalium i samlerøret."
+    ],
+    [
+      "Hva gjør ADH i nyren?",
+      "Setter akvaporin 2 inn i samlerøret, så vann trekkes ut i den salte margen og urinen blir konsentrert."
+    ],
+    [
+      "Hvor konsentrert og hvor fortynnet kan urinen bli?",
+      "Fra rundt 50 til rundt 1200 mOsm/kg."
+    ],
+    [
+      "Hva utløser reninutskillelse?",
+      "Lavt perfusjonstrykk i nyren, lite NaCl ved macula densa og sympatisk stimulering (β1)."
+    ],
+    [
+      "Hva gjør angiotensin II?",
+      "Trekker sammen blodårene, øker aldosteron, ADH og tørste, og øker natriumopptaket i proksimale tubulus."
+    ],
+    [
+      "Hva er tubuloglomerulær feedback?",
+      "Macula densa kjenner NaCl i distale tubulus. Mye NaCl gir sammentrekning av den tilførende arteriolen, og GFR faller."
+    ],
+    [
+      "Hvorfor brukes kreatinin til å anslå GFR?",
+      "Det lages jevnt i musklene, filtreres fritt og tas nesten ikke tilbake. Lav GFR gir høy kreatinin."
+    ],
+    [
+      "Hvilke hormoner lager nyrene?",
+      "Renin, erytropoietin (EPO) og aktivt vitamin D (kalsitriol)."
+    ],
+    {
+      "no": "Nyren",
+      "la": "Ren",
+      "d": "Det greske ordet er nephros, som i nefron og nefrologi."
+    },
+    {
+      "no": "Nyrebarken",
+      "la": "Cortex renalis",
+      "d": "Det ytre laget, der glomeruli ligger."
+    },
+    {
+      "no": "Nyremargen",
+      "la": "Medulla renalis",
+      "d": "Det indre laget med Henles sløyfer og samlerør."
+    },
+    {
+      "no": "Nyrepyramidene",
+      "la": "Pyramides renales",
+      "d": "Kjegleformede deler av margen med spissen mot nyrebegrene."
+    },
+    {
+      "no": "Nyrebegrene",
+      "la": "Calices renales",
+      "d": "Samler urinen fra pyramidenes spisser."
+    },
+    {
+      "no": "Nyrebekkenet",
+      "la": "Pelvis renalis",
+      "d": "Samler urinen fra nyrebegrene og fører den til urinlederen."
+    },
+    {
+      "no": "Urinlederen",
+      "la": "Ureter",
+      "d": "Fører urinen fra nyrebekkenet til urinblæren."
+    },
+    {
+      "no": "Urinblæren",
+      "la": "Vesica urinaria",
+      "d": "Lagrer urinen."
+    },
+    {
+      "no": "Urinrøret",
+      "la": "Urethra",
+      "d": "Fører urinen ut fra blæren."
+    },
+    {
+      "no": "Nyrearterien",
+      "la": "Arteria renalis",
+      "d": "Fører blod fra aorta til nyren."
+    },
+    {
+      "no": "Bowmans kapsel",
+      "la": "Capsula glomerularis",
+      "d": "Kapselen rundt glomerulus som fanger opp filtratet."
+    },
+    {
+      "no": "Proksimale tubulus",
+      "la": "Tubulus contortus proximalis",
+      "d": "Tar tilbake rundt to tredjedeler av salt og vann, og all glukosen."
+    },
+    {
+      "no": "Henles sløyfe",
+      "la": "Ansa nephroni",
+      "d": "Sløyfen som lager saltgradienten i margen."
+    },
+    {
+      "no": "Distale tubulus",
+      "la": "Tubulus contortus distalis",
+      "d": "Finjusterer natrium og kalsium."
+    },
+    {
+      "no": "Samlerøret",
+      "la": "Tubulus colligens",
+      "d": "Bestemmer den endelige urinen, styrt av ADH og aldosteron."
+    },
+    {
+      "no": "Det juxtaglomerulære apparatet",
+      "la": "Apparatus juxtaglomerularis",
+      "d": "Macula densa og reninproduserende celler ved arteriolene."
+    },
+    {
+      "no": "Den tilførende arteriolen",
+      "la": "Arteriola glomerularis afferens",
+      "d": "Fører blodet inn i glomerulus."
+    },
+    {
+      "no": "Binyren",
+      "la": "Glandula suprarenalis",
+      "d": "Sitter oppå nyren, og barken lager aldosteron."
+    }
+  ]
+}
