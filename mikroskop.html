@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikroskop · Kroppens Oppbygning og Funksjon</title>
+<meta name="description" content="Ekte mikroskopbilder av vevet i organene, i mapper etter organsystem, med navn på norsk og latin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="felles.css">
+<style>
+.mappe .la{color:var(--mute);font-size:16px;margin-top:1px}
+.lesehjelp{margin-top:64px;border-top:1px solid var(--line);padding-top:8px}
+.lesehjelp dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:0}
+.lesehjelp dt{font-weight:650}
+.lesehjelp dd{margin:2px 0 0;color:var(--mute)}
+
+/* Ett preparat: bildet stort, strukturene ved siden av */
+.preparat{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px 40px;align-items:start}
+.sidebred{max-width:1560px;padding-top:24px}
+.glass{position:relative;height:min(72vh,calc(100dvh - var(--hdr) - 110px));min-height:380px;background:var(--stage);border-radius:16px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.glass.drar{cursor:grabbing}
+.glass .plan{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.glass img{display:block;width:100%;height:100%;pointer-events:none}
+.merke{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border-radius:50%;border:2px solid #fff;background:var(--ink);color:#fff;font-size:14px;font-weight:650;line-height:26px;text-align:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.45)}
+.merke::before{content:"";position:absolute;inset:-9px}
+.merke[aria-pressed=true]{background:#ffd84a;color:#0f2126;border-color:#0f2126;z-index:2}
+.merkenavn{position:absolute;left:0;top:0;z-index:3;padding:5px 11px;border-radius:8px;background:#ffd84a;color:#0f2126;font-weight:650;font-size:15px;line-height:1.25;pointer-events:none;max-width:240px;width:max-content}
+.merkenavn i{display:block;font-weight:400;font-size:14px}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:4}
+.zoom button{min-width:44px;height:44px;padding:0 12px;border:0;border-radius:10px;background:rgba(18,24,27,.86);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.zoom button:hover{background:#000}
+.zoom .hele{font-size:15px;font-weight:550}
+.laster{position:absolute;inset:0;display:grid;place-items:center;color:#c8d3d6}
+.under{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.under .hoyre{margin-left:auto;display:flex;gap:10px}
+.om h1{margin:0;font-size:32px;line-height:1.1;letter-spacing:-.02em;font-weight:650}
+.om .la{font-size:19px;color:var(--mute);margin:2px 0 0}
+.om p{margin:14px 0 0;text-wrap:pretty}
+.om .farging{color:var(--mute);font-size:15px}
+.om h2{font-size:19px;margin:26px 0 6px;letter-spacing:-.01em}
+.strukturer{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.strukturer li{border-bottom:1px solid var(--line)}
+.strukturer button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;text-align:left;border:0;background:none;padding:11px 6px;cursor:pointer}
+.strukturer button:hover{background:var(--hover)}
+.strukturer .nr{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:650;line-height:26px;text-align:center}
+.strukturer [aria-pressed=true] .nr{background:#ffd84a;color:#0f2126}
+.strukturer b{font-weight:650}
+.strukturer .la{color:var(--mute)}
+.strukturer small{display:block;font-size:15px;color:var(--mute);line-height:1.45}
+.kilde{margin-top:26px!important;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.kilde a{color:var(--accInk)}
+@media(max-width:1000px){
+  .preparat{grid-template-columns:minmax(0,1fr)}
+  .glass{height:58svh;min-height:320px}
+  .lesehjelp dl{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .sidebred{padding-top:14px}
+  .glass{margin:0 calc(-1*max(4vw,16px));border-radius:0}
+  .under .hoyre{margin-left:0}
+}
+</style>
+</head>
+<body>
+<script src="meny.js"></script>
+<main class="side" id="side"><p>Laster …</p></main>
+
+<script type="module">
+/* Mikroskopbilder av vevet, i mapper. Alt innhold ligger i mikroskop.json, bildene i bilder/mikroskop/.
+   Adresser: #mappe-<id> åpner en mappe, #<id> åpner et preparat (brukes av søket). */
+const side = document.getElementById('side');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const D = await (await fetch('mikroskop.json')).json();
+const iMappe = id => D.snitt.filter(s => s.mappe === id);
+const kort = (href, id, no, la, tekst, meta, i) => `<a class="mappe" href="${href}"><span class="mappe-bilde"><img src="bilder/mikroskop/${id}-liten.webp" width="720" height="480" alt=""${i > 2 ? ' loading="lazy"' : ''} decoding="async"></span><b>${esc(no)}</b><span class="la">${esc(la)}</span><span class="t">${esc(tekst)}</span>${meta ? `<span class="m">${meta}</span>` : ''}</a>`;
+let rydd = () => {};
+
+function oversikt(){
+  document.title = 'Mikroskop · Kroppens Oppbygning og Funksjon';
+  side.className = 'side';
+  side.innerHTML = `<div class="sidehode"><h1>Vevet i mikroskopet</h1><p>Ekte bilder av vev, i én mappe per organsystem. Velg en mappe og ta ett preparat om gangen.</p></div>
+    <div class="mapper">${D.mapper.map((m, i) => { const l = iMappe(m.id); return kort('#mappe-' + m.id, m.bilde || l[0].id, m.no, m.la, m.om, l.length + ' preparater', i); }).join('')}</div>
+    <section class="lesehjelp"><h2 class="overskrift">Slik leser du et snitt</h2><dl>${D.lesehjelp.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`;
+}
+
+function mappe(m){
+  document.title = m.no + ' i mikroskopet · Kroppens Oppbygning og Funksjon';
+  side.className = 'side';
+  side.innerHTML = `<p class="sti"><a href="#">Mikroskop</a></p><div class="sidehode"><h1>${esc(m.no)}</h1><p><span class="la">${esc(m.la)}</span>. ${esc(m.om)}</p></div>
+    <div class="mapper">${iMappe(m.id).map((s, i) => kort('#' + s.id, s.id, s.no, s.la, s.kort, '', i)).join('')}</div>`;
+}
+
+function preparat(s){
+  const m = D.mapper.find(x => x.id === s.mappe), l = iMappe(m.id), n = l.indexOf(s), forrige = l[n - 1], neste = l[n + 1];
+  document.title = s.no + ' i mikroskopet · Kroppens Oppbygning og Funksjon';
+  side.className = 'side sidebred';
+  const k = s.kilde;
+  side.innerHTML = `<p class="sti"><a href="#">Mikroskop</a> / <a href="#mappe-${m.id}">${esc(m.no)}</a></p>
+  <div class="preparat"><div>
+    <div class="glass" id="glass" tabindex="0" role="group" aria-label="Mikroskopbilde av ${esc(s.no.toLowerCase())}. Zoom med pluss og minus, flytt med piltastene.">
+      <div class="laster" id="laster">Laster bildet …</div>
+      <div class="plan" id="plan"><img id="bilde" alt="${esc(s.kort)}" width="${s.w}" height="${s.h}"></div>
+      <div id="merker"></div>
+      <div class="zoom"><button type="button" class="hele" data-z="0">Hele bildet</button><button type="button" data-z="-1" aria-label="Zoom ut">−</button><button type="button" data-z="1" aria-label="Zoom inn">+</button></div>
+    </div>
+    <div class="under"><button class="knapp lys" type="button" id="test" aria-pressed="false">Skjul navnene</button>
+      <span class="hoyre">${forrige ? `<a class="knapp lys" href="#${forrige.id}">Forrige</a>` : ''}${neste ? `<a class="knapp" href="#${neste.id}">Neste: ${esc(neste.no)}</a>` : `<a class="knapp" href="#mappe-${m.id}">Til mappen</a>`}</span></div>
+  </div>
+  <div class="om"><h1>${esc(s.no)}</h1><p class="la">${esc(s.la)}</p><p>${esc(s.f)}</p><p><strong>Kjennes igjen på:</strong> ${esc(s.kjenn)}</p>
+    <h2>Finn i bildet</h2><ol class="strukturer" id="liste"></ol>
+    <p class="farging">${esc(s.farging)}</p>
+    <p class="kilde">Bilde: <a href="${esc(k.url)}">${esc(k.tittel)}</a> av ${esc(k.av)}, <a href="${esc(k.lisensurl)}">${esc(k.lisens)}</a>. Bildet er skalert ned og navnene er lagt til her.</p>
+  </div></div>`;
+
+  const glass = document.getElementById('glass'), plan = document.getElementById('plan'), lag = document.getElementById('merker'), liste = document.getElementById('liste'), testKnapp = document.getElementById('test'), img = document.getElementById('bilde');
+  let valgt = -1, test = false; const vist = new Set();
+  img.onload = () => document.getElementById('laster')?.remove();
+  img.onerror = () => { const e = document.getElementById('laster'); if (e) e.textContent = 'Bildet kunne ikke lastes. Prøv å laste siden på nytt.'; };
+  img.src = `bilder/mikroskop/${s.id}.webp`;
+
+  lag.innerHTML = s.merker.map((x, i) => `<button type="button" class="merke" data-i="${i}">${i + 1}</button>`).join('') + '<div class="merkenavn" hidden></div>';
+  const boble = lag.lastElementChild, knapper = [...lag.querySelectorAll('.merke')];
+  const apen = i => !test || vist.has(i);
+  function tegnListe(){
+    liste.innerHTML = s.merker.map((x, i) => `<li><button type="button" data-i="${i}" aria-pressed="${i === valgt}"><span class="nr">${i + 1}</span><span>${apen(i) ? `<b>${esc(x.no)}</b> <span class="la">${esc(x.la)}</span><small>${esc(x.t)}</small>` : '<b>Hva er dette?</b><small>Tenk selv, og trykk for å se svaret.</small>'}</span></button></li>`).join('');
+    knapper.forEach((b, i) => { b.setAttribute('aria-pressed', i === valgt); b.setAttribute('aria-label', apen(i) ? x2(i) : `Struktur ${i + 1}, navnet er skjult`); });
+    boble.hidden = valgt < 0; if (valgt >= 0) boble.innerHTML = `${esc(s.merker[valgt].no)}<i class="la">${esc(s.merker[valgt].la)}</i>`;
+  }
+  const x2 = i => s.merker[i].no;
+
+  /* Zoom og flytting: v er skala, x og y er bildets hjørne i ruten */
+  let v = 1, x = 0, y = 0, min = 1, B = 0, H = 0;
+  const maks = () => Math.max(min * 6, 1.6);
+  function sett(){
+    v = Math.min(maks(), Math.max(min, v)); const w = s.w * v, h = s.h * v;
+    x = w <= B ? (B - w) / 2 : Math.min(0, Math.max(B - w, x)); y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, y));
+    plan.style.width = s.w + 'px'; plan.style.height = s.h + 'px'; plan.style.transform = `translate(${x}px,${y}px) scale(${v})`;
+    s.merker.forEach((m, i) => { knapper[i].style.transform = `translate(${x + m.x * w}px,${y + m.y * h}px)`; });
+    if (valgt >= 0){ const m = s.merker[valgt], px = x + m.x * w, py = y + m.y * h, bw = boble.offsetWidth, bh = boble.offsetHeight;
+      const tx = Math.min(B - bw - 8, Math.max(8, px - bw / 2)), ty = py - bh - 22 < 8 ? py + 22 : py - bh - 22; boble.style.transform = `translate(${tx}px,${ty}px)`; }
+  }
+  // Hele bildet fyller ruten. Er formen veldig ulik ruten, kan noe ligge utenfor til du drar
+  function mal(forst){ const f = v / min; B = glass.clientWidth; H = glass.clientHeight; min = Math.min(B / s.w, H / s.h); v = forst ? min : min * f; sett(); }
+  function zoom(f, cx = B / 2, cy = H / 2){ const g = v; v = Math.min(maks(), Math.max(min, v * f)); x = cx - (cx - x) * v / g; y = cy - (cy - y) * v / g; sett(); }
+  function velg(i, flytt){
+    valgt = i === valgt && !flytt ? -1 : i; if (valgt >= 0) vist.add(valgt);
+    tegnListe();
+    if (valgt >= 0 && flytt){ const m = s.merker[i]; if (v < min * 1.8) v = min * 1.8; x = B / 2 - m.x * s.w * v; y = H / 2 - m.y * s.h * v; }
+    sett();
+  }
+  liste.onclick = e => { const b = e.target.closest('button'); if (!b) return; velg(+b.dataset.i, true); liste.querySelector(`[data-i="${b.dataset.i}"]`).focus({preventScroll:true}); if (innerWidth <= 1000) glass.scrollIntoView({block:'nearest'}); };
+  testKnapp.onclick = () => { test = !test; vist.clear(); valgt = -1; testKnapp.textContent = test ? 'Vis navnene' : 'Skjul navnene'; testKnapp.setAttribute('aria-pressed', test); tegnListe(); sett(); };
+  glass.addEventListener('click', e => { const z = e.target.closest('[data-z]'), b = e.target.closest('.merke'); if (z){ +z.dataset.z ? zoom(+z.dataset.z > 0 ? 1.5 : 1 / 1.5) : (v = min, sett()); } else if (b) velg(+b.dataset.i); });
+  glass.addEventListener('wheel', e => { e.preventDefault(); const r = glass.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
+  glass.addEventListener('keydown', e => { const p = {ArrowLeft:[60, 0], ArrowRight:[-60, 0], ArrowUp:[0, 60], ArrowDown:[0, -60]}[e.key]; if (p){ x += p[0]; y += p[1]; sett(); } else if (e.key === '+' || e.key === '=') zoom(1.4); else if (e.key === '-') zoom(1 / 1.4); else return; e.preventDefault(); });
+  const F = new Map();
+  glass.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; F.set(e.pointerId, [e.clientX, e.clientY]); glass.setPointerCapture(e.pointerId); glass.classList.add('drar'); });
+  glass.addEventListener('pointermove', e => {
+    const a = F.get(e.pointerId); if (!a) return; const for_ = [...F.values()].map(p => [...p]);
+    F.set(e.pointerId, [e.clientX, e.clientY]);
+    if (F.size === 1){ x += e.clientX - a[0]; y += e.clientY - a[1]; sett(); return; }
+    const na = [...F.values()], av = p => Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) || 1, mi = p => [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], r = glass.getBoundingClientRect(), q = mi(na), o = mi(for_);
+    x += q[0] - o[0]; y += q[1] - o[1]; zoom(av(na) / av(for_), q[0] - r.left, q[1] - r.top);
+  });
+  const slipp = e => { F.delete(e.pointerId); if (!F.size) glass.classList.remove('drar'); };
+  glass.addEventListener('pointerup', slipp); glass.addEventListener('pointercancel', slipp);
+  const ro = new ResizeObserver(() => mal()); tegnListe(); mal(true); ro.observe(glass);
+  rydd = () => ro.disconnect();
+}
+
+function vis(){
+  rydd(); rydd = () => {};
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch {}
+  const m = h.startsWith('mappe-') && D.mapper.find(x => x.id === h.slice(6)), s = D.snitt.find(x => x.id === h);
+  s ? preparat(s) : m ? mappe(m) : oversikt();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', vis); vis();
+</script>
+</body>
+</html>
