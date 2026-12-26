@@ -4,7 +4,7 @@ import { lager, status, sett, beregn, omTid, tell } from './lagring.js';
 import { sjekkNavn } from './navn.js';
 
 const MODULES = [
-  {navn:'Skjelett', href:'skjelett.html'}, {navn:'Muskler', href:'muskler.html'}, {navn:'Organer', href:'organer.html'}, {navn:'Blodårer', href:'blodarer.html'},
+  {navn:'Skjelett', href:'skjelett.html'}, {navn:'Muskler', href:'muskler.html'}, {navn:'Organer', href:'organer.html'}, {navn:'Blodårer', href:'blodarer.html'}, {navn:'Nerver', href:'nerver.html'},
   {navn:'Fysiologi', href:'fysiologi.html'}, {navn:'Oppgaver', href:'oppgaver.html', her:true}, {navn:'Flashkort', href:'flashkort.html'},
   {navn:'Farmakologi'}, {navn:'Sykdomslære'},
 ];

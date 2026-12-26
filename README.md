@@ -1,6 +1,6 @@
 # Kroppen
 
-En læringsnettside om menneskekroppen. Moduler så langt: et interaktivt 3D-skjelett med alle 206 bein, 3D-muskler (186 muskler og sener) i lag fra ytterst til dypt, med utspring, feste, funksjon og nerve, og 3D-organer (over 100 organer og strukturer fra hjernen til bekkenet, med mann- og kvinnemodell) med realistisk vevsutseende, og 3D-blodårer (104 arterier og vener med navn, resten av åretreet uten navn). Alle har oppgaver der du klikker eller skriver navnet, på norsk eller latin.
+En læringsnettside om menneskekroppen. Moduler så langt: et interaktivt 3D-skjelett med alle 206 bein, 3D-muskler (186 muskler og sener) i lag fra ytterst til dypt, med utspring, feste, funksjon og nerve, og 3D-organer (over 100 organer og strukturer fra hjernen til bekkenet, med mann- og kvinnemodell) med realistisk vevsutseende, og 3D-blodårer (104 arterier og vener med navn, resten av åretreet uten navn), og 3D-nerver (72 nerver og strukturer med navn, farget etter motorisk, sensorisk, blandet og autonom). Alle har oppgaver der du klikker eller skriver navnet, på norsk eller latin.
 
 ## Kjøre lokalt
 Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m http.server`, og åpne http://localhost:8000.
@@ -18,6 +18,9 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `organs.json` og `organs.bin` – navn, forklaringer og geometri for organene (gzip)
 - `blodarer.html` – 3D-blodårene med oppgaver, filter for arterier og vener
 - `vessels.json` og `vessels.bin` – navn, forklaringer og geometri for blodårene (gzip)
+- `nerver.html` – 3D-nervene med oppgaver, filter for motoriske, sensoriske, blandede og autonome nerver
+- `nerves.json` og `nerves.bin` – navn, forklaringer og geometri for nervene (gzip)
+- `tools/nerver_*.py` – skriptene som henter nervene fra Z-Anatomy, velger hvilke som får navn (`nerver_definisjoner.py`), tegner dem som mangler og pakker dem
 - `tools/blodarer_*.py` – skriptene som henter blodårene fra Z-Anatomy, velger hvilke som får navn (`blodarer_definisjoner.py`) og pakker dem
 - `tools/organer_*.py` – skriptene som henter organene fra Z-Anatomy, lager de kvinnelige kjønnsorganene og endetarmen (`organer_kvinne.py`) og pakker dem
 - `rask.js` – felles ytelseshjelp for muskel- og organsidene: lett bilde mens modellen beveger seg (forenklede nett, tilpasset oppløsning), full kvalitet når den står stille
@@ -31,7 +34,7 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `oppgaver/fag/*.json` – innholdet i oppgavene, én fil per tema. Rett eller legg til oppgaver her. I flervalg står riktig svar først, siden rekkefølgen stokkes på siden
 - `oppgaver/app.js`, `lagring.js`, `navn.js`, `modell.js` – sidene og øktene, repetisjonen (localStorage `kroppen-ov`), retting av skrevne navn, og 3D-visningen
 - `oppgaver/modeller/` – 3D-modellene til oppgavene, pakket fra de andre datafilene med `tools/oppgave_modeller.py`
-- `flashkort.html` – flashkort for bein, muskler, organer og blodårer med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
+- `flashkort.html` – flashkort for bein, muskler, organer, blodårer og nerver med repetisjon: kort du bommer på kommer igjen i samme økt og prioriteres senere, kort du kan kommer etter 1, 3, 7, 14, 30 og 60 dager. Henter navn og fakta fra datafilene, og forklaringene til beina fra `skjelett.html`. Fremgangen lagres i localStorage (`kroppen-kort`) og vises på forsiden.
 
 ## Lisens og kilder
 3D-modellene er fra BodyParts3D, © The Database Center for Life Science, lisensiert under CC BY 4.0
