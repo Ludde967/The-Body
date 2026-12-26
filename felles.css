@@ -5,7 +5,7 @@
 @font-face{font-family:"Source Serif 4";src:url(skrift/source-serif-kursiv.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 :root{color-scheme:light;
   --bg:#f6f8f9;--card:#fff;--ink:#0f2126;--mute:#52646a;--line:#d9e1e4;--hover:#e9eff1;
-  --acc:#0c6470;--accInk:#0a5661;--stage:#12181b;
+  --acc:#0c6470;--accInk:#0a5661;--stage:#141e24;
   --ok:#18804a;--okBg:#e3f4ea;--feil:#c0282f;--feilBg:#fbe8e7;
   --hdr:64px}
 :root:has(.meny-under){--hdr:109px}
@@ -53,6 +53,8 @@ a{color:inherit}
 
 /* Mapper: bilde av det du finner inni, navn og én setning */
 .mapper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+/* Fire mapper blir to og to */
+.mapper:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .mapper.stor{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mappe{display:flex;flex-direction:column;text-decoration:none;border-radius:16px}
 .mappe-bilde{display:block;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:var(--stage)}
@@ -73,7 +75,7 @@ a.mappe:hover b{text-decoration:underline;text-decoration-thickness:2px;text-und
 .kort{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .scene{position:relative;background:var(--stage);color:#e9eef0;border-radius:16px;overflow:hidden}
 
-footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);color:var(--mute);font-size:13px}
+footer{border-top:1px solid var(--line);padding:20px max(4vw,16px,calc((100vw - 1240px)/2 + 4vw));color:var(--mute);font-size:13px}
 footer p{margin:0 0 4px;max-width:110ch}
 
 @media(max-width:900px){
@@ -96,7 +98,7 @@ footer p{margin:0 0 4px;max-width:110ch}
   .meny-alt div a.her{background:var(--ink);border-color:var(--ink);color:#fff}
 }
 @media(max-width:560px){
-  .mapper,.mapper.stor{grid-template-columns:minmax(0,1fr);gap:28px}
+  .mapper,.mapper.stor,.mapper:has(>:nth-child(4):last-child){grid-template-columns:minmax(0,1fr);gap:28px}
   .meny-sok span{display:none}
   .meny-sok{padding:0 11px}
 }

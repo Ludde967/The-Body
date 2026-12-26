@@ -4,388 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kroppens Oppbygning og Funksjon</title>
-<meta name="claude:search" content="Forsiden til en norsk læringsnettside om menneskekroppen: anatomi, muskler, organer, blodårer, nerver, fysiologi, farmakologi og sykdomslære. Fargerike temakort med egne illustrasjoner, snarveier til å fortsette der du slapp eller ta en oppgave, og en oversikt over resultatene dine fra oppgavene. Ser ut som en lys, fargerik læringsportal med et anatomisk kroppskart øverst.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Source+Serif+4:ital,wght@1,400&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Forsiden til en norsk læringsnettside om menneskekroppen: anatomi i 3D, fysiologi med fortalte leksjoner, oppgaver, flashkort og fremgang.">
+<script>if (location.hash === '#fremgang') location.replace('fremgang.html');</script>
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="preload" as="image" href="bilder/forside.webp" imagesrcset="bilder/forside-liten.webp 640w, bilder/forside.webp 1040w" imagesizes="(max-width:900px) 92vw, 540px">
 <style>
-/* VOICE: vennlig og klar, en læringsportal for en student som vil finne fram raskt.
-   IDEA: et anatomisk atlas sin innholdsside, der hvert tema er et fargekodet kapittel.
-   PICTURE: et lagdelt kroppskart i toppen, og en rik illustrasjon per tema.
-   COLOUR and TYPE: dyp petrol i toppen, hvert tema med egen sterk farge; Inter Tight, latin i Source Serif kursiv.
-   LAYOUT: tittel og snarveier med kroppskartet, deretter temakort i rutenett, så fremgang; alt stables på mobil. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f6f4ef,#0f1214);--ink:light-dark(#15191c,#ecebe6);--mute:light-dark(#596068,#a0a6ac);
-  --card:light-dark(#ffffff,#171b1f);--line:light-dark(#e2ded5,#272c31);--hero:#0d3b40;--heroInk:#eef6f3;--acc:#ff6b4a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header.top{background:var(--hero);color:var(--heroInk)}
-.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:14px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px}
-.logo svg{width:34px;height:34px;flex:none}
-.nav nav{display:flex;flex-wrap:wrap;gap:4px}
-.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:#cfe3df}
-.nav nav a:hover{background:rgba(255,255,255,.08);color:#fff}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;padding-block:24px 48px}
-.hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.02;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
-.hero p.lead{font-size:18px;color:#c4dcd7;max-width:52ch;margin:0 0 26px}
-.navsok{display:none;padding:8px;border:0;border-radius:8px;background:none;color:#cfe3df;font:inherit;font-size:15px;cursor:pointer}
-@media(max-width:760px){.navsok{display:block}}
-@media(max-width:560px){.nav nav{gap:0;margin-inline:-6px}.nav nav a,.nav nav .navsok{padding:8px 6px;font-size:14px}}
-.hsok{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;min-height:54px;margin:0 0 12px;padding:10px 16px;border:0;border-radius:14px;background:#fff;color:#4c585c;font:inherit;text-align:left;cursor:text}
-.hsok svg{flex:none;color:#0d3b40}
-.hsok:hover{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
-.short{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px}
-.sc{display:flex;flex-direction:column;gap:2px;text-decoration:none;border-radius:14px;padding:14px 16px;min-height:76px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
-.sc:hover{background:rgba(255,255,255,.12)}
-.sc small{font-size:13px;color:#9fc3bc}
-.sc b{font-size:17px}
-.sc.main{background:var(--acc);border-color:var(--acc);color:#2a0d05}
-.sc.main small{color:#5a2213}
-.sc.main:hover{background:#ff7f62}
-.sc.wide{grid-column:1/-1}
-.body-map{--h:min(560px,72vh);position:relative;margin:0;height:var(--h);display:grid;place-items:center;isolation:isolate}
-.body-map::before{content:"";position:absolute;z-index:-1;width:min(430px,92%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1d6b6c 0,#145457 45%,#11494d 70%,transparent 71%)}
-.body-map img{height:var(--h);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(2,22,24,.55))}
-.body-map .tag{position:absolute;font-size:13px;font-weight:600;color:var(--heroInk);text-decoration:none;background:rgba(9,40,43,.82);border:1px solid #2c6d6d;border-radius:999px;padding:6px 12px;backdrop-filter:blur(4px)}
-.body-map .tag:hover{border-color:var(--acc)}
-.body-map .tl{left:6%;top:30%}.body-map .tr{right:6%;top:22%}.body-map .br{right:4%;top:48%}.body-map .bl{left:3%;top:56%}.body-map .nl{left:16%;top:9%}
-section.band{padding-block:clamp(36px,5vw,64px)}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:22px}
-.head h2{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.02em}
-.head p{margin:0;color:var(--mute);max-width:60ch}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
-.art{background:var(--c);aspect-ratio:3/2;display:grid;place-items:center}
-.art svg{width:100%;height:100%;display:block}
-.cbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cbody h3{margin:0;font-size:22px;line-height:1.15;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cbody p{margin:0;color:var(--mute);font-size:15px}
-.pill{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.pill.open{background:#1f9d5a;color:#fff}
-.pill.soon{background:var(--line);color:var(--mute)}
-.cta{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px}
-.cta a{font-size:14px;font-weight:600;text-decoration:none;border-radius:10px;padding:9px 12px;min-height:40px;display:inline-flex;align-items:center;background:var(--c);color:var(--ci)}
-.cta a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.soon-card{opacity:.92}
-.soon-card .art{filter:saturate(.9)}
-.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.pbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.pbox h3{margin:0 0 4px;font-size:18px}
-.pbox .sub{margin:0 0 12px;color:var(--mute);font-size:14px}
-.prow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
-.prow:first-of-type{border-top:0}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:5px;background:var(--pc,#1f9d5a)}
-.prow{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr))}
-.prow.phead{font-size:12px;color:var(--mute);border-top:0;padding-bottom:0}
-.prow .cell{display:grid;gap:3px}
-.prow .cell small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.pbox .cta{margin:12px 0 0}
-.sum{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
-.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:150px}
-.sum b{display:block;font-size:30px;line-height:1.1}
-.sum span{font-size:13px;color:var(--mute)}
-.empty{color:var(--mute);font-size:15px}
-footer{border-top:1px solid var(--line);padding-block:22px;color:var(--mute);font-size:13px}
-footer p{margin:0 0 4px;max-width:110ch}
-@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:8px}.body-map{--h:360px;order:-1}.prog{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.short{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr));font-size:13px;gap:6px}}
+.topp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:80px}
+.topp h1{margin:0;font-size:clamp(38px,5.2vw,64px);line-height:1;letter-spacing:-.035em;font-weight:650;text-wrap:balance}
+.topp p{margin:20px 0 28px;font-size:19px;color:var(--mute);max-width:44ch;text-wrap:pretty}
+.valg{display:flex;flex-wrap:wrap;gap:12px}
+.stort-sok{display:flex;align-items:center;gap:12px;width:100%;max-width:480px;min-height:56px;margin:0 0 16px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--mute);text-align:left;cursor:text}
+.stort-sok:hover{border-color:var(--mute)}
+.stort-sok svg{flex:none;color:var(--ink)}
+.kropp{margin:0;aspect-ratio:4/5;max-height:min(680px,calc(100vh - 110px));justify-self:end;width:100%}
+.kropp img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.kropp a{position:absolute;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none;color:#fff}
+.kropp a::before,.kropp a.v::after{content:"";width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(20,30,36,.45);flex:none}
+.kropp a.v::before{content:none}
+.kropp span{padding:5px 11px;border-radius:8px;background:rgba(20,30,36,.86)}
+.kropp a:hover span{background:#fff;color:var(--ink)}
+@media(max-width:900px){.topp{grid-template-columns:minmax(0,1fr);margin-bottom:56px}.kropp{justify-self:stretch;aspect-ratio:1;max-height:none}.kropp img{object-position:50% 12%}}
+@media(max-width:560px){.valg .knapp{flex:1 1 100%}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap nav">
-    <a class="logo" href="./">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff6b4a"/><circle cx="20" cy="13" r="5.5" fill="#fff3e6"/><path d="M12 33c0-7 3.6-12 8-12s8 5 8 12" fill="#fff3e6"/><path d="M20 21v12M16 25h8M16.5 28.5h7" stroke="#ff6b4a" stroke-width="1.6" stroke-linecap="round"/></svg>
-      Kroppens Oppbygning og Funksjon</a>
-    <nav aria-label="Hovedmeny"><a href="#temaer">Temaer</a><a href="oppgaver.html">Oppgaver</a><a href="flashkort.html">Flashkort</a><a href="#fremgang">Fremgang</a><button class="navsok" type="button" data-sok>Søk</button></nav>
-  </div>
-  <div class="wrap hero">
+<script src="meny.js?v=3fb586de"></script>
+<main class="side">
+  <section class="topp">
     <div>
-      <h1>Kroppens Oppbygning og Funksjon</h1>
-      <p class="lead">Lær hvordan kroppen er bygd og hvordan den virker, fra skjelettet og musklene til organer, blodårer, nerver, legemidler og sykdom. Utforsk i 3D, og test deg selv med oppgaver.</p>
-      <button class="hsok" type="button" data-sok aria-label="Søk på hele nettsiden"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Søk i bein, muskler, organer, blodårer, nerver og fysiologi</span></button>
-      <div class="short">
-        <a class="sc main" id="continue" href="skjelett.html"><small>Start her</small><b>Utforsk skjelettet</b></a>
-        <a class="sc" href="nerver.html"><small>Nytt</small><b>Utforsk nervene</b></a>
-        <a class="sc wide" id="ovSc" href="oppgaver.html"><small>Oppgaver</small><b>Flervalg, kasuistikker, skriveoppgaver, navn på modellen og eksamen</b></a>
-        <a class="sc wide" id="kortSc" href="flashkort.html"><small>Repeter med flashkort</small><b>Bein, muskler, organer, blodårer og nerver, med repetisjon av det du bommer på</b></a>
-      </div>
+      <h1>Se hvordan kroppen er bygd, og hvordan den virker</h1>
+      <p>Utforsk kroppen i 3D, hør den forklart, og test deg selv på norsk og latin.</p>
+      <button class="stort-sok" type="button" data-sok aria-label="Søk på hele nettsiden"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Søk etter lårbein, femoralis eller systole</span></button>
+      <div class="valg"><a class="knapp" id="fortsett" href="skjelett.html">Start med skjelettet</a><a class="knapp lys" id="repeter" href="flashkort.html" hidden></a></div>
     </div>
-    <figure class="body-map">
-      <img src="bilder/kropp-forside.webp" width="442" height="1100" alt="3D-modell av kroppen: venstre halvdel viser musklene, høyre halvdel viser skjelettet og organene" fetchpriority="high">
-      <figcaption><a class="tag tl" href="muskler.html">Muskler</a><a class="tag tr" href="skjelett.html">Skjelett</a><a class="tag br" href="organer.html">Organer</a><a class="tag bl" href="blodarer.html">Blodårer</a><a class="tag nl" href="nerver.html">Nerver</a></figcaption>
+    <figure class="scene kropp">
+      <img src="bilder/forside.webp" srcset="bilder/forside-liten.webp 640w, bilder/forside.webp 1040w" sizes="(max-width:900px) 92vw, 540px" width="1040" height="1300" fetchpriority="high" alt="3D-modell av overkroppen. Den ene halvdelen viser musklene, den andre viser skjelettet med organene bak ribbeina.">
+      <a class="v" href="muskler.html" style="right:72%;top:51%"><span>Muskler</span></a>
+      <a href="skjelett.html" style="left:60%;top:11%"><span>Skjelett</span></a>
+      <a href="blodarer.html" style="left:54.5%;top:33%"><span>Blodårer</span></a>
+      <a href="organer.html" style="left:60%;top:82%"><span>Organer</span></a>
     </figure>
-  </div>
-</header>
-
-<main>
-  <section class="band wrap" id="temaer" aria-labelledby="tTitle">
-    <div class="head"><h2 id="tTitle">Temaer</h2><p>Velg et tema. Skjelettet, musklene, organene, blodårene, nervene og den første fysiologileksjonen er klare. De andre kommer etter hvert, i samme stil.</p></div>
-    <div class="grid" id="cards"></div>
   </section>
-
-  <section class="band wrap" id="fremgang" aria-labelledby="pTitle" style="padding-top:0">
-    <div class="head"><h2 id="pTitle">Din fremgang</h2><p>Beste resultat fra hver oppgave, lagret i denne nettleseren.</p></div>
-    <div class="sum" id="sum"></div>
-    <div class="prog" id="prog"></div>
-  </section>
+  <div class="mapper" data-mapper="alle"></div>
 </main>
-
-<footer><div class="wrap">
-  <p>3D-modellene i skjelettdelen er fra BodyParts3D, © The Database Center for Life Science, lisensiert under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Illustrasjonene på denne siden er laget for nettstedet. Musklene, organene, blodårene og nervene er fra Z-Anatomy (CC BY-SA 4.0), som også bygger på BodyParts3D. Til læring, ikke klinisk bruk.</p>
-</div></footer>
-
-<!-- Illustrasjoner til temakortene -->
-<template id="art-skjelett">
-<svg viewBox="0 0 300 200" aria-hidden="true"><defs>
-  <linearGradient id="sB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#eadfc4"/><stop offset="1" stop-color="#c4b38d"/></linearGradient>
-  <radialGradient id="sSk" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#e8dcbd"/><stop offset="1" stop-color="#bba77d"/></radialGradient>
-  <radialGradient id="sEye" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#4a3a2c"/><stop offset="1" stop-color="#1c140e"/></radialGradient>
-  <filter id="sSh"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#08312e" flood-opacity=".4"/></filter></defs>
-  <circle cx="150" cy="100" r="88" fill="#2fb3a3" opacity=".35"/>
-  <g filter="url(#sSh)">
-    <g transform="translate(60 2) rotate(-80 150 100) translate(150 100) scale(.82) translate(-150 -100)">
-      <rect x="62" y="91" width="176" height="18" rx="9" fill="url(#sB)"/>
-      <circle cx="62" cy="88" r="14" fill="url(#sB)"/><circle cx="62" cy="112" r="13" fill="url(#sB)"/>
-      <circle cx="238" cy="88" r="13" fill="url(#sB)"/><circle cx="238" cy="112" r="14" fill="url(#sB)"/>
-      <path d="M86 96h128" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-    </g>
-    <g transform="translate(-30 4)">
-    <path d="M150 34c-34 0-56 22-56 52 0 20 9 33 21 40v16c0 7 6 12 13 12h44c7 0 13-5 13-12v-16c12-7 21-20 21-40 0-30-22-52-56-52z" fill="url(#sSk)"/>
-    <path d="M110 70c8-24 40-30 58-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
-    <path d="M150 40c-2 14 4 24 0 36" fill="none" stroke="#b59e72" stroke-width="1.4" opacity=".7"/>
-    <ellipse cx="128" cy="98" rx="15" ry="13" fill="url(#sEye)"/><ellipse cx="172" cy="98" rx="15" ry="13" fill="url(#sEye)"/>
-    <path d="M150 108l-7 16h14z" fill="url(#sEye)"/>
-    <path d="M114 118c6 6 14 6 18 4M186 118c-6 6-14 6-18 4" stroke="#b59e72" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <g fill="#fffdf5" stroke="#c9b892" stroke-width="1"><rect x="126" y="134" width="9" height="12" rx="2"/><rect x="136" y="134" width="9" height="13" rx="2"/><rect x="146" y="134" width="9" height="13" rx="2"/><rect x="156" y="134" width="9" height="13" rx="2"/><rect x="166" y="134" width="9" height="12" rx="2"/></g>
-  </g></g></svg>
-</template>
-<template id="art-muskler">
-<svg viewBox="0 0 300 200" aria-hidden="true"><defs>
-  <linearGradient id="mM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f80"/><stop offset=".5" stop-color="#e2413b"/><stop offset="1" stop-color="#9e1e2a"/></linearGradient>
-  <linearGradient id="mT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#cfc8bb"/></linearGradient>
-  <radialGradient id="mC" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#ff9d8c"/><stop offset="1" stop-color="#c22f34"/></radialGradient>
-  <filter id="mSh"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4a0b10" flood-opacity=".35"/></filter></defs>
-  <circle cx="150" cy="100" r="88" fill="#ffd1c4" opacity=".35"/>
-  <g filter="url(#mSh)" transform="rotate(-14 150 100)">
-    <path d="M30 100c10-4 18-4 26 0" stroke="url(#mT)" stroke-width="10" stroke-linecap="round"/>
-    <path d="M56 100c30-46 130-50 168-8-38 44-138 48-168 8z" fill="url(#mM)"/>
-    <g fill="none" stroke="#ffb3a6" stroke-width="1.3" opacity=".75">
-      <path d="M62 100c36-30 112-34 156-8"/><path d="M64 96c40-38 116-36 150-6"/><path d="M64 104c40 30 116 34 150 0"/>
-      <path d="M70 90c40-32 100-34 136-10"/><path d="M70 110c40 28 100 30 136 6"/><path d="M60 100h164" opacity=".5"/>
-    </g>
-    <path d="M86 78c30-18 80-20 110-4" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
-    <ellipse cx="224" cy="96" rx="14" ry="40" fill="url(#mC)" stroke="#f6e9e3" stroke-width="3"/>
-    <g fill="#ffcfc4" stroke="#b7262e" stroke-width=".8"><circle cx="220" cy="70" r="5"/><circle cx="228" cy="80" r="5"/><circle cx="219" cy="88" r="5.5"/><circle cx="228" cy="98" r="5"/><circle cx="219" cy="106" r="5"/><circle cx="228" cy="114" r="5"/><circle cx="221" cy="124" r="4.5"/></g>
-    <path d="M238 96c10 0 20 2 30 6" stroke="url(#mT)" stroke-width="10" stroke-linecap="round"/>
-  </g></svg>
-</template>
-<template id="art-organer">
-<svg viewBox="0 0 300 200" aria-hidden="true"><defs>
-  <radialGradient id="oL" cx="40%" cy="30%" r="85%"><stop offset="0" stop-color="#ffd0da"/><stop offset=".6" stop-color="#f28aa3"/><stop offset="1" stop-color="#c34a6b"/></radialGradient>
-  <radialGradient id="oH" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ff8a74"/><stop offset=".6" stop-color="#d42a3a"/><stop offset="1" stop-color="#8c1022"/></radialGradient>
-  <linearGradient id="oT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7e8ea"/><stop offset="1" stop-color="#d9bfc5"/></linearGradient>
-  <filter id="oSh"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4b0f2b" flood-opacity=".35"/></filter></defs>
-  <circle cx="150" cy="104" r="88" fill="#ffd6e4" opacity=".35"/>
-  <g filter="url(#oSh)">
-    <rect x="142" y="22" width="16" height="56" rx="7" fill="url(#oT)"/>
-    <g stroke="#c7a5ad" stroke-width="2"><path d="M143 30h14M143 38h14M143 46h14M143 54h14M143 62h14"/></g>
-    <path d="M144 78c-10 4-18 10-26 18M156 78c10 4 18 10 26 18" stroke="url(#oT)" stroke-width="8" stroke-linecap="round" fill="none"/>
-    <path d="M136 72c-34-6-62 20-66 60-4 32 8 52 30 52 22 0 34-18 38-44 2-24 4-48-2-68z" fill="url(#oL)"/>
-    <path d="M164 72c34-6 62 20 66 60 4 32-8 52-30 52-22 0-34-18-38-44-2-24-4-48 2-68z" fill="url(#oL)"/>
-    <g fill="none" stroke="#a63a5a" stroke-width="1.5" stroke-linecap="round" opacity=".6">
-      <path d="M118 96c-10 10-16 22-18 36M110 112l-14 4M106 128l-12 10M182 96c10 10 16 22 18 36M190 112l14 4M194 128l12 10"/></g>
-    <path d="M84 116c4-18 16-32 32-36" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
-    <path d="M150 104c4-8 26-8 30 6 6 22-18 46-32 56-14-10-40-32-32-56 4-14 28-14 34-6z" fill="url(#oH)"/>
-    <path d="M158 104c0-14 8-26 22-28" stroke="#d42a3a" stroke-width="7" stroke-linecap="round" fill="none"/>
-    <path d="M144 104c-2-10-6-18-12-22" stroke="#4a7bd0" stroke-width="6" stroke-linecap="round" fill="none"/>
-    <path d="M128 118c4-6 10-8 16-8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none"/>
-  </g></svg>
-</template>
-<template id="art-blodarer">
-<svg viewBox="0 0 300 200" aria-hidden="true"><defs>
-  <linearGradient id="bA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a6b"/><stop offset=".5" stop-color="#e0302f"/><stop offset="1" stop-color="#9c1220"/></linearGradient>
-  <linearGradient id="bV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fb0ff"/><stop offset=".5" stop-color="#3f63d6"/><stop offset="1" stop-color="#22378f"/></linearGradient>
-  <radialGradient id="bC" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff9384"/><stop offset=".6" stop-color="#d92c36"/><stop offset="1" stop-color="#8f1020"/></radialGradient>
-  <filter id="bSh"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3a0714" flood-opacity=".4"/></filter></defs>
-  <circle cx="150" cy="100" r="88" fill="#ffc9cf" opacity=".3"/>
-  <g filter="url(#bSh)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#3f63d6"><path d="M126 200C128 150 124 110 126 62" stroke="url(#bV)" stroke-width="17"/>
-      <path d="M126 70C122 48 104 40 84 30M126 66c0-20 2-34-4-54" stroke-width="8"/><path d="M125 120c-18 2-34 10-52 8M126 158c-16 4-26 18-44 22" stroke-width="7"/>
-      <path d="M84 30c-12-4-20-2-32-8M73 128c-10 0-16 6-28 4M73 128c-8-4-14-12-24-14M82 180c-8 2-12 8-20 10" stroke-width="4"/></g>
-    <g stroke="#d92c36"><path d="M168 200c-2-50 6-86 2-124-2-26-34-26-34 2" stroke="url(#bA)" stroke-width="18"/>
-      <path d="M160 58c2-18-2-30 2-48M170 66c14-16 32-18 50-30" stroke-width="8"/><path d="M170 118c18 0 32 10 52 6M169 154c18 2 28 16 46 22" stroke-width="7"/>
-      <path d="M220 36c12-6 18-4 30-12M222 124c12-2 18 4 30 2M222 124c8-6 12-14 24-18M215 176c8 4 14 8 24 10" stroke-width="4"/></g>
-    <path d="M164 180c0-40 4-72 3-96" stroke="#fff" stroke-width="3" opacity=".45"/><path d="M122 186c1-40-1-70 0-100" stroke="#fff" stroke-width="3" opacity=".4"/>
-  </g>
-  <g><ellipse cx="268" cy="66" rx="13" ry="10" fill="url(#bC)"/><ellipse cx="268" cy="66" rx="6" ry="4" fill="#8f1020" opacity=".5"/><ellipse cx="32" cy="78" rx="12" ry="9" fill="url(#bC)"/><ellipse cx="32" cy="78" rx="5.5" ry="3.6" fill="#8f1020" opacity=".5"/><ellipse cx="258" cy="154" rx="10" ry="8" fill="url(#bC)"/></g></svg>
-</template>
-<template id="art-nerver">
-<svg viewBox="0 0 300 200" aria-hidden="true"><defs>
-  <radialGradient id="nB" cx="42%" cy="32%" r="72%"><stop offset="0" stop-color="#ffd9d2"/><stop offset=".6" stop-color="#eda79c"/><stop offset="1" stop-color="#b9655e"/></radialGradient>
-  <filter id="nSh"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3b2600" flood-opacity=".4"/></filter></defs>
-  <circle cx="150" cy="100" r="88" fill="#fff0c2" opacity=".32"/>
-  <g filter="url(#nSh)">
-    <g fill="none" stroke-linecap="round" stroke="#f6c93a">
-      <path d="M150 84C120 92 104 96 82 118S52 156 36 170M150 84c30 8 46 12 68 34s30 38 46 52" stroke-width="7"/>
-      <path d="M150 98c-22 8-34 16-46 38s-14 34-24 48M150 98c22 8 34 16 46 38s14 34 24 48" stroke-width="5"/>
-      <path d="M82 118c-14 0-24 6-36 6M218 118c14 0 24 6 36 6M104 136c-10 4-18 12-24 22M196 136c10 4 18 12 24 22" stroke-width="3"/>
-      <path d="M150 150c-10 12-14 24-18 40M150 150c10 12 14 24 18 40M150 158v34" stroke-width="4"/></g>
-    <path d="M150 66v90" stroke="#ffe07a" stroke-width="14" stroke-linecap="round"/>
-    <path d="M150 14c-14-6-30 0-34 12-12 4-16 18-8 28 0 12 14 20 26 16 6 4 26 4 32 0 12 4 26-4 26-16 8-10 4-24-8-28-4-12-20-18-34-12z" fill="url(#nB)"/>
-    <path d="M150 16v52M122 30c8 0 12 6 10 12M112 50c8-4 16 0 18 8M178 30c-8 0-12 6-10 12M188 50c-8-4-16 0-18 8" stroke="#a2524c" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
-  </g>
-  <g fill="#fffbe0"><circle cx="100" cy="103" r="4"/><circle cx="60" cy="146" r="4"/><circle cx="204" cy="106" r="4"/><circle cx="244" cy="150" r="4"/><circle cx="150" cy="122" r="4"/></g></svg>
-</template>
-<template id="art-fysiologi">
-<svg viewBox="0 0 300 200" aria-hidden="true"><defs>
-  <radialGradient id="fC" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffc24a"/><stop offset="1" stop-color="#e07b1a"/></radialGradient>
-  <radialGradient id="fN" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b48bff"/><stop offset="1" stop-color="#5b33b8"/></radialGradient>
-  <linearGradient id="fM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#8fb9ea"/></linearGradient>
-  <filter id="fG"><feGaussianBlur stdDeviation="6"/></filter></defs>
-  <circle cx="150" cy="100" r="88" fill="#bfe0ff" opacity=".3"/>
-  <path d="M18 168h50l10-26 12 48 12-58 10 36h170" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" opacity=".8"/>
-  <g stroke="#ffb53d" stroke-width="5" stroke-linecap="round" fill="none">
-    <path d="M92 86c-20-10-34-26-40-44M52 42l-10-8M52 42l-2-14M84 96c-24 2-42-4-56-16M28 80l-14 2M96 108c-14 14-30 20-50 18M46 126l-10 10M46 126l-14-2M108 72c-6-20-2-40 8-54M116 18l10-6M116 18l-6-10"/></g>
-  <circle cx="106" cy="92" r="40" fill="#ffd36b" filter="url(#fG)" opacity=".6"/>
-  <circle cx="106" cy="92" r="30" fill="url(#fC)"/>
-  <circle cx="102" cy="88" r="11" fill="url(#fN)"/><circle cx="98" cy="84" r="3" fill="#fff" opacity=".7"/>
-  <path d="M136 98c20 4 34 6 46 6" stroke="#ffb53d" stroke-width="6" stroke-linecap="round"/>
-  <g fill="url(#fM)" stroke="#5f8fc8" stroke-width="1"><rect x="180" y="96" width="30" height="16" rx="8"/><rect x="214" y="98" width="28" height="15" rx="7.5"/><rect x="246" y="101" width="24" height="14" rx="7"/></g>
-  <path d="M270 108l14-10M270 108l16 4M270 108l10 14" stroke="#ffb53d" stroke-width="4" stroke-linecap="round"/>
-  <g fill="#fff6c9"><circle cx="286" cy="96" r="4"/><circle cx="288" cy="112" r="4"/><circle cx="281" cy="124" r="4"/></g>
-  <circle cx="200" cy="104" r="3" fill="#fff"/><circle cx="232" cy="106" r="3" fill="#fff" opacity=".7"/></svg>
-</template>
-<template id="art-farmakologi">
-<svg viewBox="0 0 300 200" aria-hidden="true"><defs>
-  <linearGradient id="pA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e58a12"/></linearGradient>
-  <linearGradient id="pB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7dde3"/></linearGradient>
-  <radialGradient id="pT" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9e2d3"/></radialGradient>
-  <radialGradient id="aC" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#8a96a8"/><stop offset="1" stop-color="#2b3442"/></radialGradient>
-  <radialGradient id="aO" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff9a8a"/><stop offset="1" stop-color="#c81e2e"/></radialGradient>
-  <radialGradient id="aN" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#9cc3ff"/><stop offset="1" stop-color="#2459c4"/></radialGradient>
-  <filter id="pSh"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3b2a00" flood-opacity=".3"/></filter></defs>
-  <circle cx="150" cy="100" r="88" fill="#fff0c2" opacity=".35"/>
-  <g filter="url(#pSh)">
-    <g transform="rotate(-28 92 120)"><path d="M56 106h36v28H56a14 14 0 0 1 0-28z" fill="url(#pA)"/><path d="M92 106h36a14 14 0 0 1 0 28H92z" fill="url(#pB)"/>
-      <path d="M50 112h70" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>
-    <ellipse cx="112" cy="160" rx="30" ry="12" fill="#9cc9b8"/><ellipse cx="112" cy="154" rx="30" ry="12" fill="url(#pT)"/><path d="M90 154h44" stroke="#8fbfae" stroke-width="2"/>
-    <g stroke="#55606e" stroke-width="5" stroke-linecap="round">
-      <path d="M196 54l26 15v30l-26 15-26-15V69z" fill="none"/><path d="M222 69l24-12M222 99l22 14M170 99l-20 14"/></g>
-    <circle cx="196" cy="54" r="9" fill="url(#aC)"/><circle cx="222" cy="69" r="9" fill="url(#aC)"/><circle cx="222" cy="99" r="9" fill="url(#aN)"/>
-    <circle cx="196" cy="114" r="9" fill="url(#aC)"/><circle cx="170" cy="99" r="9" fill="url(#aC)"/><circle cx="170" cy="69" r="9" fill="url(#aC)"/>
-    <circle cx="246" cy="57" r="11" fill="url(#aO)"/><circle cx="244" cy="113" r="8" fill="#f3f5f7" stroke="#c5ccd4"/><circle cx="150" cy="113" r="11" fill="url(#aO)"/>
-  </g></svg>
-</template>
-<template id="art-sykdom">
-<svg viewBox="0 0 300 200" aria-hidden="true"><defs>
-  <radialGradient id="dL" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff7fb"/><stop offset="1" stop-color="#e9d7f5"/></radialGradient>
-  <radialGradient id="dR" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c8283a"/><stop offset=".45" stop-color="#e8505e"/><stop offset="1" stop-color="#b01e30"/></radialGradient>
-  <radialGradient id="dV" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#c9a8ff"/><stop offset="1" stop-color="#5a24b0"/></radialGradient>
-  <linearGradient id="dB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be38f"/><stop offset="1" stop-color="#2f9a4a"/></linearGradient>
-  <clipPath id="dClip"><circle cx="150" cy="100" r="82"/></clipPath></defs>
-  <circle cx="150" cy="100" r="90" fill="#4b2a7a"/>
-  <circle cx="150" cy="100" r="82" fill="url(#dL)"/>
-  <g clip-path="url(#dClip)">
-    <g><ellipse cx="96" cy="70" rx="24" ry="20" fill="url(#dR)"/><ellipse cx="96" cy="70" rx="10" ry="8" fill="#a51a2c" opacity=".5"/></g>
-    <g><ellipse cx="118" cy="150" rx="26" ry="20" fill="url(#dR)"/><ellipse cx="118" cy="150" rx="11" ry="8" fill="#a51a2c" opacity=".5"/></g>
-    <g><ellipse cx="214" cy="152" rx="22" ry="18" fill="url(#dR)"/><ellipse cx="214" cy="152" rx="9" ry="7" fill="#a51a2c" opacity=".5"/></g>
-    <g transform="rotate(-25 200 64)"><rect x="176" y="54" width="52" height="20" rx="10" fill="url(#dB)"/><path d="M184 60h36" stroke="#d6ffd0" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
-    <g transform="rotate(30 230 104)"><rect x="210" y="96" width="40" height="16" rx="8" fill="url(#dB)"/></g>
-    <g stroke="#7b46d6" stroke-width="3" stroke-linecap="round">
-      <path d="M150 64v-12M150 136v12M114 100h-12M186 100h12M125 75l-8-8M175 125l8 8M175 75l8-8M125 125l-8 8"/></g>
-    <g fill="#ff8ad1"><circle cx="150" cy="51" r="4"/><circle cx="150" cy="149" r="4"/><circle cx="101" cy="100" r="4"/><circle cx="199" cy="100" r="4"/><circle cx="116" cy="66" r="4"/><circle cx="184" cy="134" r="4"/><circle cx="184" cy="66" r="4"/><circle cx="116" cy="134" r="4"/></g>
-    <circle cx="150" cy="100" r="36" fill="url(#dV)"/>
-    <g fill="#e7d6ff" opacity=".8"><circle cx="138" cy="90" r="5"/><circle cx="160" cy="86" r="4"/><circle cx="156" cy="110" r="5"/><circle cx="138" cy="112" r="3.5"/></g>
-    <path d="M128 82c6-8 16-12 26-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-  </g>
-  <circle cx="150" cy="100" r="86" fill="none" stroke="#2c1650" stroke-width="8"/></svg>
-</template>
-
+<footer><p>3D-modellene og bildene av dem er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) og BodyParts3D, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Til læring, ikke klinisk bruk.</p></footer>
 <script>
 {
-  const TOPICS = [
-    {id:'skjelett', navn:'Anatomi: skjelettet', tekst:'Alle 206 bein i 3D med norske og latinske navn, landemerker og oppgaver.', c:'#1d9a8c', ci:'#fff', open:true},
-    {id:'muskler', navn:'Anatomi: musklene', tekst:'186 muskler og sener i 3D i lag fra ytterst til dypt, med utspring, feste, funksjon, nerve og oppgaver.', c:'#e5484d', ci:'#fff', open:true},
-    {id:'organer', navn:'Anatomi: organene', tekst:'88 organer og strukturer i 3D, fra hjernen til bekkenet, med realistisk vev, hva de gjør, hvor de ligger og oppgaver.', c:'#e05c8a', ci:'#fff', open:true},
-    {id:'blodarer', navn:'Anatomi: blodårene', tekst:'Hele åretreet i 3D. De 104 viktigste arteriene og venene for medisinstudenter har navn, med hva de forsyner, forløp, klinikk og oppgaver.', c:'#b8324f', ci:'#fff', open:true},
-    {id:'nerver', navn:'Anatomi: nervene', tekst:'Hjernenervene, plexus brachialis og nervene i armer, bein og bekken i 3D. 72 strukturer med navn, muskler, hudområde, hva som skjer ved skade og oppgaver.', c:'#5b7f2b', ci:'#fff', open:true},
-    {id:'fysiologi', navn:'Fysiologi', tekst:'Hvordan kroppen virker, forklart med animasjoner, stemme og repetisjonskort, i én mappe per organsystem. Klar nå: hjertesyklusen, lungene og nyrene.', c:'#3b82d6', ci:'#fff', open:true, cta:[['Se alle mappene', 'fysiologi.html'], ['Lungene og pusten', 'leksjon.html?l=lunger'], ['Nyrene', 'leksjon.html?l=nyrer']]},
-    {id:'farmakologi', navn:'Farmakologi', tekst:'Hvordan legemidler tas opp, virker og skilles ut av kroppen.', c:'#e69a1c', ci:'#2a1a00'},
-    {id:'sykdom', navn:'Sykdomslære', tekst:'Hva som skjer når noe går galt: betennelse, infeksjon og vanlige sykdommer.', c:'#7a4fc9', ci:'#fff'},
-  ];
-  const art = id => document.getElementById('art-' + id).innerHTML;
-  document.getElementById('cards').innerHTML = TOPICS.map(t => {
-    const inner = `<div class="art">${art(t.id)}</div><div class="cbody"><h3>${t.navn}<span class="pill ${t.open?'open':'soon'}">${t.open?'Åpen':'Kommer snart'}</span></h3><p>${t.tekst}</p>
-      ${t.open ? `<div class="cta">${(t.cta || [['Utforsk i 3D', t.id + '.html'], ['Oppgaver', t.id + '.html#oppgaver'], ['Flashkort', 'flashkort.html#' + t.id]]).map((c, i) => `<a ${i ? 'class="alt" ' : ''}href="${c[1]}">${c[0]}</a>`).join('')}</div>` : ''}</div>`;
-    return t.open ? `<article class="card" style="--c:${t.c};--ci:${t.ci}">${inner}</article>` : `<article class="card soon-card" style="--c:${t.c};--ci:${t.ci}" aria-label="${t.navn}, kommer snart">${inner}</article>`;
-  }).join('');
-
-  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const les = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
   // Fortsett der du slapp
-  try { const last = JSON.parse(get('kroppen-sist') || 'null');
-    if (last && /^[a-z0-9-]+$/.test(last.id)){ const a = document.getElementById('continue'); a.href = (['muskler.html', 'organer.html', 'blodarer.html', 'nerver.html'].includes(last.page) ? last.page : 'skjelett.html') + '#' + last.id;
-      a.querySelector('small').textContent = 'Fortsett der du slapp'; a.querySelector('b').textContent = last.name; } } catch {}
-  // Fremgang: beste resultat per tema, område, oppgavetype og språk
-  const AREAS = {
-    skjelett: [['hode','Hode og hals'],['rygg','Ryggsøyle'],['bryst','Brystkasse'],['arm','Skulder, arm og hånd'],['bein','Bekken, bein og fot'],['alle','Hele kroppen']],
-    muskler: [['hode','Hode og hals'],['rygg','Rygg og nakke'],['bryst','Bryst, mage og bekkenbunn'],['arm','Skulder, arm og hånd'],['bein','Hofte, bein og fot'],['alle','Hele kroppen']],
-    organer: [['hjerne','Hjernen'],['hals','Munn og hals'],['bryst','Brysthulen'],['buk','Bukhulen'],['bekken','Bekkenet'],['alle','Hele kroppen']],
-    blodarer: [['hode','Hode og hals'],['hjerne','Hjernen'],['bryst','Brystet'],['buk','Buken'],['bekken','Bekkenet'],['arm','Armen'],['bein','Beinet'],['alle','Hele kroppen']],
-    nerver: [['hode','Hjernenervene'],['plexus','Plexus brachialis'],['arm','Armen'],['bryst','Ryggmarg og bryst'],['bekken','Buk og bekken'],['bein','Beinet'],['alle','Hele kroppen']],
-  };
-  const MODES = [['click','no','Klikk, norsk'],['click','la','Klikk, latin'],['write','no','Skriv, norsk'],['write','la','Skriv, latin']];
-  const best = (prefix, area, type, lang) => get(`${prefix}-${area}-${type}-${lang}`) || (prefix === 'kroppen-best' && lang === 'no' ? get(`${prefix}-${area}-${type}`) : null);
-  let taken = 0, pctSum = 0, total = 0;
-  const box = (topic, prefix, title, col) => `<div class="pbox"><h3>${title}</h3><p class="sub">Beste forsøk. Klikk eller skriv, på norsk eller latin.</p>
-    <div class="prow phead"><span></span>${MODES.map(m => `<span>${m[2]}</span>`).join('')}</div>` + AREAS[topic].map(([id, navn]) =>
-    `<div class="prow"><span>${navn}</span>` + MODES.map(([type, lang, label]) => {
-      total++; const v = best(prefix, id, type, lang); const m = v && /^(\d+)\/(\d+)$/.exec(v); let pct = 0;
-      if (m){ taken++; pct = Math.round(+m[1] / +m[2] * 100); pctSum += pct; }
-      return `<span class="cell" title="${label}"><span class="bar" role="img" aria-label="${label}: ${m ? pct + ' prosent' : 'ikke tatt'}"><i style="width:${pct}%;--pc:${col}"></i></span><small>${m ? m[1] + '/' + m[2] : '–'}</small></span>`;
-    }).join('') + `</div>`).join('') + `<p class="cta"><a class="alt" href="${topic}.html#oppgaver">Ta en oppgave</a></p></div>`;
-  // Flashkort: boksene og forfallsdatoene lagres av flashkort.html (kroppen-kort: {kortnøkkel: [boks, forfall, bom, repetisjoner]})
-  const K = {seen:0, kan:0, due:0, deck:{}};
-  {
-    let S = {}, N = {}; try { S = JSON.parse(get('kroppen-kort') || '{}') || {}; N = JSON.parse(get('kroppen-kort-tall') || '{}') || {}; } catch {}
-    const now = Date.now();
-    for (const [id, fall] of [['skjelett', 120], ['muskler', 186], ['organer', 88], ['blodarer', 104], ['nerver', 72]]) K.deck[id] = {total: +N[id] || fall, seen:0, kan:0, due:0};
-    for (const [k, v] of Object.entries(S)){ const d = K.deck[k.split(':')[0]]; if (!d || !Array.isArray(v)) continue;
-      d.seen++; K.seen++; if (v[0] >= 3){ d.kan++; K.kan++; } if (v[1] <= now){ d.due++; K.due++; } }
-    const sc = document.getElementById('kortSc');
-    if (K.seen) sc.querySelector('b').textContent = K.due ? `${K.due} kort å repetere i dag` : `Ingen kort å repetere nå. ${K.kan} kort kan du.`;
+  const sist = les('kroppen-sist'), f = document.getElementById('fortsett');
+  if (sist && /^[a-z0-9-]+$/.test(sist.id)){
+    f.href = (/^(muskler|organer|blodarer|nerver)\.html$/.test(sist.page) ? sist.page : 'skjelett.html') + '#' + sist.id;
+    f.textContent = 'Fortsett med ' + String(sist.name).toLowerCase();
   }
-  const kortBox = () => `<div class="pbox"><h3>Flashkort</h3><p class="sub">Kort du kan (repetert riktig minst tre ganger på rad), og kort som venter på repetisjon.</p>
-    <div class="prow phead" style="grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr)"><span></span><span>Kan</span><span>Å repetere</span></div>` +
-    [['skjelett','Skjelettet','#1d9a8c'],['muskler','Musklene','#e5484d'],['organer','Organene','#e05c8a'],['blodarer','Blodårene','#b8324f'],['nerver','Nervene','#5b7f2b']].map(([id, navn, col]) => { const d = K.deck[id], pct = Math.round(d.kan / d.total * 100);
-      return `<div class="prow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr)"><span>${navn}</span><span class="cell"><span class="bar" role="img" aria-label="${d.kan} av ${d.total} kort"><i style="width:${pct}%;--pc:${col}"></i></span><small>${d.kan} av ${d.total}</small></span><span class="cell"><small>${d.seen ? d.due : '–'}</small></span></div>`; }).join('') +
-    `<p class="cta"><a class="alt" href="flashkort.html">${K.due ? 'Repeter nå' : 'Øv med flashkort'}</a></p></div>`;
-  // Oppgavedelen: boksene lagres av oppgaver/lagring.js (kroppen-ov), navn, antall og farge per tema av oppgaver/app.js (kroppen-ov-tall)
-  const O = {kan:0, due:0, tema:{}};
-  try {
-    for (const [id, [navn, total, farge]] of Object.entries(JSON.parse(get('kroppen-ov-tall') || '{}'))) O.tema[id] = {navn, total, farge, kan:0, due:0};
-    const now = Date.now();
-    for (const [k, v] of Object.entries(JSON.parse(get('kroppen-ov') || '{}'))){ const d = O.tema[k.split(':')[0]]; if (!d || !Array.isArray(v)) continue;
-      if (v[0] >= 3){ d.kan++; O.kan++; } if (v[1] <= now){ d.due++; O.due++; } }
-    if (O.due) document.querySelector('#ovSc b').textContent = `${O.due} ${O.due === 1 ? 'oppgave' : 'oppgaver'} å repetere i dag`;
-  } catch {}
-  const ovBox = () => { const rows = Object.entries(O.tema), cols = 'style="grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr)"'; return `<div class="pbox"><h3>Oppgaver i fysiologi og organer</h3><p class="sub">Oppgaver du kan (riktig minst tre ganger på rad), og oppgaver som venter på repetisjon.</p>` +
-    (rows.length ? `<div class="prow phead" ${cols}><span></span><span>Kan</span><span>Å repetere</span></div>` + rows.map(([id, d]) =>
-      `<div class="prow" ${cols}><span>${d.navn}</span><span class="cell"><span class="bar" role="img" aria-label="${d.kan} av ${d.total} oppgaver"><i style="width:${Math.round(d.kan / d.total * 100)}%;--pc:${d.farge}"></i></span><small>${d.kan} av ${d.total}</small></span><span class="cell"><small>${d.due}</small></span></div>`).join('') : '') +
-    `<p class="cta"><a class="alt" href="oppgaver.html${O.due ? '#repetisjon' : ''}">${O.due ? 'Repeter nå' : 'Gå til oppgavene'}</a></p></div>`; };
-  document.getElementById('prog').innerHTML = box('skjelett', 'kroppen-best', 'Skjelettet', '#1d9a8c') + box('muskler', 'kroppen-m-best', 'Musklene', '#e5484d') + box('organer', 'kroppen-o-best', 'Organene', '#e05c8a') + box('blodarer', 'kroppen-b-best', 'Blodårene', '#b8324f') + box('nerver', 'kroppen-n-best', 'Nervene', '#5b7f2b') + ovBox() + kortBox();
-  document.getElementById('sum').innerHTML = taken
-    ? `<div><b>${taken} av ${total}</b><span>oppgaver tatt</span></div><div><b>${Math.round(pctSum / taken)} %</b><span>gjennomsnitt, beste forsøk</span></div>` + (K.seen ? `<div><b>${K.kan}</b><span>flashkort du kan</span></div>` : '')
-    : `<p class="empty">Du har ikke tatt noen oppgaver ennå. Ta din første i <a href="skjelett.html#oppgaver">skjelettet</a>, <a href="muskler.html#oppgaver">musklene</a>, <a href="organer.html#oppgaver">organene</a>, <a href="blodarer.html#oppgaver">blodårene</a> eller <a href="nerver.html#oppgaver">nervene</a>, så dukker resultatet opp her.</p>`;
+  // Det som er klart til repetisjon: flashkort (kroppen-kort) og oppgaver (kroppen-ov), lagret som [boks, forfall, …]
+  const klare = k => Object.values(les(k) || {}).filter(v => Array.isArray(v) && v[1] <= Date.now()).length;
+  const kort = klare('kroppen-kort'), oppg = klare('kroppen-ov'), r = document.getElementById('repeter');
+  if (kort || oppg){
+    r.hidden = false; r.href = kort >= oppg ? 'flashkort.html' : 'oppgaver.html#repetisjon';
+    r.textContent = kort >= oppg ? `Repeter ${kort} flashkort` : `Repeter ${oppg} ${oppg === 1 ? 'oppgave' : 'oppgaver'}`;
+  }
 }
 </script>
-<script type="module" src="sok.js?v=154ff31f"></script>
 </body>
 </html>

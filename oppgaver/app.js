@@ -78,7 +78,7 @@ function hjem(){
     </div>
     <h2>Temaer</h2><div class="temaer">${TEMAER.map(([id, c]) => { const l = finn(id), k = tell(l); return `<a class="tema" style="--c:${c}" href="#${id}"><b>${esc(FAG.get(id).navn)}</b><small>${k.totalt} oppgaver · ${k.kan} kan du${k.klar ? ` · ${k.klar} å repetere` : ''}</small>${strek(k, c)}</a>`; }).join('')}</div>
     <h2>Øv på én oppgavetype fra alle temaene</h2><div class="typer">${typeknapper()}</div>
-    <div class="rad"><a class="btn ghost" href="#fremgang">Se fremgangen din</a><a class="btn ghost" href="flashkort.html">Flashkort i anatomi</a></div>`);
+    <h2>Anatomi: finn delen på 3D-modellen</h2><div class="typer">${[['skjelett', 'Skjelett'], ['muskler', 'Muskler'], ['organer', 'Organer'], ['blodarer', 'Blodårer'], ['nerver', 'Nerver']].map(([id, n]) => `<a class="type bilde" href="${id}.html#oppgaver"><img src="bilder/${id}.webp" width="960" height="640" alt="" loading="lazy"><b>${n}</b></a>`).join('')}</div>`);
 }
 const typeknapper = tema => Object.entries(TYPER).map(([type, [navn, tekst, enhet]]) => { const l = finn(tema, type); if (!l.length) return ''; const k = tell(l);
   return `<button class="type" data-ov="${type}" data-tema="${tema || ''}"><b>${navn}</b><span>${tekst}</span><small>${l.length} ${enhet} · ${k.kan} kan du</small></button>`; }).join('');
@@ -386,11 +386,12 @@ function fremgang(){
     <p class="note">Sterk farge er det du kan. Svak farge er det du holder på å lære.</p>
     <h2>Per oppgavetype</h2><div class="tabell">${Object.entries(TYPER).map(([type, [navn]]) => { const t = tell(finn(null, type)); return `<div class="trad"><span>${type === 'bygg' ? 'Navn og pek på modellen' : navn}</span>${strek(t, 'var(--ok)')}<span>${t.kan} av ${t.totalt}</span></div>`; }).join('')}</div>
     ${hist.length ? `<h2>Eksamener</h2><div class="tabell">${hist.slice(-10).reverse().map(histrad).join('')}</div>` : ''}
-    <p class="note" style="margin-top:20px">Fremgangen i anatomidelen (skjelett, muskler, organer og blodårer) ser du på <a href="./#fremgang">forsiden</a>.</p>`, true);
+    <p class="note" style="margin-top:20px">Fremgangen i anatomidelen (skjelett, muskler, organer, blodårer og nerver) ser du på siden <a href="fremgang.html">Fremgang</a>.</p>`, true);
 }
 
 /* ---------- Navigasjon ---------- */
 function rute(){
+  if (!FAG.size) return;   // fagstoffet er ikke lastet ennå, da kalles rute når det er klart
   okt = null; eks = null; const h = location.hash.slice(1), [del, x, y] = h.split('/');
   if (FAG.has(del)) return x && MODELLER[x] ? settNavn(x, y === 'skriv' ? 'skriv' : 'dra') : temaside(del);
   if (del === 'eksamen') return eksamenOppsett(); if (del === 'fremgang') return fremgang();
@@ -419,7 +420,7 @@ try {
   const hent = u => fetch(new URL(u, import.meta.url)).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const [m, ...f] = await Promise.all([hent('modeller/modeller.json'), ...TEMAER.map(([id]) => hent(`fag/${id}.json`))]);
   MODELLER = m.modeller; f.forEach(x => FAG.set(x.id, x)); byggOppgaver();
-  lager.set('kroppen-ov-tall', JSON.stringify(Object.fromEntries(TEMAER.map(([id, c]) => [id, [FAG.get(id).navn, finn(id).length, c]])))); // forsiden bruker dette til fremgangen
+  lager.set('kroppen-ov-tall', JSON.stringify(Object.fromEntries(TEMAER.map(([id, c]) => [id, [FAG.get(id).navn, finn(id).length, c]])))); // fremgang.html og forsiden bruker dette
   rute();
 } catch (err){
   console.error(err); app.innerHTML = `<h1>Oppgaver</h1><p class="lead">Oppgavene kunne ikke lastes. Siden må åpnes fra en webserver, ikke direkte som fil. (${esc(err.message)})</p>`;
