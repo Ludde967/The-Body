@@ -1,0 +1,14 @@
+{
+ "skjelett": {"side": "skjelett.html", "mot": [0.012, 1.615, 0.02], "fra": [0.75, 0.06, 1], "avstand": 0.44},
+ "hand": {"side": "skjelett.html", "mot": [-0.352, 0.815, 0.02], "fra": [-0.3, 0.1, 1], "avstand": 0.37},
+ "muskler": {"side": "muskler.html", "mot": [0.09, 1.44, 0], "fra": [0.8, 0.12, 1], "avstand": 0.62, "dybde": true},
+ "organer": {"side": "organer.html", "knapper": {"#bBones": false}, "mot": [0.0, 1.115, 0], "fra": [0.3, 0.16, 1], "avstand": 0.52, "uten": ["store-nettet", "mellomgulvet", "hoyre-overlapp", "midtlappen", "hoyre-underlapp", "venstre-overlapp", "venstre-underlapp"]},
+ "fysiologi": {"side": "organer.html", "knapper": {"#bBones": false}, "mot": [0.012, 1.275, 0.02], "fra": [0.2, 0.1, 1], "avstand": 0.33, "bare": ["hoyre-forkammer", "hoyre-hjertekammer", "venstre-forkammer", "venstre-hjertekammer", "kransarteriene", "hjertets-vener", "aorta", "lungearterien", "lungevenene", "ovre-hulvene", "nedre-hulvene"]},
+ "lunger": {"side": "organer.html", "knapper": {"#bBones": false}, "mot": [0, 1.29, 0], "fra": [-0.15, 0.06, 1], "avstand": 0.6, "bare": ["luftroret", "bronkiene", "hoyre-overlapp", "midtlappen", "hoyre-underlapp", "venstre-overlapp", "venstre-underlapp", "strupelokket", "skjoldbrusken", "ringbrusken"]},
+ "nyrer": {"side": "organer.html", "knapper": {"#bBones": false}, "mot": [0, 1.1, -0.03], "fra": [0.35, 0.1, 1], "avstand": 0.36, "bare": ["nyren", "nyrebekkenet", "binyren", "urinlederen", "aorta", "nedre-hulvene"]},
+ "blodarer": {"side": "blodarer.html", "mot": [0.0, 1.56, 0], "fra": [0.7, 0.05, 1], "avstand": 0.5},
+ "nerver": {"side": "nerver.html", "mot": [0.0, 1.6, 0], "fra": [0.9, 0.05, 1], "avstand": 0.46},
+ "hel-muskler": {"side": "muskler.html", "b": 2000, "h": 2200, "mot": [0, 1.26, 0], "fra": [0.0, 0.03, 1], "avstand": 1.95, "dybde": true},
+ "hel-skjelett": {"side": "skjelett.html", "b": 2000, "h": 2200, "mot": [0, 1.26, 0], "fra": [0.0, 0.03, 1], "avstand": 1.95, "dybde": true},
+ "hel-organer": {"side": "organer.html", "knapper": {"#bBones": false}, "uten": ["store-nettet", "mellomgulvet", "pannelappen", "isselappen", "tinninglappen", "bakhodelappen", "orespyttkjertelen", "underkjevespyttkjertelen", "undertungespyttkjertelen"], "b": 2000, "h": 2200, "mot": [0, 1.26, 0], "fra": [0.0, 0.03, 1], "avstand": 1.95, "dybde": true}
+}
