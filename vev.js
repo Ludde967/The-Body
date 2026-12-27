@@ -255,3 +255,28 @@ export function organMat(vev, lite = {value: 0}, ekstra = {}, krok = {}){
   m.customProgramCacheKey = () => 'organ-v6' + (blank ? 'b' : '') + kr('navn');
   return m;
 }
+
+/** Muskler med fibre i den retningen de går i kroppen (fx, fy, fz) og hvite sener (sec). Brukes av den samlede kroppen. */
+export function muskelMat(lite = {value: 0}){
+  const m = new THREE.MeshStandardMaterial({color: '#fff', roughness: .46});
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uLite = lite;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, sec, fx, fy, fz, tverr; varying vec3 vObj, vFib; varying float vAo, vSec, vTv;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao; vSec = sec; vTv = tverr; vFib = (vec3(fx, fy, fz)*255.0 - 127.0)/127.0;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj, vFib; varying float vAo, vSec, vTv; uniform float uLite; float hB = 0.0, senev = 0.0;' + STOY)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float ao = clamp(vAo*1.02, 0.0, 1.0), px = max(length(fwidth(vObj))*.5, fwidth(vTv)); float langs = dot(vObj, normalize(vFib + vec3(1e-4))); senev = smoothstep(.25, .75, vSec);
+        float s = 0.0, w = 0.0;
+        for (int k = 0; k < 4; k++){ float f = k == 0 ? 150.0 : k == 1 ? 480.0 : k == 2 ? 1050.0 : 2300.0; if (k == 3 && uLite > .5) break;
+          float g = (1.0 - smoothstep(.3, 1.1, px*f))*(k == 0 ? .3 : 1.0); s += g*(vn(vec3((vTv + (vn(vObj*70.0) - .5)*.0005)*f, langs*f*.03, float(k)*7.0)) - .5); w += g; }
+        s = s/pow(max(w, .8), .7); hB = s*.00022;
+        vec3 kj = mix(vec3(.17,.016,.015), vec3(.43,.075,.06), clamp(.5 + s*1.9, 0.0, 1.0))*mix(.84, 1.12, fbm(vObj*32.0));
+        kj = mix(kj, vec3(.72,.46,.41), smoothstep(.06, .3, vSec)*(1.0 - senev)*.5);
+        diffuseColor.rgb = mix(kj, vec3(.80,.76,.67)*(.95 + s*.3), senev)*mix(vec3(.16,.06,.05), vec3(1.0), pow(vec3(ao), vec3(.9,1.3,1.4)));`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(.5, .34, senev);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = bumpN(-vViewPosition, normal, vec2(dFdx(hB), dFdy(hB)), faceDirection);')
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= mix(.4,1.0,ao); reflectedLight.indirectSpecular *= ao*ao; reflectedLight.directSpecular *= mix(.3,1.0,ao);');
+  };
+  m.customProgramCacheKey = () => 'muskel-v4';
+  return m;
+}

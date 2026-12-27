@@ -21,6 +21,7 @@ const SIDER = [
   ['Anatomi', 'anatomi.html', 'oversikt kroppen 3d'],
   ['Skjelettet i 3D', 'skjelett.html', 'bein knokler anatomi utforsk'], ['Oppgaver om skjelettet', 'skjelett.html#oppgaver', 'quiz test bein'],
   ['Musklene i 3D', 'muskler.html', 'anatomi utforsk'], ['Oppgaver om musklene', 'muskler.html#oppgaver', 'quiz test'],
+  ['Hele kroppen i 3D', 'kropp.html', 'anatomi samlet kropp lag skjelett muskler organer årer nerver utforsk'],
   ['Organene i 3D', 'organer.html', 'anatomi utforsk'], ['Oppgaver om organene', 'organer.html#oppgaver', 'quiz test'],
   ['Blodårene i 3D', 'blodarer.html', 'arterier vener anatomi utforsk'], ['Oppgaver om blodårene', 'blodarer.html#oppgaver', 'quiz test arterier vener'],
   ['Nervene i 3D', 'nerver.html', 'anatomi utforsk'], ['Oppgaver om nervene', 'nerver.html#oppgaver', 'quiz test'],

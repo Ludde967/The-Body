@@ -32,6 +32,11 @@ export function pakkUt(b, g){
     geo.setAttribute(navn, new THREE.BufferAttribute(a, 1, true));
   };
   byte('ao', 'o', 252); byte('cav', 'c', 124); if (g.t !== undefined) byte('sec', 't', 0);
+  if (g.fx !== undefined) for (const k of ['fx', 'fy', 'fz']) byte(k, k, 127); // retningen til muskelfibrene
+  if (g.tl !== undefined){ // plassen på tvers av fibrene, i 0,1 mm, delt i lav og høy byte
+    const a = new Float32Array(n); let l = 0, h = 0; for (let i = 0; i < n; i++){ l = (l + b[g.tl+i]) & 255; h = (h + b[g.th+i]) & 255; a[i] = ((l | h << 8) - 32768)*1e-4; }
+    geo.setAttribute('tverr', new THREE.BufferAttribute(a, 1));
+  }
   geo.computeVertexNormals();
   geo.boundingBox = new THREE.Box3(new THREE.Vector3(...g.mn), new THREE.Vector3(...g.mx));
   geo.boundingSphere = geo.boundingBox.getBoundingSphere(new THREE.Sphere());

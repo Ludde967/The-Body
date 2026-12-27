@@ -50,7 +50,7 @@ async function modell(plass, mid, hendelser){
   const nr = laster = {}; const beskjed = document.createElement('div'); beskjed.className = 'laster'; beskjed.textContent = 'Laster modellen …';
   try {
     if (!visning || visning.id !== mid) vert.append(beskjed);
-    const { Modell } = await import('./modell.js?v=a654aed3');
+    const { Modell } = await import('./modell.js?v=8bfbf059');
     if (nr !== laster) return null;
     if (!visning){ visning = new Modell(vert, {onPek:k => visning.hend.pek?.(k), onNal:k => visning.hend.nal?.(k)});
       const b = document.createElement('button'); b.type = 'button'; b.className = 'nullstill'; b.textContent = 'Rett opp'; b.onclick = () => visning.hjem(); vert.append(b); }
