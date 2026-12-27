@@ -12,6 +12,8 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `index.html`, `anatomi.html`, `fysiologi.html`, `fremgang.html` – forsiden, mappene og oversikten over hva du kan
 - `skrift/` – skriftene Inter Tight og Source Serif 4 (SIL Open Font License), så ingenting hentes fra Google
 - `bilder/` – bildene på forsiden og mappekortene, tatt av de ekte 3D-modellene. Når modellene endres: `node tools/bilder.mjs`, så `python3 tools/bilder_webp.py`. Utsnittene står i `tools/bilder.json`
+- `kropp.html` – hele kroppen: skjelett, muskler, blodårer, nerver og organer i samme modell, med lag som kan slås av og på, og en dybdevisning av hvert organ med årene og nervene det får (listen `FORSYNING` på siden)
+- `kropp.json` og `modeller/kropp-*.bin` – lette utgaver av musklene, årene og nervene til `kropp.html`. Lag dem på nytt med `tools/kropp_pakk.py` når `muscles.*`, `vessels.*` eller `nerves.*` endres
 - `skjelett.html` – 3D-skjelettet med oppgaver (Three.js lastes fra jsDelivr)
 - `bones.json` – navn, regioner og plassering av hvert bein i datafilen
 - `modeller/` – 3D-geometrien til skjelettet og organene: én lett fil som vises først (`*-lett.bin`), og full detalj per område som hentes etterpå. Øret på nært hold ligger i `ore.bin`
