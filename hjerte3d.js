@@ -7,19 +7,12 @@
    - elektrisk aktivering: forkamrene og ventriklene lyser svakt gult når impulsen går gjennom dem. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { hentPakke, pakkUt } from './nett.js?v=dc5e512f';
+import { studio, organMat } from './vev.js?v=8bd4dbed';
+const LETT = {value: matchMedia('(pointer: coarse)').matches ? 1 : 0}; // hjertet slår hele tiden, så telefoner får et lettere mønster
 
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
 
-// Vevsfarger (samme stil som organsiden): grunnfarge, flekker, mørk, fure (fett i hjertets furer), ruhet
-const KIND = {
-  hjerte: {c1:'#7a2620', c2:'#8f3228', c3:'#4e1410', cav:'#e0b95a', fat:.85, rough:.42, veins:.25},
-  klaff: {c1:'#efe0c4', c2:'#e0cba8', c3:'#c4a27c', cav:'#b89a74', fat:.3, rough:.38, veins:0},
-  arterie: {c1:'#b8261f', c2:'#a01d18', c3:'#7a120f', cav:'#6d1410', fat:.2, rough:.3, veins:0},
-  vene: {c1:'#3f52a0', c2:'#35468c', c3:'#26306a', cav:'#252f62', fat:.2, rough:.32, veins:0},
-  lungearterie: {c1:'#4664b2', c2:'#3a559e', c3:'#26306a', cav:'#2a3770', fat:.2, rough:.3, veins:0},
-  lungevene: {c1:'#c4322b', c2:'#a9271f', c3:'#7a120f', cav:'#701712', fat:.2, rough:.3, veins:0},
-};
 const GLSL_COMMON = `
 uniform vec3 uBase, uAxis, uRA, uLA, uCenter; uniform float uLen, uVS, uAS, uElA, uElV, uCut, uXray;
 uniform vec3 uVC, uVN; uniform float uVR, uOpen, uIsValve;
@@ -42,76 +35,28 @@ vec3 heartMove(vec3 p){
   float m = 1.0 - smoothstep(.05, .085, distance(p, uCenter));
   return p + d * m;
 }`;
-const GLSL_FRAG = `
-varying float vCav; varying vec3 vObj; varying float vWv; varying float vOut;
-uniform vec3 uC1, uC2, uC3, uCavC, uCutC; uniform float uFat, uVeins, uHi;
-float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
-  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
-float fbm(vec3 p){ return vn(p)*.55 + vn(p*2.03+3.1)*.3 + vn(p*4.1+7.7)*.15; }
-vec3 tissue(vec3 p){
-  vec3 c = mix(uC1, uC2, smoothstep(.3,.85,fbm(p*55.0)) * .5);
-  c *= mix(.92, 1.06, vn(p*420.0));
-  if (uVeins > 0.0){ vec3 q = p*120.0 + vec3(fbm(p*60.0))*1.3; float r1 = 1.0 - abs(2.0*vn(q) - 1.0);
-    c = mix(c, uC3, smoothstep(.88, .98, r1) * smoothstep(.35,.6,vn(p*30.0+11.0)) * uVeins); }
-  return c;
-}`;
-
+/** Samme vev som på organsiden (vev.js), med hjerteslaget, snittet og den elektriske aktiveringen lagt inn. */
+const SNITTFARGE = {hjerte:'#6e1a1a', klaff:'#d8c09c', arterie:'#8a221a', vene:'#26306a', lungearterie:'#26306a', lungevene:'#7a120f'};
 function heartMaterial(kind, shared, valve){
-  const k = KIND[kind] || KIND.hjerte;
-  const m = new THREE.MeshStandardMaterial({color:'#fff', roughness:k.rough, metalness:0, side:THREE.DoubleSide, transparent:false});
-  const own = {uC1:{value:new THREE.Color(k.c1)}, uC2:{value:new THREE.Color(k.c2)}, uC3:{value:new THREE.Color(k.c3)}, uCavC:{value:new THREE.Color(k.cav)},
-    uFat:{value:k.fat}, uVeins:{value:k.veins}, uCutC:{value:new THREE.Color(kind === 'hjerte' ? '#6e1a1a' : kind === 'klaff' ? k.c2 : k.c3)}, uHi:{value:0},
-    uVC:{value:new THREE.Vector3()}, uVN:{value:new THREE.Vector3(0,1,0)}, uVR:{value:.01}, uOpen:{value:0}, uIsValve:{value:valve ? 1 : 0},
-    uHalf:{value:0}};
+  const own = {uCutC:{value:new THREE.Color(SNITTFARGE[kind] || '#6e1a1a')}, uHi:{value:0},
+    uVC:{value:new THREE.Vector3()}, uVN:{value:new THREE.Vector3(0,1,0)}, uVR:{value:.01}, uOpen:{value:0}, uIsValve:{value:valve ? 1 : 0}, uHalf:{value:0}};
   if (valve){ own.uVC.value.copy(V3(valve.c)); own.uVN.value.copy(V3(valve.n)); own.uVR.value = valve.r; }
-  m.userData.u = own;
-  m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, shared, own);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float cav; varying float vCav; varying vec3 vObj; varying float vWv; varying float vOut;\n' + GLSL_COMMON)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vCav = cav; vObj = position; vOut = dot(normal, normalize(position - uCenter));
-        vWv = smoothstep(-.1, .1, dot(position - uBase, uAxis) / uLen);
-        transformed = heartMove(position);`);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uElA, uElV, uXray, uHalf; uniform vec3 uCutN, uCenter;\n' + GLSL_FRAG)
-      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-        if (uHalf != 0.0 && dot(vObj - uCenter, uCutN) * uHalf > 0.0) discard;   // hjertet delt i to: hver halvdel tegner bare sin side`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-        vec3 tc = tissue(vObj);
-        tc = mix(tc, uCavC, smoothstep(.15, .7, vCav) * uFat * smoothstep(.0, .35, vOut));
-        bool cutFace = !gl_FrontFacing && uHalf != 0.0;
+  const m = organMat(kind, LETT, {side:THREE.DoubleSide}, {navn: 'hjerte3d', uniforms: Object.assign(own, shared),
+    vert: 'varying float vWv;\n' + GLSL_COMMON, flytt: 'vWv = smoothstep(-.1, .1, dot(position - uBase, uAxis) / uLen); transformed = heartMove(position);',
+    frag: '\nvarying float vWv; uniform float uElA, uElV, uXray, uHalf, uHi; uniform vec3 uCutN, uCenter, uCutC;\n',
+    kast: 'if (uHalf != 0.0 && dot(vObj - uCenter, uCutN) * uHalf > 0.0) discard;   // hjertet delt i to: hver halvdel tegner bare sin side',
+    farge: `bool cutFace = !gl_FrontFacing && uHalf != 0.0;
         if (!gl_FrontFacing) tc = uCutC * mix(.85, 1.1, vn(vObj*300.0));
         if (cutFace) tc *= .2;
-        diffuseColor.rgb *= tc;
-        diffuseColor.a *= mix(1.0, .22, uXray);`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        { float el = uElA * (1.0 - vWv) + uElV * vWv;
+        diffuseColor.a *= mix(1.0, .22, uXray);`,
+    lys: `{ float el = uElA * (1.0 - vWv) + uElV * vWv;
           totalEmissiveRadiance += vec3(1.0, .82, .25) * el * .55 * (gl_FrontFacing ? 1.0 : .6);
-          { float ndv2 = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);   // framheving: litt lysere vev og en varm kant
-            totalEmissiveRadiance += uHi * (diffuseColor.rgb * .45 + vec3(1.0, .8, .35) * pow(1.0 - ndv2, 2.0) * .5); }
-          if (cutFace) totalEmissiveRadiance += uCutC * mix(.75, 1.0, vn(vObj*260.0)) * .9; }   // snittflaten: flat og matt, som skåret muskel`);
-  };
-  m.customProgramCacheKey = () => 'hjerte-v2-' + (valve ? 'v' : 'n');
-  return m;
+          float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);   // framheving: litt lysere vev og en varm kant
+          totalEmissiveRadiance += uHi * (diffuseColor.rgb * .45 + vec3(1.0, .8, .35) * pow(1.0 - nv, 2.0) * .5);
+          if (cutFace) totalEmissiveRadiance += uCutC * mix(.75, 1.0, vn(vObj*260.0)) * .9; }   // snittflaten: flat og matt, som skåret muskel`});
+  m.userData.u = own; return m;
 }
 
-async function loadBin(url){
-  const res = await fetch(url); if (!res.ok) throw new Error(url + ': ' + res.status);
-  const u8 = new Uint8Array(await res.arrayBuffer());
-  if (u8[0] !== 0x1f || u8[1] !== 0x8b) return u8.buffer;
-  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-}
-function geometry(buf, g){
-  const q = new Uint16Array(buf, g.p, g.v*3), pos = new Float32Array(g.v*3);
-  for (let i = 0; i < g.v*3; i++){ const k = i % 3; pos[i] = g.mn[k] + q[i]/65535*(g.mx[k]-g.mn[k]); }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, g.i, g.n).slice(), 1));
-  geo.setAttribute('cav', new THREE.BufferAttribute(new Int8Array(buf, g.c, g.v).slice(), 1, true));
-  geo.computeVertexNormals(); geo.computeBoundingSphere(); geo.boundingSphere.radius *= 1.3;
-  return geo;
-}
 // Punkt på en flate nærmest et gitt punkt (brukes for sinusknuten og AV-knuten)
 function nearest(geo, p){ const a = geo.attributes.position, v = new THREE.Vector3(); let best = null, bd = 1e9;
   for (let i = 0; i < a.count; i++){ v.fromBufferAttribute(a, i); const d = v.distanceToSquared(p); if (d < bd){ bd = d; best = v.clone(); } } return best; }
@@ -130,8 +75,8 @@ export class Heart3D {
     r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
     host.prepend(r.domElement); r.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;cursor:grab';
     const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#10161f');
-    const pm = new THREE.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .55;
-    s.add(new THREE.HemisphereLight('#fff4ea', '#2a2226', .9));
+    studio(r, s, .6);
+    s.add(new THREE.HemisphereLight('#fff4ea', '#2a2226', .5));
     const key = new THREE.DirectionalLight('#fff4ea', 2.3); key.position.set(.6, 2.2, 1.6); s.add(key);
     const rim = new THREE.DirectionalLight('#9fb6ff', 1.1); rim.position.set(-1.2, 1.2, -1.8); s.add(rim);
     this.camLight = new THREE.DirectionalLight('#ffffff', .6); s.add(this.camLight);
@@ -145,13 +90,13 @@ export class Heart3D {
   }
   resize(){ const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return; this.renderer.setSize(w, h, false); this.camera.aspect = w/h; this.camera.updateProjectionMatrix(); }
   async load(onProgress){
-    const [data, buf] = await Promise.all([fetch('hjerte.json').then(r => r.json()), loadBin('hjerte.bin')]);
+    const [data, buf] = await Promise.all([fetch('hjerte.json?v=3').then(r => r.json()), hentPakke('hjerte.bin?v=3')]);
     const L = this.L = data.land, center = this.center = V3(L.center);
     const shared = this.u = {uBase:{value:V3(L.base)}, uAxis:{value:V3(L.axis)}, uRA:{value:V3(L.ra)}, uLA:{value:V3(L.la)}, uCenter:{value:center.clone()},
       uLen:{value:L.len}, uVS:{value:0}, uAS:{value:0}, uElA:{value:0}, uElV:{value:0}, uCut:{value:0}, uXray:{value:0}, uCutN:{value:new THREE.Vector3(0, 0, 1)}};
     // To kopier av hjertet som deler geometri: bakre halvdel (eller hele hjertet) og fremre halvdel.
     // Hver kopi ligger i en gruppe med dreiepunkt i hjertets midte, så den fremre halvdelen kan slås opp som en bok.
-    const geos = data.parts.map(p => [p, geometry(buf, p.geo)]);
+    const geos = data.parts.map(p => [p, pakkUt(buf, p.geo)]); geos.forEach(([, g]) => { g.boundingSphere.radius *= 1.3; });
     this.halves = [0, 1].map(k => {
       const g = new THREE.Group(), inner = new THREE.Group(); inner.position.copy(center).negate(); g.add(inner); g.position.copy(center); this.scene.add(g);
       const parts = new Map();

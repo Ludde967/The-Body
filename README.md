@@ -14,11 +14,15 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `bilder/` – bildene på forsiden og mappekortene, tatt av de ekte 3D-modellene. Når modellene endres: `node tools/bilder.mjs`, så `python3 tools/bilder_webp.py`. Utsnittene står i `tools/bilder.json`
 - `skjelett.html` – 3D-skjelettet med oppgaver (Three.js lastes fra jsDelivr)
 - `bones.json` – navn, regioner og plassering av hvert bein i datafilen
-- `skeleton.b64.txt` – 3D-geometrien (gzip, base64-kodet)
+- `modeller/` – 3D-geometrien til skjelettet og organene: én lett fil som vises først (`*-lett.bin`), og full detalj per område som hentes etterpå. Øret på nært hold ligger i `ore.bin`
+- `nett.js` – leser filene i `modeller/`. `tools/nettpakke.py` skriver dem
+- `foto.js` – knappen «Se ekte bilde». Bildene ligger i `bilder/foto/`, og `bilder/foto/foto.json` sier hvilket bein eller organ hvert bilde hører til, hvem som har tatt det og lisensen
+- `vev.js` – felles utseende for bein, brusk og alle typer organvev. Brukes av skjelettet, organene, oppgavene og fysiologien
+- `tools/skjelett_*.py` og `tools/ore_hent.py` – skriptene som henter beina fra Z-Anatomy og øret fra OpenEar, og pakker dem
 - `muskler.html` – 3D-musklene med oppgaver
 - `muscles.json` og `muscles.bin` – navn, forklaringer og geometri for musklene (gzip)
 - `organer.html` – 3D-organene med oppgaver
-- `organs.json` og `organs.bin` – navn, forklaringer og geometri for organene (gzip)
+- `organs.json` – navn, forklaringer og plassering av hvert organ i datafilene
 - `blodarer.html` – 3D-blodårene med oppgaver, filter for arterier og vener
 - `vessels.json` og `vessels.bin` – navn, forklaringer og geometri for blodårene (gzip)
 - `nerver.html` – 3D-nervene med oppgaver, filter for motoriske, sensoriske, blandede og autonome nerver
@@ -42,10 +46,8 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `tools/versjoner.py` – kjør denne etter hver endring i en `.js`- eller `.css`-fil. Den setter versjon på filene, så nettleseren ikke blander nye sider med gamle filer den husker
 
 ## Lisens og kilder
-3D-modellene er fra BodyParts3D, © The Database Center for Life Science, lisensiert under CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/), klargjort av Human Atlas og Dagno (Anatomy Model, CC BY 4.0).
-Se `ATTRIBUTION-BodyParts3D.md`. Beinutvalg, komprimering, norske tekster og landemerker er lagt til i dette prosjektet.
-Hammeren, ambolten, stigbøylen og halebeinet er tegnet forenklet fordi de mangler i datasettet.
+Skjelettet er fra Z-Anatomy (CC BY-SA 4.0), som bygger på BodyParts3D, © The Database Center for Life Science. Alle 206 bein, også øreknoklene og halebeinet, er ekte modeller.
+Øregangen, ansiktsnerven og chorda tympani er fra OpenEar (Sieber m.fl. 2019, CC BY 4.0). Se `ATTRIBUTION-Z-Anatomy.md` og `ATTRIBUTION-OpenEar.md`.
 Three.js er MIT-lisensiert.
 
 Muskelmodellen er fra Z-Anatomy (CC BY-SA 4.0), som bygger på BodyParts3D. Se `ATTRIBUTION-Z-Anatomy.md`. De tilpassede muskel- og organfilene deles under CC BY-SA 4.0.

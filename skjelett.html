@@ -41,6 +41,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100v
 .lm li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 8px;border-radius:6px;cursor:default}
 .lm li:hover{background:var(--card)}
 .lm i{font-family:"Source Serif 4",Georgia,serif;color:var(--mute);text-align:right}
+.mer{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 4px;padding:0 16px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
 .lmh{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 0}
 .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px;min-height:48px;font-weight:600;cursor:pointer;color:var(--mute)}
@@ -115,7 +116,7 @@ footer a{color:inherit}
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=f81995bd"></script>
+<script src="meny.js?v=b0c196b3"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av skjelettet">
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av skjelettet …</span><div class="bar"><i id="loadBar"></i></div></div>
@@ -146,24 +147,25 @@ footer a{color:inherit}
   </aside>
 </main>
 <footer>
-  <p>3D-modellene er fra <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science, lisensiert under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (<a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">lisens</a>). Klargjort for nett av Human Atlas og Dagno (Anatomy Model, CC BY 4.0). Vi har valgt ut beina, komprimert koordinatene og lagt til norske navn og forklaringer.</p>
-  <p>Hammeren, ambolten, stigbøylen og halebeinet finnes ikke i datasettet og er tegnet forenklet her, med omtrentlig plassering. 3D-motoren er <a href="https://threejs.org">Three.js</a> (MIT-lisens). Til læring, ikke klinisk bruk.</p>
+  <p>Skjelettet er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science. Formene er forenklet og pakket for nett, og overflaten lages i nettleseren.</p>
+  <p>Øregangen, ansiktsnerven og smaksnerven i øret er fra <a href="https://doi.org/10.5281/zenodo.1473724">OpenEar</a> (Sieber m.fl. 2019), lisensiert under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, og lagt på plass i skjelettet. 3D-motoren er <a href="https://threejs.org">Three.js</a> (MIT-lisens). Til læring, ikke klinisk bruk.</p>
 </footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast; // rask treffsjekk
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js?v=e0d63645';
-import { MotionQuality } from './rask.js?v=b9e53aea';
+import { MotionQuality, inChunks } from './rask.js?v=b9e53aea';
+import { fotoKnapp } from './foto.js?v=47c57c2b';
+import { hentPakke, pakkUt } from './nett.js?v=dc5e512f';
+import { studio, beinMat, flateMat, PYNT } from './vev.js?v=8bd4dbed';
 
 /* ---------- Emner i appen (nye moduler legges til her) ---------- */
 const $ = id => document.getElementById(id);
@@ -279,8 +281,8 @@ LM.tarsus = []; // fotrotsbeina får egne regler under
 const LM_ID = {'haelbein':LM.calcaneus, 'ankelbein':[['Ankelbeinshodet','Caput tali',[0,0,1]], ['Leddrullen','Trochlea tali',[0,1,0]]]};
 function landmarks(b){
   const rules = LM_ID[b.id.replace(/-[vh]$/, '')] || LM[b.type]; if (!rules || !rules.length) return [];
-  const pos = b.group.children[0].geometry.attributes.position, bb = new THREE.Box3().setFromBufferAttribute(pos);
-  const mn = bb.min, sz = bb.getSize(V(0,0,0)), flip = b.side === 'h' ? -1 : 1, out = [];
+  const pos = b.mesh.geometry.attributes.position, bb = new THREE.Box3().setFromBufferAttribute(pos);
+  const mn = bb.min, sz = bb.getSize(V(0,0,0)), flip = b.side === 'h' && !b.sp ? -1 : 1, sx = b.sp ? -1 : 1, out = [];
   for (const [no, la, dir, f = {}] of rules){
     let best = -Infinity, bi = -1;
     for (let i=0;i<pos.count;i++){
@@ -289,7 +291,7 @@ function landmarks(b){
       if ((f.x && (x<f.x[0]||x>f.x[1])) || (f.y && (y<f.y[0]||y>f.y[1])) || (f.z && (z<f.z[0]||z>f.z[1]))) continue;
       const d = x*dir[0] + y*dir[1] + z*dir[2]; if (d > best){ best = d; bi = i; }
     }
-    if (bi >= 0) out.push({no, la, p: V(pos.getX(bi), pos.getY(bi), pos.getZ(bi))});
+    if (bi >= 0) out.push({no, la, p: V(pos.getX(bi)*sx, pos.getY(bi), pos.getZ(bi))});
   }
   return out;
 }
@@ -303,124 +305,98 @@ stage.prepend(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#1a1d22');
 const camera = new THREE.PerspectiveCamera(32, 1, 0.005, 50);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.minDistance = .03; controls.maxDistance = 6; controls.autoRotateSpeed = 1.2;
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .35;
+controls.enableDamping = true; controls.minDistance = .006; controls.maxDistance = 6; controls.autoRotateSpeed = 1.2;
+studio(renderer, scene, .5);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; // skygger tegnes bare når beina flytter seg
-scene.add(new THREE.HemisphereLight('#fff6e6', '#2a2f38', .9));
-const key = new THREE.DirectionalLight('#fff8ee', 2.4); key.position.set(1.2, 3, 2.2); scene.add(key);
+scene.add(new THREE.HemisphereLight('#fff6e6', '#2a2f38', .35));
+const key = new THREE.DirectionalLight('#fff3e2', 2.7); key.position.set(-1.3, 3, 2.3); scene.add(key);
 key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .0015;
 Object.assign(key.shadow.camera, {left:-.7, right:.7, top:1.9, bottom:-.1, near:.5, far:6}); key.target.position.set(0, .9, 0); scene.add(key.target);
-const fill = new THREE.DirectionalLight('#ffe9cf', .6); fill.position.set(-2, 1, 2); scene.add(fill);
-const rim = new THREE.DirectionalLight('#9fb4ff', 1.1); rim.position.set(-2, 1.5, -2.5); scene.add(rim);
+const fill = new THREE.DirectionalLight('#ffe9cf', .45); fill.position.set(2, .8, 2); scene.add(fill);
+const rim = new THREE.DirectionalLight('#b9c8ff', 1.5); rim.position.set(2, 1.6, -2.5); scene.add(rim);
 const floor = new THREE.Mesh(new THREE.CircleGeometry(.6, 64), new THREE.MeshBasicMaterial({color:'#22262c'}));
 floor.rotation.x = -Math.PI/2; floor.position.y = -.002; scene.add(floor);
 const shadowFloor = new THREE.Mesh(new THREE.CircleGeometry(.6, 64), new THREE.ShadowMaterial({opacity:.35}));
 shadowFloor.rotation.x = -Math.PI/2; shadowFloor.position.y = -.001; shadowFloor.receiveShadow = true; scene.add(shadowFloor);
-const MAT = {
-  bone: new THREE.MeshStandardMaterial({color:'#e9dfc6', roughness:.58}),
-  cart: new THREE.MeshStandardMaterial({color:'#9fb9c2', roughness:.4}),
-  tooth: new THREE.MeshStandardMaterial({color:'#f6f3ea', roughness:.3}),
-};
-/* Porøs beinoverflate: støy i objektets koordinater gir fargevariasjon og små ujevnheter (bump) uten teksturer. */
-const BONE_GLSL = `
-varying vec3 vObj;
-float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
-  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
-float fbm(vec3 p){ float a = .5, s = 0.0; for (int i=0;i<3;i++){ s += a*vn(p); p *= 2.03; a *= .5; } return s; }
-vec3 perturbBone(vec3 pos, vec3 n, vec2 dH, float fd){
-  vec3 sx = normalize(dFdx(pos)), sy = normalize(dFdy(pos)), r1 = cross(sy, n), r2 = cross(n, sx);
-  float det = dot(sx, r1) * fd; vec3 g = sign(det) * (dH.x*r1 + dH.y*r2); return normalize(abs(det)*n - g); }`;
-function boneShader(m){
-  m.onBeforeCompile = sh => {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + BONE_GLSL)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-        float mot = fbm(vObj*55.0), pore = vn(vObj*420.0);
-        diffuseColor.rgb *= mix(.86, 1.04, mot) * mix(.94, 1.02, pore);
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.0,.95,.86), smoothstep(.45,.8,mot)*.5);`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        { float fw = length(fwidth(vObj)) * 420.0, amp = .0016 * (1.0 - smoothstep(.25, 1.0, fw));
-          float hh = (vn(vObj*420.0) + vn(vObj*90.0) * 1.5) * amp;
-          normal = perturbBone(-vViewPosition, normal, vec2(dFdx(hh), dFdy(hh)) * 900.0, faceDirection); }`);
-  };
-  m.customProgramCacheKey = () => 'bone-v2';
-  return m;
-}
-boneShader(MAT.bone);
 const V = (x,y,z) => new THREE.Vector3(x,y,z);
 
-/* ---------- Laste geometri ---------- */
-async function fetchBytes(url, onProgress){
-  const res = await fetch(url); if (!res.ok) throw new Error(url + ': ' + res.status);
-  const total = +res.headers.get('content-length') || 0, reader = res.body.getReader(), parts = []; let got = 0;
-  for (;;){ const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, total); }
-  const out = new Uint8Array(got); let o = 0; for (const p of parts){ out.set(p, o); o += p.length; } return out;
-}
-function fromBase64(u8){ const bin = atob(new TextDecoder().decode(u8).trim()), out = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i); return out; }
-async function gunzipIfNeeded(u8){
-  if (u8[0] !== 0x1f || u8[1] !== 0x8b) return u8.buffer; // allerede pakket ut av nettleseren
-  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-}
-function geometry(buf, g){
-  const q = new Uint16Array(buf, g.p, g.v*3), pos = new Float32Array(g.v*3);
-  for (let i=0;i<g.v*3;i++){ const k = i%3; pos[i] = g.mn[k] + q[i]/65535*(g.mx[k]-g.mn[k]); }
-  const idx = g.i32 ? new Uint32Array(buf, g.i, g.n) : new Uint16Array(buf, g.i, g.n);
-  let geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(idx.slice(), 1));
-  geo = mergeVertices(geo, 1e-5); geo.computeVertexNormals(); geo.computeBoundsTree(); return geo;
-}
-
-/* ---------- Forenklede bein som mangler i datasettet ---------- */
-function procedural(b, meta, group, mat){
-  const add = (geo, p, s, r) => { const m = new THREE.Mesh(geo, mat); m.position.copy(p); if (s) m.scale.copy(s); if (r) m.rotation.set(...r); group.add(m); };
-  if (b.type === 'coccyx'){
-    const [x,y,z] = meta.sacrumTip; let p = V(x, y - .006, z + .002);
-    for (let i=0;i<4;i++){ const r = .009 - i*.0016; add(new THREE.SphereGeometry(1, 16, 12), p, V(r*1.3, r*.8, r)); p = p.clone().add(V(0, -r*1.5, r*.55)); }
-    return;
-  }
-  const s = b.side === 'v' ? 1 : -1, t = meta.temporalL;
-  const c = V(s*(t.mn[0] + (t.mx[0]-t.mn[0])*.62), t.mn[1] + (t.mx[1]-t.mn[1])*.42, t.mn[2] + (t.mx[2]-t.mn[2])*.52);
-  if (b.type === 'malleus'){ add(new THREE.SphereGeometry(.0018, 14, 10), c.clone().add(V(s*.0012, .0022, 0))); add(new THREE.CylinderGeometry(.0006, .0004, .005, 8), c.clone().add(V(s*.0016, -.0008, .0004)), null, [0, 0, s*.25]); }
-  if (b.type === 'incus'){ add(new THREE.SphereGeometry(.0016, 14, 10), c.clone().add(V(-s*.0008, .0022, -.0016))); add(new THREE.CylinderGeometry(.0005, .0004, .0042, 8), c.clone().add(V(-s*.0012, .0001, -.0012)), null, [0, 0, -s*.2]); }
-  if (b.type === 'stapes'){ // hode, to buede bein (crura) og fotplate
-    const p = c.clone().add(V(-s*.0032, -.0005, -.0006));
-    const arch = new THREE.TorusGeometry(.0011, .00022, 8, 20, Math.PI).applyMatrix4(new THREE.Matrix4().makeBasis(V(0,0,1), V(s,0,0), V(0,s,0)));
-    add(arch, p); add(new THREE.SphereGeometry(1, 12, 8), p.clone().add(V(s*.00135, 0, 0)), V(.00045, .0004, .0004));
-    add(new THREE.SphereGeometry(1, 16, 10), p.clone().add(V(-s*.0001, 0, 0)), V(.00022, .0007, .0014)); }
-}
-
-/* ---------- Bygg skjelettet ---------- */
+/* ---------- Bygg skjelettet ----------
+   Først lastes en lett utgave av hele skjelettet, så siden vises med en gang. Full detalj hentes etterpå, område for område,
+   og det området du ser på kommer først. Høyre side er en speiling av venstre. */
 const root = new THREE.Group(), extras = new THREE.Group(); scene.add(root, extras);
-const BONES = [], byId = new Map();
+const BONES = [], byId = new Map(), PYNTE = [], ferdig = new Map(); let FILER = {};
+const SMA = new Set(['malleus', 'incus', 'stapes']); // øreknoklene
+const TELEFON = matchMedia('(pointer: coarse)').matches || navigator.connection?.saveData;
 async function build(){
   const upd = (txt, f) => { $('loadTxt').textContent = txt; $('loadBar').style.width = Math.round(f*100) + '%'; };
-  const data = await (await fetch('bones.json')).json();
-  const bytes = await fetchBytes('skeleton.b64.txt', (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
-  upd('Bygger skjelettet …', .95); await new Promise(r => setTimeout(r, 20));
-  const buf = await gunzipIfNeeded(fromBase64(bytes)); // geometrien ligger som base64 av gzip
+  const [data, buf] = await Promise.all([fetch('bones.json?v=4').then(r => r.json()), hentPakke('modeller/skjelett-lett.bin?v=4', (g, t) => upd('Laster skjelettet …', t ? g/t*.9 : .5))]);
+  FILER = data.filer; const nett = FILER.lett.nett, geo = {}; const G = k => geo[k] ||= pakkUt(buf, nett[k]);
   for (const b of data.bones){
-    const mat = boneShader(MAT.bone.clone()), group = new THREE.Group();
-    if (b.geo) group.add(new THREE.Mesh(geometry(buf, b.geo), mat)); else procedural(b, data.meta, group, mat);
-    group.traverse(o => { if (o.isMesh){ o.userData.id = b.id; o.castShadow = o.receiveShadow = true; } });
-    root.add(group);
+    const mat = beinMat(b.ax, SMA.has(b.type) ? 7 : 1), group = new THREE.Group(), mesh = new THREE.Mesh(G(b.m), mat);
+    if (b.sp) mesh.scale.x = -1;
+    mesh.userData.id = b.id; mesh.castShadow = mesh.receiveShadow = true; group.add(mesh); root.add(group);
     const bb = new THREE.Box3().setFromObject(group);
-    Object.assign(b, {group, mat, center: bb.getCenter(V(0,0,0)), size: Math.max(bb.getSize(V(0,0,0)).length(), .012), name: b.side ? `${b.no}, ${SIDE[b.side]}` : b.no});
+    Object.assign(b, {group, mesh, mat, center: bb.getCenter(V(0,0,0)), size: Math.max(bb.getSize(V(0,0,0)).length(), .006), name: b.side ? `${b.no}, ${SIDE[b.side]}` : b.no});
     BONES.push(b); byId.set(b.id, b);
   }
-  const byKind = {}; for (const g of data.decor) (byKind[g.kind] ||= []).push(geometry(buf, g));
-  for (const k in byKind){ const m = new THREE.Mesh(mergeGeometries(byKind[k]), MAT[k]); m.castShadow = m.receiveShadow = true; extras.add(m); } // få tegnekall
-  BONES.forEach(b => { b.marks = b.geo ? landmarks(b) : []; });
+  const mat = {}; for (const d of data.decor) for (const s of d.sp ? [1, -1] : [1]){
+    const m = new THREE.Mesh(G(d.m), mat[d.kind] ||= PYNT[d.kind]()); m.scale.x = s; m.castShadow = m.receiveShadow = true; extras.add(m); PYNTE.push({...d, mesh: m});
+  }
 }
+/** Henter full detalj for et område og bytter inn ett og ett bein når det er klart for museklikk. */
+function detaljer(r){
+  if (!FILER[r]) return Promise.resolve();
+  if (!ferdig.has(r)) ferdig.set(r, (async () => {
+    const buf = await hentPakke(FILER[r].fil + '?v=4'), nett = FILER[r].nett;
+    const mal = new Map(); for (const x of [...BONES, ...PYNTE]) if (x.region === r && nett[x.m]) mal.set(x.m, [...(mal.get(x.m) || []), x]);
+    await inChunks([...mal.keys()], k => {
+      const g = pakkUt(buf, nett[k]); if (!k.startsWith('pynt:')) g.computeBoundsTree();
+      for (const x of mal.get(k)){ x.mesh.geometry = g; if (x === selected && x.marks){ x.marks = landmarks(x); markFor = null; } }
+      invalidate();
+    }, 8);
+    renderer.shadowMap.needsUpdate = true; aoDone = false; invalidate();
+  })().catch(e => { ferdig.delete(r); console.warn('Fikk ikke hentet detaljene for', r, e); }));
+  return ferdig.get(r);
+}
+async function alleDetaljer(){ for (const r of ['hode', 'bryst', 'rygg', 'arm', 'bein']) await detaljer(r); window.__fullt = true; }
+
+/* ---------- Øret på nært hold ---------- */
+const ORE = [
+  {id:'oregang', no:'Øregangen', la:'Meatus acusticus externus', t:'Fører lyden inn til trommehinnen. Den er omtrent 2,5 cm lang.', mat:{color:'#e0a48c', roughness:.5, transparent:true, opacity:.34}, merke:[.5,-.6,.9]},
+  {id:'trommehinne', no:'Trommehinnen', la:'Membrana tympanica', t:'En tynn hinne som skiller øregangen fra mellomøret. Lyden får den til å svinge.', mat:{color:'#d8a99a', roughness:.25, clearcoat:.6, transparent:true, opacity:.62, side:THREE.DoubleSide, depthWrite:false}, merke:[-.2,-1,.1]},
+  {id:'sneglehus', no:'Sneglehuset', la:'Cochlea', t:'Her blir svingningene i væsken til nervesignaler.', mat:{color:'#d7d3dc', roughness:.28, clearcoat:.5}, merke:[-.3,-1,.3]},
+  {id:'buegang', no:'Buegangene', la:'Canales semicirculares', t:'Tre ganger som registrerer at hodet dreier. De er en del av balanseorganet.', mat:{color:'#cfd3e2', roughness:.28, clearcoat:.5}, merke:[-.1,1,-.1]},
+  {id:'ansiktsnerve', no:'Ansiktsnerven', la:'N. facialis (VII)', t:'Går i en trang beinkanal rett forbi mellomøret.', mat:{color:'#e6cf7a', roughness:.45}, merke:[0,-1,-.3]},
+  {id:'chorda', no:'Smaksnerven', la:'Chorda tympani', t:'En gren av ansiktsnerven som går tvers gjennom mellomøret, mellom hammeren og ambolten.', mat:{color:'#edd98c', roughness:.45}, merke:[.2,.4,1]},
+];
+const OREB = {hammer: [.5,.6,1], ambolt: [.1,.5,-1], stigboyle: [-.2,-.4,1]};
+const ytterst = (geo, r) => { const pos = geo.attributes.position, c = geo.boundingSphere.center, p = V(0,0,0), q = V(0,0,0); let best = -Infinity;
+  for (let i = 0; i < pos.count; i++){ q.fromBufferAttribute(pos, i); const s = (q.x-c.x)*r[0] + (q.y-c.y)*r[1] + (q.z-c.z)*r[2]; if (s > best){ best = s; p.copy(q); } } return p; };
+let ore = null, oreDeler = null; const oreGruppe = new THREE.Group(); oreGruppe.visible = false; scene.add(oreGruppe);
+async function visOre(side = 'v'){
+  if (Q) return; if (isolate){ isolate = false; toggle($('bIso'), false); }
+  if (explodeTarget){ explodeTarget = 0; toggle($('bExplode'), false); }
+  if (focusRegion) setRegion(null, false);
+  const [buf] = await Promise.all([oreDeler ? null : hentPakke(FILER.ore.fil + '?v=4'), detaljer('hode')]);
+  if (!oreDeler){ oreDeler = ORE.map(d => { const m = new THREE.Mesh(pakkUt(buf, FILER.ore.nett[d.id]), flateMat(d.mat)); m.renderOrder = {trommehinne: 2, oregang: 3}[d.id] || 0; oreGruppe.add(m);
+    return {...d, mesh: m, p: ytterst(m.geometry, d.merke)}; }); }
+  ore = side; oreGruppe.scale.x = side === 'h' ? -1 : 1; oreGruppe.visible = true; key.castShadow = false; stage.classList.add('ore');
+  const s = side === 'h' ? -1 : 1, c = V(s*.0485, 1.5815, -.004);
+  paint(); renderInfo(); oreKnapp(); fly = {t0: performance.now(), fromP: camera.position.clone(), fromT: controls.target.clone(), toT: c, toP: c.clone().add(V(s*-.008, .012, .064))};
+}
+function lukkOre(flytt = true){
+  if (!ore) return; ore = null; oreGruppe.visible = false; key.castShadow = true; stage.classList.remove('ore'); markFor = null; $('marks').innerHTML = ''; oreKnapp();
+  paint(); renderInfo(); if (flytt) resetView();
+}
+const oreKnapp = () => { const k = $('regions').querySelector('[data-ore]'); k.setAttribute('aria-pressed', String(!!ore)); if (ore) $('regions').querySelector('[data-r=""]').setAttribute('aria-pressed', 'false'); else $('regions').querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.r || null) === focusRegion))); };
+const oreMerker = () => [...Object.keys(OREB).map(k => { const b = byId.get(`${k}-${ore}`), p = ytterst(b.mesh.geometry, OREB[k]); if (b.sp) p.x *= -1; return {no: b.no, p, b}; }), ...oreDeler.map(d => ({no: d.no, p: V(d.p.x*(ore === 'h' ? -1 : 1), d.p.y, d.p.z), d}))];
 
 /* ---------- Grensesnitt ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let selected = null, focusRegion = null, hovered = null, isolate = false;
 $('regions').innerHTML = `<button class="chip" data-r="" aria-pressed="true">Hele skjelettet</button>` +
-  REGIONS.map(r => `<button class="chip" data-r="${r.id}" aria-pressed="false">${r.navn}</button>`).join('');
-$('regions').addEventListener('click', e => { const btn = e.target.closest('button'); if (btn) setRegion(btn.dataset.r || null, true); });
+  REGIONS.map(r => `<button class="chip" data-r="${r.id}" aria-pressed="false">${r.navn}</button>`).join('') + '<button class="chip" data-ore aria-pressed="false">Øret på nært hold</button>';
+$('regions').addEventListener('click', e => { const btn = e.target.closest('button'); if (!btn) return; if (btn.dataset.ore !== undefined){ ore ? lukkOre() : (select(null), visOre('v')); return; } lukkOre(false); setRegion(btn.dataset.r || null, true); });
 
 const openRegions = new Set();
 function renderList(){
@@ -443,44 +419,52 @@ $('list').addEventListener('toggle', e => { const d = e.target; if (d.dataset &&
 
 function renderInfo(){
   const b = selected;
+  if (ore && !b){
+    $('info').innerHTML = `<h1>Øret</h1><p class="latin">Auris</p>
+      <p>Lyden går gjennom øregangen og får trommehinnen til å svinge. Hammeren, ambolten og stigbøylen fører svingningene videre til det ovale vinduet, der stigbøylens fotplate dytter på væsken i sneglehuset. På veien blir trykket omtrent 20 ganger sterkere.</p>
+      <p class="lmh">Delene i modellen</p><ul class="lm" id="lmList">${oreMerker().map((m, i) => `<li data-i="${i}"><span>${esc(m.no)}</span><i>${esc(m.b ? m.b.la : m.d.la)}</i></li>`).join('')}</ul>
+      ${fotoKnapp('oret')}<button class="mer" id="oreUt">Tilbake til skjelettet</button>
+      <p class="note">Øregangen og nervene er fra et skannet øre (OpenEar). Øregangen er gjennomsiktig, så du ser inn til trommehinnen.</p>`;
+    return;
+  }
   if (!b){
     $('info').innerHTML = `<h1>Skjelettet</h1><p class="latin">Systema skeletale</p>
       <p>Skjelettet bærer kroppen, beskytter organene, gir musklene noe å trekke i og lager blodceller i beinmargen. Alle 206 bein i et voksent skjelett er med. Klikk på et bein i modellen eller i listen for å lære mer, og se de viktigste landemerkene merket på beinet.</p>
       <div class="stats"><div><b>206</b><span>bein i alt</span></div><div><b>54</b><span>i hendene</span></div><div><b>52</b><span>i føttene</span></div></div>`;
     return;
   }
+  b.marks ||= landmarks(b);
   const reg = REGIONS.find(r => r.id === b.region).navn, extra = EXTRA[b.id.replace(/-[vh]$/, '')] || '';
   $('info').innerHTML = `<h1>${esc(b.no)}</h1><p class="latin">${esc(b.la)}</p>
     <div class="meta"><span class="tag on">${esc(reg)}</span><span class="tag">${esc(b.sub)}</span>${b.side?`<span class="tag">${SIDE[b.side]} side</span>`:''}</div>
-    <p>${esc(T[b.type])}</p>${extra?`<p>${esc(extra)}</p>`:''}
+    <p>${esc(T[b.type])}</p>${extra?`<p>${esc(extra)}</p>`:''}${fotoKnapp(b.id.replace(/-[vh]$/, ''))}
     ${b.marks.length ? `<p class="lmh">Landemerker på modellen</p><p class="note">Punktene er plassert automatisk ut fra beinets form og er omtrentlige. Pek på et navn for å markere punktet.</p><ul class="lm" id="lmList">${b.marks.map((m,i)=>`<li data-i="${i}"><span>${esc(m.no)}</span><i>${esc(m.la)}</i></li>`).join('')}</ul>` : ''}
-    ${b.geo ? '' : '<p class="note">Dette beinet mangler i 3D-datasettet og er tegnet forenklet, med omtrentlig plassering. Trykk «Vis bare valgt bein» for å se det.</p>'}`;
+    ${SMA.has(b.type) ? (ore ? '<button class="mer" id="oreUt">Tilbake til skjelettet</button>' : '<button class="mer" id="oreInn">Se øret på nært hold</button>') : ''}`;
 }
 
 /* ---------- Utseende ---------- */
 const ACC = new THREE.Color('#ff5a4e'), MARK = new THREE.Color('#ffc533'), HOV = new THREE.Color('#00a8ff'), OK = new THREE.Color('#1fbf5b'), NO = new THREE.Color('#ff2a1a'), BLACK = new THREE.Color(0);
 const flashes = new Map(); // bein-id -> {c: farge, until: tid}
-const extrasOn = () => $('bExtra').getAttribute('aria-pressed') === 'true' && !(isolate && selected) && !focusRegion && !isolerer(Q) && explode < .02;
+const extrasOn = () => !ore && $('bExtra').getAttribute('aria-pressed') === 'true' && !(isolate && selected) && !isolerer(Q) && explode < .02;
 function paint(){
   const solo = isolerer(Q), hov = kanPeke(Q) ? hovered : null; canvas.style.cursor = Q && hov ? 'pointer' : '';
   BONES.forEach(b => {
-    const hidden = isolate && selected && b !== selected;
+    const hidden = ore ? !(SMA.has(b.type) && b.side === ore) : isolate && selected && b !== selected;
     const ghost = !hidden && (solo ? b !== Q.target && !flashes.has(b.id) : focusRegion && b.region !== focusRegion);
     b.group.visible = !hidden;
     if (b.mat.transparent !== !!ghost){ b.mat.transparent = !!ghost; b.mat.needsUpdate = true; } b.mat.opacity = ghost ? .07 : 1; b.mat.depthWrite = !ghost;
     b.group.children.forEach(m => { m.castShadow = !(solo && ghost); });
     const fl = flashes.get(b.id), qt = Q && Q.target === b && Q.mode === 'write';
     const strong = fl ? fl.c : b === hov ? HOV : qt ? MARK : null;
-    if (!b.base) b.base = b.mat.color.clone();
-    b.mat.color.copy(strong ? strong : b.base);
-    b.mat.emissive.copy(strong ? strong : b === selected ? ACC : BLACK);
-    b.mat.emissiveIntensity = strong ? .45 : b === selected ? (isolate ? .12 : .5) : 1;
+    const c = strong || (b === selected ? ACC : null), {tint, amt} = b.mat.userData;
+    tint.value.copy(c || BLACK); amt.value = strong ? .72 : b === selected ? (isolate || ore ? .22 : .5) : 0;
+    b.mat.emissive.copy(c || BLACK); b.mat.emissiveIntensity = strong ? .3 : b === selected ? (isolate || ore ? .03 : .16) : 0;
     b.ghost = !!(ghost || hidden);
   });
-  extras.visible = extrasOn(); renderer.shadowMap.needsUpdate = true; invalidate();
+  extras.visible = extrasOn(); PYNTE.forEach(p => { p.mesh.visible = !focusRegion || p.region === focusRegion; }); renderer.shadowMap.needsUpdate = true; invalidate();
 }
 function setRegion(r, frame){
-  focusRegion = r;
+  focusRegion = r; if (r) detaljer(r);
   $('regions').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.r||null) === r)));
   if (selected && r && selected.region !== r) select(null);
   paint();
@@ -489,10 +473,13 @@ function setRegion(r, frame){
 const centerOf = b => b.center.clone().add(b.group.position);
 function select(b, frame){
   selected = b || null;
+  if (ore && b && !(SMA.has(b.type) && b.side === ore)) lukkOre(false);
+  if (b) detaljer(b.region);
   if (b && focusRegion && b.region !== focusRegion) setRegion(null, false);
   $('bIso').disabled = !b; if (!b && isolate){ isolate = false; $('bIso').setAttribute('aria-pressed', 'false'); }
   paint(); renderInfo(); renderList();
-  if (b && frame) flyTo(centerOf(b), Math.max(b.size*(isolate ? 2.6 : 3.2), isolate ? .02 : .08));
+  if (b && frame && SMA.has(b.type) && !Q && !isolate){ if (ore !== b.side) visOre(b.side); }
+  else if (b && frame && !ore) flyTo(centerOf(b), Math.max(b.size*(isolate ? 2.6 : 3.2), isolate ? .02 : .08));
   if (b){ try { localStorage.setItem('kroppen-sist', JSON.stringify({id: b.id, name: b.name, page: 'skjelett.html'})); } catch {} }
   const h = b ? b.id : '';
   if (location.hash.slice(1) !== h) history.replaceState(null, '', h ? '#'+h : location.pathname + location.search);
@@ -528,6 +515,7 @@ function areaView(key){
   return {c: bb.getCenter(V(0,0,0)), d: Math.max(bb.getSize(V(0,0,0)).length() * 1.6, .18)};
 }
 function focusClick(b){
+  if (ore) return;
   const a = areaView(areaOf(b)), dist = camera.position.distanceTo(controls.target);
   if (dist > a.d * 1.35 || controls.target.distanceTo(a.c) > a.d * .6) flyTo(a.c, a.d);
   else flyTo(centerOf(b), Math.max(b.size * 3.2, .08));
@@ -556,32 +544,38 @@ function hoverStep(now){
 }
 
 /* ---------- Etiketter for landemerker ---------- */
+const ORELISTE = {get marks(){ return this.m; }, m: [], group: {position: new THREE.Vector3()}};
 let markEls = [], markFor = null, markCheck = 0, hotMark = -1;
 const marksOn = () => $('bMarks').getAttribute('aria-pressed') === 'true';
 const occl = new THREE.Raycaster();
 function placeMarks(now){
-  const b = selected && marksOn() && !Q ? selected : null;
+  const b = ore ? ORELISTE : selected && marksOn() && !Q ? selected : null;
   if (flashes.size){ let ch = false; for (const [k, f] of flashes) if (now > f.until){ flashes.delete(k); ch = true; } if (ch) paint(); }
-  if (b !== markFor){ markFor = b; $('marks').innerHTML = b ? b.marks.map(m => `<div class="mk"><span>${esc(m.no)}</span></div>`).join('') : ''; markEls = [...$('marks').children]; markCheck = 0; }
+  if (b !== markFor){ if (b === ORELISTE) b.m = oreMerker(); markFor = b; $('marks').innerHTML = b ? b.marks.map(m => `<div class="mk"><span>${esc(m.no)}</span></div>`).join('') : ''; markEls = [...$('marks').children]; markCheck = 0; }
   if (!b) return;
   const w = stage.clientWidth, h = stage.clientHeight, check = now - markCheck > 200; if (check) markCheck = now;
   b.marks.forEach((m, i) => {
     const wp = m.p.clone().add(b.group.position), v = wp.clone().project(camera), el = markEls[i];
     const x = (v.x*.5+.5)*w, y = (-v.y*.5+.5)*h;
     el.style.transform = `translate(${x}px,${y-6}px)`; el.style.display = v.z < 1 ? '' : 'none';
-    if (check){ const d = wp.distanceTo(camera.position); occl.set(camera.position, wp.clone().sub(camera.position).normalize()); occl.far = d - Math.max(d*.01, .0015);
+    if (check && !ore){ const d = wp.distanceTo(camera.position); occl.set(camera.position, wp.clone().sub(camera.position).normalize()); occl.far = d - Math.max(d*.01, .0015);
       const vis = BONES.filter(o => o.group.visible && !o.ghost).map(o => o.group);
       el.classList.toggle('hid', occl.intersectObjects(vis, true).length > 0); }
+    if (ore) el.classList.remove('hid');
     el.classList.toggle('hot', i === hotMark);
   });
 }
 $('info').addEventListener('pointerover', e => { const li = e.target.closest('#lmList li'); hotMark = li ? +li.dataset.i : -1; });
+$('info').addEventListener('click', e => {
+  if (e.target.id === 'oreInn') visOre(selected.side); if (e.target.id === 'oreUt'){ select(null); lukkOre(); }
+  const li = ore && !selected && e.target.closest('#lmList li'); if (li){ const m = oreMerker()[+li.dataset.i]; if (m.b) select(m.b, false); }
+});
 $('info').addEventListener('pointerleave', () => { hotMark = -1; });
 
 /* ---------- Oppgaver (felles kode i oppgaver.js) ---------- */
 let Q = null;
 function flash(b, c, ms = 1100){ flashes.set(b.id, {c, until: performance.now() + ms}); paint(); }
-const quizBones = (area, type) => BONES.filter(b => (area === 'alle' || b.region === area) && !(type === 'click' && !b.geo && b.type !== 'coccyx'));
+const quizBones = (area, type) => BONES.filter(b => (area === 'alle' || b.region === area) && !(type === 'click' && SMA.has(b.type)));
 const frameRegion = area => { const bb = new THREE.Box3(); BONES.filter(b => b.region === area).forEach(b => bb.expandByObject(b.group)); flyTo(bb.getCenter(V(0,0,0)), Math.max(bb.getSize(V(0,0,0)).length()*1.7, .4)); };
 const quiz = new Quiz({
   el: $('quiz'), prefix: 'kroppen-best', legacy: true, noun: ['bein', 'bein', 'beinet'],
@@ -597,7 +591,7 @@ const quiz = new Quiz({
   menuNote: (type, lang) => type === 'click'
     ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig bein i modellen. Svarer du feil, blir det riktige beinet grønt. Hammeren, ambolten og stigbøylen er bare med i skriveoppgavene, fordi de ligger skjult inne i tinningbeinet.`
     : `Ett bein vises i gult og resten av skjelettet blir gjennomsiktig. Du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «os frontale» eller bare «frontale»' : 'på norsk'}. Små skrivefeil er greit. Side (venstre/høyre) kan du ta med eller la være.`,
-  onStart(area, type){ Q = quiz.state; select(null); setRegion(type === 'click' && area !== 'alle' ? area : null, false);
+  onStart(area, type){ lukkOre(false); alleDetaljer(); Q = quiz.state; select(null); setRegion(type === 'click' && area !== 'alle' ? area : null, false);
     if (type === 'click'){ if (area === 'alle') resetView(); else frameRegion(area); } },
   onShow(t, mode){ flashes.clear(); paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*3.5, t.size < .015 ? .06 : .2)); }, // øreknoklene er så små at vi må helt inntil
   onFlash: flash, colors: {OK, NO},
@@ -605,11 +599,11 @@ const quiz = new Quiz({
   onDone(){ flashes.clear(); paint(); },
   onStop(){ Q = null; flashes.clear(); setRegion(null, false); paint(); resetView(); },
 });
-window.__quiz = quiz; // for testing
+window.__quiz = quiz; window.__pickAt = (x, y) => { const r = canvas.getBoundingClientRect(); const b = pick({clientX:r.left+x*r.width, clientY:r.top+y*r.height}); return b && b.id; }; window.__by = id => byId.get(id); // for testing
 function setTab(isQuiz){
   $('tabExplore').setAttribute('aria-selected', String(!isQuiz)); $('tabQuiz').setAttribute('aria-selected', String(isQuiz));
   $('quiz').hidden = !isQuiz; $('info').hidden = isQuiz; $('explore').hidden = isQuiz; stage.classList.toggle('quizzing', isQuiz);
-  if (isQuiz){ isolate = false; toggle($('bIso'), false); select(null); quiz.menu(); }
+  if (isQuiz){ lukkOre(); isolate = false; toggle($('bIso'), false); select(null); quiz.menu(); }
   else if (Q) quiz.stop(true);
   if (!isQuiz) $('quiz').innerHTML = '';
 }
@@ -623,8 +617,8 @@ $('bExplode').addEventListener('click', e => { explodeTarget = explodeTarget ? 0
 $('bIso').addEventListener('click', e => { if (!selected) return; isolate = !isolate; toggle(e.currentTarget, isolate); paint(); flyTo(centerOf(selected), isolate ? Math.max(selected.size*2.6, .02) : Math.max(selected.size*3.2, .08)); });
 $('bMarks').addEventListener('click', e => toggle(e.currentTarget, !marksOn()));
 $('bExtra').addEventListener('click', e => { toggle(e.currentTarget, e.currentTarget.getAttribute('aria-pressed') !== 'true'); paint(); });
-$('bReset').addEventListener('click', () => { select(null); setRegion(null, false); explodeTarget = 0; toggle($('bExplode'), false); resetView(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !Q) select(null); });
+$('bReset').addEventListener('click', () => { lukkOre(false); select(null); setRegion(null, false); explodeTarget = 0; toggle($('bExplode'), false); resetView(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !Q){ if (selected) select(null); else lukkOre(); } });
 addEventListener('hashchange', () => { if (location.hash === '#oppgaver'){ setTab(true); return; } const b = byId.get(location.hash.slice(1)); if (b && b !== selected) select(b, true); });
 
 /* ---------- Størrelse og løkke ---------- */
@@ -649,8 +643,9 @@ function loop(){
     camera.position.lerpVectors(fly.fromP, fly.toP, s); controls.target.lerpVectors(fly.fromT, fly.toT, s); if (k >= 1) fly = null; }
   if (explode !== explodeTarget){ explode += (explodeTarget - explode) * (reduce ? 1 : .08); if (Math.abs(explode - explodeTarget) <= .001) explode = explodeTarget; applyExplode(); }
   hoverStep(now); if (controls.update()) moving = true;
+  { const n = Math.min(.05, Math.max(.0004, camera.position.distanceTo(controls.target)*.05)); if (Math.abs(n - camera.near) > n*.2){ camera.near = n; camera.updateProjectionMatrix(); } } // skarp dybde også helt inntil øreknoklene
   if (moving){ lastMotion = now; aoDone = false; }
-  const wantAO = useAO && !focusRegion && !isolerer(Q), settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
+  const wantAO = useAO && !ore && !focusRegion && !isolerer(Q), settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
   if (moving || dirty || settle){
     // under bevegelse: uten dybdeskygge (raskt); når bildet står stille: ett bilde med dybdeskygge
     if (moving) fast.render(now);
@@ -664,7 +659,9 @@ renderInfo(); requestAnimationFrame(loop);
 build().then(() => {
   renderList(); paint(); $('loading').remove(); window.__ready = true;
   if (location.hash === '#oppgaver') setTab(true);
-  const start = byId.get(location.hash.slice(1)); if (start) select(start, true);
+  const start = byId.get(location.hash.slice(1)); if (start) select(start, true); else if (location.hash === '#oret') visOre('v');
+  // resten av detaljene hentes i ro og mak. På telefon hentes de først når du velger et område eller et bein
+  if (!TELEFON) setTimeout(alleDetaljer, 200);
 }).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
 </script>
 <script type="module" src="mobil.js?v=33950266"></script>

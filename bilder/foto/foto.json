@@ -1,0 +1,1633 @@
+{
+ "larbein": [
+  {
+   "fil": "larbein.webp",
+   "b": 1200,
+   "h": 926,
+   "navn": "Lårbeinet",
+   "tekst": "Lårbeinet sett forfra og bakfra. Det er det lengste og sterkeste beinet i kroppen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Femur_-_anterior,_posterior.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "larhals-snitt.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Lårbeinet",
+   "tekst": "Øvre del av lårbeinet skåret gjennom. Du ser det svampaktige beinet inni lårhodet og lårhalsen, og det tette beinet ytterst.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Femur_(caput_femoris)_-_bone_structure_detail_(vertical_cut).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "skinnebein": [
+  {
+   "fil": "legg.webp",
+   "b": 1200,
+   "h": 527,
+   "navn": "Skinnebeinet og leggbeinet",
+   "tekst": "Skinnebeinet (nederst) og det tynne leggbeinet (øverst).",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Tibia,_fibula_(anterior).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "leggbein": [
+  {
+   "fil": "legg.webp",
+   "b": 1200,
+   "h": 527,
+   "navn": "Skinnebeinet og leggbeinet",
+   "tekst": "Skinnebeinet (nederst) og det tynne leggbeinet (øverst).",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Tibia,_fibula_(anterior).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "albuebein": [
+  {
+   "fil": "albuebein.webp",
+   "b": 1200,
+   "h": 682,
+   "navn": "Albuebeinet",
+   "tekst": "Tre albuebein. Hakket i den tykke enden griper rundt overarmsbeinet i albuen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Ulna_-_lateral,_anterior.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "spolebein": [
+  {
+   "fil": "spolebein.webp",
+   "b": 1200,
+   "h": 489,
+   "navn": "Spolebeinet",
+   "tekst": "To spolebein. Den lille, runde enden sitter i albuen og den brede ved håndleddet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Radius_-_anterior.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "overarmsbein": [
+  {
+   "fil": "overarmsbein.webp",
+   "b": 1200,
+   "h": 612,
+   "navn": "Overarmsbeinet",
+   "tekst": "To overarmsbein sett forfra. Det runde leddhodet til høyre hører til i skulderleddet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Humerus_-_anterior_2.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "hoftebein": [
+  {
+   "fil": "bekken.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Bekkenet",
+   "tekst": "Hoftebeina og korsbeinet satt sammen til et bekken, sett forfra.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_coxae,_os_sacrum_(frontal_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "hoftebein.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Hoftebeinet",
+   "tekst": "Hoftebeinet sett fra siden, med den dype hofteskålen der lårhodet sitter.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_coxae_(lateral_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "korsbein": [
+  {
+   "fil": "bekken.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Bekkenet",
+   "tekst": "Hoftebeina og korsbeinet satt sammen til et bekken, sett forfra.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_coxae,_os_sacrum_(frontal_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "korsbein-foran.webp",
+   "b": 888,
+   "h": 1100,
+   "navn": "Korsbeinet",
+   "tekst": "Korsbeinet sett forfra. Nervene går ut gjennom hullene.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_sacrum_(anterior).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "korsbein-bak.webp",
+   "b": 947,
+   "h": 1100,
+   "navn": "Korsbeinet",
+   "tekst": "Korsbeinet sett bakfra.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_sacrum_(posterior).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "skulderblad": [
+  {
+   "fil": "skulderblad-foran.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Skulderbladet",
+   "tekst": "Skulderbladet sett forfra, siden som ligger mot ribbeina.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Scapula_-_anterior_view.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "skulderblad-bak.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Skulderbladet",
+   "tekst": "Skulderbladet sett bakfra, med beinkammen på tvers øverst.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Scapula_-_posterior_view.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "kragebein": [
+  {
+   "fil": "kragebein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Kragebeinet",
+   "tekst": "Venstre og høyre kragebein. Beinet har form som en slak S.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Clavicula_-_sin,_dex.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-2": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-3": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-4": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-5": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-6": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-7": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-8": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-9": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-10": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-11": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "ribbein-12": [
+  {
+   "fil": "ribbein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Ribbein",
+   "tekst": "Fire ribbein av ulik lengde.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Costae_-_collection.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t1": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t2": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t3": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t4": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t5": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t6": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t7": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t8": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t9": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t10": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t11": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "t12": [
+  {
+   "fil": "brystvirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett ovenfra. Ryggmargen går gjennom det runde hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(top_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "brystvirvel-side.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Brystvirvel",
+   "tekst": "En brystvirvel sett fra siden, med den lange ryggtaggen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "l1": [
+  {
+   "fil": "lendevirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "En lendevirvel sett ovenfra. Virvelkroppen er stor fordi den bærer mye av vekten.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_lumbales_(superior_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "lendevirvel.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "To lendevirvler.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebrae_-_lumbales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "l2": [
+  {
+   "fil": "lendevirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "En lendevirvel sett ovenfra. Virvelkroppen er stor fordi den bærer mye av vekten.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_lumbales_(superior_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "lendevirvel.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "To lendevirvler.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebrae_-_lumbales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "l3": [
+  {
+   "fil": "lendevirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "En lendevirvel sett ovenfra. Virvelkroppen er stor fordi den bærer mye av vekten.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_lumbales_(superior_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "lendevirvel.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "To lendevirvler.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebrae_-_lumbales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "l4": [
+  {
+   "fil": "lendevirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "En lendevirvel sett ovenfra. Virvelkroppen er stor fordi den bærer mye av vekten.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_lumbales_(superior_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "lendevirvel.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "To lendevirvler.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebrae_-_lumbales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "l5": [
+  {
+   "fil": "lendevirvel-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "En lendevirvel sett ovenfra. Virvelkroppen er stor fordi den bærer mye av vekten.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_lumbales_(superior_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "lendevirvel.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Lendevirvel",
+   "tekst": "To lendevirvler.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebrae_-_lumbales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "c3": [
+  {
+   "fil": "nakkevirvel.webp",
+   "b": 1167,
+   "h": 1100,
+   "navn": "Nakkevirvel",
+   "tekst": "En nakkevirvel. Virvelkroppen er liten og hullet til ryggmargen stort.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_cervicales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "c4": [
+  {
+   "fil": "nakkevirvel.webp",
+   "b": 1167,
+   "h": 1100,
+   "navn": "Nakkevirvel",
+   "tekst": "En nakkevirvel. Virvelkroppen er liten og hullet til ryggmargen stort.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_cervicales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "c5": [
+  {
+   "fil": "nakkevirvel.webp",
+   "b": 1167,
+   "h": 1100,
+   "navn": "Nakkevirvel",
+   "tekst": "En nakkevirvel. Virvelkroppen er liten og hullet til ryggmargen stort.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_cervicales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "c6": [
+  {
+   "fil": "nakkevirvel.webp",
+   "b": 1167,
+   "h": 1100,
+   "navn": "Nakkevirvel",
+   "tekst": "En nakkevirvel. Virvelkroppen er liten og hullet til ryggmargen stort.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_cervicales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "c7": [
+  {
+   "fil": "nakkevirvel.webp",
+   "b": 1167,
+   "h": 1100,
+   "navn": "Nakkevirvel",
+   "tekst": "En nakkevirvel. Virvelkroppen er liten og hullet til ryggmargen stort.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_cervicales.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "c1": [
+  {
+   "fil": "atlas.webp",
+   "b": 1200,
+   "h": 937,
+   "navn": "Atlas",
+   "tekst": "Den øverste nakkevirvelen. Den er en ring uten virvelkropp og bærer hodeskallen.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_atlas.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "c2": [
+  {
+   "fil": "axis.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Axis",
+   "tekst": "Den andre nakkevirvelen, med tannen som stikker opp i atlas.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Vertebra_-_axis_(posterior).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "pannebein": [
+  {
+   "fil": "ansikt.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Ansiktsskjelettet",
+   "tekst": "Ansiktsskjelettet sett forfra. Skalletaket er tatt av.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_splanchnocranium_(anterior_view).jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "fil": "hjerneskalle-side.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjerneskallen",
+   "tekst": "Hjerneskallen sett fra siden, med sømmene mellom beina.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_lateral_view_2.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "kinnbein": [
+  {
+   "fil": "ansikt.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Ansiktsskjelettet",
+   "tekst": "Ansiktsskjelettet sett forfra. Skalletaket er tatt av.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_splanchnocranium_(anterior_view).jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "overkjeve": [
+  {
+   "fil": "ansikt.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Ansiktsskjelettet",
+   "tekst": "Ansiktsskjelettet sett forfra. Skalletaket er tatt av.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_splanchnocranium_(anterior_view).jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "nesebein": [
+  {
+   "fil": "ansikt.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Ansiktsskjelettet",
+   "tekst": "Ansiktsskjelettet sett forfra. Skalletaket er tatt av.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_splanchnocranium_(anterior_view).jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "silbein": [
+  {
+   "fil": "ansikt.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Ansiktsskjelettet",
+   "tekst": "Ansiktsskjelettet sett forfra. Skalletaket er tatt av.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_splanchnocranium_(anterior_view).jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "fil": "skallebunn.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Skallebunnen",
+   "tekst": "Skallebunnen sett ovenfra, der hjernen hviler.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_basis_cranii_interna.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "tarebein": [
+  {
+   "fil": "ansikt.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Ansiktsskjelettet",
+   "tekst": "Ansiktsskjelettet sett forfra. Skalletaket er tatt av.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_splanchnocranium_(anterior_view).jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "plogskjaerbein": [
+  {
+   "fil": "ansikt.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Ansiktsskjelettet",
+   "tekst": "Ansiktsskjelettet sett forfra. Skalletaket er tatt av.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_splanchnocranium_(anterior_view).jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "nesemusling": [
+  {
+   "fil": "ansikt.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Ansiktsskjelettet",
+   "tekst": "Ansiktsskjelettet sett forfra. Skalletaket er tatt av.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_splanchnocranium_(anterior_view).jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "issebein": [
+  {
+   "fil": "hjerneskalle-side.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjerneskallen",
+   "tekst": "Hjerneskallen sett fra siden, med sømmene mellom beina.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_lateral_view_2.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "fil": "hjerneskalle-over.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjerneskallen ovenfra",
+   "tekst": "Skalletaket ovenfra. Den taggete sømmen går mellom de to issebeina.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_neurocranium_superior_view_(sutures).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "tinningbein": [
+  {
+   "fil": "hjerneskalle-side.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjerneskallen",
+   "tekst": "Hjerneskallen sett fra siden, med sømmene mellom beina.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_lateral_view_2.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "fil": "tinningbein.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Tinningbeinet",
+   "tekst": "Tinningbeinet sett fra siden. Øregangen er hullet omtrent midt på.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_os_temporale_(lateralis).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "skallebunn.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Skallebunnen",
+   "tekst": "Skallebunnen sett ovenfra, der hjernen hviler.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_basis_cranii_interna.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "bakhodebein": [
+  {
+   "fil": "hjerneskalle-side.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjerneskallen",
+   "tekst": "Hjerneskallen sett fra siden, med sømmene mellom beina.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_lateral_view_2.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "fil": "bakhodebein.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Bakhodebeinet",
+   "tekst": "Bakhodebeinet. Ryggmargen går gjennom det store hullet.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_os_occipitale_(external).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "fil": "skallebunn.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Skallebunnen",
+   "tekst": "Skallebunnen sett ovenfra, der hjernen hviler.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_basis_cranii_interna.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "oret": [
+  {
+   "fil": "oreknokler.webp",
+   "b": 912,
+   "h": 592,
+   "navn": "Øret",
+   "tekst": "Ekte hammer, ambolt og stigbøyle, satt sammen slik de ligger i mellomøret. Navnene på bildet er på latin og engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide1ghe.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+   "fil": "stigboyle.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Stigbøylen",
+   "tekst": "En ekte stigbøyle ved siden av en mynt på 10 cent. Den er kroppens minste bein, omtrent 3 mm lang.",
+   "av": "Welleschik",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Stapes_human_ear.jpg",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+   "fil": "tinningbein.webp",
+   "b": 825,
+   "h": 1100,
+   "navn": "Tinningbeinet",
+   "tekst": "Tinningbeinet sett fra siden. Øregangen er hullet omtrent midt på.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_os_temporale_(lateralis).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "kilebein": [
+  {
+   "fil": "skallebunn.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Skallebunnen",
+   "tekst": "Skallebunnen sett ovenfra, der hjernen hviler.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_basis_cranii_interna.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "underkjeve": [
+  {
+   "fil": "underkjeve.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Underkjeven",
+   "tekst": "Underkjeven sett fra siden.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Cranium_-_mandibula_(lateral_view).jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "kneskal": [
+  {
+   "fil": "kneskal.webp",
+   "b": 1200,
+   "h": 996,
+   "navn": "Kneskålen",
+   "tekst": "Tre kneskåler, forsiden øverst og baksiden nederst.",
+   "av": "MAKY.OREL",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Patella_-_facies_anterior_et_posterior_patellae.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "hammer": [
+  {
+   "fil": "oreknokler.webp",
+   "b": 912,
+   "h": 592,
+   "navn": "Øreknoklene",
+   "tekst": "Ekte hammer, ambolt og stigbøyle, satt sammen slik de ligger i mellomøret. Navnene på bildet er på latin og engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide1ghe.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "ambolt": [
+  {
+   "fil": "oreknokler.webp",
+   "b": 912,
+   "h": 592,
+   "navn": "Øreknoklene",
+   "tekst": "Ekte hammer, ambolt og stigbøyle, satt sammen slik de ligger i mellomøret. Navnene på bildet er på latin og engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide1ghe.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "stigboyle": [
+  {
+   "fil": "oreknokler.webp",
+   "b": 912,
+   "h": 592,
+   "navn": "Øreknoklene",
+   "tekst": "Ekte hammer, ambolt og stigbøyle, satt sammen slik de ligger i mellomøret. Navnene på bildet er på latin og engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide1ghe.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+   "fil": "stigboyle.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Stigbøylen",
+   "tekst": "En ekte stigbøyle ved siden av en mynt på 10 cent. Den er kroppens minste bein, omtrent 3 mm lang.",
+   "av": "Welleschik",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Stapes_human_ear.jpg",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "pannelappen": [
+  {
+   "fil": "hjerne-side.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjernen",
+   "tekst": "En ekte hjerne sett fra siden, holdt av en patolog.",
+   "av": "Jensflorian",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Brain_autopsy_lateral_view.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "isselappen": [
+  {
+   "fil": "hjerne-side.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjernen",
+   "tekst": "En ekte hjerne sett fra siden, holdt av en patolog.",
+   "av": "Jensflorian",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Brain_autopsy_lateral_view.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "tinninglappen": [
+  {
+   "fil": "hjerne-side.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjernen",
+   "tekst": "En ekte hjerne sett fra siden, holdt av en patolog.",
+   "av": "Jensflorian",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Brain_autopsy_lateral_view.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "bakhodelappen": [
+  {
+   "fil": "hjerne-side.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjernen",
+   "tekst": "En ekte hjerne sett fra siden, holdt av en patolog.",
+   "av": "Jensflorian",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Brain_autopsy_lateral_view.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "lillehjernen": [
+  {
+   "fil": "hjerne-side.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjernen",
+   "tekst": "En ekte hjerne sett fra siden, holdt av en patolog.",
+   "av": "Jensflorian",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Brain_autopsy_lateral_view.jpg",
+   "lisens": "CC BY-SA 4.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "ventriklene": [
+  {
+   "fil": "hjerne-vannrett.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret vannrett gjennom. Barken er grå, og nervebanene innenfor er hvite. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide1oo.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+   "fil": "hjerne-frontal.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret på tvers, med de dype kjernene. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide10kk.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "hjernebjelken": [
+  {
+   "fil": "hjerne-vannrett.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret vannrett gjennom. Barken er grå, og nervebanene innenfor er hvite. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide1oo.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+   "fil": "hjerne-frontal.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret på tvers, med de dype kjernene. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide10kk.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "thalamus": [
+  {
+   "fil": "hjerne-frontal.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret på tvers, med de dype kjernene. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide10kk.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+   "fil": "hjerne-dissekert.webp",
+   "b": 653,
+   "h": 413,
+   "navn": "Hjernen, dissekert",
+   "tekst": "Hjernehalvdel der den ytre delen er tatt bort, så du ser inn til de dype delene.",
+   "av": "John A. Beal",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_brain_right_dissected_lateral_view.JPG",
+   "lisens": "CC BY 2.5",
+   "lisensUrl": "https://creativecommons.org/licenses/by/2.5"
+  }
+ ],
+ "putamen": [
+  {
+   "fil": "hjerne-frontal.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret på tvers, med de dype kjernene. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide10kk.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "nucleus-caudatus": [
+  {
+   "fil": "hjerne-frontal.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret på tvers, med de dype kjernene. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide10kk.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "globus-pallidus": [
+  {
+   "fil": "hjerne-frontal.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret på tvers, med de dype kjernene. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide10kk.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "fornix": [
+  {
+   "fil": "hjerne-frontal.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret på tvers, med de dype kjernene. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide10kk.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+   "fil": "hjerne-dissekert.webp",
+   "b": 653,
+   "h": 413,
+   "navn": "Hjernen, dissekert",
+   "tekst": "Hjernehalvdel der den ytre delen er tatt bort, så du ser inn til de dype delene.",
+   "av": "John A. Beal",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_brain_right_dissected_lateral_view.JPG",
+   "lisens": "CC BY 2.5",
+   "lisensUrl": "https://creativecommons.org/licenses/by/2.5"
+  }
+ ],
+ "insula": [
+  {
+   "fil": "hjerne-frontal.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Hjernen i snitt",
+   "tekst": "Hjernen skåret på tvers, med de dype kjernene. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide10kk.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "hippocampus": [
+  {
+   "fil": "hjerne-dissekert.webp",
+   "b": 653,
+   "h": 413,
+   "navn": "Hjernen, dissekert",
+   "tekst": "Hjernehalvdel der den ytre delen er tatt bort, så du ser inn til de dype delene.",
+   "av": "John A. Beal",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_brain_right_dissected_lateral_view.JPG",
+   "lisens": "CC BY 2.5",
+   "lisensUrl": "https://creativecommons.org/licenses/by/2.5"
+  }
+ ],
+ "midthjernen": [
+  {
+   "fil": "hjernestamme.webp",
+   "b": 347,
+   "h": 485,
+   "navn": "Hjernestammen",
+   "tekst": "Hjernestammen sett forfra.",
+   "av": "John A. Beal",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_brainstem_anterior_view_description.JPG",
+   "lisens": "CC BY 2.5",
+   "lisensUrl": "https://creativecommons.org/licenses/by/2.5"
+  }
+ ],
+ "pons": [
+  {
+   "fil": "hjernestamme.webp",
+   "b": 347,
+   "h": 485,
+   "navn": "Hjernestammen",
+   "tekst": "Hjernestammen sett forfra.",
+   "av": "John A. Beal",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_brainstem_anterior_view_description.JPG",
+   "lisens": "CC BY 2.5",
+   "lisensUrl": "https://creativecommons.org/licenses/by/2.5"
+  }
+ ],
+ "forlengede-marg": [
+  {
+   "fil": "hjernestamme.webp",
+   "b": 347,
+   "h": 485,
+   "navn": "Hjernestammen",
+   "tekst": "Hjernestammen sett forfra.",
+   "av": "John A. Beal",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_brainstem_anterior_view_description.JPG",
+   "lisens": "CC BY 2.5",
+   "lisensUrl": "https://creativecommons.org/licenses/by/2.5"
+  }
+ ],
+ "synsnervekrysningen": [
+  {
+   "fil": "hjernestamme.webp",
+   "b": 347,
+   "h": 485,
+   "navn": "Hjernestammen",
+   "tekst": "Hjernestammen sett forfra.",
+   "av": "John A. Beal",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_brainstem_anterior_view_description.JPG",
+   "lisens": "CC BY 2.5",
+   "lisensUrl": "https://creativecommons.org/licenses/by/2.5"
+  }
+ ],
+ "hoyre-forkammer": [
+  {
+   "fil": "hjerte.webp",
+   "b": 949,
+   "h": 1100,
+   "navn": "Hjertet",
+   "tekst": "Et ekte hjerte fra en voksen mann. Det gule er fett på overflaten, som er helt vanlig.",
+   "av": "Jebulon",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_heart_male_adult_autopsy.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "hoyre-hjertekammer": [
+  {
+   "fil": "hjerte.webp",
+   "b": 949,
+   "h": 1100,
+   "navn": "Hjertet",
+   "tekst": "Et ekte hjerte fra en voksen mann. Det gule er fett på overflaten, som er helt vanlig.",
+   "av": "Jebulon",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_heart_male_adult_autopsy.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "venstre-forkammer": [
+  {
+   "fil": "hjerte.webp",
+   "b": 949,
+   "h": 1100,
+   "navn": "Hjertet",
+   "tekst": "Et ekte hjerte fra en voksen mann. Det gule er fett på overflaten, som er helt vanlig.",
+   "av": "Jebulon",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_heart_male_adult_autopsy.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "venstre-hjertekammer": [
+  {
+   "fil": "hjerte.webp",
+   "b": 949,
+   "h": 1100,
+   "navn": "Hjertet",
+   "tekst": "Et ekte hjerte fra en voksen mann. Det gule er fett på overflaten, som er helt vanlig.",
+   "av": "Jebulon",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_heart_male_adult_autopsy.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "kransarteriene": [
+  {
+   "fil": "hjerte.webp",
+   "b": 949,
+   "h": 1100,
+   "navn": "Hjertet",
+   "tekst": "Et ekte hjerte fra en voksen mann. Det gule er fett på overflaten, som er helt vanlig.",
+   "av": "Jebulon",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_heart_male_adult_autopsy.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "hjertets-vener": [
+  {
+   "fil": "hjerte.webp",
+   "b": 949,
+   "h": 1100,
+   "navn": "Hjertet",
+   "tekst": "Et ekte hjerte fra en voksen mann. Det gule er fett på overflaten, som er helt vanlig.",
+   "av": "Jebulon",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Human_heart_male_adult_autopsy.jpg",
+   "lisens": "CC0, fri bruk",
+   "lisensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ ],
+ "hoyre-overlapp": [
+  {
+   "fil": "hjerte-lunger.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjertet og lungene",
+   "tekst": "Hjertet og lungene fra en kroppsdonor, sett forfra. Lungene er mørke og sammenfalt etter lagring. I en levende kropp er de lyserøde og fulle av luft.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Heart_and_lungs.jpg",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "midtlappen": [
+  {
+   "fil": "hjerte-lunger.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjertet og lungene",
+   "tekst": "Hjertet og lungene fra en kroppsdonor, sett forfra. Lungene er mørke og sammenfalt etter lagring. I en levende kropp er de lyserøde og fulle av luft.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Heart_and_lungs.jpg",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "hoyre-underlapp": [
+  {
+   "fil": "hjerte-lunger.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjertet og lungene",
+   "tekst": "Hjertet og lungene fra en kroppsdonor, sett forfra. Lungene er mørke og sammenfalt etter lagring. I en levende kropp er de lyserøde og fulle av luft.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Heart_and_lungs.jpg",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "venstre-overlapp": [
+  {
+   "fil": "hjerte-lunger.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjertet og lungene",
+   "tekst": "Hjertet og lungene fra en kroppsdonor, sett forfra. Lungene er mørke og sammenfalt etter lagring. I en levende kropp er de lyserøde og fulle av luft.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Heart_and_lungs.jpg",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "venstre-underlapp": [
+  {
+   "fil": "hjerte-lunger.webp",
+   "b": 1200,
+   "h": 900,
+   "navn": "Hjertet og lungene",
+   "tekst": "Hjertet og lungene fra en kroppsdonor, sett forfra. Lungene er mørke og sammenfalt etter lagring. I en levende kropp er de lyserøde og fulle av luft.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Heart_and_lungs.jpg",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "nyren": [
+  {
+   "fil": "nyre.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Nyren i snitt",
+   "tekst": "En ekte nyre delt i to, med bark, marg og nyrebekken. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide5iii.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "nyrebekkenet": [
+  {
+   "fil": "nyre.webp",
+   "b": 960,
+   "h": 720,
+   "navn": "Nyren i snitt",
+   "tekst": "En ekte nyre delt i to, med bark, marg og nyrebekken. Navnene på bildet er på engelsk.",
+   "av": "Anatomist90",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Slide5iii.JPG",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ],
+ "milten": [
+  {
+   "fil": "milt.webp",
+   "b": 750,
+   "h": 566,
+   "navn": "Milten",
+   "tekst": "Milten i en levende kropp, sett gjennom kikkhull. Det gule er fettvev.",
+   "av": "Hic et nunc",
+   "kilde": "https://commons.wikimedia.org/wiki/File:Spleen.jpg",
+   "lisens": "CC BY-SA 3.0",
+   "lisensUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ ]
+}
