@@ -31,7 +31,7 @@ lagre(muskler('muskler'), 'muskler', 960, 640)
 # Oppgaver: hånden med nummererte nåler, slik de ser ut i oppgavene
 im = apne('hand'); d = ImageDraw.Draw(im); d.rectangle([1124, 0, 1200, 530], fill=im.getpixel((5, 5)))  # lårbeinet i kanten
 skrift = ImageFont.load_default(34)
-for nr, (x, y), (tx, ty) in [('1', (885, 70), (560, 110)), ('2', (834, 234), (440, 310)), ('3', (844, 506), (540, 540))]:
+for nr, (x, y), (tx, ty) in [('1', (885, 70), (560, 110)), ('2', (866, 246), (440, 310)), ('3', (824, 506), (540, 540))]:
     d.line([(x, y), (tx, ty)], fill='#ffffff', width=3); d.ellipse([x-7, y-7, x+7, y+7], fill='#ffffff')
     d.ellipse([tx-32, ty-32, tx+32, ty+32], fill='#ffc533' if nr == '2' else '#ffffff'); d.text((tx, ty), nr, fill='#12181b', font=skrift, anchor='mm')
 lagre(im, 'oppgaver', 960, 640)
