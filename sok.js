@@ -12,6 +12,7 @@ const KILDER = [
   {id:'organer', navn:'Organer', c:'#e05c8a', fil:'organs.json?v=3', liste:'organs', side:'organer.html', felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Visste du', 'x']]},
   {id:'blodarer', navn:'Blodårer', c:'#b8324f', fil:'vessels.json?v=1', liste:'vessels', side:'blodarer.html', felt:[['Hva den gjør', 'f'], ['Kommer fra eller går til', 'u'], ['Hvor', 'p'], ['Verdt å vite', 'x']]},
   {id:'nerver', navn:'Nerver', c:'#5b7f2b', fil:'nerves.json?v=1', liste:'nerves', side:'nerver.html', felt:[['Hva den gjør', 'f'], ['Muskler', 'm'], ['Følelse', 's'], ['Utspring', 'u'], ['Forløp', 'p'], ['Verdt å vite', 'x']]},
+  {id:'mikroskop', navn:'Mikroskop', c:'#8a4fb0', fil:'mikroskop.json', liste:'snitt', side:'mikroskop.html', felt:[['Hva du ser', 'kort'], ['Kjennes igjen på', 'kjenn'], ['Forklaring', 'f']]},
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/hjertesyklus.json', side:'leksjon.html?l=hjertesyklus'},
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/lunger.json', side:'leksjon.html?l=lunger'},
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/nyrer.json', side:'leksjon.html?l=nyrer'},
@@ -23,11 +24,14 @@ const SIDER = [
   ['Organene i 3D', 'organer.html', 'anatomi utforsk'], ['Oppgaver om organene', 'organer.html#oppgaver', 'quiz test'],
   ['Blodårene i 3D', 'blodarer.html', 'arterier vener anatomi utforsk'], ['Oppgaver om blodårene', 'blodarer.html#oppgaver', 'quiz test arterier vener'],
   ['Nervene i 3D', 'nerver.html', 'anatomi utforsk'], ['Oppgaver om nervene', 'nerver.html#oppgaver', 'quiz test'],
+  ['Vevet i mikroskopet', 'mikroskop.html', 'histologi vev celler snitt preparat mikroskopi'],
   ['Oppgaver i fysiologi og organlære', 'oppgaver.html', 'quiz test kasuistikk flervalg skriveoppgaver'], ['Eksamensmodus', 'oppgaver.html#eksamen', 'eksamen oppgaver på tid'],
   ...[['hjerte', 'Hjertet og sirkulasjonen'], ['lunger', 'Lungene og pusten'], ['nyrer', 'Nyrene og væskebalansen'], ['fordoyelse', 'Fordøyelsen og leveren'], ['hormoner', 'Hormonene'],
     ['nerve', 'Nervesystemet'], ['bevegelse', 'Skjelettet og musklene'], ['blod', 'Blodet og immunforsvaret'], ['kjonn', 'Kjønnsorganene og reproduksjonen']].map(([id, n]) => ['Oppgaver: ' + n, 'oppgaver.html#' + id, 'quiz test kasuistikk']),
   ['Flashkort', 'flashkort.html', 'repetisjon kort øve'], ['Fysiologi', 'fysiologi.html', 'leksjoner animasjoner'],
   ['Repetisjonskort om hjertesyklusen', 'leksjon.html?l=hjertesyklus#kort', 'flashkort fysiologi'], ['Repetisjonskort om lungene', 'leksjon.html?l=lunger#kort', 'flashkort fysiologi respirasjon'], ['Repetisjonskort om nyrene', 'leksjon.html?l=nyrer#kort', 'flashkort fysiologi nefron'], ['Din fremgang', 'fremgang.html', 'resultater poeng'],
+  ['Tolkning av undersøkelser', 'tolkning.html', 'oversikt bilder prøver'], ['Røntgen', 'rontgen.html', 'tolke bilde thorax lunger brudd pneumothorax lungebetennelse hjertesvikt'], ['CT', 'ct.html', 'tolke snitt bilde buk bryst hode blødning lungeemboli blindtarm'],
+  ['MR', 'mr.html', 'tolke snitt bilde hjerne slag prolaps korsbånd t1 t2 flair'], ['EKG', 'ekg.html', 'tolke hjerterytme atrieflimmer infarkt grenblokk av-blokk'], ['Blodprøver', 'blodprover.html', 'tolke crp hemoglobin kreatinin kalium leverprøver troponin tsh'], ['Blodgass', 'blodprover.html#utforsk', 'syre base ph acidose alkalose'],
 ];
 const FORSLAG = ['lårbein', 'femoralis', 'hjerteklaff', 'biceps', 'trochanter major', 'systole'];
 const FAG = [...new Map([...KILDER, {id:'sider', navn:'Sider', c:'#6b7580'}].map(k => [k.id, k])).values()];
