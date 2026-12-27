@@ -17,7 +17,7 @@ const MAPPER = [
     {navn:'Organer', href:'organer.html', bilde:'organer', om:'Fra hjernen til bekkenet, hos mann og kvinne.'},
     {navn:'Blodårer', href:'blodarer.html', bilde:'blodarer', om:'104 arterier og vener, og hva de forsyner.'},
     {navn:'Nerver', href:'nerver.html', bilde:'nerver', om:'72 nerver, hva de styrer og hva som skjer ved skade.'},
-    {navn:'Mikroskop', href:'mikroskop.html', bilde:'mikroskop', om:'Vevet i organene, slik det ser ut i mikroskopet.', skjult:true},
+    {navn:'Mikroskop', href:'mikroskop.html', bilde:'mikroskop', om:'Vevet i organene, slik det ser ut i mikroskopet.'},
   ]},
   {id:'fysiologi', navn:'Fysiologi', href:'fysiologi.html', ogsa:['leksjon.html'], bilde:'fysiologi', om:'Hvordan kroppen virker, forklart med stemme, 3D og diagrammer.'},
   {id:'tolkning', navn:'Tolkning av undersøkelser', kort:'Undersøkelser', href:'tolkning.html', bilde:'tolkning', om:'Les røntgen, CT, MR, EKG og blodprøver.', skjult:true},
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[
 
 /* Søket hentes først når noen er på vei til å bruke det */
 let sok = null;
-const hentSok = () => sok ||= import('./sok.js?v=ce031c7e');
+const hentSok = () => sok ||= import('./sok.js?v=9fc9fe25');
 const apneSok = () => hentSok().then(m => m.apne());
 document.addEventListener('pointerover', e => { if (e.target.closest?.('[data-sok]')) hentSok(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-sok]')) apneSok(); });

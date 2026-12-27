@@ -32,6 +32,8 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `hjerte3d.js` – 3D-hjertet som slår (sammentrekning, klaffer, blodstrøm og ledningssystem regnes ut i skyggeprogrammet)
 - `hjerte.json` og `hjerte.bin` – hjertet og de store karene hentet ut av organmodellen med `tools/hjerte_pakk.py`
 - `tools/lag_lyd.py` – lager lydfiler med naturlig norsk stemme (Google Cloud Text-to-Speech) til `lyd/<leksjon>/`
+- `mikroskop.html` – mikroskopbilder av vevet i mapper etter organsystem, med zoom, navn på strukturene og selvtest
+- `mikroskop.json` og `bilder/mikroskop/` – tekster, merker, kilder og bilder. Lages av `tools/mikroskop_lag.py` fra `tools/mikroskop_tekster.py`, der tekstene og merkene rettes
 - `sok.js` – søket på hele nettstedet (knapp i toppen, Ctrl+K eller /). Lastes av `meny.js` første gang det brukes. Leser de samme datafilene som sidene og finner navn på norsk og latin, landemerker, forklaringer og leksjonskapitler. Nytt innhold legges til med én linje i `KILDER` øverst i filen
 - `oppgaver.js` – felles oppgavemotor (klikk/skriv, norsk/latin, beste resultat)
 - `oppgaver.html` – oppgavedelen for fysiologi og organer: flashkort, flervalg, kasuistikker, sett i rekkefølge, skriveoppgaver (studenten ser fasiten og avgjør selv om svaret er bestått), navn og pek på 3D-modellen (norsk og latin), eksamensmodus, repetisjon og fremgang
@@ -50,3 +52,5 @@ Three.js er MIT-lisensiert.
 
 Muskelmodellen er fra Z-Anatomy (CC BY-SA 4.0), som bygger på BodyParts3D. Se `ATTRIBUTION-Z-Anatomy.md`. De tilpassede muskel- og organfilene deles under CC BY-SA 4.0.
 Organmodellen er også fra Z-Anatomy. Den er en mannskropp, så de kvinnelige kjønnsorganene (livmor, livmorhals, eggstokker, eggledere, bånd, skjede, klitoris, vestibulærløker, Bartholins kjertler, og kjønnslepper) er modellert for dette prosjektet i `tools/organer_kvinne.py` og lagt inn i det samme bekkenet. På organsiden velger du mann eller kvinne. Endetarmen og analkanalen er skilt ut fra Z-Anatomys «Sigmoid colon».
+
+Mikroskopbildene er fra Wikimedia Commons, under ulike åpne lisenser. Opphav og lisens står under hvert bilde på siden og i `ATTRIBUTION-Mikroskop.md`.
