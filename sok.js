@@ -7,9 +7,9 @@
      Siden må kunne åpne «side#id» (med -h/-v når elementet finnes på begge sider).
    - Leksjon: {id:'fysiologi', navn, c, leksjon:'leksjoner/….json', side} der siden kan åpne «side#k» + kapittel-id. */
 const KILDER = [
-  {id:'skjelett', navn:'Skjelett', c:'#1d9a8c', fil:'bones.json', liste:'bones', side:'skjelett.html', bein:true},
+  {id:'skjelett', navn:'Skjelett', c:'#1d9a8c', fil:'bones.json?v=4', liste:'bones', side:'skjelett.html', bein:true},
   {id:'muskler', navn:'Muskler', c:'#e5484d', fil:'muscles.json', liste:'muscles', side:'muskler.html', felt:[['Funksjon', 'f'], ['Utspring', 'o'], ['Feste', 'e'], ['Nerve', 'n']]},
-  {id:'organer', navn:'Organer', c:'#e05c8a', fil:'organs.json?v=2', liste:'organs', side:'organer.html', felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Visste du', 'x']]},
+  {id:'organer', navn:'Organer', c:'#e05c8a', fil:'organs.json?v=3', liste:'organs', side:'organer.html', felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Visste du', 'x']]},
   {id:'blodarer', navn:'Blodårer', c:'#b8324f', fil:'vessels.json?v=1', liste:'vessels', side:'blodarer.html', felt:[['Hva den gjør', 'f'], ['Kommer fra eller går til', 'u'], ['Hvor', 'p'], ['Verdt å vite', 'x']]},
   {id:'nerver', navn:'Nerver', c:'#5b7f2b', fil:'nerves.json?v=1', liste:'nerves', side:'nerver.html', felt:[['Hva den gjør', 'f'], ['Muskler', 'm'], ['Følelse', 's'], ['Utspring', 'u'], ['Forløp', 'p'], ['Verdt å vite', 'x']]},
   {id:'mikroskop', navn:'Mikroskop', c:'#8a4fb0', fil:'mikroskop.json', liste:'snitt', side:'mikroskop.html', felt:[['Hva du ser', 'kort'], ['Kjennes igjen på', 'kjenn'], ['Forklaring', 'f']]},

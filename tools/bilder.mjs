@@ -36,6 +36,8 @@ async function taSide([side, liste]){
   });
   await p.goto(`${BASE}/${side}`);
   await p.waitForFunction(() => !document.getElementById('loading'), null, {timeout:300000});
+  // Skjelettet og organene vises først i en lett utgave. Vent til alle delene har full detalj.
+  if (await p.evaluate(() => [...document.scripts].some(s => s.textContent.includes('__fullt')))) await p.waitForFunction(() => window.__fullt, null, {timeout:300000});
   await p.addStyleTag({content:'.stage{position:fixed!important;inset:0;z-index:99;height:100vh!important;max-height:none!important}.stage>:not(canvas){display:none!important}'});
   await p.waitForTimeout(1500);
   for (const [navn, o] of liste){

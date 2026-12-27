@@ -117,7 +117,7 @@ footer p{margin:0 auto 4px;max-width:860px}
 </style>
 </head>
 <body>
-<script src="meny.js?v=b1a4f6fd"></script>
+<script src="meny.js?v=a631f704"></script>
 <main id="app"><p class="loading">Laster kortene …</p></main>
 <footer>
   <p>Navn og forklaringer kommer fra skjelett-, muskel-, organ-, blodåre- og nervedelen av nettstedet. Fremgangen lagres bare i denne nettleseren.</p>
@@ -136,11 +136,11 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.fl
 
 /* ---------- Kortstokkene ---------- */
 const DECKS = {
-  skjelett: {navn:'Skjelettet', ent:'bein', file:'bones.json', page:'skjelett.html', c:'#1d9a8c',
+  skjelett: {navn:'Skjelettet', ent:'bein', file:'bones.json?v=4', page:'skjelett.html', c:'#1d9a8c',
     regions:[['hode','Hode og hals'],['rygg','Ryggsøyle'],['bryst','Brystkasse'],['arm','Skulder, arm og hånd'],['bein','Bekken, bein og fot']]},
   muskler: {navn:'Musklene', ent:'muskler', file:'muscles.json', page:'muskler.html', c:'#e5484d',
     regions:[['hode','Hode og hals'],['rygg','Rygg og nakke'],['bryst','Bryst, mage og bekkenbunn'],['arm','Skulder, arm og hånd'],['bein','Hofte, bein og fot']]},
-  organer: {navn:'Organene', ent:'organer', file:'organs.json', page:'organer.html', c:'#e05c8a',
+  organer: {navn:'Organene', ent:'organer', file:'organs.json?v=3', page:'organer.html', c:'#e05c8a',
     regions:[['hjerne','Hjernen'],['hals','Munn og hals'],['bryst','Brysthulen'],['buk','Bukhulen'],['bekken','Bekkenet']]},
   blodarer: {navn:'Blodårene', ent:'blodårer', file:'vessels.json', page:'blodarer.html', c:'#b8324f',
     regions:[['hode','Hode og hals'],['hjerne','Hjernen'],['bryst','Brystet'],['buk','Buken'],['bekken','Bekkenet'],['arm','Armen'],['bein','Beinet']]},

@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[
 
 /* Søket hentes først når noen er på vei til å bruke det */
 let sok = null;
-const hentSok = () => sok ||= import('./sok.js?v=16154688');
+const hentSok = () => sok ||= import('./sok.js?v=92443824');
 const apneSok = () => hentSok().then(m => m.apne());
 document.addEventListener('pointerover', e => { if (e.target.closest?.('[data-sok]')) hentSok(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-sok]')) apneSok(); });

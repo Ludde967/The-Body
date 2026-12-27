@@ -4,52 +4,16 @@
    største synlige området. Slik peker den alltid på noe du faktisk ser. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { hentPakke, pakkUt } from '../nett.js?v=dc5e512f';
+import { studio, beinMat, organMat, PYNT } from '../vev.js?v=8bd4dbed';
 
-// [grunnfarge, farge i furene, ruhet]
-const VEV = {
-  bein:['#e6dac0','#a8946c',.62], hjerte:['#9c3a30','#dcb469',.42], klaff:['#f1e2c4','#c4a27c',.4], arterie:['#c22a22','#7a120f',.32], vene:['#4358ad','#26306a',.34],
-  lungearterie:['#4c6bc0','#2a3770',.32], lungevene:['#cf3a32','#701712',.32], lunge:['#d9908b','#8a5a62',.5], luftror:['#ead9c4','#a07f6c',.4], diafragma:['#97392d','#5d211b',.5],
-  spiseror:['#cf8474','#80463c',.4], mage:['#e0a594','#94574d',.34], tarm:['#e8ad9b','#a2604f',.32], kolon:['#d6a184','#86573f',.36], lever:['#7a2f23','#3e150f',.26], galle:['#6f8a42','#3c4a24',.26],
-  milt:['#7e3549','#3c1822',.3], nyre:['#a04030','#562018',.3], urinvei:['#ecd9b8','#a68c6c',.36], blaere:['#e2b09e','#9a6a5c',.36], binyre:['#e0a03e','#8a5520',.44], kjertel:['#e8b98b','#9c6a48',.46],
-  'kjertel-rod':['#c06a52','#6a3328',.42], skjoldkjertel:['#b04838','#5c2219',.36], brusk:['#d2dfe6','#9aa7b2',.34], 'brusk-elastisk':['#e8d5b6','#a48b6c',.36], hjerne:['#d3a79b','#6b4139',.5],
-  lillehjerne:['#c99a8e','#5e3830',.5], hjernestamme:['#e8cdbd','#8a6456',.45], hvit:['#f3ead8','#b49a82',.48], kjerne:['#b9978b','#5c3e37',.48], csf:['#9cc3e2','#5f84a6',.25],
-  prostata:['#d0977a','#86573f',.42], testis:['#e8e5ec','#a4a0b4',.3], penis:['#d39585','#86574a',.42], livmor:['#dca79c','#9c6a60',.36], livmorhals:['#e6b8ac','#a47468',.36],
-  eggstokk:['#ecdad2','#a89089',.44], eggleder:['#dc9f95','#9a5e58',.36], skjede:['#d3918d','#8c4c4a',.42], baand:['#dfc0ad','#9a7462',.4],
-};
 const lin = h => new THREE.Color(h);
 const cache = new Map();
 let meta = null;
-export const lastModeller = () => meta ||= fetch(new URL('modeller/modeller.json', import.meta.url)).then(r => { if (!r.ok) throw new Error('modeller.json: ' + r.status); return r.json(); });
+export const lastModeller = () => meta ||= fetch(new URL('modeller/modeller.json?v=3', import.meta.url)).then(r => { if (!r.ok) throw new Error('modeller.json: ' + r.status); return r.json(); });
 
-async function lastBunt(navn){
-  const res = await fetch(new URL(`modeller/${navn}.bin`, import.meta.url)); if (!res.ok) throw new Error(navn + ': ' + res.status);
-  const u8 = new Uint8Array(await res.arrayBuffer());
-  if (u8[0] !== 0x1f || u8[1] !== 0x8b) return u8.buffer;
-  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-}
-function geometri(buf, g, kind, innsiden){
-  const q = new Uint16Array(buf, g.p, g.v * 3), pos = new Float32Array(g.v * 3), col = new Float32Array(g.v * 3);
-  const [a, b] = VEV[kind] || VEV.baand, ca = lin(a), cb = lin(b), c = g.c === undefined || innsiden ? null : new Int8Array(buf, g.c, g.v);
-  for (let i = 0; i < g.v; i++){
-    for (let k = 0; k < 3; k++) pos[i*3+k] = g.mn[k] + q[i*3+k] / 65535 * (g.mx[k] - g.mn[k]);
-    const f = c ? c[i] / 127 : 0, t = Math.min(1, Math.max(0, (f - .1) / .65)), lys = 1 + Math.max(0, -f) * .08;
-    col[i*3] = (ca.r + (cb.r - ca.r) * t) * lys; col[i*3+1] = (ca.g + (cb.g - ca.g) * t) * lys; col[i*3+2] = (ca.b + (cb.b - ca.b) * t) * lys;
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  geo.setIndex(new THREE.BufferAttribute((g.i32 ? new Uint32Array(buf, g.i, g.n) : new Uint16Array(buf, g.i, g.n)).slice(), 1));
-  geo.computeVertexNormals(); geo.computeBoundingBox(); return geo;
-}
-
-// Legger en farge over vevsfargen, så grønt blir grønt også på en rød arterie
-function medFarge(mat){
-  const u = mat.userData.farge = {uFarge:{value:new THREE.Color(0)}, uMengde:{value:0}};
-  mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, u);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFarge; uniform float uMengde;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, uFarge, uMengde);'); };
-  mat.customProgramCacheKey = () => 'farge'; return mat;
-}
+// Der modellen er skåret opp, ser du innsiden av nettet: den får jevn vevsfarge, og hjertekamrene har ikke fett innvendig
+const SNITT = [false, true].map(utenFett => ({navn: 'snitt', utenFett, farge: 'if (!gl_FrontFacing) tc = mix(uC1, uC2, fbm(vObj*200.0))*mix(.55, .8, ao);'}));
 const ID_RES = 320, FARGE = {valgt:lin('#ffc533'), ok:lin('#1fbf5b'), feil:lin('#ff2a1a'), pek:lin('#00a8ff')};
 
 export class Modell {
@@ -61,9 +25,9 @@ export class Modell {
     r.domElement.className = 'm3d-canvas'; host.append(r.domElement);
     this.lag = document.createElement('div'); this.lag.className = 'm3d-naler'; host.append(this.lag);
     const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#1a1f25');
-    const pm = new THREE.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .45; pm.dispose();
-    s.add(new THREE.HemisphereLight('#fff4ea', '#2a2226', .7));
-    this.lys = new THREE.DirectionalLight('#fff6ec', 2.1); s.add(this.lys, this.lys.target);
+    studio(r, s, .55);
+    s.add(new THREE.HemisphereLight('#fff4ea', '#2a2226', .4));
+    this.lys = new THREE.DirectionalLight('#fff6ec', 2.6); s.add(this.lys, this.lys.target);
     this.kam = new THREE.PerspectiveCamera(28, 1, .005, 10);
     const c = this.ctl = new OrbitControls(this.kam, r.domElement); c.enableDamping = true; c.enablePan = false; c.addEventListener('change', () => this.tegnSnart());
     this.ray = new THREE.Raycaster();
@@ -87,7 +51,7 @@ export class Modell {
 
   async last(id){
     const M = await lastModeller(), m = M.modeller[id]; if (!m) throw new Error('Ukjent modell: ' + id);
-    if (!cache.has(m.bunt)) cache.set(m.bunt, lastBunt(m.bunt).catch(e => { cache.delete(m.bunt); throw e; }));
+    if (!cache.has(m.bunt)) cache.set(m.bunt, hentPakke(new URL(`modeller/${m.bunt}.bin?v=3`, import.meta.url)).catch(e => { cache.delete(m.bunt); throw e; }));
     const buf = await cache.get(m.bunt); if (this.slutt) return m;
     this.tom(); this.id = id; this.m = m; this.pekt = null; this.mus = null;
     const planer = [];
@@ -96,9 +60,9 @@ export class Modell {
     this.spor = m.spor; const eier = new Map(); m.spor.forEach((s, i) => s.deler.forEach(d => eier.set(d, i)));
     const boks = new THREE.Box3(), punkt = this.punkt = [];
     for (const navn of new Set([...m.spor.flatMap(s => s.deler), ...m.med])){
-      const d = M.bunter[m.bunt][navn], geo = geometri(buf, d.geo, d.kind, snitt && d.kind === 'hjerte'), pl = [...planer];
+      const d = M.bunter[m.bunt][navn], geo = pakkUt(buf, d.geo), pl = [...planer];
       if (snitt && (!bareSnitt.length || bareSnitt.includes(navn))) pl.push(snitt);
-      const mat = medFarge(new THREE.MeshStandardMaterial({vertexColors:true, roughness:(VEV[d.kind] || VEV.baand)[2], side:THREE.DoubleSide, clippingPlanes:pl}));
+      const mat = d.kind === 'bein' ? beinMat(d.ax) : PYNT[d.kind] ? PYNT[d.kind]() : organMat(d.kind, undefined, {}, snitt && pl.includes(snitt) ? SNITT[+(d.kind === 'hjerte')] : {}); mat.side = THREE.DoubleSide; mat.clippingPlanes = pl;
       const mesh = new THREE.Mesh(geo, mat); mesh.userData = {navn, spor: eier.has(navn) ? eier.get(navn) : -1}; this.scene.add(mesh); this.deler.set(navn, mesh);
       const pos = geo.attributes.position, steg = Math.max(1, Math.floor(pos.count / 400));
       for (let i = 0; i < pos.count; i += steg){ const v = new THREE.Vector3().fromBufferAttribute(pos, i); if (pl.every(p => p.distanceToPoint(v) >= 0)){ boks.expandByPoint(v); punkt.push(v); } }
@@ -199,7 +163,7 @@ export class Modell {
   farg(kart = {}, alene = false){
     this.kart = kart; this.alene = alene;
     for (const m of this.deler.values()){ const s = m.userData.spor, f = FARGE[kart[s] || (this.kanPeke && s >= 0 && s === this.pekt ? 'pek' : '')], svak = alene && !f, mat = m.material;
-      const u = mat.userData.farge; if (f) u.uFarge.value.copy(f); u.uMengde.value = f ? .75 : 0; mat.emissive.copy(f || new THREE.Color(0)); mat.emissiveIntensity = f ? .2 : 0;
+      const u = mat.userData; if (f) u.tint.value.copy(f); u.amt.value = f ? .75 : 0; mat.emissive.copy(f || new THREE.Color(0)); mat.emissiveIntensity = f ? .2 : 0;
       if (mat.transparent !== svak){ mat.transparent = svak; mat.opacity = svak ? .1 : 1; mat.depthWrite = !svak; mat.needsUpdate = true; } }
     this.tegnSnart();
   }

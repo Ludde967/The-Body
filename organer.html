@@ -122,7 +122,7 @@ footer a{color:inherit}
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=b1a4f6fd"></script>
+<script src="meny.js?v=a631f704"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av organene">
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av organene …</span><div class="bar"><i id="loadBar"></i></div></div>
@@ -167,13 +167,15 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast; // rask treffsjekk
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js?v=e0d63645';
-import { LITE, MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js?v=b9e53aea';
+import { LITE, MotionQuality, buildLods, buildBvhs, inChunks, dampedUpdate } from './rask.js?v=b9e53aea';
+import { hentPakke, pakkUt } from './nett.js?v=dc5e512f';
+import { fotoKnapp } from './foto.js?v=47c57c2b';
+import { studio, organMat as vevMat } from './vev.js?v=8bd4dbed';
 
 /* ---------- Emner i appen ---------- */
 const $ = id => document.getElementById(id);
@@ -198,207 +200,43 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color('#1a1d22');
 const camera = new THREE.PerspectiveCamera(32, 1, 0.005, 50);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.minDistance = .02; controls.maxDistance = 5; controls.autoRotateSpeed = 1.2;
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
+studio(renderer, scene, .55);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; // skygger tegnes bare når noe endrer seg
-scene.add(new THREE.HemisphereLight('#fff4ea', '#30262a', .8));
-const key = new THREE.DirectionalLight('#fff6ec', 2.4); key.position.set(1, 3.2, 2.4); scene.add(key);
+scene.add(new THREE.HemisphereLight('#fff4ea', '#30262a', .4));
+const key = new THREE.DirectionalLight('#fff4e8', 2.7); key.position.set(-1.1, 3.1, 2.5); scene.add(key);
 key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.normalBias = .001;
 Object.assign(key.shadow.camera, {left:-.4, right:.4, top:.6, bottom:-.6, near:1.5, far:6}); key.target.position.set(0, 1.2, 0); scene.add(key.target);
-const fill = new THREE.DirectionalLight('#ffe6d6', .8); fill.position.set(-2, 1.4, 2); scene.add(fill);
-const rim = new THREE.DirectionalLight('#a9bcff', 1.2); rim.position.set(-1.5, 2, -2.5); scene.add(rim);
+const fill = new THREE.DirectionalLight('#ffe6d6', .5); fill.position.set(2, 1.2, 2); scene.add(fill);
+const rim = new THREE.DirectionalLight('#a9bcff', 1.2); rim.position.set(1.8, 2, -2.5); scene.add(rim);
 const V = (x,y,z) => new THREE.Vector3(x,y,z);
 
-/* ---------- Vevsutseende ----------
-   Ett felles skyggeprogram for alle organene. Hver vevstype får sine egne verdier: grunnfarge, flekker,
-   lapper (som leverlapper, lungelapper og kjertellapper), blodårer i overflaten, striper (lillehjernens folier,
-   luftrørets bruskringer), farge i furene (fett i hjertets furer, mørke furer i hjernen) og hvor blank overflaten er.
-   Furene kommer fra datafilen (hvor innhul overflaten er per punkt). */
-const ORGAN_GLSL = `
-varying float vCav; varying float vSec; varying vec3 vObj; uniform vec3 uTint; uniform float uTintAmt;
-uniform vec3 uC1, uC2, uC3, uCav, uSecC; uniform vec4 uP, uQ, uR; uniform float uLite;
-float hBump = 0.0, rMod = 0.0, wet = 0.0;
-float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-vec3 h33(vec3 p){ return vec3(h3(p), h3(p+vec3(19.1,7.3,3.7)), h3(p+vec3(5.9,31.7,13.3))); }
-float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
-  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
-float fbm(vec3 p){ return vn(p)*.55 + vn(p*2.03+3.1)*.3 + vn(p*4.1+7.7)*.15; }
-void wc(vec3 g, vec3 i, vec3 f, inout float d1, inout float d2){ vec3 r = g + h33(i+g)*.85 - f; float d = dot(r,r);
-  if (d < d1){ d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
-vec2 wor(vec3 p){ vec3 i = floor(p), f = fract(p); float d1 = 8.0, d2 = 8.0;
-  if (uLite > .5){ vec3 o = step(.5, f) - 1.0;                    // under bevegelse: bare de 8 nærmeste cellene
-    for (int z=0; z<=1; z++) for (int y=0; y<=1; y++) for (int x=0; x<=1; x++) wc(o + vec3(float(x),float(y),float(z)), i, f, d1, d2); }
-  else for (int z=-1; z<=1; z++) for (int y=-1; y<=1; y++) for (int x=-1; x<=1; x++) wc(vec3(float(x),float(y),float(z)), i, f, d1, d2);
-  return sqrt(vec2(d1, d2)); }
-vec3 bumpN(vec3 pos, vec3 n, vec2 dH, float fd){
-  vec3 sx = normalize(dFdx(pos)), sy = normalize(dFdy(pos)), r1 = cross(sy, n), r2 = cross(n, sx);
-  float det = dot(sx, r1) * fd; vec3 g = sign(det) * (dH.x*r1 + dH.y*r2); return normalize(abs(det)*n - g); }
-vec3 tissue(vec3 p){
-  // uP: lappfrekvens, lappstyrke, flekker, blodårer.  uQ: ujevnhet, ruhet, fure-farge, stripefrekvens.  uR: stripestyrke, blodåre-frekvens, fin tekstur, glans
-  float px = length(fwidth(p));
-  vec3 c = uC1;
-  float m = fbm(p*55.0); c = mix(c, uC2, smoothstep(.25,.85,m) * uP.z);           // store flekker
-  float fine = vn(p*420.0); c *= mix(1.0, mix(.9, 1.08, fine), uR.z);           // fin kornet tekstur
-  if (uP.y > 0.0){                                                                // lapper med skillevegger
-    float wF = uP.x, fade = 1.0 - smoothstep(.15, .5, px*wF);
-    vec2 w = wor(p*wF + vec3(vn(p*wF*.35))*.6); float gap = w.y - w.x, edge = 1.0 - smoothstep(.015, .08, gap);
-    float dome = smoothstep(0.0, .45, gap);
-    c *= mix(1.0, mix(.9, 1.07, dome), uP.y * fade);                              // hver lapp hvelver seg litt
-    c = mix(c, mix(c*.6, uC3, .4), edge * uP.y * fade * .6);                      // tynne skillevegger
-    hBump += (dome - edge) * uP.y * fade;
-    c = mix(c, uC3 * .5, smoothstep(.72, .8, vn(p*wF*6.0)) * edge * uP.y * fade);   // små mørke prikker langs veggene
-    rMod += edge * .15 * fade;
-  }
-  if (uP.w > 0.0){                                                                // blodårer i overflaten
-    float f = uR.y; vec3 q = p*f + vec3(fbm(p*f*.5))*1.3;
-    float fadeV = uLite > .5 ? 0.0 : 1.0 - smoothstep(.2, .6, px*f*2.3);   // de tynneste årene hoppes over under bevegelse
-    float r1 = 1.0 - abs(2.0*vn(q) - 1.0), r2 = fadeV > 0.0 ? 1.0 - abs(2.0*vn(q*2.3+5.0) - 1.0) : 0.0;
-    float v = smoothstep(.87, .98, r1) + smoothstep(.92, .99, r2) * .65 * fadeV;
-    v *= smoothstep(.35, .6, vn(p*f*.25+11.0));                                    // årene finnes i noen områder, ikke overalt
-    c = mix(c, uC3, clamp(v,0.0,1.0) * uP.w); hBump += v * uP.w * .6;
-  }
-  if (uR.x > 0.0){                                                                // striper: folier eller bruskringer
-    float f = uQ.w, fade = 1.0 - smoothstep(.15, .45, px*f/6.28);
-    float s = sin(p.y*f + fbm(p*40.0)*3.0 + p.x*f*.15);
-    float ridge = smoothstep(-.2, .9, s);
-    c *= mix(1.0, mix(.72, 1.06, ridge), uR.x * fade); hBump += ridge * uR.x * fade * 1.2;
-  }
-  if (uLite < .5 && uQ.x > 0.0) hBump += (fbm(p*160.0) - .5) * uQ.x;
-  return c;
-}`;
-const KINDS = {
-  //            grunnfarge   flekker      årer/vegger   furer       [lappfrekv, lapper, flekker, årer] [ujevnhet, ruhet, furer, stripefrekv] [striper, årefrekv, korn, glans]
-  hjerne:      ['#b5867c', '#9c7068', '#7a1620', '#341915', [0,0,.45,.9],   [.3,.46,1,0],      [0,40,.5,.5]],
-  lillehjerne: ['#c5958a', '#ae7f74', '#8a1c1f', '#45231e', [0,0,.3,.35],   [.2,.42,.85,2600], [.9,45,.4,.7]],
-  hjernestamme:['#e1c3b3', '#cfac9b', '#922a24', '#7a5548', [0,0,.3,.35],   [.15,.4,.5,0],     [0,50,.4,.6]],
-  hvit:        ['#efe5d2', '#e2d3bb', '#b98f7a', '#b49a82', [0,0,.2,0],     [.1,.45,.4,0],     [0,0,.3,.4]],
-  kjerne:      ['#a9877c', '#957166', '#6e3a33', '#5c3e37', [0,0,.3,0],     [.1,.45,.4,0],     [0,0,.4,.4]],
-  csf:         ['#9cc3e2', '#82aed3', '#5c8ab5', '#5f84a6', [0,0,.2,0],     [.05,.18,.4,0],    [0,0,.2,1]],
-  'kjertel-rod':['#b0614b', '#93473a', '#6d2a22', '#6a3328', [420,.35,.35,0],[.25,.38,.5,0],    [0,0,.5,.7]],
-  kjertel:     ['#e2b083', '#cf9568', '#a86246', '#9c6a48', [300,.75,.35,.2],[.6,.42,.6,0],    [0,90,.5,.6]],
-  skjoldkjertel:['#9c3a2b','#7f2a21', '#5c1a15', '#5c2219', [520,.3,.35,.25],[.3,.3,.5,0],     [0,90,.5,.8]],
-  binyre:      ['#d99434', '#c27a26', '#9a5a1f', '#8a5520', [360,.35,.45,0],[.4,.4,.5,0],     [0,0,.6,.6]],
-  brusk:       ['#d6e0e4', '#c5d1d8', '#a8b8c4', '#9aa7b2', [0,0,.25,0],    [.15,.3,.4,0],     [0,0,.3,.8]],
-  'brusk-elastisk':['#e5d3b6','#d6c09f','#b8a07e','#a48b6c',[0,0,.25,0],    [.15,.32,.4,0],    [0,0,.3,.8]],
-  tunge:       ['#c9726a', '#b25c56', '#8e3a38', '#7a3a35', [1400,.55,.35,0],[.8,.45,.5,0],    [0,0,.6,.6]],
-  slimhinne:   ['#cf8078', '#b8655e', '#8c2f2f', '#83433d', [0,0,.35,.3],   [.2,.32,.5,0],     [0,70,.4,.8]],
-  hjerte:      ['#74251f', '#8a3027', '#4e1410', '#e3bd5c', [0,0,.4,.2],    [.35,.38,1,0],     [0,60,.5,.7]],
-  klaff:       ['#ead9bc', '#dcc6a4', '#c4a27c', '#b89a74', [0,0,.3,0],     [.1,.35,.4,0],     [0,0,.3,.8]],
-  arterie:     ['#b5231d', '#9d1b17', '#7a120f', '#6d1410', [0,0,.2,0],     [.05,.28,.3,0],    [0,0,.2,.9]],
-  vene:        ['#3d4f9c', '#334389', '#26306a', '#252f62', [0,0,.2,0],     [.05,.3,.3,0],     [0,0,.2,.9]],
-  lungearterie:['#4260ae', '#38529b', '#26306a', '#2a3770', [0,0,.2,0],     [.05,.28,.3,0],    [0,0,.2,.9]],
-  lungevene:   ['#c2302a', '#a7251f', '#7a120f', '#701712', [0,0,.2,0],     [.05,.28,.3,0],    [0,0,.2,.9]],
-  luftror:     ['#e8d9c6', '#d8c3ac', '#b48f80', '#a07f6c', [0,0,.25,0],    [.2,.36,.5,1600],  [.85,0,.3,.7]],
-  lunge:       ['#d68783', '#a4606a', '#4e3a44', '#7c4d52', [75,.45,.6,0],  [.45,.48,.6,0],    [0,0,.9,.5]],
-  diafragma:   ['#7e2a22', '#93372c', '#5a1712', '#5d211b', [0,0,.4,0],     [.35,.42,.5,0],    [0,0,.7,.5]],
-  spiseror:    ['#c77c6c', '#b46a5a', '#86393a', '#80463c', [0,0,.35,.3],   [.25,.36,.5,0],    [0,70,.5,.7]],
-  tymus:       ['#e4b994', '#d4a07a', '#b07a5a', '#a27556', [260,.6,.35,0], [.5,.42,.5,0],     [0,0,.5,.6]],
-  mage:        ['#d99e8e', '#c7867a', '#7d2232', '#94574d', [0,0,.4,.65],   [.25,.3,.6,0],     [0,38,.4,.85]],
-  tarm:        ['#e2a593', '#cf8c7c', '#8a2436', '#9c5c50', [0,0,.4,.55],   [.2,.28,.6,0],     [0,42,.4,.9]],
-  kolon:       ['#d8a98c', '#c38f74', '#86303a', '#86573f', [0,0,.4,.4],    [.2,.32,.9,0],     [0,42,.4,.85]],
-  nett:        ['#ecc463', '#dfae4c', '#b04a3a', '#b48a3e', [140,.8,.35,.45],[.9,.3,.5,0],     [0,30,.4,.85]],
-  hinne:       ['#e9c7a6', '#dbb38f', '#b05a48', '#b08a6c', [0,0,.3,.3],    [.1,.3,.4,0],      [0,40,.3,.8]],
-  lever:       ['#5e2219', '#4a1a12', '#3a120d', '#3e150f', [650,.25,.45,0], [.15,.22,.45,0],   [0,0,.5,.95]],
-  galle:       ['#61793a', '#4f662d', '#3a4a22', '#3c4a24', [0,0,.35,.2],   [.1,.22,.4,0],     [0,60,.3,.95]],
-  milt:        ['#6c2b3c', '#55202f', '#3e1622', '#3c1822', [0,0,.4,0],     [.1,.25,.45,0],    [0,0,.5,.9]],
-  nyre:        ['#8b3425', '#71281c', '#4e1710', '#562018', [0,0,.35,0],    [.1,.24,.5,0],     [0,0,.5,.9]],
-  urinvei:     ['#e6d3b4', '#d4bc98', '#b07f6a', '#a68c6c', [0,0,.25,.2],   [.1,.32,.4,0],     [0,80,.3,.8]],
-  blaere:      ['#dcaa98', '#c99282', '#8f2f3a', '#9a6a5c', [0,0,.35,.4],   [.2,.32,.5,0],     [0,50,.4,.8]],
-  prostata:    ['#c98d70', '#b5785c', '#8a4c3a', '#86573f', [0,0,.35,.2],   [.25,.38,.5,0],    [0,60,.5,.7]],
-  testis:      ['#e8e5ec', '#d4d4e0', '#9a5070', '#a4a0b4', [0,0,.25,.35],  [.05,.25,.4,0],    [0,60,.3,.9]],
-  penis:       ['#cc8b7b', '#b77767', '#7c3a4a', '#86574a', [0,0,.35,.3],   [.15,.36,.5,0],    [0,50,.4,.7]],
-  sulcus:      ['#5e3730', '#4e2c26', '#3a1a16', '#3a1f1a', [0,0,.3,0],     [.1,.5,0,0],       [0,0,.3,.3]],
-  taenia:      ['#ead9c0', '#dcc6a8', '#b8a080', '#a89070', [0,0,.2,0],     [.1,.34,.3,0],     [0,0,.3,.8]],
-  // kvinnelige kjønnsorganer
-  livmor:      ['#d9a196', '#c98c82', '#9a3a46', '#9c6a60', [0,0,.3,.45],   [.15,.3,.5,0],     [0,45,.35,.85]],
-  livmorhals:  ['#e2b2a6', '#d49b8f', '#a04a52', '#a47468', [0,0,.3,.3],    [.12,.3,.5,0],     [0,55,.3,.85]],
-  eggstokk:    ['#e6d3cb', '#d6bdb2', '#b5838a', '#a89089', [900,.35,.5,.15],[.6,.4,.6,0],     [0,60,.5,.6]],
-  eggleder:    ['#d9988e', '#c7827a', '#94303e', '#9a5e58', [0,0,.35,.5],   [.2,.3,.5,0],      [0,70,.35,.85]],
-  skjede:      ['#cf8a86', '#bb726f', '#8e3440', '#8c4c4a', [0,0,.35,.35],  [.35,.36,.6,1500], [.22,60,.4,.75]],
-  baand:       ['#d9b8a4', '#c9a28c', '#a0705e', '#9a7462', [0,0,.25,.15],  [.1,.34,.3,0],     [0,60,.3,.75]],
-  hud:         ['#d7a68c', '#c69077', '#a0605a', '#93644f', [0,0,.35,.1],   [.25,.5,.5,0],     [0,40,.6,.25]],
-  labia:       ['#c98583', '#b56f6e', '#8a3a48', '#86504c', [0,0,.35,.25],  [.2,.38,.5,0],     [0,55,.45,.6]],
-};
-const SEC_COLOR = new THREE.Color('#ece7dc');
-const lin = h => new THREE.Color(h);
-function organMat(kind){
-  const k = KINDS[kind] || KINDS.hinne;
-  const m = new THREE.MeshStandardMaterial({color:'#ffffff', roughness:k[5][1], metalness:0,
-    stencilWrite:true, stencilRef:1, stencilFunc:THREE.AlwaysStencilFunc, stencilZPass:THREE.ReplaceStencilOp});
-  const u = m.userData;
-  u.tint = {value:new THREE.Color(0)}; u.amt = {value:0};
-  const uni = {uC1:{value:lin(k[0])}, uC2:{value:lin(k[1])}, uC3:{value:lin(k[2])}, uCav:{value:lin(k[3])}, uSecC:{value:SEC_COLOR},
-    uP:{value:new THREE.Vector4(...k[4])}, uQ:{value:new THREE.Vector4(...k[5])}, uR:{value:new THREE.Vector4(...k[6])}};
-  m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, uni); sh.uniforms.uLite = LITE; sh.uniforms.uTint = u.tint; sh.uniforms.uTintAmt = u.amt;
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float cav; attribute float sec; varying float vCav; varying float vSec; varying vec3 vObj;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCav = cav; vSec = sec; vObj = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + ORGAN_GLSL)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-        vec3 tc = tissue(vObj);
-        float cv = clamp(vCav, -1.0, 1.0);
-        tc = mix(tc, uCav, smoothstep(.1, .75, cv) * uQ.z);          // furer og groper (fett i hjertet, mørke furer i hjernen)
-        tc *= 1.0 + clamp(-cv, 0.0, 1.0) * .07;                     // kanter og rygger litt lysere
-        tc = mix(tc, uSecC, smoothstep(.3, .7, vSec));               // bindevev og sener
-        diffuseColor.rgb *= tc;
-        diffuseColor.rgb = mix(diffuseColor.rgb, uTint, uTintAmt);`)
-      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-        roughnessFactor = clamp(roughnessFactor + rMod + smoothstep(.2,.8,vCav)*.08 - (fbm(vObj*90.0)-.5)*.12*uR.w, .12, .95);`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        { float hh = hBump * .00035;
-          normal = bumpN(-vViewPosition, normal, vec2(dFdx(hh), dFdy(hh)) * 900.0, faceDirection); }`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        { float ndv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);   // litt lys som slipper gjennom kantene (vått, levende vev)
-          totalEmissiveRadiance += diffuseColor.rgb * pow(1.0 - ndv, 3.0) * .15 * (1.0 - uTintAmt); }`);
-  };
-  m.customProgramCacheKey = () => 'organ-v4';
-  return m;
-}
+/* ---------- Vevsutseende (vev.js) ----------
+   Organene skriver i stensilbufferen, så skjelettet ikke legger seg over dem. */
+const STENSIL = {stencilWrite:true, stencilRef:1, stencilFunc:THREE.AlwaysStencilFunc, stencilZPass:THREE.ReplaceStencilOp};
+const organMat = vev => vevMat(vev, LITE, STENSIL);
 // Skjelettet vises bare der det ikke ligger et organ foran eller bak (stensil), så det aldri legger et slør over vevet
-const boneMat = new THREE.MeshStandardMaterial({color:'#e7dcc2', roughness:.7, transparent:true, opacity:.3, depthWrite:false,
+const boneMat = new THREE.MeshStandardMaterial({color:'#e0d3b6', roughness:.7, transparent:true, opacity:.2, depthWrite:false,
   stencilWrite:true, stencilRef:1, stencilFunc:THREE.NotEqualStencilFunc, stencilZPass:THREE.KeepStencilOp});
 
-/* ---------- Laste geometri ---------- */
-async function fetchBytes(url, onProgress){
-  const res = await fetch(url); if (!res.ok) throw new Error(url + ': ' + res.status);
-  const total = +res.headers.get('content-length') || 0, reader = res.body.getReader(), parts = []; let got = 0;
-  for (;;){ const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, total); }
-  const out = new Uint8Array(got); let o = 0; for (const p of parts){ out.set(p, o); o += p.length; } return out;
-}
-async function gunzipIfNeeded(u8){
-  if (u8[0] !== 0x1f || u8[1] !== 0x8b) return u8.buffer;
-  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-}
-function geometry(buf, g, opts = {}){
-  const q = new Uint16Array(buf, g.p, g.v*3), pos = new Float32Array(g.v*3);
-  for (let i=0;i<g.v*3;i++){ const k = i%3; pos[i] = g.mn[k] + q[i]/65535*(g.mx[k]-g.mn[k]); }
-  const idx = (g.i32 ? new Uint32Array(buf, g.i, g.n) : new Uint16Array(buf, g.i, g.n)).slice();
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
-  if (opts.attrs){
-    geo.setAttribute('cav', g.c !== undefined ? new THREE.BufferAttribute(new Int8Array(buf, g.c, g.v).slice(), 1, true) : new THREE.BufferAttribute(new Int8Array(g.v), 1, true));
-    geo.setAttribute('sec', g.s !== undefined ? new THREE.BufferAttribute(new Uint8Array(buf, g.s, g.v).slice(), 1, true) : new THREE.BufferAttribute(new Uint8Array(g.v), 1, true));
-  }
-  geo.computeVertexNormals();
-  if (opts.bvh) geo.computeBoundsTree();
-  return geo;
-}
+// Tegnes først, bare i dybden, så du ser ett lag bein og ikke forsiden og baksiden oppå hverandre
+const boneDybde = new THREE.MeshBasicMaterial({colorWrite:false, transparent:true, stencilWrite:true, stencilRef:1, stencilFunc:THREE.NotEqualStencilFunc, stencilZPass:THREE.KeepStencilOp});
 
-/* ---------- Bygg organene ---------- */
+/* ---------- Bygg organene ----------
+   Først lastes en lett utgave av alt, så siden vises med en gang. Full detalj hentes etterpå, område for område,
+   og det området du ser på kommer først. */
 const root = new THREE.Group(), bonesGroup = new THREE.Group(), decorGroup = new THREE.Group();
 scene.add(root, bonesGroup, decorGroup);
-const ORG = [], byId = new Map(), DEF = new Map(), DECOR = [];
+const ORG = [], byId = new Map(), DEF = new Map(), DECOR = [], ferdig = new Map(); let FILER = {};
+const DATA_V = '3'; // øk når modellfilene endres, så nettleseren ikke blander gamle og nye filer
+const TELEFON = matchMedia('(pointer: coarse)').matches || navigator.connection?.saveData;
 const nameOf = (d, side, lang = 'no') => { const base = lang === 'la' ? d.la : d.no; return side ? `${base}, ${SIDE[side]}` : base; };
 async function build(){
   const upd = (txt, f) => { $('loadTxt').textContent = txt; $('loadBar').style.width = Math.round(f*100) + '%'; };
-  const DATA_V = '2'; // øk når organs.json/organs.bin endres, så nettleseren ikke blander gamle og nye filer
-  const data = await (await fetch('organs.json?v=' + DATA_V)).json();
-  const bytes = await fetchBytes('organs.bin?v=' + DATA_V, (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB${t ? ' av ' + (t/1048576).toFixed(1) + ' MB' : ''}`, t ? g/t*.9 : .5));
-  upd('Bygger organene …', .95); await new Promise(r => setTimeout(r, 20));
-  const buf = await gunzipIfNeeded(bytes);
-  const bm = new THREE.Mesh(geometry(buf, data.bones), boneMat); bm.renderOrder = 5; bonesGroup.add(bm);
+  const [data, buf] = await Promise.all([fetch('organs.json?v=' + DATA_V).then(r => r.json()),
+    hentPakke('modeller/organer-lett.bin?v=' + DATA_V, (g, t) => upd('Laster organene …', t ? g/t*.9 : .5))]);
+  FILER = data.filer; const nett = FILER.lett.nett;
   for (const d of data.decor){
-    const m = new THREE.Mesh(geometry(buf, d.geo, {attrs:true}), organMat(d.kind)); m.castShadow = m.receiveShadow = true;
+    const m = new THREE.Mesh(pakkUt(buf, nett[d.m]), organMat(d.kind)); m.castShadow = m.receiveShadow = true; m.userData.nett = d.m;
     decorGroup.add(m); DECOR.push({mesh:m, region:d.region, lag:d.lag, mat:m.material});
   }
   for (const d of data.organs){
@@ -406,17 +244,40 @@ async function build(){
     const sides = d.geo.p === undefined ? ['h', 'v'] : [null];
     for (const side of sides){
       const mat = organMat(d.kind), id = side ? `${d.id}-${side}` : d.id;
-      const make = g => { const geo = geometry(buf, g, {attrs:true}); geo.computeBoundingBox(); const mesh = new THREE.Mesh(geo, mat);
-        mesh.userData.id = id; mesh.castShadow = mesh.receiveShadow = true; root.add(mesh);
+      const make = k => { const geo = pakkUt(buf, nett[k]), mesh = new THREE.Mesh(geo, mat);
+        Object.assign(mesh.userData, {id, nett:k}); mesh.castShadow = mesh.receiveShadow = true; root.add(mesh);
         const bb = geo.boundingBox; mesh.userData.center = bb.getCenter(V(0,0,0)); mesh.userData.size = Math.max(bb.getSize(V(0,0,0)).length(), .015); return mesh; };
-      const mesh = make(side ? d.geo[side] : d.geo);
+      const mesh = make(d.geo[side || 'p']);
       const b = {id, def:d, base:d.id, side, no:d.no, la:d.la, region:d.region, sub:d.sub, lag:d.lag, group:mesh, mat,
         center: mesh.userData.center, size: mesh.userData.size, name: nameOf(d, side)};
-      if (d.geoF) b.alt = {m: mesh, f: make(d.geoF)};   // egen form i kvinnemodellen (presset til side av livmoren og skjeden)
+      if (d.geoF) b.alt = {m: mesh, f: make(d.geoF.p)};   // egen form i kvinnemodellen (presset til side av livmoren og skjeden)
       ORG.push(b); byId.set(id, b);
     }
   }
 }
+/** Skjelettet er bare bakgrunn her, så den lette utgaven hentes etter at organene er på plass. */
+async function hentSkjelett(){
+  const [d, buf] = await Promise.all([fetch('bones.json?v=4').then(r => r.json()), hentPakke('modeller/skjelett-lett.bin?v=4')]), nett = d.filer.lett.nett, geo = {};
+  for (const b of [...d.bones, ...d.decor.flatMap(x => x.sp ? [{m:x.m}, {m:x.m, sp:1}] : [x])]){
+    geo[b.m] ||= pakkUt(buf, nett[b.m]);
+    [boneDybde, boneMat].forEach((mat, i) => { const m = new THREE.Mesh(geo[b.m], mat); if (b.sp) m.scale.x = -1; m.renderOrder = 4 + i; bonesGroup.add(m); });
+  }
+  invalidate();
+}
+/** Henter full detalj for et område og bytter inn ett og ett organ når det er klart for museklikk. */
+function detaljer(r){
+  if (!FILER[r]) return Promise.resolve();
+  if (!ferdig.has(r)) ferdig.set(r, (async () => {
+    const buf = await hentPakke(FILER[r].fil + '?v=' + DATA_V), nett = FILER[r].nett;
+    await inChunks([...root.children, ...decorGroup.children].filter(m => nett[m.userData.nett]), m => {
+      const gammel = m.geometry, g = pakkUt(buf, nett[m.userData.nett]); if (m.userData.id) g.computeBoundsTree();
+      m.geometry = g; m.userData.lod = null; gammel.dispose(); invalidate();
+    }, 8);
+    renderer.shadowMap.needsUpdate = true; aoDone = false; invalidate();
+  })().catch(e => { ferdig.delete(r); console.warn('Fikk ikke hentet detaljene for', r, e); }));
+  return ferdig.get(r);
+}
+async function alleDetaljer(){ for (const r of ['bryst', 'buk', 'hjerne', 'hals', 'bekken']) await detaljer(r); window.__fullt = true; }
 
 /* ---------- Grensesnitt ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -460,7 +321,7 @@ function renderInfo(){
   $('info').innerHTML = `<h1>${esc(b.no)}</h1><p class="latin">${esc(b.la)}</p>
     <div class="meta"><span class="tag on">${esc(reg)}</span><span class="tag">${esc(b.sub)}</span>${b.side?`<span class="tag">${SIDE[b.side]} side</span>`:''}<span class="tag">${LAG[b.lag]}</span></div>
     <p>${esc(d.f)}</p>
-    <dl class="facts"><dt>Plassering</dt><dd>${esc(d.p)}</dd>${d.x ? `<dt>Verdt å vite</dt><dd>${esc(d.x)}</dd>` : ''}</dl>`;
+    <dl class="facts"><dt>Plassering</dt><dd>${esc(d.p)}</dd>${d.x ? `<dt>Verdt å vite</dt><dd>${esc(d.x)}</dd>` : ''}</dl>${fotoKnapp(b.base)}`;
 }
 
 /* ---------- Utseende ---------- */
@@ -479,7 +340,7 @@ function paint(){
   ORG.forEach(b => {
     if (b.alt) (b.group === b.alt.m ? b.alt.f : b.alt.m).visible = false;
     const hidden = isHidden(b);
-    const ghost = !hidden && (solo ? b !== Q.target && !flashes.has(b.id) : focusRegion && b.region !== focusRegion);
+    const ghost = !hidden && (solo ? b !== Q.target && !flashes.has(b.id) : (focusRegion && b.region !== focusRegion) || (!Q && foran.has(b)));
     b.group.visible = !hidden; ghostMat(b.mat, ghost); b.group.castShadow = !(solo && ghost);
     const fl = flashes.get(b.id) || flashes.get(b.base), qt = Q && Q.target === b && Q.mode === 'write';
     const strong = fl ? fl.c : b === hov ? HOV : (b === selected || qt) ? SEL : null;
@@ -489,7 +350,7 @@ function paint(){
   });
   DECOR.forEach(d => {
     const hidden = (isolate && selected) || d.lag < peel;
-    d.mesh.visible = !hidden; ghostMat(d.mat, !hidden && (solo || (focusRegion && d.region !== focusRegion))); d.mesh.castShadow = !solo;
+    d.mesh.visible = !hidden; ghostMat(d.mat, !hidden && (solo || (focusRegion && d.region !== focusRegion) || (!Q && foran.has(d)))); d.mesh.castShadow = !solo;
   });
   boneMat.opacity = solo ? .05 : BEIN_SYNLIG; bonesGroup.visible = $('bBones').getAttribute('aria-pressed') === 'true';
   $('sexSel').querySelectorAll('button').forEach(btn => { btn.disabled = !!Q; });
@@ -517,7 +378,7 @@ function setSex(x){
 $('info').addEventListener('click', e => { const btn = e.target.closest('button[data-s]'); if (btn) setSex(btn.dataset.s); });
 $('sexSel').addEventListener('click', e => { const btn = e.target.closest('button[data-s]'); if (btn && !btn.disabled) setSex(btn.dataset.s); });
 function setRegion(r, frame){
-  focusRegion = r;
+  focusRegion = r; if (r) detaljer(r);
   $('regions').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.r||null) === r)));
   if (selected && r && selected.region !== r) select(null);
   paint();
@@ -526,13 +387,33 @@ function setRegion(r, frame){
 function regionBox(r){ const bb = new THREE.Box3(); ORG.filter(b => b.region === r && inBody(b.def)).forEach(b => bb.expandByObject(b.group)); return bb; }
 function frameRegion(r){ const bb = regionBox(r); flyTo(bb.getCenter(V(0,0,0)), Math.max(bb.getSize(V(0,0,0)).length()*1.6, .25)); }
 const centerOf = b => b.center.clone();
+// Avstand som får hele organet med, også på en smal mobilskjerm.
+const avstand = b => Math.max(b.size*(isolate ? 2.2 : 2.6), isolate ? .04 : .09) * Math.max(1, .85/camera.aspect);
+// Organer som ligger foran det valgte, gjøres gjennomsiktige når organet er valgt i lista, søket eller en lenke.
+let foran = new Set();
+const siktRay = new THREE.Raycaster(); siktRay.firstHitOnly = true;
+function finnForan(b){
+  const ut = new Set(), m = centerOf(b), oye = m.clone().add(camera.position.clone().sub(controls.target).normalize().multiplyScalar(avstand(b)));
+  const s = new THREE.Box3().setFromObject(b.group).getSize(V(0,0,0)).multiplyScalar(.28), P = [m];
+  for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) if (x || y) P.push(m.clone().add(V(x*s.x, y*s.y, 0)));
+  const andre = [...ORG.filter(o => o !== b && !isHidden(o)).map(o => [o, o.group]), ...DECOR.filter(d => d.mesh.visible).map(d => [d, d.mesh])], treff = new Map();
+  for (const p of P){
+    siktRay.set(oye, p.clone().sub(oye).normalize()); siktRay.far = oye.distanceTo(p);
+    const selv = siktRay.intersectObject(b.group, true)[0]; if (selv) siktRay.far = selv.distance;
+    for (const [o, g] of andre) if (siktRay.intersectObject(g, true).length) treff.set(o, (treff.get(o) || 0) + 1);
+  }
+  treff.forEach((n, o) => { if (n >= 3) ut.add(o); });
+  return ut;
+}
 function select(b, frame){
-  selected = b || null;
+  if (b !== selected || frame) foran = new Set();
+  selected = b || null; if (b) detaljer(b.region);
   if (b && focusRegion && b.region !== focusRegion) setRegion(null, false);
   if (b && isHidden(b) && !isolate){ hiddenSet.delete(b.id); if (b.lag < peel) setPeel(b.lag); }
   $('bIso').disabled = !b; $('bHide').disabled = !b; if (!b && isolate){ isolate = false; $('bIso').setAttribute('aria-pressed', 'false'); }
+  if (b && frame && !isolate) foran = finnForan(b);
   paint(); renderInfo(); renderList();
-  if (b && frame) flyTo(centerOf(b), Math.max(b.size*(isolate ? 2.2 : 2.6), isolate ? .04 : .09));
+  if (b && frame) flyTo(centerOf(b), avstand(b));
   if (b){ try { localStorage.setItem('kroppen-sist', JSON.stringify({id: b.id, name: b.name, page: 'organer.html'})); } catch {} }
   const h = b ? b.id : '';
   if (location.hash.slice(1) !== h) history.replaceState(null, '', h ? '#'+h : location.pathname + location.search);
@@ -560,7 +441,7 @@ function areaView(k){
 function focusClick(b){
   const a = areaView(areaOf(b)), dist = camera.position.distanceTo(controls.target);
   if (a && (dist > a.d * 1.35 || controls.target.distanceTo(a.c) > a.d * .6)) flyTo(a.c, a.d);
-  else flyTo(centerOf(b), Math.max(b.size * 2.6, .09));
+  else flyTo(centerOf(b), avstand(b));
 }
 
 /* ---------- Peking og klikk ---------- */
@@ -608,7 +489,7 @@ const quiz = new Quiz({
     ? `Du får navnet${lang === 'la' ? ' på latin' : ''} og skal klikke på riktig organ i modellen. Svarer du feil, blir det riktige grønt. Begge sider godtas. Ligger organet dypt, tas lagene over bort automatisk.`
     : `Ett organ vises i gull og resten blir gjennomsiktig. Du skriver navnet ${lang === 'la' ? 'på latin, for eksempel «hepar» eller «pancreas»' : 'på norsk, for eksempel «leveren» eller «bukspyttkjertelen»'}. Små skrivefeil er greit, og side kan du ta med eller la være.`)
     + ` Oppgavene følger ${SEX === 'f' ? 'kvinnekroppen' : 'mannskroppen'}, med ${SEX === 'f' ? 'de kvinnelige' : 'de mannlige'} kjønnsorganene. Bytt med «Kropp» nederst i modellen.`,
-  onStart(area, type){ Q = quiz.state; select(null); hiddenSet.clear(); isolate = false; setRegion(type === 'click' && area !== 'alle' ? area : null, false);
+  onStart(area, type){ alleDetaljer(); Q = quiz.state; select(null); hiddenSet.clear(); isolate = false; setRegion(type === 'click' && area !== 'alle' ? area : null, false);
     if (type === 'click'){ if (area === 'alle') resetView(); else frameRegion(area); } },
   onShow(t, mode){ flashes.clear(); setPeel(t.lag); const n = $('layerNote'); n.classList.toggle('on', t.lag > 1); n.textContent = t.lag > 1 ? `De ytre lagene er skjult. Viser ${LAG[t.lag]}.` : '';
     paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*3, .18)); },
@@ -617,7 +498,7 @@ const quiz = new Quiz({
   onDone(){ flashes.clear(); paint(); },
   onStop(){ Q = null; flashes.clear(); setRegion(null, false); setPeel(1); $('layerNote').classList.remove('on'); paint(); resetView(); },
 });
-window.__quiz = quiz; window.__pickAt = (x, y) => { const r = canvas.getBoundingClientRect(); const b = pick({clientX:r.left+x*r.width, clientY:r.top+y*r.height}); return b && b.id; }; window.__view = (t, p) => { fly = null; controls.target.set(...t); camera.position.set(...p); controls.update(); invalidate(); }; // for testing
+window.__quiz = quiz; window.__by = id => byId.get(id); window.__pickAt = (x, y) => { const r = canvas.getBoundingClientRect(); const b = pick({clientX:r.left+x*r.width, clientY:r.top+y*r.height}); return b && b.id; }; window.__view = (t, p) => { fly = null; controls.target.set(...t); camera.position.set(...p); controls.update(); invalidate(); }; // for testing
 function setTab(isQuiz){
   $('tabExplore').setAttribute('aria-selected', String(!isQuiz)); $('tabQuiz').setAttribute('aria-selected', String(isQuiz));
   $('quiz').hidden = !isQuiz; $('info').hidden = isQuiz; $('explore').hidden = isQuiz; stage.classList.toggle('quizzing', isQuiz);
@@ -631,7 +512,7 @@ $('tabQuiz').addEventListener('click', () => setTab(true));
 /* ---------- Knapper ---------- */
 const toggle = (btn, on) => btn.setAttribute('aria-pressed', String(on));
 $('bSpin').addEventListener('click', e => { controls.autoRotate = !controls.autoRotate; toggle(e.currentTarget, controls.autoRotate); });
-$('bIso').addEventListener('click', e => { if (!selected) return; isolate = !isolate; toggle(e.currentTarget, isolate); paint(); flyTo(centerOf(selected), isolate ? Math.max(selected.size*2.2, .04) : Math.max(selected.size*2.6, .09)); });
+$('bIso').addEventListener('click', e => { if (!selected) return; isolate = !isolate; toggle(e.currentTarget, isolate); paint(); flyTo(centerOf(selected), avstand(selected)); });
 $('bHide').addEventListener('click', () => { if (!selected) return; const b = selected; select(null); hiddenSet.add(b.id); paint(); });
 $('bUnhide').addEventListener('click', () => { hiddenSet.clear(); paint(); });
 $('bBones').addEventListener('click', e => { toggle(e.currentTarget, e.currentTarget.getAttribute('aria-pressed') !== 'true'); paint(); });
@@ -679,9 +560,12 @@ build().then(async () => {
   renderList(); renderInfo(); paint(); $('loading').remove(); window.__ready = true;
   if (location.hash === '#oppgaver') setTab(true);
   const start = byId.get(location.hash.slice(1)); if (start){ if (!inBody(start.def)) setSex(start.def.sex); select(start, true); }
-  // etter første bilde: forbered det lette bildet og treffsjekken i ledig tid
-  await new Promise(r => setTimeout(r, 300));
-  await fast.warm(renderer, scene, camera); await buildBvhs(root.children); bvhReady = true; await buildLods(allMeshes(), {attrs: [['sec', 1], ['cav', .5]]}); window.__fastReady = true;
+  hentSkjelett().catch(e => console.warn('Fikk ikke hentet skjelettet', e));
+  // etter første bilde: gjør treffsjekken klar i ledig tid, og hent så full detalj (på telefon bare for det du velger)
+  await new Promise(r => setTimeout(r, 150));
+  await buildBvhs(root.children); bvhReady = true;
+  if (!TELEFON) await alleDetaljer();
+  await fast.warm(renderer, scene, camera); await buildLods(allMeshes(), {attrs: [['cav', .5], ['ao', .3]]}); window.__fastReady = true;
 }).catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });
 </script>
 <script type="module" src="mobil.js?v=33950266"></script>

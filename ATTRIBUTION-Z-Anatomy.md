@@ -1,4 +1,4 @@
-# Attribution: muskelmodellen
+# Attribution: skjelettet, musklene, organene, blodårene og nervene
 
 ## Z-Anatomy
 
@@ -23,9 +23,19 @@
 `muscles.json` og `muscles.b64.txt` er en bearbeidelse av Z-Anatomy og deles derfor under samme lisens,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
+## Skjelettet
+
+Alle 206 bein, tennene og brusken på skjelettsiden (`bones.json` og `modeller/skjelett-*.bin`), og trommehinnen, sneglehuset og buegangene i `modeller/ore.bin`,
+kommer fra samme kilde, Z-Anatomy (`Startup.blend`), og deles under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Endringer gjort i dette prosjektet:
+
+- Nettene er forenklet, koordinatene avrundet og pakket med gzip. Bare den ene siden er lagret, den andre speiles.
+- For hvert punkt er det lagret hvor innhul overflaten er og hvor mye lys som slipper til.
+- Overflaten (farger, porer, striper) lages i nettleseren og er ikke en del av Z-Anatomy.
+- Norske navn, forklaringer og landemerker er skrevet for dette prosjektet.
+
 ## Organmodellen
 
-Organene på organsiden (`organs.json` og `organs.b64.txt`) kommer fra samme kilde, Z-Anatomy (`Startup.blend`), og deles under
+Organene på organsiden (`organs.json` og `modeller/organer-*.bin`) kommer fra samme kilde, Z-Anatomy (`Startup.blend`), og deles under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Endringer gjort i dette prosjektet:
 
 - Valgt ut 88 organer og strukturer og slått sammen deler av samme organ (for eksempel hjernevindinger til lapper og fire klaffeflikker til én klaff).
