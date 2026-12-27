@@ -56,13 +56,6 @@ button,a,summary,.chip{touch-action:manipulation;-webkit-tap-highlight-color:tra
 }
 
 @media (max-width:600px), (max-height:500px) and (max-width:1000px){
-  header{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px;padding:10px 12px 8px}
-  .brand b{font-size:16px}
-  .brand span{font-size:13px}
-  nav.mods{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
-  nav.mods::-webkit-scrollbar{display:none}
-  nav.mods a,nav.mods span{flex:none;white-space:nowrap;min-height:36px;padding:6px 12px;font-size:13px}
-  nav.mods::after{content:"";flex:0 0 4px}
   .stats b{font-size:22px}
   .stats div{padding:8px 10px}
 }
