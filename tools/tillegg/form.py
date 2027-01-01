@@ -32,3 +32,38 @@ def slaa(d):
     for v, f in d: V.append(v); F.append(np.asarray(f)+o); o += len(v)
     return np.concatenate(V), np.concatenate(F)
 speil = lambda m: (m[0]*[-1, 1, 1], m[1][:, ::-1])
+def enhet(v): v = np.asarray(v, float); return v/np.linalg.norm(v)
+def ramme(akse, side=(1, 0, 0)):
+    """Tre akser: (ut til siden, opp, akse)."""
+    a = enhet(akse); s = np.asarray(side, float); s = enhet(s - a*(s@a)); return s, np.cross(a, s), a
+def dreid(profil, c, R, a0=0., a1=360., n=72, bolge=None, luft=1e-5):
+    """Dreier en lukket profil [(radius, høyde)] rundt aksen R[2]. a0..a1 i grader; er den åpen, lukkes snittflatene. bolge(vinkel, punkt) kan endre radius."""
+    import trimesh; from shapely.geometry import Polygon
+    p = np.array(profil, float); hel = abs(a1-a0) >= 359.9; A = np.radians(np.linspace(a0, a1, n+1)); m = len(p); V = []
+    for a in A:
+        r = p[:, 0] + (bolge(a, p) if bolge else 0); V.append(np.asarray(c) + np.outer(r*np.cos(a), R[0]) + np.outer(r*np.sin(a), R[1]) + np.outer(p[:, 1], R[2]))
+    V = np.concatenate(V); i = np.arange(n)[:, None]*m; j = np.arange(m); k = (j+1) % m
+    F = [np.concatenate([np.stack([i+j, i+m+j, i+m+k], -1).reshape(-1, 3), np.stack([i+j, i+m+k, i+k], -1).reshape(-1, 3)])]
+    if not hel:
+        for a, s in ((A[0], 1), (A[-1], -1)):
+            q = p.copy(); q[:, 0] += bolge(a, p) if bolge else 0; w, f = trimesh.creation.triangulate_polygon(Polygon(q).buffer(0), engine='earcut'); t = np.sin(a)*np.asarray(R[0])-np.cos(a)*np.asarray(R[1]); F.append(f+len(V))
+            V = np.r_[V, np.asarray(c) + np.outer(w[:, 0]*np.cos(a), R[0]) + np.outer(w[:, 0]*np.sin(a), R[1]) + np.outer(w[:, 1], R[2]) + t*s*luft]
+    F = np.concatenate(F); w = V - V.mean(0); vol = np.einsum('ij,ij->', w[F[:, 0]], np.cross(w[F[:, 1]], w[F[:, 2]])); return V, F if vol > 0 else F[:, ::-1]
+def bue(r, t0, t1, n=30, z=0.):
+    """Punkter på en sirkel: t er vinkelen fra aksen i grader. Gir (radius, høyde)."""
+    t = np.radians(np.linspace(t0, t1, n)); return np.c_[r*np.sin(t), r*np.cos(t)+z]
+def prisme(poly, z0, z1, n=2, luft=2e-3):
+    """Trekker et polygon (x, y) ut langs z. Lokkene får egne punkter, så kantene blir skarpe."""
+    import trimesh; from shapely.geometry import Polygon
+    p = np.array(poly, float); q = Polygon(p).buffer(0); p = np.array(q.exterior.coords)[:-1]
+    if q.exterior.is_ccw is False: p = p[::-1]
+    m = len(p); Z = np.linspace(z0, z1, n); V = np.concatenate([np.c_[p, np.full(m, z)] for z in Z]); j = np.arange(m); k = (j+1) % m; F = [np.r_[np.c_[i*m+j, i*m+k, (i+1)*m+k], np.c_[i*m+j, (i+1)*m+k, (i+1)*m+j]] for i in range(n-1)]
+    w, f = trimesh.creation.triangulate_polygon(q, engine='earcut'); o = len(V); a = np.cross(np.r_[w[f[0][1]]-w[f[0][0]], 0], np.r_[w[f[0][2]]-w[f[0][0]], 0])[2] > 0; f = f if a else f[:, ::-1]
+    return np.r_[V, np.c_[w, np.full(len(w), z1+luft)], np.c_[w, np.full(len(w), z0-luft)]], np.concatenate(F+[f+o, f[:, ::-1]+o+len(w)])
+def plate2(pts, t, n=40):
+    """Lukket bånd med tykkelse t rundt en 2D-kurve (kan være én tykkelse per punkt)."""
+    from scipy.interpolate import CubicSpline
+    p = np.array(pts, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; u = np.linspace(0, s[-1], n); c = CubicSpline(s, p); q, d = c(u), c(u, 1); d /= np.linalg.norm(d, axis=1)[:, None]; h = np.broadcast_to(np.interp(u, np.linspace(0, s[-1], np.size(t)), np.ravel(t)), n)[:, None]/2; N = np.c_[-d[:, 1], d[:, 0]]
+    return np.r_[q+N*h, (q-N*h)[::-1]]
+def dytt(m, flytt, skala=1e-3): return np.asarray(flytt, float) + np.asarray(m[0], float)*skala, m[1]
+EGEN = dict(tett=9e9, mest=200000, glatt=0)

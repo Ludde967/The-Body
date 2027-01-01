@@ -85,7 +85,7 @@ export function side(S){
     const buf = await hentPakke(`dybde/${S.data}.bin?v=${DATA_V}`, (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB`, t ? Math.min(1, g/t)*.9 : .5)), data = await P;
     upd('Bygger modellen …', .95); GRUPPER = data.grupper || {};
     const N = data.fil.nett, geo = k => pakkUt(buf, N[k]);
-    for (const p of data.pynt){ const g = geo(p.m), mat = materiale(p.kind); for (const sp of p.par ? [false, true] : [false]) DECOR.push({...p, side:p.par ? (sp ? 'h' : 'v') : null, mesh:mesh(g, mat, sp, pyntG), mat}); }
+    for (const p of data.pynt){ const g = geo(p.m), mat = materiale(p.kind); for (const sp of p.par && !S.bareSide ? [false, true] : [false]) DECOR.push({...p, side:p.par ? (sp ? 'h' : 'v') : null, mesh:mesh(g, mat, sp, pyntG), mat}); }
     for (const d of data.deler){
       DEF.set(d.id, d); const g = geo(d.m), snitt = d.snitt && Object.fromEntries(Object.entries(d.snitt).map(([k, n]) => [k, geo(n)]));
       for (const s of d.par ? ['h', 'v'] : [null]){

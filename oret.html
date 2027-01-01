@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Øret i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Øret i 3D på norsk: øremusling, øregang, trommehinne, hammer, ambolt og stigbøyle, sneglehus, bueganger og hårceller. Med oppgaver på norsk og latin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=cbf935ce">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=80269081"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet øregangen, buegangene, musklene og snittet av sneglehuset selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/ore.json</code> og <code>dybde/ore.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=1be1ce16';
+side({fil:'oret.html', data:'ore', prefix:'kroppen-or-best', farge:'#9a6b2f', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Øret', latin:'Auris', sok:'Søk, f.eks. stigbøyle, buegang eller hårceller',
+  intro:`<p>Lyden går inn øregangen og får trommehinnen til å svinge. Ørebeina forsterker svingningene og sender dem inn i sneglehuset, der hårcellene gjør dem om til nervesignaler.</p>
+    <p>Det indre øret har også likevektsorganet, som merker hvordan hodet beveger seg. Velg «Sneglehuset på tvers» for å se hårcellene på nært hold.</p>`,
+  tall:[['3', 'ørebein'], ['15 000', 'hårceller i hvert øre, omtrent']],
+  kinds:{hud:{navn:'Ytre øre', farge:'#dfa58a', ru:.5}, hud2:{farge:'#e6b49b', ru:.5}, hud3:{farge:'#d39478', ru:.5}, gang:{farge:'#dba98f', ru:.5, op:.5}, tromme:{navn:'Trommehinne', farge:'#e9e0cf', ru:.25, blank:.6, op:.82}, bein:{navn:'Ørebein', farge:'#efe2c0', ru:.45}, bein2:{farge:'#dcc28c', ru:.45}, bein3:{farge:'#c9a25c', ru:.45}, luft:{farge:'#a9c4d4', ru:.3, op:.14}, tube:{farge:'#d98c7c', ru:.45, op:.85}, muskel:{navn:'Muskler', farge:'#b5483f', ru:.45, blank:.25},
+    labyrint:{navn:'Likevektsorgan', farge:'#8fb7dd', ru:.3, blank:.4, op:.4}, hinnesekk:{farge:'#3f7fc0', ru:.35, blank:.4}, hinnesekk2:{farge:'#3fb0a6', ru:.35, blank:.4}, bue1:{farge:'#6f9fe0', ru:.3, blank:.5}, bue2:{farge:'#7fc28a', ru:.3, blank:.5}, bue3:{farge:'#b48ae0', ru:.3, blank:.5}, ampulle:{farge:'#f0b34a', ru:.35, blank:.4}, cochlea:{navn:'Sneglehus', farge:'#e0876a', ru:.35, blank:.4}, nerve:{navn:'Nerver', farge:'#f4d95a', ru:.4}, nerve2:{farge:'#e0b848', ru:.4},
+    peri:{farge:'#8fc6ea', ru:.15, op:.15}, endo:{farge:'#9fe0b4', ru:.15, op:.2}, hinne:{farge:'#e8dcc8', ru:.4, op:.8}, stria:{farge:'#c9483f', ru:.45}, basil:{farge:'#ecd9ae', ru:.45}, ihc:{navn:'Hårceller', farge:'#e85a4f', ru:.4, blank:.3}, ohc:{farge:'#f09a3c', ru:.4, blank:.3}, stotte:{farge:'#9fb4cc', ru:.45}, tekt:{farge:'#b9a3e0', ru:.3, blank:.4, op:.85}},
+  pyntKinds:{hud:{farge:'#dfa58a', ru:.5}, tinning:{farge:'#e7dcc2', ru:.7, op:.35, rand:true}, vegg:{farge:'#e6d8b8', ru:.7}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'ytre', navn:'Det ytre øret', fra:[1, .15, .55]}, {id:'mellom', navn:'Mellomøret', fra:[.45, .3, 1]}, {id:'indre', navn:'Det indre øret', fra:[.8, .35, .7]}, {id:'snegl', navn:'Sneglehuset på tvers', fra:[.28, .22, 1]}],
+  knapper:[{id:'ytre', navn:'Øremusling', gjelder:b => b.region === 'ytre' && b.base !== 'trommehinnen' && b.base !== 'oregangen'}, {id:'bein', navn:'Tinningbein', paa:false, gjelder:b => b.kind === 'tinning'}],
+  hooks:{region(c, r){ c.toggle(document.getElementById('k-ytre'), !r || r === 'ytre'); }, velg(c, b){ if (b && b.region !== 'ytre') c.toggle(document.getElementById('k-ytre'), false); }},
+  bareSide:'v', alt:'Hele øret', minUtsnitt:.008, gjennom:.03, naer:.001, minAvstand:.006, lys:[.5, 1.3, 1.5], utenforUtsnitt:['nervus-cochlearis', 'nervus-vestibularis', 'oretrompeten', 'oregangen'],
+  lenker:[['Hvordan vi hører', 'leksjon.html?l=horsel'], ['Hørselskjernene i hjernestammen', 'hjerne.html#nuclei-cochleares-v']],
+  hjem:{mot:[.055, 1.579, -.004], hoyde:.062, bredde:.085, fra:[.55, .25, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>
