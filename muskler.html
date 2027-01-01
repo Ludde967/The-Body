@@ -7,7 +7,7 @@
 <meta name="claude:search" content="En interaktiv 3D-modell av musklene i menneskekroppen på norsk. Du roterer og zoomer modellen, klikker på en muskel for å se norsk og latinsk navn, utspring, feste, funksjon og nerve, ser utspring og feste markert på skjelettet, skreller av muskellag for å komme til de dype musklene og tar oppgaver der du klikker på eller skriver navnet på musklene, på norsk eller latin. Ser ut som en anatomisk atlasplansje med røde muskler og hvite sener på mørk bakgrunn.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="felles.css?v=cbf935ce">
 <style>
 /* VOICE: rolig, klinisk og presis, som et godt anatomiatlas.
    IDEA: samme utstillingsskap som skjelettet, nå med musklene på plass.
@@ -111,7 +111,7 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;max-h
 .list li button[aria-current=true] i{color:#ffe3e0}
 .list li i{font-family:"Source Serif 4",Georgia,serif;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
 .empty{color:var(--mute);font-size:14px;padding:10px 0}
-footer{padding:16px max(3vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer{padding:16px max(3vw,16px);font-size:13px}
 footer p{margin:0 0 4px;max-width:110ch}
 footer a{color:inherit}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;max-height:none;position:static}.info{max-height:none}.stage{min-height:64vh}.hint{display:none}}
@@ -120,7 +120,7 @@ footer a{color:inherit}
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=2d8a821d"></script>
+<script src="meny.js?v=80269081"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av musklene">
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av musklene …</span><div class="bar"><i id="loadBar"></i></div></div>

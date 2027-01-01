@@ -6,8 +6,8 @@
    og gjør om til WebP med tools/bilder_webp.py. Trenger Playwright. NPM=<mappe med node_modules> bruker lokale kopier av Three.js.
 
    Bildene står i bilder.json: side, punktet kameraet ser på (mot: x, y, z), retningen det ser fra (fra), avstanden, og eventuelt
-   størrelse (b, h), knapper (av eller på), bare (bare disse delene, etter id), uten (alt unntatt disse)
-   og dybde (lagrer også avstanden, til bildene som settes sammen av flere modeller i bilder_webp.py). */
+   rutenett (lagrer hvilken del som ligger hvor i bildet),
+   størrelse (b, h), knapper (av eller på), bare (bare disse delene, etter id) og uten (alt unntatt disse). Bildene får gjennomsiktig bakgrunn. */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -32,7 +32,7 @@ async function taSide([side, liste]){
     await r.fulfill({contentType:'text/html', body:s
       .replace(/(const controls = new OrbitControls\(camera, renderer\.domElement\);)/, '$1 window.__b = {camera, controls, scene, renderer, THREE};')
       .replace(/requestAnimationFrame\(loop\);\s*\}/, 'if (!window.__stopp) requestAnimationFrame(loop); }')
-      .replace(/(renderInfo\(\); )requestAnimationFrame\(loop\);/, '$1window.__b.tegn = () => { window.__stopp = true; fast.end(); ao.enabled = true; composer.render(); }; window.__b.deler = typeof ORG === "undefined" ? [] : ORG; window.__b.pynt = typeof DECOR === "undefined" ? [] : DECOR; requestAnimationFrame(loop);')});
+      .replace(/(renderInfo\(\); )requestAnimationFrame\(loop\);/, '$1window.__b.tegn = () => { window.__stopp = true; fast.end(); ao.enabled = true; composer.render(); }; window.__b.velg = pick; window.__b.deler = typeof ORG === "undefined" ? [] : ORG; window.__b.pynt = typeof DECOR === "undefined" ? [] : DECOR; requestAnimationFrame(loop);')});
   });
   await p.goto(`${BASE}/${side}`);
   await p.waitForFunction(() => !document.getElementById('loading'), null, {timeout:300000});
@@ -52,29 +52,26 @@ async function taSide([side, liste]){
         scene.traverse(l => { if (l.isHemisphereLight) l.intensity *= .45; if (l.isDirectionalLight) l.intensity *= l.position.z < 0 ? 2.6 : l.position.x < 0 ? .45 : 1.15; }); }
       for (const d of [...window.__b.deler, ...window.__b.pynt]){ const g = d.group || d.mesh || d; if (g.__synlig === undefined) g.__synlig = g.visible;
         g.visible = o.bare ? o.bare.includes(d.base || d.id) : g.__synlig && !(o.uten || []).includes(d.base || d.id); }
-      scene.background = new THREE.Color('#263036');
       if (o.brennvidde) camera.fov = o.brennvidde;
       const t = new THREE.Vector3(...o.mot);
       controls.target.copy(t); camera.position.copy(t).add(new THREE.Vector3(...o.fra).normalize().multiplyScalar(o.avstand)); camera.lookAt(t);
       camera.updateProjectionMatrix(); camera.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true;
-      tegn();
-      const ut = [renderer.domElement.toDataURL('image/png')];
-      if (o.dybde){   // avstanden til hvert punkt som farge, så bilder fra to modeller kan settes sammen riktig
-        const w = renderer.domElement.width, h = renderer.domElement.height, rt = new THREE.WebGLRenderTarget(w, h), bg = scene.background;
-        scene.background = null; renderer.setClearColor('#ffffff', 1);
-        scene.overrideMaterial = new THREE.ShaderMaterial({side:THREE.DoubleSide,
-          vertexShader:'varying float z; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); z = -p.z; gl_Position = projectionMatrix * p; }',
-          fragmentShader:'varying float z; void main(){ float d = clamp(z / 8., 0., .9999); gl_FragColor = vec4(d, fract(d * 255.), fract(d * 65025.), 1.); gl_FragColor.xy -= gl_FragColor.yz / 255.; }'});
-        renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera);
-        const px = new Uint8Array(w * h * 4); renderer.readRenderTargetPixels(rt, 0, 0, w, h, px);
-        renderer.setRenderTarget(null); scene.overrideMaterial = null; scene.background = bg;
-        const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), im = x.createImageData(w, h);
-        for (let y = 0; y < h; y++) im.data.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4);
-        x.putImageData(im, 0, 0); ut.push(c.toDataURL('image/png'));
+      // Gjennomsiktig bakgrunn: tegn på svart og på hvitt, og regn ut hvor mye som slipper gjennom i hvert punkt
+      const W = renderer.domElement.width, H = renderer.domElement.height, bilde = f => { scene.background = new THREE.Color(f); tegn();
+        const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(renderer.domElement, 0, 0); return [c, x, x.getImageData(0, 0, W, H)]; };
+      const [, , sv] = bilde('#000000'), [lc, lx, hv] = bilde('#ffffff'), a = sv.data, l = hv.data, full = Math.max(l[0], l[(W - 1) * 4]);
+      for (let i = 0; i < a.length; i += 4){
+        const g = 1 - Math.min(1, Math.max(0, (l[i] - a[i] + l[i+1] - a[i+1] + l[i+2] - a[i+2]) / 3 / full));
+        for (let k = 0; k < 3; k++) l[i+k] = g ? Math.min(255, a[i+k] / g) : 0;
+        l[i+3] = g * 255;
       }
-      return ut;
+      lx.putImageData(hv, 0, 0);
+      return lc.toDataURL('image/png');
     }, o);
-    url.forEach((u, i) => fs.writeFileSync(`${UT}/${navn}${i ? '-dybde' : ''}.png`, Buffer.from(u.split(',')[1], 'base64')));
+    // rutenett: hvilken del som ligger i hvert punkt av bildet, til å plassere navnene på forsiden
+    if (o.rutenett) fs.writeFileSync(`${UT}/${navn}-rutenett.json`, JSON.stringify(await p.evaluate(n => { const r = window.__b.renderer.domElement.getBoundingClientRect(), ut = [];
+      for (let y = .5; y < n; y++) for (let x = .5; x < n; x++){ const d = window.__b.velg({clientX:r.left + x / n * r.width, clientY:r.top + y / n * r.height}); if (d) ut.push([+(x / n * 100).toFixed(1), +(y / n * 100).toFixed(1), d.id, d.la]); } return ut; }, o.rutenett)));
+    fs.writeFileSync(`${UT}/${navn}.png`, Buffer.from(url.split(',')[1], 'base64'));
     console.log(navn);
   }
   await p.close();

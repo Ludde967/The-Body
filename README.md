@@ -7,11 +7,11 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 (Å åpne index.html direkte som fil fungerer ikke, fordi siden laster datafiler.)
 
 ## Filer
-- `felles.css` – farger, skrift, meny, mapper og knapper for alle sidene. Lyst design, med mørk bakgrunn bare bak 3D-modeller og bilder av dem
+- `felles.css` – farger, skrift, meny, mapper og knapper for alle sidene. Petrolgrønt i toppen og bak bildene, lyst der du leser og jobber
 - `meny.js` – toppen av hver side, og listen `MAPPER` over alle sidene. En ny side legges til med én linje der, og kommer da både i menyen og som mappekort
 - `index.html`, `anatomi.html`, `fysiologi.html`, `fremgang.html` – forsiden, mappene og oversikten over hva du kan
-- `skrift/` – skriftene Inter Tight og Source Serif 4 (SIL Open Font License), så ingenting hentes fra Google
-- `bilder/` – bildene på forsiden og mappekortene, tatt av de ekte 3D-modellene. Når modellene endres: `node tools/bilder.mjs`, så `python3 tools/bilder_webp.py`. Utsnittene står i `tools/bilder.json`
+- `skrift/` – skriftene Inter Tight, Bodoni Moda (titler) og Source Serif 4 (latin) (SIL Open Font License), så ingenting hentes fra Google
+- `bilder/` – bildene på forsiden og mappekortene, tatt av de ekte 3D-modellene. Når modellene endres: `node tools/bilder.mjs`, så `python3 tools/bilder_webp.py`. Utsnittene står i `tools/bilder.json`. `lag-*.webp` er kroppen på forsiden, lag for lag i nøyaktig samme utsnitt, og `index.html` har navnene som peker på den
 - `kropp.html` – hele kroppen: skjelett, muskler, blodårer, nerver og organer i samme modell, med lag som kan slås av og på, og en dybdevisning av hvert organ med årene og nervene det får (listen `FORSYNING` på siden)
 - `kropp.json` og `modeller/kropp-*.bin` – lette utgaver av musklene, årene og nervene til `kropp.html`. Lag dem på nytt med `tools/kropp_pakk.py` når `muscles.*`, `vessels.*` eller `nerves.*` endres
 - `skjelett.html` – 3D-skjelettet med oppgaver (Three.js lastes fra jsDelivr)

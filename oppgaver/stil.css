@@ -3,8 +3,9 @@
 
 main{max-width:1120px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,16px) 56px}
 main.smal{max-width:800px}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.06;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
+h1{font:500 clamp(36px,5.4vw,54px)/1.04 var(--tittel);letter-spacing:-.015em;margin:0 0 8px;text-wrap:balance}
 h2{font-size:24px;letter-spacing:-.015em;line-height:1.15;margin:36px 0 14px}
+.sidehode{margin-top:calc(-1*clamp(18px,4vw,40px));margin-bottom:32px}
 .lead{color:var(--mute);margin:0 0 24px;max-width:62ch}
 .loading,.note{color:var(--mute)}.note{font-size:14px;max-width:68ch}
 .tilbake{display:inline-flex;align-items:center;min-height:40px;margin:-8px 0 6px;color:var(--mute);text-decoration:none;font-size:15px}
@@ -163,7 +164,7 @@ textarea:focus,.nr input:focus,.enlinje:focus{outline:none;border-color:var(--in
 .gjennom summary i{font-style:normal;flex:none;font-weight:700;width:3.6em;font-size:14px;padding-top:1px}
 .gjennom .p1 summary i{color:var(--ok)}.gjennom .p0 summary i{color:var(--feil)}.gjennom .pd summary i{color:var(--delvis)}
 .gjennom details>div{padding:0 0 14px;color:var(--mute)}.gjennom details>div b{color:var(--ink)}
-footer{padding:16px max(3vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer{padding:16px max(3vw,16px);font-size:13px}
 footer p{margin:0 auto 4px;max-width:1120px}
 .tast{color:var(--mute);font-size:13px;margin:14px 0 0}
 
