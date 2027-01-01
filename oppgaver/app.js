@@ -70,7 +70,7 @@ const seg = (navn, data, verdi, valg) => `<div><p class="etikett">${navn}</p><di
 
 function hjem(){
   const t = tell(ALLE), anatomi = Object.values(lager.json('kroppen-kort', {})).filter(v => Array.isArray(v) && v[1] <= Date.now()).length;
-  ramme(`<h1>Oppgaver</h1><p class="lead">Øv på hvordan kroppen virker, ett tema om gangen eller alt blandet. Det du bommer på, kommer igjen til du kan det.</p>
+  ramme(`<div class="sidehode"><h1>Oppgaver</h1><p>Øv på hvordan kroppen virker, ett tema om gangen eller alt blandet. Det du bommer på, kommer igjen til du kan det.</p></div>
     <div class="topp">
       <section class="stor rep"><h2>Repetisjon</h2><p>${t.klar ? `${t.klar} ${t.klar === 1 ? 'oppgave er klar' : 'oppgaver er klare'} til å tas igjen nå.` : t.ganger ? 'Du er à jour. Kom tilbake i morgen, eller lær noe nytt.' : 'Oppgavene du gjør, dukker opp her når det er på tide å ta dem igjen.'}${anatomi ? ` I tillegg venter ${anatomi} <a href="flashkort.html">anatomikort</a>.` : ''}</p>
         <button class="btn main" data-start="${t.klar ? 'rep' : 'nytt'}">${t.klar ? `Repeter ${Math.min(t.klar, 20)} nå` : 'Lær 15 nye'}</button></section>

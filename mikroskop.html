@@ -6,9 +6,16 @@
 <title>Mikroskop · Kroppens Oppbygning og Funksjon</title>
 <meta name="description" content="Ekte mikroskopbilder av vevet i organene, i mapper etter organsystem, med navn på norsk og latin.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="felles.css?v=cbf935ce">
 <style>
-.mappe .la{color:var(--mute);font-size:16px;margin-top:1px}
+/* Snittene er lyse, så teksten får et helt mørkt felt under bildet */
+.side .mappe{min-height:400px}
+.mappe .mappe-bilde{bottom:auto;height:64%}
+.mappe .mappe-bilde::after{inset:62% 0 -1px;background:linear-gradient(transparent,var(--dyp))}
+.mappe{justify-content:flex-start;padding-top:250px}
+/* Ti mapper: to og to i de første to radene, så tre og tre */
+@media(min-width:901px){.oversikt .mappe:nth-child(-n+4){--s:6}}
+@media(max-width:560px){.side .mappe{min-height:0;padding-top:226px}.mappe .mappe-bilde{height:218px}}
 .lesehjelp{margin-top:64px;border-top:1px solid var(--line);padding-top:8px}
 .lesehjelp dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:0}
 .lesehjelp dt{font-weight:650}
@@ -63,7 +70,7 @@
 </style>
 </head>
 <body>
-<script src="meny.js?v=2d8a821d"></script>
+<script src="meny.js?v=80269081"></script>
 <main class="side" id="side"><p>Laster …</p></main>
 
 <script type="module">
@@ -80,14 +87,14 @@ function oversikt(){
   document.title = 'Mikroskop · Kroppens Oppbygning og Funksjon';
   side.className = 'side';
   side.innerHTML = `<div class="sidehode"><h1>Vevet i mikroskopet</h1><p>Ekte bilder av vev, i én mappe per organsystem. Velg en mappe og ta ett preparat om gangen.</p></div>
-    <div class="mapper">${D.mapper.map((m, i) => { const l = iMappe(m.id); return kort('#mappe-' + m.id, m.bilde || l[0].id, m.no, m.la, m.om, l.length + (l.length === 1 ? ' preparat' : ' preparater'), i); }).join('')}</div>
+    <div class="mapper oversikt">${D.mapper.map((m, i) => { const l = iMappe(m.id); return kort('#mappe-' + m.id, m.bilde || l[0].id, m.no, m.la, m.om, l.length + (l.length === 1 ? ' preparat' : ' preparater'), i); }).join('')}</div>
     <section class="lesehjelp"><h2 class="overskrift">Slik leser du et snitt</h2><dl>${D.lesehjelp.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`;
 }
 
 function mappe(m){
   document.title = m.no + ' i mikroskopet · Kroppens Oppbygning og Funksjon';
   side.className = 'side';
-  side.innerHTML = `<p class="sti"><a href="#">Mikroskop</a></p><div class="sidehode"><h1>${esc(m.no)}</h1><p><span class="la">${esc(m.la)}</span>. ${esc(m.om)}</p></div>
+  side.innerHTML = `<div class="sidehode"><p class="sti"><a href="#">Mikroskop</a></p><h1>${esc(m.no)}</h1><p><span class="la">${esc(m.la)}</span>. ${esc(m.om)}</p></div>
     <div class="mapper">${iMappe(m.id).map((s, i) => kort('#' + s.id, s.id, s.no, s.la, s.kort, '', i)).join('')}</div>`;
 }
 
