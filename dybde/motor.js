@@ -54,7 +54,7 @@ export function side(S){
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   scene.add(new THREE.HemisphereLight('#fff4ea', '#30262a', .5));
   const H = S.hjem, key = new THREE.DirectionalLight('#fff4e8', 2.5), m0 = V(...H.mot), R = H.hoyde/2; // lyset og skyggene følger størrelsen på modellen
-  key.position.copy(m0).add(V(-.7, 1.5, 1.6).multiplyScalar(R*2)); key.target.position.copy(m0); scene.add(key, key.target);
+  key.position.copy(m0).add(V(...(S.lys || [-.7, 1.5, 1.6])).multiplyScalar(R*2)); key.target.position.copy(m0); scene.add(key, key.target);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.normalBias = .0012*Math.min(1, R*1.2);
   Object.assign(key.shadow.camera, {left:-R*1.15, right:R*1.15, top:R*1.25, bottom:-R*1.25, near:R*.2, far:R*9});
   const fill = new THREE.DirectionalLight('#ffe6d6', .6); fill.position.set(2, 1.2, 2); const rim = new THREE.DirectionalLight('#a9bcff', 1.1); rim.position.set(1.8, 2, -2.5); scene.add(fill, rim);
@@ -66,6 +66,7 @@ export function side(S){
   function materiale(kind){
     const k = S.kinds[kind] || S.pyntKinds?.[kind] || {farge:'#8d8468'}, op = k.op ?? 1, felles = {side:THREE.DoubleSide};
     const m = k.vev ? organMat(k.vev, LITE, felles) : flateMat({color:k.mat || k.farge, roughness:k.ru ?? .42, clearcoat:k.blank ?? 0, clearcoatRoughness:.25, ...felles});
+    if (k.flat) m.flatShading = true;                                       // kantete snitt, som tverrsnittet av ryggmargen
     if (k.rand){                                                           // bare omrisset synes, som et glasskall rundt modellen
       m.side = THREE.FrontSide; const for_ = m.onBeforeCompile; m.customProgramCacheKey = () => 'rand-v1';
       m.onBeforeCompile = sh => { for_(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'diffuseColor.a *= .12 + 1.6*pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.2);\n#include <opaque_fragment>'); };

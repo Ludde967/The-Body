@@ -90,7 +90,7 @@ GRUPPER = {
  'Knuter langs aorta': dict(la='Nodi lumbales et coeliaci', om='Lymfen følger arteriene bakover. Et organ har derfor sine viktigste knuter der arterien kommer ut fra aorta.', felt=[]),
 }
 STD = dict(tett=6e5, minst=90, mest=5000, steg=3e-5, glatt=0)
-PYNT = [dict(z=['Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Abdominal aorta'], kind='arterie'), dict(z=['Superior vena cava', 'Left brachiocephalic vein', 'Right brachiocephalic vein', 'Left subclavian vein', 'Right subclavian vein', 'Internal jugular vein', 'egen:cava'], kind='vene'), dict(z=['Trachea'], kind='luft'), dict(z=['egen:hud'], kind='hud', valg=dict(tett=9e3, minst=9000, mest=16000, steg=2e-4))]
+PYNT = [dict(z=['Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Abdominal aorta'], kind='arterie'), dict(z=['Superior vena cava', 'Left brachiocephalic vein', 'Right brachiocephalic vein', 'Left subclavian vein', 'Right subclavian vein', 'Internal jugular vein', 'egen:cava'], kind='vene'), dict(z=['Trachea'], kind='luft'), dict(z=['Tongue'], kind='tunge'), dict(z=['egen:hud'], kind='hud', valg=dict(tett=9e3, minst=9000, mest=16000, steg=2e-4))]
 def egne(D):
     from .form import kurve, jevn, ror, kule, slaa, speil
     L = D['__lin__']; rng = np.random.default_rng(4); U = {}
@@ -140,7 +140,7 @@ def egne(D):
                 v, f = D[k]; c = connected_components(coo_matrix((np.ones(len(f)*2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), (len(v), len(v))), False)[1]; P += [v[c == i].mean(0)*1000 for i in np.unique(c)]
         r_ = 3.3 if d_['id'].startswith('inguinales') else 1.9 if d_['region'] == 'hals' else 2.7
         if d_['id'] == 'jugulodigastricus': r_ = 3.6
-        U['egen:k-' + d_['id']] = kn(P, (r_*.0008, r_*.001, r_*.00075)); d_['z'] = ['egen:k-' + d_['id']]
+        U['egen:k-' + d_['id']] = kn(P, (r_*.0008, r_*.001, r_*.00075)); d_['z'] = ['egen:k-' + d_['id']]; d_['valg'] = dict(tett=6e6, minst=150, mest=9000)
     U['egen:cava'] = ror(kurve([(-6, 1003, 16), (-13, 1030, 21), (-16, 1070, 17), (-18, 1120, 14), (-20, 1170, 20), (-19, 1215, 28), (-15, 1250, 30)], 50), .0095, 16)
     U['egen:hud'] = slaa([D[k] for k in D if k.startswith('HUD:') and 'air' not in k and 'lash' not in k])
     return U

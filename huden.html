@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huden i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Huden i 3D på norsk: overhuden med alle lagene, lærhuden, underhuden, hårsekk, talgkjertel, svettekjertler, følelegemer, nerver og blodårer. Med oppgaver på norsk og latin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=2d8a821d"></script>
+<main></main>
+<footer>
+  <p>3D-modellen av huden er tegnet for denne siden. Den er en forenklet modell, og lagene er ikke i riktig målestokk.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=cc69ebe0';
+side({fil:'huden.html', data:'hud', prefix:'kroppen-hu-best', farge:'#b0694a', ord:['del', 'deler', 'delen'], fokus:'fly',
+  tittel:'Huden', latin:'Integumentum commune (cutis)', sok:'Søk, f.eks. hårsekk, talg eller Meissner',
+  intro:`<p>Huden er kroppens største organ. Den holder vann inne og mikrober ute, styrer temperaturen, lager vitamin D og lar deg føle.</p>
+    <p>Blokken viser et lite stykke hud på noen millimeter, forstørret omtrent hundre ganger. Slå av et lag for å se hva som ligger bak. Overhuden er tegnet tykkere enn den er, så du kan se cellelagene.</p>`,
+  tall:[['1,5–2 m²', 'hud hos en voksen'], ['4 uker', 'fra ny celle til den flasser av']],
+  kinds:{horn:{farge:'#ecd2ae', ru:.6}, glans:{farge:'#f6e7cf', ru:.25, blank:.6}, korn:{farge:'#d99a80', ru:.5}, pigg:{farge:'#e2a592', ru:.5}, basal:{navn:'Overhud', farge:'#b8657a', ru:.5}, melano:{farge:'#4b2e27', ru:.4, blank:.4}, immun:{farge:'#4fb58f', ru:.4, blank:.4},
+    papill:{farge:'#f0b9a9', ru:.55}, retik:{navn:'Lærhud', farge:'#e39c8b', ru:.6}, kollagen:{farge:'#f3d0c0', ru:.45, blank:.2}, elastin:{farge:'#7c5ca8', ru:.4}, fett:{navn:'Fett', farge:'#f0c65a', ru:.35, blank:.45}, septa:{farge:'#ecd9b4', ru:.6},
+    haar:{navn:'Hår', farge:'#5a3b28', ru:.38, blank:.5}, irs:{farge:'#f3e3c6', ru:.5}, ors:{farge:'#d98570', ru:.5}, matrix:{farge:'#8c4a63', ru:.5}, papille:{farge:'#ef8f86', ru:.45, blank:.3}, muskel:{farge:'#b8413c', ru:.4, blank:.35},
+    talg:{navn:'Kjertler', farge:'#f4dd8c', ru:.35, blank:.5}, svette:{farge:'#6fa9d8', ru:.35, blank:.5}, apokrin:{farge:'#9a86cf', ru:.35, blank:.5}, nerve:{navn:'Nerver', farge:'#f7e04b', ru:.4, blank:.3}, merkel:{farge:'#f29a2e', ru:.4}, meissner:{farge:'#e8b04a', ru:.35, blank:.5}, pacini:{farge:'#dfe5e0', ru:.3, blank:.6}, ruffini:{farge:'#cfa83a', ru:.4},
+    kapillar:{farge:'#d8402f', ru:.35, blank:.4}, arterie:{navn:'Blodårer', farge:'#c8352c', ru:.32, blank:.5}, vene:{farge:'#3f62b5', ru:.32, blank:.5}, lymfe:{farge:'#5fae5c', ru:.32, blank:.5}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'overhud', navn:'Overhuden', fra:[.18, .12, 1]}, {id:'laerhud', navn:'Lærhuden', fra:[.2, .1, 1]}, {id:'underhud', navn:'Underhuden', fra:[.2, .05, 1]}, {id:'haar', navn:'Hårsekken', fra:[.1, .05, 1]}, {id:'kjertler', navn:'Kjertler', fra:[.05, .05, 1]}, {id:'nerver', navn:'Følelse', fra:[.05, .05, 1]}, {id:'aarer', navn:'Blodårer', fra:[.25, .08, 1]}],
+  knapper:[{id:'over', navn:'Overhud', gjelder:b => b.region === 'overhud'}, {id:'laer', navn:'Lærhud', gjelder:b => b.region === 'laerhud'}, {id:'under', navn:'Underhud', gjelder:b => b.region === 'underhud'}],
+  alt:'Hele blokken', altOppgave:'Hele huden', lenker:[['Huden i mikroskopet', 'mikroskop.html#tykkhud']], minUtsnitt:.02, gjennom:0, naer:.002, lys:[.5, 1.3, 1.5],
+  hjem:{mot:[0, -.065, 0], hoyde:.33, bredde:.3, fra:[.55, .35, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>
