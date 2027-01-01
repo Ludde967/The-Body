@@ -1,23 +1,23 @@
 /* Menyen på hele nettstedet, og listen over mappene. Dette er det eneste stedet sidene er listet opp.
 
    En ny side trenger bare dette:
-     <link rel="stylesheet" href="felles.css?v=27ef31e6">            i <head>
+     <link rel="stylesheet" href="felles.css?v=cbf935ce">            i <head>
      <script src="meny.js"></script>                      først i <body>, lager toppen av siden
      <main class="side"> … </main>
    og én linje i MAPPER under. Da kommer den i menyen og som mappe på siden over. Søket lastes først når det brukes.
 
-   En side: {navn, href, om, bilde}. «om» og «bilde» brukes på mappekortet (bilder/<bilde>.webp, 960 × 640).
+   En side: {navn, la, href, om, bilde}. «la» er det latinske navnet, og kan utelates. «om» og «bilde» brukes på mappekortet (bilder/<bilde>.webp, 960 × 640).
    skjult:true tar siden ut av menyen til den er klar. ogsa: flere filer som hører til samme sted. */
 (() => {
 const MAPPER = [
   {id:'anatomi', navn:'Anatomi', href:'anatomi.html', bilde:'anatomi', om:'Hvordan kroppen er bygd. Snu og zoom i 3D, med navn på norsk og latin.', sider:[
-    {navn:'Hele kroppen', href:'kropp.html', bilde:'kropp', om:'Skru av og på skjelett, muskler, årer, nerver og organer i én kropp, og gå i dybden i hvert organ.'},
-    {navn:'Skjelett', href:'skjelett.html', bilde:'skjelett', om:'Alle 206 bein, med landemerker.'},
-    {navn:'Muskler', href:'muskler.html', bilde:'muskler', om:'186 muskler og sener i lag, med utspring, feste, funksjon og nerve.'},
-    {navn:'Organer', href:'organer.html', bilde:'organer', om:'Fra hjernen til bekkenet, hos mann og kvinne.'},
-    {navn:'Blodårer', href:'blodarer.html', bilde:'blodarer', om:'104 arterier og vener, og hva de forsyner.'},
-    {navn:'Nerver', href:'nerver.html', bilde:'nerver', om:'72 nerver, hva de styrer og hva som skjer ved skade.'},
-    {navn:'Mikroskop', href:'mikroskop.html', bilde:'mikroskop', om:'Vevet i organene, slik det ser ut i mikroskopet.'},
+    {navn:'Hele kroppen', la:'Corpus humanum', href:'kropp.html', bilde:'kropp', om:'Skru av og på skjelett, muskler, årer, nerver og organer i én kropp, og gå i dybden i hvert organ.'},
+    {navn:'Skjelett', la:'Systema skeletale', href:'skjelett.html', bilde:'skjelett', om:'Alle 206 bein, med landemerker.'},
+    {navn:'Muskler', la:'Systema musculare', href:'muskler.html', bilde:'muskler', om:'186 muskler og sener i lag, med utspring, feste, funksjon og nerve.'},
+    {navn:'Organer', la:'Viscera', href:'organer.html', bilde:'organer', om:'Fra hjernen til bekkenet, hos mann og kvinne.'},
+    {navn:'Blodårer', la:'Vasa sanguinea', href:'blodarer.html', bilde:'blodarer', om:'104 arterier og vener, og hva de forsyner.'},
+    {navn:'Nerver', la:'Nervi', href:'nerver.html', bilde:'nerver', om:'72 nerver, hva de styrer og hva som skjer ved skade.'},
+    {navn:'Mikroskop', la:'Histologia', href:'mikroskop.html', bilde:'mikroskop', om:'Vevet i organene, slik det ser ut i mikroskopet.'},
   ]},
   {id:'fysiologi', navn:'Fysiologi', href:'fysiologi.html', ogsa:['leksjon.html'], bilde:'fysiologi', om:'Hvordan kroppen virker, forklart med stemme, 3D og diagrammer.'},
   {id:'tolkning', navn:'Tolkning av undersøkelser', kort:'Undersøkelser', href:'tolkning.html', bilde:'tolkning', om:'Les røntgen, CT, MR, EKG og blodprøver.', sider:[
@@ -72,11 +72,20 @@ document.addEventListener('click', e => { if (!topp.contains(e.target)) lukk(); 
 addEventListener('keydown', e => { if (e.key === 'Escape') lukk(); });
 
 /* Mappekort: <div class="mapper" data-mapper="anatomi"></div> viser sidene i den mappen, data-mapper="alle" viser hovedmappene */
-const kort = (x, i) => `<a class="mappe" href="${x.href}"><span class="mappe-bilde"><img src="bilder/${x.bilde}.webp" width="960" height="640" alt=""${i > 1 ? ' loading="lazy"' : ''} decoding="async"></span><b>${x.navn}</b><span class="t">${x.om}</span></a>`;
+// Radene fylles alltid helt ut: to store først, så tre og tre, og to til slutt hvis det trengs. Tallene er kolonner av 12.
+function bredder(n){
+  if (n < 3) return Array(n).fill(12 / n);
+  const r = [7, 5]; n -= 2;
+  while (n > 0){ const k = n === 4 || n === 2 ? 2 : n === 1 ? 1 : 3; r.push(...(k === 2 ? (n === 4 ? [5, 7] : [7, 5]) : Array(k).fill(12 / k))); n -= k; }
+  return r;
+}
+const kort = (x, i, l) => { const s = bredder(l.length)[i], m = l.length % 2 && !i ? 12 : 6;
+  return `<a class="mappe${s > 4 ? ' bred' : ''}" style="--s:${s};--m:${m}" href="${x.href}"><span class="mappe-bilde"><img src="bilder/${x.bilde}.webp" width="960" height="640" alt=""${i > 1 ? ' loading="lazy"' : ''} decoding="async"></span><b>${x.navn}</b>${x.la ? `<span class="la" lang="la">${x.la}</span>` : ''}<span class="t">${x.om}</span></a>`; };
 document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-mapper]').forEach(el => {
   const id = el.dataset.mapper;
   el.innerHTML = klar(id === 'alle' ? MAPPER : MAPPER.find(m => m.id === id).sider).filter(x => x.bilde).map(kort).join('');
 }));
+window.undersider = id => klar(MAPPER.find(m => m.id === id).sider);   // forsiden bruker samme liste
 
 /* Søket hentes først når noen er på vei til å bruke det */
 let sok = null;

@@ -9,12 +9,18 @@
 <meta name="claude:search" content="Fysiologi på norsk, ordnet i mapper etter organsystem: cellen, nervesystemet, muskler, hjertet og sirkulasjonen, blodet og immunforsvaret, respirasjonen, nyrene og urinveiene, fordøyelsen, hormonsystemet og forplantningen. Fortalte leksjoner med 3D-modeller og diagrammer: hjertesyklusen, lungene og pusten, nyrene og nefronet. Repetisjonskort med norske og latinske navn.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="felles.css?v=cbf935ce">
 <style>
 .fortsett{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:0 0 36px}
 .fortsett b{font-size:18px}.fortsett span{color:var(--mute)}
 .system{scroll-margin-top:20px}
-.system h2{margin:14px 0 0;font-size:21px;line-height:1.2;letter-spacing:-.015em;font-weight:650}
+.system .mappe-bilde{aspect-ratio:3/2;border-radius:18px}
+.system h2{margin:16px 0 0;font:500 28px/1.12 var(--tittel)}
+.sidehode-figur.hjerte{width:min(36%,400px)}
+#mapper{gap:40px 24px}
+.system{grid-column:span 4}
+@media(max-width:900px){.system{grid-column:span 6}}
+@media(max-width:560px){.system{grid-column:1/-1}.sidehode-figur.hjerte{display:none}.har-figur{padding-bottom:28px}}
 .system p{margin:4px 0 12px;color:var(--mute)}
 .system.hl .mappe-bilde{outline:3px solid var(--acc);outline-offset:3px}
 .system ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -27,12 +33,13 @@
 </style>
 </head>
 <body>
-<script src="meny.js?v=2d8a821d"></script>
+<script src="meny.js?v=80269081"></script>
 
 <main class="side">
-  <div class="sidehode">
+  <div class="sidehode har-figur">
     <h1>Fysiologi</h1>
     <p>Hvordan kroppen virker. Hver leksjon starter med oversikten og går så punkt for punkt, med stemme, 3D-modell og diagrammer du kan dra i.</p>
+    <span class="sidehode-figur hjerte"><img src="bilder/figur-hjerte.webp" width="700" height="800" alt=""></span>
   </div>
   <div class="kort fortsett" id="fortsett" hidden></div>
   <div class="mapper" id="mapper"></div>
