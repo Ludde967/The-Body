@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledd og leddbånd i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Ledd og leddbånd i 3D på norsk: skulderen, albuen, hånden, ryggsøylen, hoften, kneet og ankelen, med leddtype, bevegelser, korsbånd, menisker, leddkapsler og vanlige skader. Med oppgaver på norsk og latin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=2d8a821d"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/ledd.json</code> og <code>dybde/ledd.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=bf12be94';
+side({fil:'ledd.html', data:'ledd', prefix:'kroppen-l-best', farge:'#2f7f9e', ord:['del', 'deler', 'delen'], fokus:'fly',
+  tittel:'Ledd og leddbånd', latin:'Juncturae et ligamenta', sok:'Søk, f.eks. korsbånd, menisk eller skulder',
+  intro:`<p>Et ledd er der to bein møtes. Leddkapselen lukker leddet, brusken lar flatene gli, og leddbåndene holder beina på plass og bestemmer hvor langt leddet kan bevege seg.</p>
+    <p>Velg et område øverst, og klikk på en del. Under hver del står det også hva slags ledd det er og hvilke bevegelser det har. Slå av leddkapslene for å se inn i leddet.</p>`,
+  tall:[['6', 'typer synoviale ledd'], ['2', 'korsbånd i hvert kne']],
+  kinds:{kapsel:{navn:'Leddkapsel', farge:'#63b3dc', op:.34, ru:.3}, baand:{navn:'Leddbånd', farge:'#4fc4b0', ru:.36}, skive:{navn:'Menisk, skive eller leddleppe', farge:'#5b7fe0', ru:.3}, hinne:{navn:'Hinne', farge:'#a9c9b4', op:.72, ru:.4}, fett:{navn:'Fettpute', farge:'#e2b64f', ru:.4}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'hode', navn:'Kjeven og strupen', fra:[1, .05, .55], ene:true}, {id:'rygg', navn:'Ryggsøylen', fra:[.9, .1, -.5]}, {id:'skulder', navn:'Skulderen', fra:[.35, .15, 1], ene:true}, {id:'albue', navn:'Albuen', fra:[.1, 0, 1], ene:true}, {id:'hand', navn:'Hånden', fra:[0, 0, 1], ene:true}, {id:'bekken', navn:'Bekkenet og hoften', fra:[.25, .1, 1]}, {id:'kne', navn:'Kneet', fra:[.35, .1, 1], ene:true}, {id:'fot', navn:'Foten', fra:[1, .3, .6], ene:true}],
+  knapper:[{id:'kapsel', navn:'Leddkapsler', gjelder:b => b.kind === 'kapsel'}, {id:'bein', navn:'Skjelett', gjelder:b => b.bein}],
+  bein:{modus:'fast', pynt:['cart', 'tooth']},
+  utenforUtsnitt:['membrana-interossea-cruris', 'membrana-interossea-antebrachii'],
+  hjem:{mot:[0, .86, 0], hoyde:1.76, bredde:.72}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>
