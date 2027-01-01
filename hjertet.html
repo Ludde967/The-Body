@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hjertet · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Hjertet i 3D: åpne kamrene, klaffene, kransårene, ledningssystemet, hjerteveggen lag for lag og hjertemuskelcellen på nært hold.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=cbf935ce">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=80269081"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, skåret hjertet over og tegnet ledningssystemet, hjerteveggen og hjertemuskelcellen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/hjerte.json</code> og <code>dybde/hjerte.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=6447872b';
+side({fil:'hjertet.html', data:'hjerte', prefix:'kroppen-hj2-best', farge:'#a8323c', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Hjertet', latin:'Cor', sok:'Søk, f.eks. LAD, mitralklaffen eller His-bunten',
+  intro:`<p>To pumper i én muskel. Høyre side sender blodet til lungene, og venstre side sender det ut til hele kroppen.</p>
+    <p>Trykk «Åpne hjertet» for å se kamrene innenfra. Velg «Hjerteveggen» eller «Muskelcellen» for å se dem på nært hold.</p>`,
+  tall:[['100 000', 'slag i døgnet'], ['5 l', 'blod i minuttet i hvile']],
+  kinds:{hoyre1:{navn:'Høyre side', farge:'#8a6fa8', ru:.4, blank:.35}, hoyre2:{farge:'#a4688f', ru:.4, blank:.35}, venstre1:{navn:'Venstre side', farge:'#cf7466', ru:.4, blank:.35}, venstre2:{farge:'#b8473f', ru:.4, blank:.35}, arterie:{navn:'Arterier', farge:'#d2453a', ru:.35, blank:.4}, arterie2:{farge:'#dd6a55', ru:.35, blank:.4}, lungeart:{farge:'#5a78c4', ru:.35, blank:.4}, lungeven:{farge:'#d9705f', ru:.35, blank:.4}, vene:{navn:'Vener', farge:'#4565b0', ru:.35, blank:.4},
+    klaff1:{navn:'Klaffer', farge:'#f0e2c4', ru:.3, blank:.5}, klaff2:{farge:'#f3d9a4', ru:.3, blank:.5}, klaff3:{farge:'#dfe6c4', ru:.3, blank:.5}, klaff4:{farge:'#f2c9a8', ru:.3, blank:.5}, pap1:{farge:'#c96a7c', ru:.4, blank:.3}, pap2:{farge:'#d98a6a', ru:.4, blank:.3}, pap3:{farge:'#b8668f', ru:.4, blank:.3}, pap4:{farge:'#d4655a', ru:.4, blank:.3},
+    kr1:{farge:'#ff7a3c', ru:.35, blank:.4}, kr2:{farge:'#ef3e36', ru:.35, blank:.4}, kr3:{farge:'#f58a8a', ru:.35, blank:.4}, kr4:{farge:'#f5a623', ru:.35, blank:.4}, kr5:{farge:'#f2c94c', ru:.35, blank:.4}, kr6:{farge:'#d63b6e', ru:.35, blank:.4}, kr7:{farge:'#f07aa8', ru:.35, blank:.4}, vn1:{farge:'#4d7fd1', ru:.35, blank:.4}, vn2:{farge:'#6fa8dc', ru:.35, blank:.4}, vn3:{farge:'#7a7fd6', ru:.35, blank:.4}, vn4:{farge:'#5fb3c8', ru:.35, blank:.4}, vn5:{farge:'#3f5fb0', ru:.35, blank:.4},
+    led1:{navn:'Ledningssystem', farge:'#ffe14a', ru:.4}, led2:{farge:'#f5b942', ru:.4}, led3:{farge:'#ffcf70', ru:.4}, led4:{farge:'#7fe08a', ru:.4}, led5:{farge:'#4fd1c5', ru:.4}, led6:{farge:'#6fb7ff', ru:.4}, led7:{farge:'#ffa04a', ru:.4}, led8:{farge:'#fff0a0', ru:.4},
+    fib:{farge:'#e8dcc4', ru:.6}, serosa:{farge:'#cfe0e6', ru:.2, blank:.7}, vaske:{farge:'#a8d8e8', ru:.15, op:.35}, epi:{farge:'#e6c9b8', ru:.3, blank:.5}, fett:{farge:'#f0cf6a', ru:.35, blank:.4}, my1:{farge:'#b5483f', ru:.45, blank:.25}, my2:{farge:'#c95a4c', ru:.45, blank:.25}, my3:{farge:'#a23a44', ru:.45, blank:.25}, endo:{farge:'#f0d6cc', ru:.25, blank:.6},
+    celle:{farge:'#cf6a5f', ru:.42, blank:.3}, skive:{farge:'#4f6fc0', ru:.4}, fibril:{farge:'#e8a08c', ru:.45}, mito:{farge:'#f0a83c', ru:.4, blank:.3}, kjerne:{farge:'#7a5fc0', ru:.4, blank:.3}, trør:{farge:'#5fc0b0', ru:.4}, sr:{farge:'#a8d06a', ru:.4}},
+  pyntKinds:{blod:{farge:'#d23c34', ru:.35, blank:.4}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'kamre', navn:'Kamrene og årene', fra:[.1, .1, 1]}, {id:'klaffer', navn:'Klaffene', fra:[.05, .5, 1]}, {id:'kranser', navn:'Kransårene', fra:[.3, .1, 1]}, {id:'ledning', navn:'Ledningssystemet', svak:.2, fra:[.05, .35, 1]}, {id:'vegg', navn:'Hjerteveggen nært', alene:true, fra:[-.5, .55, 1]}, {id:'celle', navn:'Muskelcellen nært', alene:true, fra:[.12, .35, 1]}],
+  knapper:[{id:'apen', navn:'Åpne hjertet', paa:false, snitt:'apen', gjelder:b => false, gjor:(c, n) => c.toggle(document.getElementById('k-kr'), !n)}, {id:'kr', navn:'Kransårer', gjelder:b => b.region === 'kranser'}],
+  hooks:{region(c, r){ c.toggle(document.getElementById('k-apen'), r === 'ledning' || r === 'klaffer'); c.toggle(document.getElementById('k-kr'), r !== 'klaffer' && r !== 'ledning'); }, velg(c, b){ const t = (k, v) => c.toggle(document.getElementById('k-' + k), v); if (!b) return; if (['ledning', 'klaffer'].includes(b.region)){ t('apen', true); t('kr', false); } else if (b.region === 'kranser' && !['septalgrener'].includes(b.base)) t('apen', false); }, paint(c){ if (c.Q || c.fokus === 'ledning') return; const apen = c.pa('apen'); for (const b of c.ORG) if (b.region === 'ledning' && b !== c.valgt && (!apen || b.base === 'purkinjefibre')) b.group.visible = false; }},
+  alt:'Hele hjertet', minUtsnitt:.03, gjennom:0, lys:[.3, 1.3, 1.6], lenker:[['Hjertesyklusen', 'leksjon.html?l=hjertesyklus'], ['EKG', 'ekg.html']],
+  hjem:{mot:[.022, 1.308, .02], hoyde:.18, bredde:.15, fra:[.12, .1, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

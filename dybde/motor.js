@@ -144,7 +144,7 @@ export function side(S){
 
   /* ---------- Utseende ---------- */
   const glow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color:SEL, transparent:true, opacity:.34, depthTest:false, depthWrite:false, side:THREE.DoubleSide})); glow.renderOrder = 10; glow.visible = false; scene.add(glow);
-  let shadowKey = ''; const styr = (S.knapper || []).filter(k => !k.gjor);
+  let shadowKey = ''; const styr = (S.knapper || []).filter(k => !k.gjor || k.snitt);
   const avKnapp = x => styr.some(k => !pa(k.id) && k.gjelder(x));            // delen hører til noe som er slått av
   const variant = () => (S.knapper || []).find(k => k.snitt && pa(k.id))?.snitt;
   /* Det som ligger mellom kameraet og den valgte delen, blir gjennomsiktig, så delen alltid kan ses. */
@@ -165,12 +165,12 @@ export function side(S){
   const avSides = x => ALENE.size > 0 && (ALENE.has(fok()) ? x.region !== fok() : ALENE.has(x.region));
   function skjules(b){ if (isolate && selected) return b !== selected; if (Q?.target === b || flashes.has(b.id)) return false; return avSides(b) || skjult.has(b.id) || avKnapp(b) || (!!variant() && !!b.def.bort?.includes(variant())); }
   function paint(){
-    const solo = isolerer(Q), hov = kanPeke(Q) ? hovered : null, sn = variant(); canvas.style.cursor = Q && hov ? 'pointer' : ''; let shown = null;
+    const solo = isolerer(Q), hov = kanPeke(Q) ? hovered : null, sn = variant(), sv = (!solo && REG.find(r => r.id === focus)?.svak) || .05; canvas.style.cursor = Q && hov ? 'pointer' : ''; let shown = null;
     for (const b of ORG){
       const hid = skjules(b), svak = !hid && (solo ? b !== Q.target && !flashes.has(b.id) : S.fokus !== 'fly' && focus && b.region !== focus), fl = flashes.get(b.id) || flashes.get(b.base), qt = Q?.target === b && Q.mode === 'write';
       b.group.visible = !hid; const ge = sn && b.snitt?.[sn] || b.hel; if (b.ge !== ge){ b.ge = b.group.geometry = ge; }
       const mark = !hid && (b === selected || qt || (solo ? b === Q.target : Q && b === hov)); if (mark) shown = b;
-      gjennomsiktig(b.mat, demp(b.group, svak ? .05 : null)); b.group.renderOrder = b.mat.transparent ? 3 : 0;
+      gjennomsiktig(b.mat, demp(b.group, svak ? sv : null)); b.group.renderOrder = b.mat.transparent ? 3 : 0;
       const c = fl ? fl.c : b === hov ? HOV : mark ? SEL : null; b.mat.userData.amt.value = c ? .72 : 0; if (c) b.mat.userData.tint.value.copy(c);
       b.ghost = hid || svak;
     }
@@ -291,7 +291,7 @@ export function side(S){
     if (moving || dirty || settle){ if (moving) fast.render(now); else { fast.end(); ao.enabled = useAO && !isolerer(Q); composer.render(); aoDone = true; } dirty = false; }
     requestAnimationFrame(loop);
   }
-  const ctx = {S, scene, camera, controls, renderer, THREE, ORG, DEF, byId, DECOR, BEIN, rot, pyntG, beinG, flyTo, select, setRegion, setTab, paint, invalidate, resetView, pa, toggle, materiale, tegn(){ fast.end(); ao.enabled = true; composer.render(); }, get valgt(){ return selected; }, get Q(){ return Q; }, quiz, stage, avst};
+  const ctx = {S, scene, camera, controls, renderer, THREE, ORG, DEF, byId, DECOR, BEIN, rot, pyntG, beinG, flyTo, select, setRegion, setTab, paint, invalidate, resetView, pa, toggle, materiale, tegn(){ fast.end(); ao.enabled = true; composer.render(); }, get valgt(){ return selected; }, get fokus(){ return focus; }, get Q(){ return Q; }, quiz, stage, avst};
   window.__side = ctx;
   renderInfo(); requestAnimationFrame(loop);
   ctx.klar = bygg().then(async () => {

@@ -24,7 +24,8 @@ def main():
     arg = [a for a in sys.argv[1:] if a[0] != '-']; tekst = '--tekst' in sys.argv
     D = None
     if not tekst:
-        a, b = arg[0].split(','); D = pickle.load(open(a, 'rb')); L, H = pickle.load(open(b, 'rb')); D = {**H, **D, '__lin__': L}
+        a, b, *mer = arg[0].split(','); D = pickle.load(open(a, 'rb')); L, H = pickle.load(open(b, 'rb')); D = {**H, **D, '__lin__': L}
+        for m in mer: D = {**pickle.load(open(m, 'rb')), **D}                # innvollene og årene, fra tillegg_hent_innvoller.py
     for tema in arg[0 if tekst else 1:]:
         T = importlib.import_module('tillegg.' + tema); ut = f'{ROT}/dybde/{tema}'
         egne = T.egne(D) if hasattr(T, 'egne') and not tekst else {}; jobber = []; deler = []; pynt = []
