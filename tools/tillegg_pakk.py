@@ -59,5 +59,8 @@ def main():
         J = dict(deler=deler, pynt=pynt, fil=fil)
         if hasattr(T, 'LEDD'): J['grupper'] = {k: dict(la=v[0], felt=[['Type', v[1]], ['Bevegelser', v[2]]], om=v[3]) for k, v in T.LEDD.items()}
         if hasattr(T, 'GRUPPER'): J['grupper'] = T.GRUPPER
+        if tekst: J['ekstra'] = json.load(open(ut + '.json')).get('ekstra')
+        elif getattr(T, 'EKSTRA', None): J['ekstra'] = T.EKSTRA
+        if not J.get('ekstra'): J.pop('ekstra', None)
         json.dump(J, open(ut + '.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 if __name__ == '__main__': main()

@@ -20,7 +20,7 @@
 </footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
-import { side } from './dybde/motor.js?v=1be1ce16';
+import { side } from './dybde/motor.js?v=2ba5a6f4';
 side({fil:'oret.html', data:'ore', prefix:'kroppen-or-best', farge:'#9a6b2f', ord:['del', 'deler', 'delen'], fokus:'tone',
   tittel:'Øret', latin:'Auris', sok:'Søk, f.eks. stigbøyle, buegang eller hårceller',
   intro:`<p>Lyden går inn øregangen og får trommehinnen til å svinge. Ørebeina forsterker svingningene og sender dem inn i sneglehuset, der hårcellene gjør dem om til nervesignaler.</p>
@@ -31,7 +31,7 @@ side({fil:'oret.html', data:'ore', prefix:'kroppen-or-best', farge:'#9a6b2f', or
     peri:{farge:'#8fc6ea', ru:.15, op:.15}, endo:{farge:'#9fe0b4', ru:.15, op:.2}, hinne:{farge:'#e8dcc8', ru:.4, op:.8}, stria:{farge:'#c9483f', ru:.45}, basil:{farge:'#ecd9ae', ru:.45}, ihc:{navn:'Hårceller', farge:'#e85a4f', ru:.4, blank:.3}, ohc:{farge:'#f09a3c', ru:.4, blank:.3}, stotte:{farge:'#9fb4cc', ru:.45}, tekt:{farge:'#b9a3e0', ru:.3, blank:.4, op:.85}},
   pyntKinds:{hud:{farge:'#dfa58a', ru:.5}, tinning:{farge:'#e7dcc2', ru:.7, op:.35, rand:true}, vegg:{farge:'#e6d8b8', ru:.7}},
   felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
-  regions:[{id:'ytre', navn:'Det ytre øret', fra:[1, .15, .55]}, {id:'mellom', navn:'Mellomøret', fra:[.45, .3, 1]}, {id:'indre', navn:'Det indre øret', fra:[.8, .35, .7]}, {id:'snegl', navn:'Sneglehuset på tvers', fra:[.28, .22, 1]}],
+  regions:[{id:'ytre', navn:'Det ytre øret', fra:[1, .15, .55]}, {id:'mellom', navn:'Mellomøret', fra:[.45, .3, 1]}, {id:'indre', navn:'Det indre øret', fra:[.8, .35, .7]}, {id:'snegl', navn:'Sneglehuset på tvers', alene:true, fra:[.28, .22, 1]}],
   knapper:[{id:'ytre', navn:'Øremusling', gjelder:b => b.region === 'ytre' && b.base !== 'trommehinnen' && b.base !== 'oregangen'}, {id:'bein', navn:'Tinningbein', paa:false, gjelder:b => b.kind === 'tinning'}],
   hooks:{region(c, r){ c.toggle(document.getElementById('k-ytre'), !r || r === 'ytre'); }, velg(c, b){ if (b && b.region !== 'ytre') c.toggle(document.getElementById('k-ytre'), false); }},
   bareSide:'v', alt:'Hele øret', minUtsnitt:.008, gjennom:.03, naer:.001, minAvstand:.006, lys:[.5, 1.3, 1.5], utenforUtsnitt:['nervus-cochlearis', 'nervus-vestibularis', 'oretrompeten', 'oregangen'],

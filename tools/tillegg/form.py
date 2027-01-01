@@ -67,3 +67,16 @@ def plate2(pts, t, n=40):
     return np.r_[q+N*h, (q-N*h)[::-1]]
 def dytt(m, flytt, skala=1e-3): return np.asarray(flytt, float) + np.asarray(m[0], float)*skala, m[1]
 EGEN = dict(tett=9e9, mest=200000, glatt=0)
+def klipp(v, f, s):
+    """Beholder delen av nettet der s < 0, og deler trekantene langs s = 0, så kanten blir glatt."""
+    v = list(np.asarray(v, float)); n0 = len(v); ny = {}; F = []
+    def kant(a, b):
+        k = (min(a, b), max(a, b))
+        if k not in ny: t = s[k[0]]/(s[k[0]]-s[k[1]]); ny[k] = len(v); v.append(v[k[0]]*(1-t)+v[k[1]]*t)
+        return ny[k]
+    inne = s < 0; m = inne[f].sum(1); F += f[m == 3].tolist()
+    for t in f[(m == 1) | (m == 2)]:
+        i = [j for j in range(3) if inne[t[j]]]
+        if len(i) == 1: a = i[0]; F.append([t[a], kant(t[a], t[(a+1) % 3]), kant(t[a], t[(a+2) % 3])])
+        else: a = ({0, 1, 2}-set(i)).pop(); b, c = t[(a+1) % 3], t[(a+2) % 3]; p, q = kant(t[a], b), kant(t[a], c); F += [[p, b, c], [p, c, q]]
+    F = np.array(F); u, h = np.unique(F, return_inverse=True); return np.array(v)[u], h.reshape(-1, 3)

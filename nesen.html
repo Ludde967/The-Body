@@ -20,7 +20,7 @@
 </footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
-import { side } from './dybde/motor.js?v=1be1ce16';
+import { side } from './dybde/motor.js?v=2ba5a6f4';
 side({fil:'nesen.html', data:'nese', prefix:'kroppen-ne-best', farge:'#a3553f', ord:['del', 'deler', 'delen'], fokus:'tone',
   tittel:'Nesen', latin:'Nasus et regio olfactoria', sok:'Søk, f.eks. neseskjell, bihule eller lukt',
   intro:`<p>Nesen varmer, fukter og renser luften før den når lungene. I taket sitter luktecellene, som er nerveceller i direkte kontakt med luften.</p>
@@ -31,7 +31,7 @@ side({fil:'nesen.html', data:'nese', prefix:'kroppen-ne-best', farge:'#a3553f', 
     gangl:{farge:'#f0c53c', ru:.4, blank:.3}, cilie:{farge:'#f7e6a0', ru:.4}, stotte:{farge:'#e3a493', ru:.45}, basal:{farge:'#a8607a', ru:.45}, kjertel:{farge:'#7fb5dd', ru:.35, blank:.4}, glom:{farge:'#e28a3c', ru:.4}, mitral:{farge:'#5c86d6', ru:.4, blank:.3}},
   pyntKinds:{hud:{farge:'#d9a98c', ru:.6, op:.4, rand:true}, kjeve:{farge:'#e7dcc2', ru:.7, op:.35, rand:true}},
   felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
-  regions:[{id:'ytre', navn:'Brusk og skillevegg', fra:[.55, .15, 1]}, {id:'hule', navn:'Nesehulen', fra:[-1, .1, .25]}, {id:'bihuler', navn:'Bihulene', fra:[.5, .12, 1]}, {id:'lukt', navn:'Luktesansen', fra:[-1, .1, .25]}, {id:'aarer', navn:'Arteriene', fra:[-1, .1, .25]}, {id:'nar', navn:'Lukteslimhinnen nært', fra:[.25, .15, 1]}],
+  regions:[{id:'ytre', navn:'Brusk og skillevegg', fra:[.55, .15, 1]}, {id:'hule', navn:'Nesehulen', fra:[-1, .1, .25]}, {id:'bihuler', navn:'Bihulene', fra:[.5, .12, 1]}, {id:'lukt', navn:'Luktesansen', fra:[-1, .1, .25]}, {id:'aarer', navn:'Arteriene', fra:[-1, .1, .25]}, {id:'nar', navn:'Lukteslimhinnen nært', alene:true, fra:[.25, .15, 1]}],
   knapper:[{id:'skille', navn:'Skillevegg', paa:false, gjelder:b => ['septumbrusken', 'plogbeinet'].includes(b.base)}, {id:'kjeve', navn:'Overkjeven', gjelder:b => b.kind === 'kjeve'}],
   hooks:{region(c, r){ c.toggle(document.getElementById('k-skille'), r === 'ytre'); }, velg(c, b){ if (b && ['hule', 'lukt', 'aarer'].includes(b.region)) c.toggle(document.getElementById('k-skille'), false); }},
   bareSide:'v', alt:'Hele nesen', minUtsnitt:.015, gjennom:.03, naer:.002, minAvstand:.01, lys:[-.9, 1.1, 1.3], utenforUtsnitt:['oretrompeten', 'luktelappen'],

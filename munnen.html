@@ -20,7 +20,7 @@
 </footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
-import { side } from './dybde/motor.js?v=1be1ce16';
+import { side } from './dybde/motor.js?v=2ba5a6f4';
 side({fil:'munnen.html', data:'munn', prefix:'kroppen-mu-best', farge:'#b0485a', ord:['del', 'deler', 'delen'], fokus:'tone',
   tittel:'Munnen, tungen og tennene', latin:'Cavitas oris, lingua et dentes', sok:'Søk, f.eks. jeksel, parotis eller smak',
   intro:`<p>Her starter fordøyelsen. Tennene knuser maten, tungen flytter den, og spyttet gjør den glatt og begynner å bryte ned stivelse.</p>
@@ -32,7 +32,7 @@ side({fil:'munnen.html', data:'munn', prefix:'kroppen-mu-best', farge:'#b0485a',
     smak:{farge:'#e8913c', ru:.4, blank:.3}, stotte:{farge:'#7fa8d0', ru:.4, blank:.3}, basal:{farge:'#9a5f8f', ru:.45}, pore:{farge:'#c9483f', ru:.4}, epitel:{farge:'#eebfae', ru:.5, blank:.15}, nerve:{farge:'#f4d95a', ru:.4}},
   pyntKinds:{kjeve:{farge:'#e7dcc2', ru:.7}},
   felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
-  regions:[{id:'tunge', navn:'Tungen', fra:[.5, .75, 1]}, {id:'tenner', navn:'Tennene', fra:[.35, .05, 1]}, {id:'munn', navn:'Gane og svelg', fra:[.9, .25, .7]}, {id:'spytt', navn:'Spyttkjertlene', fra:[1, .05, .55]}, {id:'tann', navn:'Tannen åpnet', fra:[.2, .12, 1]}, {id:'smak', navn:'Smaksløken', fra:[.15, .25, 1]}],
+  regions:[{id:'tunge', navn:'Tungen', fra:[.5, .75, 1]}, {id:'tenner', navn:'Tennene', fra:[.35, .05, 1]}, {id:'munn', navn:'Gane og svelg', fra:[.9, .25, .7]}, {id:'spytt', navn:'Spyttkjertlene', fra:[1, .05, .55]}, {id:'tann', navn:'Tannen åpnet', alene:true, fra:[.2, .12, 1]}, {id:'smak', navn:'Smaksløken', alene:true, fra:[.15, .25, 1]}],
   knapper:[{id:'tenner', navn:'Tenner', gjelder:b => b.region === 'tenner' || b.base === 'tannkjoettet'}, {id:'kjertler', navn:'Spyttkjertler', gjelder:b => b.region === 'spytt'}, {id:'tunge', navn:'Tunge', gjelder:b => b.region === 'tunge'}],
   hooks:{region(c, r){ c.toggle(document.getElementById('k-tenner'), r !== 'tunge'); }, velg(c, b){ if (b && (b.region === 'tunge' || ['droevelen', 'bloete-gane', 'strupelokket', 'ganemandelen'].includes(b.base))) c.toggle(document.getElementById('k-tenner'), false); }},
   alt:'Hele munnen', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,

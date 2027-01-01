@@ -85,6 +85,7 @@ export function side(S){
     const buf = await hentPakke(`dybde/${S.data}.bin?v=${DATA_V}`, (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB`, t ? Math.min(1, g/t)*.9 : .5)), data = await P;
     upd('Bygger modellen …', .95); GRUPPER = data.grupper || {};
     const N = data.fil.nett, geo = k => pakkUt(buf, N[k]);
+    if (S.med){ data.deler = data.deler.filter(S.med); data.pynt = data.pynt.filter(S.med); } ctx.data = data;
     for (const p of data.pynt){ const g = geo(p.m), mat = materiale(p.kind); for (const sp of p.par && !S.bareSide ? [false, true] : [false]) DECOR.push({...p, side:p.par ? (sp ? 'h' : 'v') : null, mesh:mesh(g, mat, sp, pyntG), mat}); }
     for (const d of data.deler){
       DEF.set(d.id, d); const g = geo(d.m), snitt = d.snitt && Object.fromEntries(Object.entries(d.snitt).map(([k, n]) => [k, geo(n)]));
@@ -159,7 +160,10 @@ export function side(S){
     if (ny.size !== foran.size || [...ny].some(m => !foran.has(m))){ foran = ny; paint(); }
   }
   const demp = (m, op) => foran.has(m) ? Math.min(op ?? 1, .13) : op;
-  function skjules(b){ if (isolate && selected) return b !== selected; if (Q?.target === b || flashes.has(b.id)) return false; return skjult.has(b.id) || avKnapp(b) || (!!variant() && !!b.def.bort?.includes(variant())); }
+  /* Områder med «alene» er utsnitt på nært hold. De vises bare når området er valgt, og da skjules resten. */
+  const ALENE = new Set(REG.filter(r => r.alene).map(r => r.id)), fok = () => isolerer(Q) ? Q.target?.region : focus;
+  const avSides = x => ALENE.size > 0 && (ALENE.has(fok()) ? x.region !== fok() : ALENE.has(x.region));
+  function skjules(b){ if (isolate && selected) return b !== selected; if (Q?.target === b || flashes.has(b.id)) return false; return avSides(b) || skjult.has(b.id) || avKnapp(b) || (!!variant() && !!b.def.bort?.includes(variant())); }
   function paint(){
     const solo = isolerer(Q), hov = kanPeke(Q) ? hovered : null, sn = variant(); canvas.style.cursor = Q && hov ? 'pointer' : ''; let shown = null;
     for (const b of ORG){
@@ -170,7 +174,7 @@ export function side(S){
       const c = fl ? fl.c : b === hov ? HOV : mark ? SEL : null; b.mat.userData.amt.value = c ? .72 : 0; if (c) b.mat.userData.tint.value.copy(c);
       b.ghost = hid || svak;
     }
-    for (const d of DECOR){ const hid = (isolate && selected) || avKnapp(d) || (sn && d.bort?.includes(sn)); d.mesh.visible = !hid; if (!hid) gjennomsiktig(d.mat, solo || (S.fokus !== 'fly' && focus && d.region !== focus) ? .04 : demp(d.mesh, null)); }
+    for (const d of DECOR){ const hid = (isolate && selected) || avSides(d) || avKnapp(d) || (sn && d.bort?.includes(sn)); d.mesh.visible = !hid; if (!hid) gjennomsiktig(d.mat, solo || (S.fokus !== 'fly' && focus && d.region !== focus) ? .04 : demp(d.mesh, null)); }
     for (const b of BEIN){ b.mesh.visible = !(isolate && selected) && !avKnapp({bein:true, ...b}); if (!svakBein) gjennomsiktig(b.mat, solo ? .1 : demp(b.mesh, null)); } if (svakBein) svakMat.opacity = solo ? .05 : S.bein?.op ?? .15;
     glow.visible = !!shown; if (shown){ glow.geometry = shown.group.geometry; glow.scale.copy(shown.group.scale); glow.material.color.copy(flashes.get(shown.id)?.c || (shown === hov ? HOV : SEL)); }
     $('bUnhide').hidden = !skjult.size; $('bUnhide').textContent = `Vis skjulte (${skjult.size})`;
@@ -187,7 +191,7 @@ export function side(S){
     if (!bb.isEmpty()) flyTo(bb.getCenter(V()), Math.max(avst(bb), S.minUtsnitt || .05), o.fra); }
   const centerOf = b => b.center.clone(), fra = b => b.def.fra && (b.side === 'h' ? [-b.def.fra[0], b.def.fra[1], b.def.fra[2]] : b.def.fra), tett = S.minUtsnitt || .05;
   function select(b, frame){
-    selected = b || null; if (b && focus && b.region !== focus) setRegion(null, false);
+    selected = b || null; if (b && ALENE.has(b.region) && focus !== b.region) setRegion(b.region, false); else if (b && focus && b.region !== focus) setRegion(null, false);
     if (b && skjules(b) && !isolate){ skjult.delete(b.id); styr.filter(k => !pa(k.id) && k.gjelder(b)).forEach(k => toggle($('k-' + k.id), true)); const sn = variant(); if (sn && b.def.bort?.includes(sn)) S.knapper.filter(k => k.snitt).forEach(k => toggle($('k-' + k.id), false)); }
     $('bIso').disabled = $('bHide').disabled = !b; if (!b && isolate){ isolate = false; toggle($('bIso'), false); }
     S.hooks?.velg?.(ctx, b); if (!b) foran.clear(); paint(); renderInfo(); renderList(); if (b && frame) flyTo(centerOf(b), Math.max(b.size*2.6, tett), fra(b));
@@ -242,7 +246,7 @@ export function side(S){
     rivals:t => ORG.filter(b => b.base !== t.base), sideOf:b => b.side, sidedClick:false,
     menuNote:(t, l) => t === 'click' ? `Du får navnet${l === 'la' ? ' på latin' : ''} og skal klikke på riktig ${entall} i modellen. Svarer du feil, blir den riktige grønn.${S.bareSide ? '' : ' Begge sider godtas.'}` : `Én ${entall} vises i rosa. Du skriver navnet ${l === 'la' ? 'på latin' : 'på norsk. Det latinske navnet er også godkjent'}. Små skrivefeil er greit.`,
     onStart(a, t){ Q = quiz.state; select(null); skjult.clear(); isolate = false; setRegion(t === 'click' && a !== 'alle' ? a : null, false); if (t === 'click') a === 'alle' ? resetView() : frameRegion(a); },
-    onShow(t, mode){ flashes.clear(); paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*2.6, tett*1.6), fra(t)); },
+    onShow(t, mode){ flashes.clear(); if (mode === 'click' && ALENE.size && ALENE.has(t.region) !== ALENE.has(focus)){ const r = ALENE.has(t.region) ? t.region : null; setRegion(r, true); } paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*2.6, tett*1.6), fra(t)); },
     onFlash(b, c, ms = 1100){ flashes.set(b.id, {c, until:performance.now() + ms}); paint(); }, colors:{OK, NO},
     onReveal(t, mode, feil){ if (mode === 'click') flyTo(...svarUtsnitt(t, feil, centerOf, Math.max(t.size*3, tett*2)), fra(t)); },
     onDone(){ flashes.clear(); paint(); }, onStop(){ Q = null; flashes.clear(); setRegion(null, false); paint(); resetView(); },
