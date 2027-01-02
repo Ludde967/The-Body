@@ -122,7 +122,11 @@ footer a{color:inherit}
 .lenker{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .lenker a{border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:42px;font-size:14px;font-weight:600;text-decoration:none;color:inherit}
 .lenker a:hover{border-color:var(--acc)}
+#bZoom{border-color:#ffd84a;color:#ffe894;font-weight:600}
 .mikro{display:block;margin:14px 0 4px;border-radius:12px;overflow:hidden;position:relative;text-decoration:none;color:#fff}
+.mikro{width:100%;padding:0;border:0;background:#12181b;text-align:left;font:inherit;cursor:pointer}
+.mikro:hover img{transform:scale(1.06)}.mikro img{transition:transform .5s}
+@media(prefers-reduced-motion:reduce){.mikro img{transition:none}}
 .mikro img{display:block;width:100%;height:150px;object-fit:cover}
 .mikro span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:14px;font-weight:600;background:linear-gradient(transparent,rgba(8,10,12,.85))}
 .list li button i.sw{flex:none;max-width:none;overflow:visible}

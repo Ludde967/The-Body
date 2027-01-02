@@ -74,6 +74,7 @@
 <main class="side" id="side"><p>Laster …</p></main>
 
 <script type="module">
+import { zoomSide } from './dybde/zoomer.js?v=4086a51e';
 /* Mikroskopbilder av vevet, i mapper. Alt innhold ligger i mikroskop.json, bildene i bilder/mikroskop/.
    Adresser: #mappe-<id> åpner en mappe, #<id> åpner et preparat (brukes av søket). */
 const side = document.getElementById('side');
@@ -111,7 +112,7 @@ function preparat(s){
       <div id="merker"></div>
       <div class="zoom"><button type="button" class="hele" data-z="0">Hele bildet</button><button type="button" data-z="-1" aria-label="Zoom ut">−</button><button type="button" data-z="1" aria-label="Zoom inn">+</button></div>
     </div>
-    <div class="under"><button class="knapp lys" type="button" id="test" aria-pressed="false">Skjul navnene</button>
+    <div class="under"><button class="knapp lys" type="button" id="test" aria-pressed="false">Skjul navnene</button>${zoomSide(s.id) ? `<a class="knapp lys" href="${zoomSide(s.id)}">Zoom inn fra organet</a>` : ''}
       <span class="hoyre">${forrige ? `<a class="knapp lys" href="#${forrige.id}">Forrige</a>` : ''}${neste ? `<a class="knapp" href="#${neste.id}">Neste: ${esc(neste.no)}</a>` : `<a class="knapp" href="#mappe-${m.id}">Til mappen</a>`}</span></div>
   </div>
   <div class="om"><h1>${esc(s.no)}</h1><p class="la">${esc(s.la)}</p><p>${esc(s.f)}</p><p><strong>Kjennes igjen på:</strong> ${esc(s.kjenn)}</p>

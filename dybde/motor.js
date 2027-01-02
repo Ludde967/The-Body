@@ -12,6 +12,7 @@ import { Quiz, isolerer, kanPeke, svarUtsnitt } from '../oppgaver.js?v=e0d63645'
 import { MotionQuality, buildLods, buildBvhs, dampedUpdate, LITE, ledig } from '../rask.js?v=59ab94e8';
 import { hentPakke, pakkUt, finere } from '../nett.js?v=c7177ef0';
 import { studio, beinMat, flateMat, organMat, PYNT } from '../vev.js?v=e26e5b36';
+import { zoomerFor } from './zoomer.js?v=4086a51e';
 import { vevFor, ALLTID_KODE, KODE_PAA } from './vevkart.js?v=0bc9fded';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -28,7 +29,7 @@ function ramme(S){
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen …</span><div class="bar"><i id="loadBar"></i></div></div>
     <div class="regions" id="regions" role="group" aria-label="Fokus på område"></div>
     <div class="hint">Klikk for å velge, klikk igjen for å gå nærmere · dra for å rotere · rull for å zoome</div>
-    <div class="tools">${(S.knapper || []).map(k => chip('k-' + k.id, k.navn, `aria-pressed="${k.paa !== false}"`)).join('')}
+    <div class="tools">${zoomerFor(S.fil).length ? chip('bZoom', 'Zoom til vevet', 'disabled title="Zoom fra organet og helt inn til mikroskopbildet"') : ''}${(S.knapper || []).map(k => chip('k-' + k.id, k.navn, `aria-pressed="${k.paa !== false}"`)).join('')}
       ${chip('bIso', `Vis bare valgt ${S.ord[0]}`, 'aria-pressed="false" disabled')}${chip('bHide', `Skjul valgt ${S.ord[0]}`, 'disabled')}${chip('bUnhide', 'Vis skjulte', 'hidden')}
       ${chip('bKode', 'Fargekoder', 'aria-pressed="false" hidden title="Gi delene hver sin farge, så de er lettere å skille"')}${chip('bSpin', 'Roter', 'aria-pressed="false"')}${chip('bReset', 'Nullstill')}</div>
     <div class="tip" id="tip"></div></section>
@@ -147,16 +148,27 @@ export function side(S){
   $('list').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) select(byId.get(b.dataset.id), true); });
   $('list').addEventListener('toggle', e => { const d = e.target; if (d.dataset?.r) d.open ? openRegions.add(d.dataset.r) : openRegions.delete(d.dataset.r); }, true);
   const rad = (t, v) => v ? `<dt>${esc(t)}</dt><dd>${esc(v)}</dd>` : '';
+  /* Zoomen fra organet til mikroskopbildet: hvilke vev siden har, står i zoomer.js. Selve zoomen ligger i zoom.js og lastes når den trengs. */
+  const ZOOM = zoomerFor(S.fil), zoomKort = (z, t) => `<button type="button" class="mikro" data-zoom="${z[0]}"><img src="bilder/mikroskop/${z[0]}-liten.webp" alt="" loading="lazy"><span>${t}</span></button>`;
+  let zoom = null, zoomNr = 0;
+  async function startZoom(id){
+    const z = ZOOM.find(x => x[0] === id) || ZOOM[0]; if (!z || !window.__ready) return; const nr = ++zoomNr, m = await import('./zoom.js?v=8d74efb9').catch(e => { console.error(e); return null; }); if (nr !== zoomNr) return;
+    if (!m) return void (location.href = 'mikroskop.html#' + z[0]);        // får vi ikke lastet zoomen, går vi rett til bildet
+    zoom?.lukk(true); fly = null; isolate = false; toggle($('bIso'), false); toggle($('bSpin'), false); hovered = null; $('tip').style.display = 'none';
+    zoom = m.startZoom(ctx, z, ZOOM, ny => { zoom = null; if (ny) startZoom(ny[0]); else { history.replaceState(null, '', location.pathname + location.search); setRegion(null, false); renderInfo(); resetView(); } });
+    history.replaceState(null, '', '#zoom-' + z[0]); if (matchMedia('(max-width:860px)').matches) stage.scrollIntoView({block:'start'});
+  }
+  $('info').addEventListener('click', e => { const b = e.target.closest('[data-zoom]'); if (b) startZoom(b.dataset.zoom); });
   const brukteKinds = () => [...new Set([...DEF.values()].map(d => d.kind))];
   function renderInfo(){
     const b = selected;
-    if (!b){ $('info').innerHTML = `<h1>${S.tittel}</h1><p class="latin">${S.latin}</p>${S.intro}<div class="meta">${(DEF.size ? brukteKinds() : []).filter(k => S.kinds[k]?.navn).map(k => `<span class="tag k k-${k}">${S.kinds[k].navn}</span>`).join('')}</div>
+    if (!b){ $('info').innerHTML = `<h1>${S.tittel}</h1><p class="latin">${S.latin}</p>${S.intro}${ZOOM.length ? zoomKort(ZOOM[0], `Zoom fra organet og inn til vevet${ZOOM.length > 1 ? ` (${ZOOM.length} vev)` : ''}`) : ''}<div class="meta">${(DEF.size ? brukteKinds() : []).filter(k => S.kinds[k]?.navn).map(k => `<span class="tag k k-${k}">${S.kinds[k].navn}</span>`).join('')}</div>
       <div class="stats">${[[DEF.size || '…', `${flertall} med navn`], ...(S.tall || [])].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>${lenker(S.lenker)}`; return; }
     const d = b.def, g = GRUPPER[b.sub], kn = S.kinds[b.kind]?.navn;
     $('info').innerHTML = `<h1>${esc(b.no)}</h1><p class="latin">${esc(b.la)}</p><div class="meta">${kn ? `<span class="tag k k-${b.kind}">${kn}</span>` : ''}<span class="tag">${esc(regNavn[b.region])}</span>${b.side ? `<span class="tag">${SIDE[b.side]} side</span>` : ''}</div>
       <p>${esc(d.f)}</p><dl class="facts">${S.felt.filter(f => f[1] !== 'f').map(([t, k]) => rad(t, d[k])).join('')}</dl>
       ${d.lag ? `<p class="under">${esc(d.lagNavn || 'Lagene, innenfra og ut')}</p><ol class="trinn">${d.lag.map(([t, x]) => `<li><span><b>${esc(t)}:</b> ${esc(x)}</span></li>`).join('')}</ol>` : ''}
-      ${(d.mikro || []).map(([id, t]) => `<a class="mikro" href="mikroskop.html#${id}"><img src="bilder/mikroskop/${id}-liten.webp" alt="" loading="lazy"><span>I mikroskopet: ${esc(t)}</span></a>`).join('')}
+      ${(d.mikro || []).map(([id, t]) => ZOOM.some(z => z[0] === id) ? zoomKort([id], `Zoom inn til vevet: ${esc(t)}`) : `<a class="mikro" href="mikroskop.html#${id}"><img src="bilder/mikroskop/${id}-liten.webp" alt="" loading="lazy"><span>I mikroskopet: ${esc(t)}</span></a>`).join('')}
       ${g ? `<div class="gruppe"><b>${esc(b.sub)}</b>${g.la ? `<p class="latin">${esc(g.la)}</p>` : ''}${g.om ? `<p>${esc(g.om)}</p>` : ''}${g.felt?.length ? `<dl class="facts">${g.felt.map(f => rad(...f)).join('')}</dl>` : ''}</div>` : ''}${lenker(d.lenker)}`;
   }
   const lenker = l => l?.length ? `<div class="lenker">${l.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>` : '';
@@ -169,7 +181,7 @@ export function side(S){
   /* Det som ligger mellom kameraet og den valgte delen, blir gjennomsiktig, så delen alltid kan ses. */
   let foran = new Set(); const sikt = new THREE.Raycaster(); sikt.firstHitOnly = true;
   function ryddSikt(pos){
-    const b = selected || (isolerer(Q) ? Q.target : null), ny = new Set();
+    const b = selected || ctx.zoomMal || (isolerer(Q) ? Q.target : null), ny = new Set();
     if (b && !isolate && S.ryddSikt !== false){
       const p = b.group.geometry.attributes.position, n = 14, tell = new Map(), q = V(), d = V(), mal = [...ORG.filter(o => o !== b && !o.ghost).map(o => o.group), ...DECOR.filter(o => o.mesh.visible).map(o => o.mesh), ...(svakBein ? [] : BEIN.filter(o => o.mesh.visible).map(o => o.mesh))];
       for (let i = 0; i < n; i++){ q.fromBufferAttribute(p, Math.floor((i + .5)/n*p.count)).applyMatrix4(b.group.matrixWorld); d.copy(q).sub(pos); const L = d.length(); sikt.set(pos, d.normalize()); sikt.far = L - .0012*Math.min(1, R*2);
@@ -272,6 +284,7 @@ export function side(S){
     onDone(){ flashes.clear(); paint(); }, onStop(){ Q = null; flashes.clear(); setRegion(null, false); paint(); resetView(); },
   });
   function setTab(q){
+    if (q && zoom){ zoom.lukk(true); zoom = null; setRegion(null, false); history.replaceState(null, '', location.pathname); } zoomNr++;
     toggle2('tabExplore', !q); toggle2('tabQuiz', q); $('quiz').hidden = !q; $('info').hidden = $('explore').hidden = q; stage.classList.toggle('quizzing', q);
     if (q){ isolate = false; toggle($('bIso'), false); select(null); quiz.menu(); } else { if (Q) quiz.stop(true); $('quiz').innerHTML = ''; }
   }
@@ -284,10 +297,11 @@ export function side(S){
   $('bIso').addEventListener('click', e => { if (!selected) return; isolate = !isolate; toggle(e.currentTarget, isolate); paint(); flyTo(centerOf(selected), Math.max(selected.size*(isolate ? 2.1 : 2.6), tett)); });
   $('bHide').addEventListener('click', () => { const b = selected; if (!b) return; select(null); skjult.add(b.id); paint(); });
   $('bUnhide').addEventListener('click', () => { skjult.clear(); paint(); });
+  $('bZoom')?.addEventListener('click', () => startZoom(selected?.def.mikro?.find(([id]) => ZOOM.some(z => z[0] === id))?.[0]));
   for (const k of S.knapper || []) $('k-' + k.id).addEventListener('click', () => { const n = !pa(k.id); toggle($('k-' + k.id), n); k.gjor?.(ctx, n); paint(); if (selected && skjules(selected)) select(null); });
   $('bReset').addEventListener('click', () => { select(null); skjult.clear(); (S.knapper || []).forEach(k => { toggle($('k-' + k.id), k.paa !== false); k.gjor?.(ctx, k.paa !== false); }); setRegion(null, false); resetView(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !Q) select(null); });
-  const fraAdresse = () => { const h = decodeURIComponent(location.hash.slice(1)); if (h === 'oppgaver') return setTab(true); if (REG.some(r => r.id === h)) return setRegion(h, true); const b = byId.get(h) || byId.get(h + '-v'); if (b && b !== selected) select(b, true); };
+  const fraAdresse = () => { const h = decodeURIComponent(location.hash.slice(1)); if (h === 'oppgaver') return setTab(true); if (h.startsWith('zoom-')) return startZoom(h.slice(5)); if (REG.some(r => r.id === h)) return setRegion(h, true); const b = byId.get(h) || byId.get(h + '-v'); if (b && b !== selected) select(b, true); };
   addEventListener('hashchange', fraAdresse);
 
   /* ---------- Størrelse og løkke ---------- */
@@ -307,16 +321,16 @@ export function side(S){
     const now = performance.now(); let moving = !!fly;
     if (fly){ const k = reduce ? 1 : Math.min((now - fly.t0)/700, 1), s = k < .5 ? 4*k*k*k : 1 - ((-2*k + 2)**3)/2; camera.position.lerpVectors(fly.fromP, fly.toP, s); controls.target.lerpVectors(fly.fromT, fly.toT, s); if (k >= 1){ fly = null; ryddSikt(camera.position); } }
     if (flashes.size){ let ch = false; for (const [k, f] of flashes) if (now > f.until){ flashes.delete(k); ch = true; } if (ch) paint(); }
-    if (S.hooks?.bilde?.(ctx, now)) moving = true; hoverStep(now); if (updateControls(now)) moving = true; if (moving){ lastMotion = now; aoDone = false; }
+    if (S.hooks?.bilde?.(ctx, now)) moving = true; if (zoom){ if (zoom.bilde(now)) moving = true; } else { hoverStep(now); if (updateControls(now)) moving = true; } if (moving){ lastMotion = now; aoDone = false; }
     const settle = !aoDone && !down && now - lastMotion > 300;
     if (moving || dirty || settle){ if (moving) fast.render(now); else { ao.enabled = useAO && !isolerer(Q); aoDone = fast.still(composer, ao, now); } dirty = false; }
     requestAnimationFrame(loop);
   }
-  const ctx = {S, scene, camera, controls, renderer, THREE, ORG, DEF, byId, DECOR, BEIN, rot, pyntG, beinG, flyTo, select, setRegion, setTab, paint, invalidate, resetView, pa, toggle, materiale, gjennomsiktig, tegn(){ fast.end(); ao.enabled = true; ao.blendIntensity = ao.fullStyrke ?? ao.blendIntensity; composer.render(); }, get valgt(){ return selected; }, get fokus(){ return focus; }, get Q(){ return Q; }, quiz, stage, avst};
+  const ctx = {S, scene, camera, controls, renderer, THREE, ORG, DEF, byId, DECOR, BEIN, rot, pyntG, beinG, flyTo, select, setRegion, setTab, paint, invalidate, resetView, pa, toggle, materiale, gjennomsiktig, tegn(){ fast.end(); ao.enabled = true; ao.blendIntensity = ao.fullStyrke ?? ao.blendIntensity; composer.render(); }, ryddSikt, zoomMal:null, tegnNaa(now){ fast.render(now); }, startZoom, get zoom(){ return zoom; }, get valgt(){ return selected; }, get fokus(){ return focus; }, get Q(){ return Q; }, quiz, stage, avst};
   window.__side = ctx;
   renderInfo(); requestAnimationFrame(loop);
   ctx.klar = bygg().then(async () => {
-    renderList(); await S.hooks?.klar?.(ctx); renderInfo(); paint(); $('loading').remove(); window.__ready = true; fraAdresse();
+    renderList(); await S.hooks?.klar?.(ctx); renderInfo(); paint(); $('loading').remove(); window.__ready = true; if ($('bZoom')) $('bZoom').disabled = false; fraAdresse();
     await new Promise(r => setTimeout(r, 300)); await S.fulleBein?.(); await fast.warm(renderer, scene, camera); await buildBvhs([...rot.children, ...(svakBein ? [] : beinG.children), ...pyntG.children]); klar = true; await buildLods(alle()); window.__fullt = true;
   }).catch(err => { console.error(err); const l = $('loadTxt'); if (l) l.textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; });
   return ctx;
