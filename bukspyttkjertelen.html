@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bukspyttkjertelen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Bukspyttkjertelen i 3D på norsk: hodet, kroppen og halen, acinene som lager enzymer og Langerhans-øyene som lager insulin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet acinene og Langerhans-øya selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/pankreas.json</code> og <code>dybde/pankreas.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'bukspyttkjertelen.html', data:'pankreas', prefix:'kroppen-pk-best', farge:'#a87a2e', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Bukspyttkjertelen', latin:'Pancreas', sok:'Søk, f.eks. betacelle, acinus eller Wirsungs gang',
+  intro:`<p>Bukspyttkjertelen er to kjertler i én. Den lager enzymer til tarmen og hormoner til blodet.</p><p>Velg «Kjertelvevet» for å se begge på nært hold.</p>`,
+  tall:[['1,5 l', 'bukspytt i døgnet'], ['1–2 %', 'av kjertelen er øyer']],
+  kinds:{p1:{navn:'Delene', farge:'#e0ad58', ru:0.45, blank:0.3},
+    p2:{farge:'#ecc980', ru:0.45, blank:0.3},
+    p3:{farge:'#cc9440', ru:0.45, blank:0.3},
+    gang:{navn:'Ganger', farge:'#f0e6b8', ru:0.35, blank:0.45},
+    gang2:{farge:'#cfe0c0', ru:0.4, blank:0.3},
+    acin:{navn:'Enzymer', farge:'#c77fa0', ru:0.45, blank:0.3},
+    zym:{farge:'#e0407a', ru:0.35, blank:0.45},
+    beta:{navn:'Hormoner', farge:'#5a9fe0', ru:0.4, blank:0.35},
+    alfa:{farge:'#e8743c', ru:0.4, blank:0.35},
+    delta:{farge:'#5fc48a', ru:0.4, blank:0.35},
+    pp:{farge:'#e8d04a', ru:0.4, blank:0.35},
+    kap:{navn:'Blodårer', farge:'#c8352c', ru:0.32, blank:0.5}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'bukspytt', navn:'På plass', fra:[.1, .1, 1]}, {id:'acinus', navn:'Kjertelvevet', fra:[.1, .2, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Bukspyttkjertelen i mikroskopet', 'mikroskop.html#pankreas'], ['Hormonkjertlene', 'hormoner.html'], ['Galleveiene', 'galleblaeren.html'], ['Alt om fordøyelsen', 'fordoyelsessystemet.html']],
+  pyntKinds:{tarm:{farge:'#d98a6a', ru:.45, op:.5}, milt:{farge:'#8c3348', ru:.4, op:.5}, aorta:{farge:'#c8352c', ru:.35, op:.7}, pvene:{farge:'#3f62b5', ru:.35, op:.7}},
+  hjem:{mot:[0.00944, 1.116, 0.02155], hoyde:0.0826, bredde:0.1417, fra:[.1, .1, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

@@ -46,3 +46,18 @@ def skaal(c, r, t=.3, dyp=1., n=48, kant=None):
 def klump(c, r, rng, n=40, m=26, uro=.12, f=3.):
     """Kule med ujevn, myk overflate."""
     v, t = kule((0, 0, 0), 1, n, m); k = rng.normal(0, f, (7, 3)); p = rng.uniform(0, 6.3, 7); s = 1+uro*np.sin(v@k.T+p).mean(1)*1.8; return np.asarray(c)+v*s[:, None]*np.broadcast_to(np.asarray(r, float), 3), t
+def tema():
+    """Felles verktøy for temafiler med flere områder: gir listene, d, t, py, omr og utvalg."""
+    class T_: pass
+    X = T_(); X.O, X.PYNT, X.R, X.S, X.G, X.STD = [], [], '', '', {}, dict(tett=9e5, minst=600, mest=9000, steg=3e-5)
+    def omr(r, s, la='', om='', felt=()): X.R, X.S = r, s; X.G[s] = dict(la=la, om=om, felt=[list(f) for f in felt])
+    def d(id, no, la, kind, z, f, p, x='', alt=(), mid=True, **kw): X.O.append(dict(id=id, no=no, la=la, region=X.R, sub=X.S, kind=kind, z=z if isinstance(z, list) else [z], f=f, p=p, x=x, alt=list(alt), mid=mid, **{**({'valg': EGEN} if 'egen:' in str(z) else {}), **kw}))
+    def t(id, no, la, kind, f, p, x='', alt=(), **k): d(id, no, la, kind, 'egen:'+id, f, p, x, alt, **k)
+    def py(z, kind, **k): X.PYNT.append(dict(z=['egen:'+z] if isinstance(z, str) else z, kind=kind, region=X.R, **{**({'valg': EGEN} if isinstance(z, str) else {}), **k}))
+    def utvalg(egne, *r): o = [x for x in X.O if x['region'] in r]; u = {x['sub'] for x in o}; return o, [x for x in X.PYNT if x['region'] in r], {k: v for k, v in X.G.items() if k in u}, X.STD, egne
+    X.omr, X.d, X.t, X.py, X.utvalg = omr, d, t, py, utvalg; return X
+def verktoy(U, rng):
+    """T(b, id, former…) legger en del på plass i meter. lapp lager et ujevnt, rundt omriss."""
+    def T(b, id, *X): X = [x for y in X for x in (y if isinstance(y, list) else [y])]; v, f = slaa(X); U['egen:'+id] = ((v+np.asarray(b, float))*1e-3, f)
+    def lapp(c, r, n=60, uro=.06, ph=0., bol=0, dyb=0.): a = np.linspace(0, 2*np.pi, n, endpoint=False); p = rng.uniform(0, 6.3, 3); q = 1+uro*(np.sin(2*a+p[0])+.6*np.sin(3*a+p[1])+.4*np.sin(5*a+p[2]))+dyb*np.cos(bol*a+ph); r = np.broadcast_to(r, 2); return Polygon(np.c_[c[0]+r[0]*q*np.cos(a), c[1]+r[1]*q*np.sin(a)]).buffer(0)
+    return T, lapp
