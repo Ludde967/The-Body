@@ -10,8 +10,9 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz, isolerer, kanPeke, svarUtsnitt } from '../oppgaver.js?v=e0d63645';
 import { MotionQuality, buildLods, buildBvhs, dampedUpdate, LITE, ledig } from '../rask.js?v=59ab94e8';
-import { hentPakke, pakkUt } from '../nett.js?v=d23df4b2';
-import { studio, beinMat, flateMat, organMat, PYNT } from '../vev.js?v=705362ce';
+import { hentPakke, pakkUt, finere } from '../nett.js?v=c7177ef0';
+import { studio, beinMat, flateMat, organMat, PYNT } from '../vev.js?v=d3129f10';
+import { vevFor, ALLTID_KODE, KODE_PAA } from './vevkart.js?v=0bc9fded';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 export const DATA_V = '1';                                                 // øk når noe i dybde/*.json eller *.bin endres
@@ -29,7 +30,7 @@ function ramme(S){
     <div class="hint">Klikk for å velge, klikk igjen for å gå nærmere · dra for å rotere · rull for å zoome</div>
     <div class="tools">${(S.knapper || []).map(k => chip('k-' + k.id, k.navn, `aria-pressed="${k.paa !== false}"`)).join('')}
       ${chip('bIso', `Vis bare valgt ${S.ord[0]}`, 'aria-pressed="false" disabled')}${chip('bHide', `Skjul valgt ${S.ord[0]}`, 'disabled')}${chip('bUnhide', 'Vis skjulte', 'hidden')}
-      ${chip('bSpin', 'Roter', 'aria-pressed="false"')}${chip('bReset', 'Nullstill')}</div>
+      ${chip('bKode', 'Fargekoder', 'aria-pressed="false" hidden title="Gi delene hver sin farge, så de er lettere å skille"')}${chip('bSpin', 'Roter', 'aria-pressed="false"')}${chip('bReset', 'Nullstill')}</div>
     <div class="tip" id="tip"></div></section>
   <aside><div class="tabs" role="tablist" aria-label="Visning"><button role="tab" id="tabExplore" aria-selected="true">Utforsk</button><button role="tab" id="tabQuiz" aria-selected="false">Oppgaver</button></div>
     <div class="quiz" id="quiz" hidden aria-live="polite"></div><div class="info" id="info" aria-live="polite"></div>
@@ -76,9 +77,12 @@ export function side(S){
   const rot = new THREE.Group(), beinG = new THREE.Group(), pyntG = new THREE.Group(); scene.add(rot, beinG, pyntG);
   const ORG = [], DEF = new Map(), byId = new Map(), DECOR = [], BEIN = []; let GRUPPER = {};
   const nameOf = (d, s, l = 'no') => { const n = l === 'la' ? d.la : d.no; return s ? `${n}, ${SIDE[s]}` : n; };
-  function materiale(kind){
-    const k = S.kinds[kind] || S.pyntKinds?.[kind] || {farge:'#8d8468'}, op = k.op ?? 1, felles = {side:THREE.DoubleSide};
-    const m = k.vev ? organMat(k.vev, LITE, felles) : flateMat({color:k.mat || k.farge, roughness:k.ru ?? .42, clearcoat:k.blank ?? 0, clearcoatRoughness:.25, ...felles});
+  const VEVMAT = []; let kodet = KODE_PAA.has(S.data);                         // vevsmaterialene, og om delene viser fargekoden sin
+  const fargelegg = () => { for (const {m, k, kind} of VEVMAT) m.userData.palett(kodet || ALLTID_KODE.test(kind) ? k.mat || k.farge : null, KODE_PAA.has(S.data) ? .8 : .88); document.body.classList.toggle('uten-kode', VEVMAT.length > 0 && !kodet); };
+  function materiale(kind, id, region){
+    const k = S.kinds[kind] || S.pyntKinds?.[kind] || {farge:'#8d8468'}, op = k.op ?? 1, felles = {side:THREE.DoubleSide}, vev = k.vev || (!k.flat && !k.rand && !REG.find(r => r.id === region)?.alene && vevFor(S.data, kind, id));
+    const m = vev ? organMat(vev, LITE, felles) : flateMat({color:k.mat || k.farge, roughness:k.ru ?? .42, clearcoat:k.blank ?? 0, clearcoatRoughness:.25, ...felles});
+    if (vev) VEVMAT.push({m, k, kind});
     if (k.flat) m.flatShading = true;                                       // kantete snitt, som tverrsnittet av ryggmargen
     if (k.rand){                                                           // bare omrisset synes, som et glasskall rundt modellen
       m.side = THREE.FrontSide; const for_ = m.onBeforeCompile; m.customProgramCacheKey = () => 'rand-v1';
@@ -97,20 +101,20 @@ export function side(S){
     const P = json(`dybde/${S.data}.json?v=${DATA_V}`), B = S.bein ? Promise.all([json('bones.json?v=' + BEIN_V), hentPakke('modeller/skjelett-lett.bin?v=' + BEIN_V)]) : null;
     const buf = await hentPakke(`dybde/${S.data}.bin?v=${DATA_V}`, (g, t) => upd(`Laster 3D-modellen … ${(g/1048576).toFixed(1)} MB`, t ? Math.min(1, g/t)*.9 : .5)), data = await P;
     upd('Bygger modellen …', .95); GRUPPER = data.grupper || {};
-    const N = data.fil.nett, geo = k => pakkUt(buf, N[k]);
+    const N = data.fil.nett, geo = (k, kind) => { const g = pakkUt(buf, N[k]); return (S.kinds[kind] || S.pyntKinds?.[kind])?.flat ? g : finere(g); };
     if (S.med){ data.deler = data.deler.filter(S.med); data.pynt = data.pynt.filter(S.med); } ctx.data = data;
-    for (const p of data.pynt){ const g = geo(p.m), mat = materiale(p.kind); for (const sp of p.par && !S.bareSide ? [false, true] : [false]) DECOR.push({...p, side:p.par ? (sp ? 'h' : 'v') : null, mesh:mesh(g, mat, sp, pyntG), mat}); }
+    for (const p of data.pynt){ const g = geo(p.m, p.kind), mat = materiale(p.kind, null, p.region); for (const sp of p.par && !S.bareSide ? [false, true] : [false]) DECOR.push({...p, side:p.par ? (sp ? 'h' : 'v') : null, mesh:mesh(g, mat, sp, pyntG), mat}); }
     for (const d of data.deler){
-      DEF.set(d.id, d); const g = geo(d.m), snitt = d.snitt && Object.fromEntries(Object.entries(d.snitt).map(([k, n]) => [k, geo(n)]));
+      DEF.set(d.id, d); const g = geo(d.m, d.kind), snitt = d.snitt && Object.fromEntries(Object.entries(d.snitt).map(([k, n]) => [k, pakkUt(buf, N[n])]));
       for (const s of d.par ? ['h', 'v'] : [null]){
         if (S.bareSide && s && s !== S.bareSide) continue;
-        const id = s && !S.bareSide ? `${d.id}-${s}` : d.id, sd = S.bareSide ? null : s, x = mesh(g, materiale(d.kind), s === 'h', rot); x.userData.id = id;
+        const id = s && !S.bareSide ? `${d.id}-${s}` : d.id, sd = S.bareSide ? null : s, x = mesh(g, materiale(d.kind, d.id, d.region), s === 'h', rot); x.userData.id = id;
         const bb = new THREE.Box3().copy(g.boundingBox).applyMatrix4(x.matrixWorld);
         const b = {id, def:d, base:d.id, side:sd, no:d.no, la:d.la, region:d.region, sub:d.sub, kind:d.kind, group:x, mat:x.material, hel:g, snitt, boks:bb, center:bb.getCenter(V()), size:Math.max(bb.getSize(V()).length(), S.minst || .012), name:nameOf(d, sd)};
         ORG.push(b); byId.set(id, b);
       }
     }
-    if (B) await byggBein(await B);
+    fargelegg(); $('bKode').hidden = !VEVMAT.some(v => S.kinds[v.kind]); if (B) await byggBein(await B);
   }
   const svakBein = S.bein?.modus === 'svak';
   const svakMat = new THREE.MeshStandardMaterial({color:'#e7dcc2', roughness:.7, transparent:true, opacity:S.bein?.op ?? .15, depthWrite:false, stencilWrite:true, stencilRef:1, stencilFunc:THREE.NotEqualStencilFunc, stencilZPass:THREE.KeepStencilOp});
@@ -275,6 +279,7 @@ export function side(S){
   $('tabExplore').addEventListener('click', () => setTab(false)); $('tabQuiz').addEventListener('click', () => setTab(true));
 
   /* ---------- Knapper ---------- */
+  toggle($('bKode'), kodet); $('bKode').addEventListener('click', e => { kodet = !kodet; toggle(e.currentTarget, kodet); fargelegg(); invalidate(); });
   $('bSpin').addEventListener('click', e => { controls.autoRotate = !controls.autoRotate; toggle(e.currentTarget, controls.autoRotate); });
   $('bIso').addEventListener('click', e => { if (!selected) return; isolate = !isolate; toggle(e.currentTarget, isolate); paint(); flyTo(centerOf(selected), Math.max(selected.size*(isolate ? 2.1 : 2.6), tett)); });
   $('bHide').addEventListener('click', () => { const b = selected; if (!b) return; select(null); skjult.add(b.id); paint(); });

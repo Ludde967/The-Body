@@ -7,8 +7,8 @@
    - elektrisk aktivering: forkamrene og ventriklene lyser svakt gult når impulsen går gjennom dem. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { hentPakke, pakkUt } from './nett.js?v=d23df4b2';
-import { studio, organMat } from './vev.js?v=705362ce';
+import { hentPakke, pakkUt } from './nett.js?v=c7177ef0';
+import { studio, organMat } from './vev.js?v=d3129f10';
 const LETT = {value: matchMedia('(pointer: coarse)').matches ? 1 : 0}; // hjertet slår hele tiden, så telefoner får et lettere mønster
 
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);

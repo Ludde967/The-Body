@@ -223,10 +223,23 @@ const VEV = {
   skjede:      ['#c07b74', '#aa645e', '#802c34', '#7c4039', [0,0,.5,.35],    [.15,.32,.6,1500], [.22,60,.3,.9]],
   baand:       ['#d2b195', '#bf9a7c', '#96503f', '#93705a', [0,0,.5,.2],     [.06,.32,.3,0],    [-.6,60,.25,.85]],
   hud:         ['#cc9c82', '#ba876c', '#96584e', '#895c48', [0,0,.4,.05],    [.12,.52,.5,0],    [0,40,.6,.2]],
+  lymfeknute:  ['#b98a6a', '#a37052', '#8c3a2c', '#7d5038', [620,-.45,.5,.45],[.14,.28,.5,0],   [0,90,.35,.95]],
+  lymfekar:    ['#dccfa6', '#cdbb88', '#b08a5a', '#a08a5c', [0,0,.5,.1],     [.05,.24,.4,0],    [-.25,60,.2,1]],
+  muskel:      ['#8a2c24', '#9d3c30', '#5a1512', '#5a1a16', [0,0,.5,.12],    [.08,.38,.5,0],    [-1,40,.3,.85]],
+  nerve:       ['#e2cf9e', '#d3bb82', '#a8604f', '#a3885a', [0,0,.5,.12],    [.06,.34,.5,0],    [-.55,60,.3,.8]],
+  fett:        ['#e3bd66', '#d39f48', '#9a3a26', '#b5813f', [150,-.8,.6,.35],[.10,.26,.5,0],    [0,46,.15,1]],
+  sene:        ['#ddd3bd', '#cdbf9f', '#a8806a', '#9f8e70', [0,0,.5,.06],    [.05,.28,.4,0],    [-.75,60,.25,.9]],
   labia:       ['#bd7c76', '#a8655f', '#80343c', '#7a4540', [0,0,.4,.2],     [.10,.40,.5,0],    [0,55,.4,.5]],
 };
-const VAATT = new Set(['csf','lunge','mage','tarm','kolon','nett','hinne','lever','galle','milt','nyre','hjerte','hjerne','livmor','blaere','slimhinne','skjoldkjertel']);
+const VAATT = new Set(['csf','lunge','mage','tarm','kolon','nett','hinne','lever','galle','milt','nyre','hjerte','hjerne','livmor','blaere','slimhinne','skjoldkjertel','lymfeknute','lymfekar','muskel','fett','sene']);
 
+/** Farger vevet om. farge: fargekode for delen, eller null for den naturlige fargen. Flekker, furer og årer følger med, så overflaten ser like ekte ut. */
+function palett(u, k, farge, andel){
+  const nat = k.slice(0, 4).map(c => new THREE.Color(c)), ut = [u.uC1.value, u.uC2.value, u.uC3.value, u.uCav.value];
+  if (!farge) return ut.forEach((c, i) => c.copy(nat[i]));
+  const f = new THREE.Color(farge).lerp(nat[0], 1 - andel);
+  ut.forEach((c, i) => { for (const q of ['r', 'g', 'b']) c[q] = f[q]*Math.min(1.3, Math.max(.12, nat[i][q]/Math.max(nat[0][q], .02))); if (i === 2) c.lerp(nat[2], .45); });
+}
 /** Organmateriale. lite: uniform som er 1 mens bildet beveger seg (LITE i rask.js). ekstra: valg til three-materialet.
     krok: GLSL fra sider som flytter eller skjærer i organene: {navn, uniforms, vert, flytt, frag, kast, farge, lys, innsideFarge}. */
 export function organMat(vev, lite = {value: 0}, ekstra = {}, krok = {}){
@@ -235,7 +248,7 @@ export function organMat(vev, lite = {value: 0}, ekstra = {}, krok = {}){
   const kr = k => krok[k] || '', u = {uC1: {value: new THREE.Color(k[0])}, uC2: {value: new THREE.Color(k[1])}, uC3: {value: new THREE.Color(k[2])}, uCav: {value: new THREE.Color(k[3])},
     uP: {value: new THREE.Vector4(...k[4])}, uQ: {value: new THREE.Vector4(...k[5])}, uR: {value: new THREE.Vector4(...k[6])}};
   if (krok.utenFett) u.uQ.value.z = 0;
-  Object.assign(m.userData, {tint: {value: new THREE.Color(0)}, amt: {value: 0}});
+  Object.assign(m.userData, {tint: {value: new THREE.Color(0)}, amt: {value: 0}, palett: (farge, andel = .85) => palett(u, k, farge, andel)});
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, STOY_U, u, {uTint: m.userData.tint, uAmt: m.userData.amt, uLite: lite}, krok.uniforms);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, cav, sec; varying vec3 vObj; varying float vAo, vCav, vSec;\n' + kr('vert'))

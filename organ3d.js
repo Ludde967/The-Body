@@ -4,8 +4,8 @@
    som får de samme felles tallene (uniforms) hver bilde. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { hentPakke, pakkUt } from './nett.js?v=d23df4b2';
-import { studio, organMat } from './vev.js?v=705362ce';
+import { hentPakke, pakkUt } from './nett.js?v=c7177ef0';
+import { studio, organMat } from './vev.js?v=d3129f10';
 const LETT = {value: matchMedia('(pointer: coarse)').matches ? 1 : 0}; // bildet beveger seg hele tiden, så telefoner får et lettere mønster
 
 export const KIND_ID = {lunge:1, luftror:2, diafragma:3, nyre:4, urinvei:5, blaere:6, bein:7, hjerte:8, arterie:9, vene:10, lungearterie:11};
