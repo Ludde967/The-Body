@@ -86,7 +86,7 @@ def midt(v, f, start, n=40, ring=None):
     v, f = sveis(v, f, 1e-5); a = np.r_[f[:, 0], f[:, 1], f[:, 2]]; b = np.r_[f[:, 1], f[:, 2], f[:, 0]]; G = coo_matrix((np.linalg.norm(v[a]-v[b], axis=1)+1e-9, (a, b)), (len(v),)*2).tocsr(); c = connected_components(G, False)[1]; stor = np.bincount(c).argmax(); i = np.where(c == stor)[0]
     s = i[np.linalg.norm(v[i]-start, axis=1).argsort()[:25]]; D = dijkstra(G, False, s, min_only=True); D = np.where(np.isfinite(D), D, 0); D[c != stor] = -1; k = np.linspace(0, D.max(), n+1); return v, f, D, np.array([v[(D >= k[j]) & (D <= k[j+1])].mean(0) for j in range(n)])
 def egne(D):
-    from .form import kurve, jevn, ror, kule, slaa, dreid, prisme, plate2, enhet, klipp
+    from .form import kurve, jevn, ror, kule, slaa, dreid, prisme, plate2, enhet, klipp, tett_hull
     from nettpakke import les; from nettverktoy import sveis, del_opp, glatt; from scipy.spatial import cKDTree
     U = {}; L = D['__lin__']; rot = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); js = json.load(open(rot+'/organs.json'))['filer']; rng = np.random.default_rng(6)
     pk = {**les(f"{rot}/{js['bekken']['fil']}", js['bekken']['nett']), **les(f"{rot}/{js['hals']['fil']}", js['hals']['nett']), **les(f"{rot}/{js['buk']['fil']}", js['buk']['nett'])}; ut = lambda k, m: U.__setitem__('egen:'+k, m)
@@ -98,14 +98,28 @@ def egne(D):
     jl = jevn(L['Jejunum'][0], .002); duo = pk['tolvfingertarmen'][0]; v, f = D['Jejunum']; jl = jl if np.linalg.norm(jl[0]-[.032, 1.10, .03]) < np.linalg.norm(jl[-1]-[.032, 1.10, .03]) else jl[::-1]; nr = cKDTree(jl).query(v[f].mean(1))[1]; q = int(len(jl)*.4); ut('jejunum', del_(v, f, nr < q)); ut('ileum', del_(v, f, nr >= q))
     # ---------- Magesekken: fem deler, folder og åpen utgave ----------
     sv, sf = sveis(*D['Stomach'], 1e-5); oe = D['Oesophagus'][0]; oe_ned = oe[oe[:, 1] < oe[:, 1].min()+.004].mean(0); db = duo[:, 1] > duo[:, 1].max()-.016; py = sv[cKDTree(duo).query(sv)[0].argsort()[:60]].mean(0); print('cardia', oe_ned, 'pylorus', py)
-    sv, sf = del_opp(sv, sf); sv = glatt(sv, sf, 3); v2, _, dp, ml = midt(sv, sf, py, 26); c = sv[sf].mean(1); dc = np.linalg.norm(c-oe_ned, axis=1); dd = dp[cKDTree(v2).query(c)[1]]; print('lengde', dp.max())
-    def merk(c): dc = np.linalg.norm(c-oe_ned, axis=1); dd = dp[cKDTree(v2).query(c)[1]]; return np.where(dc < .019, 0, np.where(c[:, 1] > oe_ned[1]+.004, 1, np.where(dd < .02, 4, np.where(dd < .062, 3, 2)))), dc, dd
-    lab = merk(c)[0]; nn = np.cross(sv[sf[:, 1]]-sv[sf[:, 0]], sv[sf[:, 2]]-sv[sf[:, 0]]); nn /= np.linalg.norm(nn, axis=1)[:, None]
-    if ((c-sv.mean(0))*nn).sum() < 0: nn = -nn; sf = sf[:, ::-1]
-    iv = cKDTree(ml).query(sv)[1]; _, vc, vd = merk(sv); sk = np.minimum.reduce([(sv-ml[iv])@np.array([-.1, .1, 1.])-.003, vc-.017, vd-.03]); sk = np.where(sk == 0, 1e-9, sk)
-    av, af = klipp(sv, sf, sk); al = merk(av[af].mean(1))[0]
-    for j, n in enumerate(('cardia', 'fundus', 'corpus', 'antrum', 'pylorus')): ut(n, del_(sv, sf, lab == j)); ut(n+'-apen', del_(av, af, al == j))
-    vn = np.zeros_like(sv); [np.add.at(vn, sf[:, j], nn) for j in range(3)]; vn /= np.linalg.norm(vn, axis=1)[:, None]; tg = np.gradient(ml, axis=0); tg /= np.linalg.norm(tg, axis=1)[:, None]; r = sv-ml[iv]; a1 = np.cross(tg[iv], [0, 0, 1.]); a1 /= np.linalg.norm(a1, axis=1)[:, None]; a2 = np.cross(tg[iv], a1); an = np.arctan2((r*a2).sum(1), (r*a1).sum(1)); w = np.clip(np.cos(an*11+2.2*np.sin(iv*.55)+.8*np.sin(iv*.9+an*2)), -.3, 1); ut('folder', klipp(sv-vn*(.0022+.0022*w*abs(w))[:, None], sf, sk))
+    sv, sf = tett_hull(sv, sf, np.array([.030, 1.156, .061])); sv, sf = del_opp(sv, sf); 
+    def myk(x, n, fl=None): # jevner et felt over flaten
+        fl = sf if fl is None else fl; a, b = np.r_[fl[:, 0], fl[:, 1], fl[:, 2]], np.r_[fl[:, 1], fl[:, 2], fl[:, 0]]; d = np.bincount(a, minlength=len(x))+np.bincount(b, minlength=len(x))+1e-9
+        for _ in range(n): x = .5*x+.5*(np.bincount(a, x[b], len(x))+np.bincount(b, x[a], len(x)))/d
+        return x
+    hv = np.linalg.norm(sv-[.032, 1.170, .064], axis=1); g3 = np.c_[tuple(myk(sv[:, j], 140) for j in range(3))]; q3 = np.clip((.050-hv)/.026, 0, 1)[:, None]; q3 = q3*q3*(3-2*q3); sv = glatt(sv, sf, 3)*(1-q3)+(g3+np.array([0, 0, .0012]))*q3; v2, _, dp, ml = midt(sv, sf, py, 26); print('lengde', dp.max())
+    glatt_ = lambda m: np.array([np.average(m[max(0, i-2):i+3], axis=0) if 1 < i < len(m)-2 else m[i] for i in range(len(m))])
+    vd = myk(dp[cKDTree(v2).query(sv)[1]], 40); vc = np.linalg.norm(sv-oe_ned, axis=1); nn = np.cross(sv[sf[:, 1]]-sv[sf[:, 0]], sv[sf[:, 2]]-sv[sf[:, 0]])
+    if (nn*sv[sf[:, 0]]).sum() < 0: sf = sf[:, ::-1]; nn = -nn
+    vn = np.zeros_like(sv); [np.add.at(vn, sf[:, j], nn) for j in range(3)]; vn = np.c_[tuple(myk(vn[:, j], 6) for j in range(3))]; vn /= np.linalg.norm(vn, axis=1)[:, None]
+    tt = np.clip(vd/dp.max()*26-.5, 0, 25); mg = glatt_(ml); akse = np.c_[tuple(np.interp(tt, np.arange(26), mg[:, j]) for j in range(3))]; tg = np.gradient(mg, axis=0); tg = np.c_[tuple(np.interp(tt, np.arange(26), tg[:, j]) for j in range(3))]; tg /= np.linalg.norm(tg, axis=1)[:, None]
+    sk = np.minimum(np.minimum((sv-akse)@np.array([-.1, .1, 1.])-.002, (vc-.019)*1.0), (vd-.034)*.7); sk = myk(sk, 30); sk = np.where(sk == 0, 1e-9, sk)
+    r = sv-akse; a1 = np.cross(tg, [0, 0, 1.]); a1 /= np.linalg.norm(a1, axis=1)[:, None]; a2 = np.cross(tg, a1); an = np.arctan2((r*a2).sum(1), (r*a1).sum(1)); u_ = tt/25; fas = an*13+1.1*np.sin(u_*17+an)+.8*np.sin(u_*37+2*an+1); w = np.cos(fas)*.75+.25*np.cos(an*17+3*np.sin(u_*19)); w = np.clip(w+.35, 0, 1.3)**1.3; amp = np.clip((vd-.012)/.03, 0, 1)*np.clip((.97-u_)/.13, .12, 1)*np.clip((vc-.008)/.016, 0, 1); inn = sv-vn*(.0017+.0042*myk(w*amp, 2))[:, None]
+    def merke(v): i = cKDTree(sv).query(v, k=3); g = 1/(i[0]+1e-7); g /= g.sum(1)[:, None]; return (vc[i[1]]*g).sum(1), (vd[i[1]]*g).sum(1)
+    def fem(v, f, et):
+        for j, n in enumerate(('cardia', 'pylorus', 'antrum', 'fundus', 'corpus')):
+            if j == 4: ut(n+et, (v, f)); break
+            c_, d_ = merke(v); s_ = [c_-.019, d_-.02, d_-.062, oe_ned[1]+.004-v[:, 1]][j]; s_ = np.where(np.abs(s_) < 1e-9, 1e-9, s_); ut(n+et, klipp(v, f, s_)); v, f = klipp(v, f, -s_)
+    fem(sv, sf, ''); av, af = klipp(sv, sf, sk); fv, ff = klipp(inn, sf, sk); ff = ff[:, ::-1]
+    # Snittkanten: bånd mellom yttersiden og innsiden, så veggen får tykkelse
+    e = np.r_[af[:, :2], af[:, 1:], af[:, [2, 0]]]; kj_ = set(map(tuple, e.tolist())); e = np.array([x for x in e.tolist() if (x[1], x[0]) not in kj_]); m_ = len(sv); e = e[(e >= 0).all(1)]; e = e[np.minimum(merke(av[e[:, 0]])[0]-.012, merke(av[e[:, 0]])[1]-.012) > 0]
+    kant = (np.r_[av, fv]+np.array([-.1, .1, 1.])*1.2e-5, np.r_[np.c_[e[:, 1], e[:, 0], e[:, 0]+len(av)], np.c_[e[:, 1], e[:, 0]+len(av), e[:, 1]+len(av)]]); fem(av, af, '-apen'); ut('folder', slaa([(fv, ff), kant]))
     # ---------- Ganger og bukspyttkjertel ----------
     b = jevn(L['Bile duct'][0], .002); ut('gallegang', slaa([ror(l, .0024 if len(l) == max(map(len, L['Bile duct'])) else .0017, 12) for l in L['Bile duct'] if len(l) > 3])); ut('pgang', slaa([ror(l, max(.0005, .0013 if len(l) > 200 else .0006), 8) for l in L['Pancreatic duct'] if len(l) > 3]))
     pv, pf = sveis(*D['Pancreas'], 1e-5); x = pv[pf].mean(1)[:, 0]; ut('hode', U['egen:hode']); hode_hud = U['egen:hode']; U['egen:hud-hode'] = hode_hud; PYNT[3]['z'] = ['egen:hud-hode']; ut('hode', del_(pv, pf, x < -.004)); ut('kropp', del_(pv, pf, (x >= -.004) & (x < .042))); ut('hale', del_(pv, pf, x >= .042))
