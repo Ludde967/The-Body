@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lymfeknuten i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Lymfeknuten åpnet i 3D på norsk: kapsel, randsinus, follikler, kimsentre, parakorteks og marg.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet lymfeknuten selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/lymfeknute.json</code> og <code>dybde/lymfeknute.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'lymfeknuten.html', data:'lymfeknute', prefix:'kroppen-lk-best', farge:'#6a58a8', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Lymfeknuten', latin:'Nodus lymphoideus', sok:'Søk, f.eks. kimsenter, parakorteks eller randsinus',
+  intro:`<p>Lymfeknuten er et filter. Lymfen kommer inn på den runde siden, renner gjennom sinusene og går ut ved hilum.</p><p>Knuten er kuttet i to, så du ser hvor B-cellene og T-cellene holder til.</p>`,
+  tall:[['500–600', 'lymfeknuter i kroppen'], ['1–10 mm', 'vanlig størrelse']],
+  kinds:{kaps:{navn:'Kapsel og bindevev', farge:'#ead9b6', ru:0.6, blank:0.15},
+    trab:{farge:'#d9c08f', ru:0.6, blank:0.15},
+    sinus:{navn:'Lymfe', farge:'#a9d98c', ru:0.35, blank:0.35},
+    foll:{navn:'B-celler', farge:'#7a62b8', ru:0.45, blank:0.25},
+    kim:{navn:'Kimsenter', farge:'#d9a6e6', ru:0.4, blank:0.3},
+    bark:{farge:'#9a86cf', ru:0.5, blank:0.2},
+    para:{navn:'T-celler', farge:'#4f9fc9', ru:0.45, blank:0.25},
+    marg:{navn:'Marg', farge:'#e09a5a', ru:0.45, blank:0.25},
+    msinus:{farge:'#cfe8a0', ru:0.35, blank:0.35},
+    aff:{navn:'Lymfekar', farge:'#5fae5c', ru:0.32, blank:0.5},
+    eff:{farge:'#3f8a4f', ru:0.32, blank:0.5},
+    arterie:{navn:'Blodårer', farge:'#c8352c', ru:0.32, blank:0.5},
+    vene:{farge:'#3f62b5', ru:0.32, blank:0.5}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'knute', navn:'Lymfeknuten', fra:[.35, .45, 1]}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Lymfeknuten i mikroskopet', 'mikroskop.html#lymfeknute'], ['Lymfesystemet', 'lymfe.html'], ['Alt om blod og immunforsvar', 'blod-og-immunforsvar.html']],
+  pyntKinds:{mork:{farge:'#1f4f73', ru:.4}},
+  hjem:{mot:[-0.20216, 0.79994, -0.00365], hoyde:0.0481, bredde:0.051, fra:[.35, .45, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

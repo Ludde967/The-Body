@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beinmargen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Beinmargen på nært hold i 3D på norsk: blodstamceller, erytroblastøy, megakaryocytt, sinusoider og beinceller.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet beinmargen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/beinmarg.json</code> og <code>dybde/beinmarg.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'beinmargen.html', data:'beinmarg', prefix:'kroppen-bm-best', farge:'#a8433f', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Beinmargen', latin:'Medulla ossium', sok:'Søk, f.eks. megakaryocytt, stamcelle eller osteoklast',
+  intro:`<p>Alle blodceller starter i den røde beinmargen. De modnes mellom beinbjelkene og slipper ut i blodet gjennom sinusoidene.</p><p>Hos voksne er det mest rød marg i bekkenet, brystbeinet, ribbeina og ryggvirvlene.</p>`,
+  tall:[['200 mrd.', 'røde blodceller lages hvert døgn'], ['120 dager', 'lever en rød blodcelle']],
+  kinds:{bein:{navn:'Bein', farge:'#eadfc4', ru:0.65, blank:0.1},
+    vene:{navn:'Blodårer', farge:'#b0484f', ru:0.4, blank:0.35},
+    kim:{navn:'Stamcelle', farge:'#f2d24a', ru:0.35, blank:0.45},
+    rod:{navn:'Røde forstadier', farge:'#d9584f', ru:0.4, blank:0.35},
+    para:{navn:'Makrofag', farge:'#4fae9a', ru:0.4, blank:0.3},
+    foll:{navn:'Hvite forstadier', farge:'#a9a0dd', ru:0.4, blank:0.35},
+    para2:{navn:'Blodplater', farge:'#c77fc4', ru:0.4, blank:0.35},
+    kim2:{farge:'#e6a9dc', ru:0.4, blank:0.35},
+    fett:{navn:'Fett', farge:'#f3d678', ru:0.3, blank:0.5},
+    epi:{navn:'Beinceller', farge:'#7fb5d9', ru:0.4, blank:0.3},
+    sinus:{farge:'#3f78b0', ru:0.4, blank:0.3}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'marg', navn:'Beinmargen', fra:[.35, .45, 1]}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Blodcellene', 'blodcellene.html'], ['Blodet i mikroskopet', 'mikroskop.html#blod'], ['Alt om blod og immunforsvar', 'blod-og-immunforsvar.html']],
+  pyntKinds:{mork:{farge:'#4a2f6e', ru:.4}},
+  hjem:{mot:[0.30157, 0.80169, -0.00185], hoyde:0.0458, bredde:0.0553, fra:[.35, .45, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>
