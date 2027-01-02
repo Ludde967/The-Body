@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Fordøyelsen i 3D på norsk: svelg, spiserør, magesekk, tynntarm, tykktarm, leverens segmenter, galle og bukspyttkjertel, med tarmtotter, magekjertler og leverlapp på nært hold. Med oppgaver på norsk og latin.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="felles.css?v=95176877">
 <link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=8be97b5c"></script>
 <main></main>
 <footer>
   <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, delt noen av dem opp, tegnet slimhinnefoldene og utsnittene på nært hold selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/mage.json</code> og <code>dybde/mage.bin</code>) deles under CC BY-SA 4.0.</p>
@@ -21,23 +21,35 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
 import { side } from './dybde/motor.js?v=2dba5ec8';
-side({fil:'fordoyelsen.html', data:'mage', prefix:'kroppen-fo-best', farge:'#a5622c', ord:['del', 'deler', 'delen'], fokus:'tone',
-  tittel:'Fordøyelsen', latin:'Systema digestorium', sok:'Søk, f.eks. portneren, segment IV eller parietalcelle',
+side({fil:'fordoyelsen.html',
+  data:'mage',
+  prefix:'kroppen-fo-best',
+  farge:'#a5622c',
+  ord:['del', 'deler', 'delen'],
+  fokus:'tone',
+  tittel:'Hele fordøyelsen',
+  latin:'Systema digestorium',
+  sok:'Søk, f.eks. portneren, segment IV eller appendix',
   intro:`<p>Et rør på rundt åtte meter fra munnen til endetarmen, med leveren, galleblæren og bukspyttkjertelen som hjelpere.</p>
-    <p>Trykk «Åpne magesekken» for å se foldene inni. Velg «Tarmveggen», «Mageveggen» eller «Leverlappen» for å se cellene på nært hold.</p>`,
+    <p>Hvert organ har også sin egen side, der du ser veggen og cellene på nært hold.</p>`,
   tall:[['24–72 t', 'fra munn til do'], ['7–9 l', 'væske gjennom tarmen hver dag']],
-  lenker:[['Matens reise, steg for steg', 'matens-reise.html'], ['Munnen, tungen og tennene', 'munnen.html']],
+  lenker:[['Matens reise, steg for steg', 'matens-reise.html'], ['Alt om fordøyelsen', 'fordoyelsessystemet.html']],
   kinds:{svelg:{navn:'Svelg og spiserør', farge:'#c9746a', ru:.4, blank:.3}, spiseror:{farge:'#b9605a', ru:.4, blank:.3}, mage1:{farge:'#e8a08a', ru:.35, blank:.45}, mage2:{farge:'#dd8a74', ru:.35, blank:.45}, mage3:{navn:'Magesekk', farge:'#d47766', ru:.35, blank:.45}, mage4:{farge:'#e59a6c', ru:.35, blank:.45}, mage5:{farge:'#c25f4f', ru:.35, blank:.45}, folder:{farge:'#c9605c', ru:.28, blank:.7},
     tynn1:{farge:'#e8b07a', ru:.35, blank:.4}, tynn2:{navn:'Tynntarm', farge:'#e59d8f', ru:.35, blank:.4}, tynn3:{farge:'#d9808a', ru:.35, blank:.4}, tykk1:{farge:'#a98a5c', ru:.4, blank:.35}, tykk2:{farge:'#c9a04f', ru:.4, blank:.35}, tykk3:{navn:'Tykktarm', farge:'#c29a70', ru:.4, blank:.35}, tykk4:{farge:'#d4ae84', ru:.4, blank:.35}, tykk5:{farge:'#b07f5f', ru:.4, blank:.35},
     lever1:{navn:'Lever', farge:'#a04a3a', ru:.35, blank:.4}, lever2:{farge:'#b8603f', ru:.35, blank:.4}, lever3:{farge:'#8c3f46', ru:.35, blank:.4}, lever4:{farge:'#c47a4a', ru:.35, blank:.4}, lever5:{farge:'#a8524e', ru:.35, blank:.4}, lever6:{farge:'#7f3a38', ru:.35, blank:.4}, lever7:{farge:'#b56a5a', ru:.35, blank:.4}, lever8:{farge:'#94513a', ru:.35, blank:.4}, galle:{navn:'Galle', farge:'#6f9a44', ru:.3, blank:.5}, galle2:{farge:'#8fb84f', ru:.3, blank:.5}, pank1:{navn:'Bukspyttkjertel', farge:'#e6c06a', ru:.5}, pank2:{farge:'#dcae52', ru:.5}, pank3:{farge:'#efd08a', ru:.5}, gang:{farge:'#f4ecd0', ru:.35},
     epitel:{farge:'#e8a396', ru:.42, blank:.25}, slim:{farge:'#9fd0dc', ru:.25, blank:.6}, arterie:{farge:'#cf3a2f', ru:.35, blank:.4}, lymfe:{farge:'#f0e9b8', ru:.35, blank:.4}, krypt:{farge:'#b56a8a', ru:.45}, sub:{farge:'#ecd0bf', ru:.6}, muskel1:{farge:'#b8504a', ru:.5}, muskel2:{farge:'#9c3f44', ru:.5}, nerve:{farge:'#f4d95a', ru:.4}, serosa:{farge:'#cfe0e6', ru:.2, blank:.7},
     hals:{farge:'#7fb6cf', ru:.35, blank:.3}, parietal:{farge:'#e06a7a', ru:.38, blank:.3}, hoved:{farge:'#7a6fc0', ru:.4, blank:.25}, endokrin:{farge:'#f0b53c', ru:.38, blank:.3}, vene:{farge:'#3f62b5', ru:.35, blank:.4}, portvene:{farge:'#7a5fc0', ru:.35, blank:.4}, sinus:{farge:'#c9485a', ru:.35, blank:.4}, kupffer:{farge:'#4fb5a0', ru:.35, blank:.4}},
   pyntKinds:{taenia:{farge:'#eadbc8', ru:.45}, sub:{farge:'#ecd0bf', ru:.6}},
-  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']], med:d => d.region !== 'munn',
-  regions:[{id:'vei', navn:'Fordøyelseskanalen', fra:[.1, .05, 1]}, {id:'kjertler', navn:'Lever, galle og bukspytt', fra:[.05, -.1, 1]}, {id:'totter', navn:'Tarmveggen nært', alene:true, fra:[.35, .25, 1]}, {id:'vegg', navn:'Mageveggen nært', alene:true, fra:[.3, .15, 1]}, {id:'lapp', navn:'Leverlappen nært', alene:true, fra:[.15, .85, 1]}],
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  med:d => ['vei', 'kjertler'].includes(d.region),
+  regions:[{id:'vei', navn:'Fordøyelseskanalen', fra:[.1, .05, 1]}, {id:'kjertler', navn:'Lever, galle og bukspytt', fra:[.05, -.1, 1]}],
   knapper:[{id:'apen', navn:'Åpne magesekken', paa:false, snitt:'apen', gjelder:b => false}, {id:'lever', navn:'Lever', gjelder:b => b.sub === 'Leverens segmenter'}, {id:'tynn', navn:'Tynntarm', gjelder:b => ['jejunum', 'ileum'].includes(b.base)}, {id:'tykk', navn:'Tykktarm', gjelder:b => b.sub === 'Tykktarmen' || b.kind === 'taenia'}],
   hooks:{region(c, r){ c.toggle(document.getElementById('k-apen'), false); if (r === 'kjertler') for (const k of ['tynn', 'tykk']) c.toggle(document.getElementById('k-' + k), false); }, velg(c, b){ const t = (k, v) => c.toggle(document.getElementById('k-' + k), v); if (!b) return; if (b.base === 'magefolder') t('apen', true); if (b.sub === 'Magesekken' || b.sub === 'Bukspyttkjertelen' || ['gallegangen', 'duodenum'].includes(b.base)) t('lever', false); }, paint(c){ const f = c.byId.get('magefolder'); if (f && !c.pa('apen') && c.valgt !== f && c.Q?.target !== f) f.group.visible = false; }},
-  alt:'Hele systemet', altOppgave:'Hele fordøyelsen', minUtsnitt:.04, gjennom:0, lys:[.3, 1.3, 1.6],
+  alt:'Hele systemet',
+  altOppgave:'Hele fordøyelsen',
+  minUtsnitt:.04,
+  gjennom:0,
+  lys:[.3, 1.3, 1.6],
   hjem:{mot:[0, 1.17, .02], hoyde:.84, bredde:.3, fra:[.12, .05, 1]}});
 </script>
 <script type="module" src="mobil.js?v=33950266"></script>

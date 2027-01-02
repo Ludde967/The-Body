@@ -7,7 +7,7 @@
 <meta name="claude:search" content="En interaktiv 3D-modell av organene i menneskekroppen på norsk: hjernen, munn og hals, hjertet og lungene, fordøyelsesorganene, nyrene og bekkenorganene. Du roterer og zoomer modellen, klikker på et organ for å se norsk og latinsk navn, hva det gjør og hvor det ligger, tar bort lag for å se dypere strukturer og tar oppgaver der du klikker på eller skriver navnet, på norsk eller latin. Ser ut som en anatomisk atlasplansje med vått, realistisk vev på mørk bakgrunn.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="felles.css?v=95176877">
 <style>
 /* VOICE: rolig, klinisk og presis, som et godt anatomiatlas.
    IDEA: samme utstillingsskap som skjelettet og musklene, nå med organene inne i kroppen.
@@ -122,7 +122,7 @@ footer a{color:inherit}
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=8be97b5c"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av organene">
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av organene …</span><div class="bar"><i id="loadBar"></i></div></div>
@@ -174,7 +174,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js?v=e0d63645';
 import { LITE, MotionQuality, buildLods, buildBvhs, inChunks, dampedUpdate } from './rask.js?v=b9e53aea';
 import { hentPakke, pakkUt } from './nett.js?v=d23df4b2';
-import { dybdeside } from './dybde/temaer.js?v=4e6c13fa';
+import { dybdeside } from './dybde/temaer.js?v=074d9bb7';
 import { fotoKnapp } from './foto.js?v=47c57c2b';
 import { studio, organMat as vevMat } from './vev.js?v=c4734233';
 

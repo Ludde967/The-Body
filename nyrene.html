@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nyrene · Kroppens Oppbygning og Funksjon</title>
+<title>Nyrene i 3D · Kroppens Oppbygning og Funksjon</title>
 <meta name="claude:search" content="Nyrene i 3D: nyren åpnet, nefronet fra glomerulus til samlerøret, filteret på nært hold og blæren innenfra.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="felles.css?v=95176877">
 <link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=8be97b5c"></script>
 <main></main>
 <footer>
   <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet snittet av nyren, nefronet, filteret og den åpne blæren selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/nyre.json</code> og <code>dybde/nyre.bin</code>) deles under CC BY-SA 4.0.</p>
@@ -21,8 +21,15 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
 import { side } from './dybde/motor.js?v=2dba5ec8';
-side({fil:'nyrene.html', data:'nyre', prefix:'kroppen-ny-best', farge:'#8f4a2c', ord:['del', 'deler', 'delen'], fokus:'tone',
-  tittel:'Nyrene og urinveiene', latin:'Systema urinarium', sok:'Søk, f.eks. Henles sløyfe, podocytt eller samlerør',
+side({fil:'nyrene.html',
+  data:'nyre',
+  prefix:'kroppen-ny-best',
+  farge:'#8f4a2c',
+  ord:['del', 'deler', 'delen'],
+  fokus:'tone',
+  tittel:'Nyrene',
+  latin:'Renes',
+  sok:'Søk, f.eks. Henles sløyfe, podocytt eller samlerør',
   intro:`<p>Nyrene renser alt blodet mange ganger i døgnet. De filtrerer 180 liter væske og henter tilbake det kroppen vil beholde.</p>
     <p>Velg «Nyren åpnet» for å se barken og margen. Velg «Nefronet» for å følge urinen, og «Filteret» for å se hva som slipper gjennom.</p>`,
   tall:[['180 l', 'filtreres i døgnet'], ['1–2 l', 'blir til urin']],
@@ -31,12 +38,18 @@ side({fil:'nyrene.html', data:'nyre', prefix:'kroppen-ny-best', farge:'#8f4a2c',
     glom:{farge:'#d8362e', ru:.35, blank:.45}, kapsel:{farge:'#e8c9a0', ru:.4, blank:.3}, prox:{farge:'#f0a03c', ru:.4, blank:.3}, ned:{farge:'#5fb3c8', ru:.4, blank:.3}, opp:{farge:'#3f7fc0', ru:.4, blank:.3}, macula:{farge:'#f2e04a', ru:.35, blank:.4}, dist:{farge:'#8a6fd0', ru:.4, blank:.3}, saml:{farge:'#5fae6a', ru:.4, blank:.3}, aff:{farge:'#e8553f', ru:.35, blank:.4}, eff:{farge:'#b03a5c', ru:.35, blank:.4}, vasa:{farge:'#c06a9a', ru:.35, blank:.4},
     endotel:{farge:'#d9705f', ru:.4, blank:.3}, basal:{farge:'#f0e2b4', ru:.5}, podo:{farge:'#6fb58a', ru:.4, blank:.3}, spalte:{farge:'#3f5fb0', ru:.4}, alb:{farge:'#f2c14e', ru:.4, blank:.3}, vann:{farge:'#6fc0ee', ru:.2, blank:.7}, blod:{farge:'#d23c34', ru:.35, blank:.4}, slim:{farge:'#eeb0a4', ru:.3, blank:.55}, trig:{farge:'#f0cf8a', ru:.3, blank:.5}, lukk:{farge:'#a8403c', ru:.45, blank:.25}, lukk2:{farge:'#8f3a6a', ru:.45, blank:.25}},
   pyntKinds:{pbark:{farge:'#c98a66', ru:.8, op:.3}, pmarg:{farge:'#8f3038', ru:.8, op:.35}},
-  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']], bein:{op:.13, modus:'svak', med:b => /^(l[1-5]|t1[12]|ribbein-1[12]-.|hoftebein-.|korsbein|halebein)$/.test(b.id || '')},
-  regions:[{id:'urin', navn:'Nyrer og urinveier', fra:[.1, .05, 1]}, {id:'snitt', navn:'Nyren åpnet', alene:true, fra:[.32, .05, 1]}, {id:'nefron', navn:'Nefronet nært', alene:true, fra:[.12, .08, 1]}, {id:'filter', navn:'Filteret nært', alene:true, fra:[.22, .2, 1]}, {id:'blaere', navn:'Blæren åpnet', alene:true, fra:[.1, .55, 1]}],
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  bein:{op:.13, modus:'svak', med:b => /^(l[1-5]|t1[12]|ribbein-1[12]-.|hoftebein-.|korsbein|halebein)$/.test(b.id || '')},
+  regions:[{id:'urin', navn:'Nyrer og urinveier', fra:[.1, .05, 1]}, {id:'snitt', navn:'Nyren åpnet', alene:true, fra:[.32, .05, 1]}, {id:'nefron', navn:'Nefronet nært', alene:true, fra:[.12, .08, 1]}, {id:'filter', navn:'Filteret nært', alene:true, fra:[.22, .2, 1]}],
   knapper:[{id:'arer', navn:'Blodårer', gjelder:b => ['Blodårene'].includes(b.sub) || ['arterier-i-nyren', 'vener-i-nyren'].includes(b.base)}, {id:'skj', navn:'Skjelett', gjelder:b => !!b.bein}],
   hooks:{region(c, r){ c.toggle(document.getElementById('k-skj'), !r || r === 'urin'); }, velg(c, b){ if (b && b.region !== 'urin') c.toggle(document.getElementById('k-skj'), false); }},
-  alt:'Hele systemet', minUtsnitt:.03, gjennom:0, lys:[.3, 1.3, 1.6], lenker:[['Slik virker nyrene', 'leksjon.html?l=nyrer'], ['Binyrene og hormonene', 'hormoner.html'], ['Blodprøver', 'blodprover.html']],
-  hjem:{mot:[0, .965, 0], hoyde:.52, bredde:.34, fra:[.12, .05, 1]}});
+  alt:'Hele systemet',
+  minUtsnitt:.03,
+  gjennom:0,
+  lys:[.3, 1.3, 1.6],
+  lenker:[['Urinblæren', 'urinblaeren.html'], ['Slik virker nyrene', 'leksjon.html?l=nyrer'], ['Binyrene', 'binyrene.html'], ['Blodprøver', 'blodprover.html']],
+  hjem:{mot:[0, .965, 0], hoyde:.52, bredde:.34, fra:[.12, .05, 1]},
+  med:d => d.region !== 'blaere'});
 </script>
 <script type="module" src="mobil.js?v=33950266"></script>
 </body>

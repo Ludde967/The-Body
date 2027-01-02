@@ -115,7 +115,9 @@ footer p{margin:0 0 4px;max-width:110ch}
   .meny-alt section:last-child{border:0}
   .meny-alt section>a{display:flex;align-items:center;min-height:44px;font:500 23px/1.2 var(--tittel);text-decoration:none}
   .meny-alt div{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px}
-  .meny-alt section p{margin:10px 0 2px;font-size:14px;font-weight:600;color:var(--mute)}
+  .meny-alt summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+  .meny-alt summary::before{content:'›';width:18px;transition:transform .15s}
+  .meny-alt details[open]>summary::before{transform:rotate(90deg) translateY(4px)}
   .meny-alt div a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px;text-decoration:none}
   .meny-alt div a.her{background:var(--ink);border-color:var(--ink);color:#fff}
 }

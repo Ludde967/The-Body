@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testikkelen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Testikkelen åpnet i 3D på norsk: sædkanalene, rete testis, bitestikkelen og cellene i sædkanalen.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet den åpne livmoren, eggstokken, testikkelen, sædkanalen og prostata på tvers selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/kjonn.json</code> og <code>dybde/kjonn.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'testikkelen.html',
+  data:'kjonn',
+  prefix:'kroppen-te-best',
+  farge:'#a8703a',
+  ord:['del', 'deler', 'delen'],
+  fokus:'tone',
+  tittel:'Testikkelen',
+  latin:'Testis',
+  sok:'Søk, f.eks. sertolicelle, rete testis eller leydigcelle',
+  intro:`<p>Den ene siden av kapselen er tatt bort. Velg «Sædkanalen på tvers» for å se hvordan sædcellene lages.</p>`,
+  tall:[['250', 'små rom i hver testikkel'], ['74', 'dager å lage en sædcelle']],
+  kinds:{livmor:{navn:'Kvinne', farge:'#d9808a', ru:.4, blank:.35}, hals:{farge:'#c0607a', ru:.4, blank:.35}, egg:{farge:'#f0d0b0', ru:.4, blank:.35}, leder:{farge:'#ee9a8a', ru:.4, blank:.35}, band:{farge:'#e8dcc4', ru:.5}, band2:{farge:'#c8b48a', ru:.5}, skjede:{farge:'#c87a90', ru:.4, blank:.3},
+    test:{navn:'Mann', farge:'#e0c4b0', ru:.4, blank:.35}, bit:{farge:'#d8a06a', ru:.4, blank:.3}, sled:{farge:'#5fb3a8', ru:.4, blank:.3}, sbl:{farge:'#e8c26a', ru:.4, blank:.3}, spr:{farge:'#7fd0a0', ru:.4, blank:.3}, pro:{farge:'#b8705a', ru:.4, blank:.35}, ror:{farge:'#f0e2b4', ru:.4, blank:.3}, svamp:{farge:'#b9707a', ru:.42, blank:.3},
+    endo:{farge:'#e86a72', ru:.35, blank:.5}, myo:{farge:'#d99a86', ru:.45, blank:.25}, peri:{farge:'#cfe0e6', ru:.2, blank:.7}, hule:{farge:'#7a2f3c', ru:.4, blank:.4}, kanal:{farge:'#f0b0a8', ru:.35, blank:.5}, led1:{farge:'#e8b07a', ru:.4, blank:.35}, led2:{farge:'#ee9a8a', ru:.4, blank:.35}, led3:{farge:'#f0b8c8', ru:.4, blank:.35}, latum:{farge:'#e8d4cc', ru:.4, op:.32},
+    strom:{farge:'#e6c2b0', ru:.45, blank:.2}, f1:{farge:'#b9a3e0', ru:.4, blank:.3}, f2:{farge:'#8fa4e0', ru:.4, blank:.3}, f3:{farge:'#6fb7d8', ru:.4, blank:.3}, f4:{farge:'#7fd0b0', ru:.4, blank:.3}, f5:{farge:'#f0a04a', ru:.4, blank:.3}, oo:{farge:'#fff0b0', ru:.3, blank:.5}, gul:{farge:'#f2c030', ru:.4, blank:.35}, hvit:{farge:'#f4f0e8', ru:.45}, margen:{farge:'#c0504a', ru:.4, blank:.35},
+    kaps:{farge:'#eef0ee', ru:.4, blank:.35}, tub:{farge:'#eab48a', ru:.42, blank:.3}, sept:{farge:'#f4f0e0', ru:.5}, rete:{farge:'#8f6fd0', ru:.4, blank:.3}, eff:{farge:'#5fa8d8', ru:.4, blank:.3}, arter:{farge:'#cf3a2f', ru:.35, blank:.4}, vegg:{farge:'#e8dcc4', ru:.5}, sert:{farge:'#7fc28a', ru:.42, blank:.25}, s1:{farge:'#7a5fc0', ru:.4, blank:.3}, s2:{farge:'#e86a9a', ru:.4, blank:.3}, s3:{farge:'#f2c14e', ru:.4, blank:.3}, s4:{farge:'#5fc0e8', ru:.35, blank:.4}, leyd:{farge:'#f0904a', ru:.4, blank:.3},
+    pz:{farge:'#e0a890', ru:.45, blank:.2}, cz:{farge:'#8fb7dd', ru:.45, blank:.2}, tz:{farge:'#f0c86a', ru:.45, blank:.2}, afs:{farge:'#a8503c', ru:.45, blank:.25}, nerv:{farge:'#f4d95a', ru:.4}},
+  pyntKinds:{blare:{farge:'#d9b8a0', ru:.5, op:.18}, tarm:{farge:'#b89878', ru:.5, op:.18}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'testikkel', navn:'Delene', fra:[.1, .08, 1]}, {id:'saedkanal', navn:'Sædkanalen på tvers', alene:true, fra:[.22, .22, 1]}],
+  alt:'Oversikt',
+  altOppgave:'Alt',
+  minUtsnitt:.03,
+  gjennom:0,
+  lys:[.3, 1.3, 1.6],
+  lenker:[['Mannens organer', 'mannens-organer.html'], ['Testikkelen i mikroskopet', 'mikroskop.html#testikkel']],
+  hjem:{mot:[.0533, .806, -.0039], hoyde:.0614, bredde:.0332, fra:[.1, .08, 1]},
+  med:d => ['testikkel', 'saedkanal'].includes(d.region),
+  naer:.002,
+  minAvstand:.01});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>
