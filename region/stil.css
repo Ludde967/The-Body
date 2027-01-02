@@ -1,0 +1,26 @@
+/* Tillegg for regionsidene. Resten av stilen kommer fra dybde/stil.css (oppgavene) og kropp.css. */
+.lapper{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lapper svg{position:absolute;inset:0;width:100%;height:100%}
+.lapper line{stroke-width:1.2;opacity:.85}
+.lapper circle{stroke:#10161a;stroke-width:1.5}
+.lapper button{position:absolute;left:0;top:0;pointer-events:auto;max-width:210px;border:1px solid var(--f);border-radius:7px;background:rgba(13,18,22,.86);color:#f4efe2;padding:4px 9px;font-size:13px;line-height:1.25;text-align:left;cursor:pointer}
+.lapper button.kant{border-style:dashed;color:#c9cdd0}
+.lapper button:hover{background:#20282d;color:#fff}
+.stage.sted #fader,.stage.sted #sexSel,.stage.sted #lag{display:none}
+.stage.quizzing #fader,.stage.quizzing .tools,.stage.quizzing .regions{display:none}
+.info{max-height:none;flex:0 0 auto}
+aside{overflow-y:auto}
+.list{overflow:visible}
+.hva{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.steder{display:grid;gap:6px;margin:6px 0 4px}
+.steder button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer;font-size:15px;line-height:1.35}
+.steder button:hover{border-color:var(--acc)}
+.steder i{font-family:"Source Serif 4",Georgia,serif;color:var(--mute);margin-left:4px}
+.steder span{display:block;color:var(--mute);font-size:14px}
+.sporsmal details{border-bottom:1px solid var(--line)}
+.sporsmal summary{cursor:pointer;padding:10px 0;min-height:44px;font-size:15px;font-weight:550}
+.sporsmal p{font-size:15px;margin:0 0 12px}
+.klinikk{margin:12px 0 4px;padding:11px 13px;border-left:3px solid var(--acc);background:var(--card);border-radius:0 10px 10px 0;font-size:15px}
+.klinikk p{margin:2px 0 0}
+.brikker button{display:inline-flex;align-items:center;gap:7px;text-align:left}
+@media(max-width:860px){aside{overflow:visible}.lapper button{max-width:32vw;font-size:11.5px;padding:3px 6px;border-radius:6px}}

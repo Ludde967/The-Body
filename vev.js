@@ -285,15 +285,16 @@ export function organMat(vev, lite = {value: 0}, ekstra = {}, krok = {}){
 }
 
 /** Muskler med fibre i den retningen de går i kroppen (fx, fy, fz) og hvite sener (sec). Brukes av den samlede kroppen. */
-export function muskelMat(lite = {value: 0}){
+/** uLos (0–1) letter den innbakte skyggen når en dyp muskel er frilagt. */
+export function muskelMat(lite = {value: 0}, los = {value: 0}){
   const m = new THREE.MeshStandardMaterial({color: '#fff', roughness: .46});
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, STOY_U); sh.uniforms.uLite = lite;
+    Object.assign(sh.uniforms, STOY_U); sh.uniforms.uLite = lite; sh.uniforms.uLos = los;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, sec, fx, fy, fz, tverr; varying vec3 vObj, vFib; varying float vAo, vSec, vTv;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao; vSec = sec; vTv = tverr; vFib = (vec3(fx, fy, fz)*255.0 - 127.0)/127.0;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj, vFib; varying float vAo, vSec, vTv; uniform float uLite; float hB = 0.0, senev = 0.0;' + STOY)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj, vFib; varying float vAo, vSec, vTv; uniform float uLite, uLos; float hB = 0.0, senev = 0.0;' + STOY)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        float ao = clamp(vAo*1.02, 0.0, 1.0), px = max(length(fwidth(vObj))*.5, fwidth(vTv)); float langs = dot(vObj, normalize(vFib + vec3(1e-4))); senev = smoothstep(.25, .75, vSec);
+        float ao = mix(clamp(vAo*1.02, 0.0, 1.0), 1.0, uLos), px = max(length(fwidth(vObj))*.5, fwidth(vTv)); float langs = dot(vObj, normalize(vFib + vec3(1e-4))); senev = smoothstep(.25, .75, vSec);
         float s = 0.0, w = 0.0;
         for (int k = 0; k < 4; k++){ float f = k == 0 ? 150.0 : k == 1 ? 480.0 : k == 2 ? 1050.0 : 2300.0; if (k == 3 && uLite > .5) break;
           float g = (1.0 - smoothstep(.3, 1.1, px*f))*(k == 0 ? .3 : 1.0); s += g*(vn(vec3((vTv + (vn(vObj*70.0) - .5)*.0005)*f, langs*f*.03, float(k)*7.0)) - .5); w += g; }
@@ -305,7 +306,7 @@ export function muskelMat(lite = {value: 0}){
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = bumpN(-vViewPosition, normal, vec2(dFdx(hB), dFdy(hB)), faceDirection);')
       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= mix(.4,1.0,ao); reflectedLight.indirectSpecular *= ao*ao; reflectedLight.directSpecular *= mix(.3,1.0,ao);');
   };
-  m.customProgramCacheKey = () => 'muskel-v4';
+  m.customProgramCacheKey = () => 'muskel-v5';
   return m;
 }
 

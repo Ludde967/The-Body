@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kroppen region for region · Kroppens Oppbygning og Funksjon</title>
+<meta name="description" content="Velg et område av kroppen, som armen, halsen eller bekkenet, og se bein, muskler, nerver og årer der samlet i 3D.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<style>
+.forklar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px clamp(28px,5vw,72px);align-items:center;margin:0 0 48px}
+.forklar h2{margin:0 0 12px;font:500 32px/1.15 var(--tittel);letter-spacing:-.01em}
+.forklar p{margin:0 0 12px;max-width:56ch;font-size:17px}
+.forklar ol{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}
+.forklar li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;max-width:56ch}
+.forklar li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--petrol);color:var(--bein);display:grid;place-content:center;font-weight:650;font-size:15px}
+.kropp{position:relative;border-radius:18px;background:radial-gradient(70% 60% at 50% 40%,var(--lys),var(--dyp));aspect-ratio:380/560;overflow:hidden}
+.kropp img{position:absolute;inset:0;width:100%;height:100%}
+.kropp a{position:absolute;display:flex;align-items:center;min-height:44px;margin-top:-22px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.kropp a span{padding:6px 12px;border-radius:999px;background:rgba(4,30,34,.82);border:1px solid rgba(244,234,216,.45)}
+.kropp a::before{content:"";width:var(--l);height:1.5px;background:var(--bein);order:1}
+.kropp a::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--korall);order:2}
+.kropp a.h::before{order:-1}.kropp a.h::after{order:-2}
+.kropp a.bak{left:14px;bottom:10px;margin:0}.kropp a.bak::before,.kropp a.bak::after{display:none}
+.kropp a:hover span{background:var(--bein);color:var(--dyp)}
+@media(max-width:800px){.forklar{grid-template-columns:minmax(0,1fr)}.kropp{width:min(100%,380px);margin:0 auto}}
+</style>
+</head>
+<body>
+<script src="meny.js?v=5bb63528"></script>
+<main class="side">
+  <div class="sidehode">
+    <h1>Kroppen region for region</h1>
+    <p>Velg ett område, og se alt som ligger der samlet: bein, muskler, nerver og årer.</p>
+  </div>
+  <section class="forklar">
+    <div>
+      <h2>Hva er en region?</h2>
+      <p>En region er ett område av kroppen, for eksempel armen. På de andre sidene ser du én ting om gangen, som alle musklene i hele kroppen. Her ser du hvordan alt ligger ved siden av hverandre på samme sted.</p>
+      <p>Det er slik en lege må tenke: Hva kan være skadet når det gjør vondt akkurat her?</p>
+      <ol>
+        <li>Trykk på et område i figuren, eller velg en mappe under.</li>
+        <li>Dra i faderen for å gå fra huden og inn til beina.</li>
+        <li>Gå til kjente steder, som armhulen eller karpaltunnelen, og se hva som ligger der.</li>
+        <li>Test deg selv på det som er i regionen.</li>
+      </ol>
+    </div>
+    <div class="kropp"><img src="bilder/region-kropp.webp" width="760" height="1120" alt="Kroppen sett forfra, halvt skjelett og halvt muskler">
+      <a class="h" href="hodet.html" style="left:51.9%;top:9.0%;--l:30px"><span>Hodet</span></a>
+      <a class="v" href="halsen.html" style="right:51.1%;top:18.0%;--l:46px"><span>Halsen</span></a>
+      <a class="h" href="brystkassen.html" style="left:53.5%;top:27.0%;--l:30px"><span>Brystkassen</span></a>
+      <a class="v" href="buken.html" style="right:53.5%;top:37.1%;--l:46px"><span>Buken</span></a>
+      <a class="h" href="armen.html" style="left:67.1%;top:38.6%;--l:14px"><span>Armen</span></a>
+      <a class="v" href="bekkenet.html" style="right:55.0%;top:46.6%;--l:46px"><span>Bekkenet</span></a>
+      <a class="h" href="beinet.html" style="left:56.6%;top:66.1%;--l:30px"><span>Beinet</span></a>
+      <a class="v bak" href="ryggen.html"><span>Ryggen, på baksiden</span></a>
+    </div>
+  </section>
+  <h2 class="overskrift">Velg region</h2>
+  <div class="mapper" data-mapper="regioner"></div>
+</main>
+<footer><p>3D-modellene og bildene av dem er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) og BodyParts3D, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Til læring, ikke klinisk bruk.</p></footer>
+</body>
+</html>

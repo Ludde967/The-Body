@@ -6,6 +6,7 @@
    - Modell: {id, navn, c, fil, liste, side, felt:[[etikett, nøkkel], …]} der hvert element har id, no, la og gjerne alt, sub og geo.
      Siden må kunne åpne «side#id» (med -h/-v når elementet finnes på begge sider).
    - Leksjon: {id:'fysiologi', navn, c, leksjon:'leksjoner/….json', side} der siden kan åpne «side#k» + kapittel-id. */
+import { REGIONER } from './region/regioner.js?v=077c5620';
 import { TEMAER, felt as temaFelt, mine } from './dybde/temaer.js?v=6dd0b21f';
 const KILDER = [
   {id:'skjelett', navn:'Skjelett', c:'#1d9a8c', fil:'bones.json?v=4', liste:'bones', side:'skjelett.html', bein:true},
@@ -15,6 +16,7 @@ const KILDER = [
   {id:'nerver', navn:'Nerver', c:'#5b7f2b', fil:'nerves.json?v=1', liste:'nerves', side:'nerver.html', felt:[['Hva den gjør', 'f'], ['Muskler', 'm'], ['Følelse', 's'], ['Utspring', 'u'], ['Forløp', 'p'], ['Verdt å vite', 'x']]},
   ...TEMAER.map(t => ({id:t.id, navn:t.navn, c:t.c, fil:`dybde/${t.data}.json`, liste:'deler', med:mine(t), side:t.id + '.html', felt:temaFelt(t)})),
   {id:'mikroskop', navn:'Mikroskop', c:'#8a4fb0', fil:'mikroskop.json', liste:'snitt', side:'mikroskop.html', felt:[['Hva du ser', 'kort'], ['Kjennes igjen på', 'kjenn'], ['Forklaring', 'f']]},
+  {id:'regioner', navn:'Regioner', c:'#7a5aa8', regioner:REGIONER},
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/hjertesyklus.json', side:'leksjon.html?l=hjertesyklus'},
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/lunger.json', side:'leksjon.html?l=lunger'},
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/nyrer.json', side:'leksjon.html?l=nyrer'},
@@ -24,6 +26,7 @@ const SIDER = [
   ['Skjelettet i 3D', 'skjelett.html', 'bein knokler anatomi utforsk'], ['Oppgaver om skjelettet', 'skjelett.html#oppgaver', 'quiz test bein'],
   ['Musklene i 3D', 'muskler.html', 'anatomi utforsk'], ['Oppgaver om musklene', 'muskler.html#oppgaver', 'quiz test'],
   ['Hele kroppen i 3D', 'kropp.html', 'anatomi samlet kropp lag skjelett muskler organer årer nerver utforsk'],
+  ['Kroppen region for region', 'regioner.html', 'anatomi topografisk eksamen samlet'], ...REGIONER.map(r => ['Oppgaver: ' + r.navn, r.fil + '#oppgaver', 'quiz test region']),
   ['Organene i 3D', 'organer.html', 'anatomi utforsk'], ['Oppgaver om organene', 'organer.html#oppgaver', 'quiz test'],
   ['Organer', 'organene.html', 'oversikt dybde nært hold'], ['Sanseorganer', 'sanser.html', 'øye øre nese tunge hud'], ['Alt om fordøyelsen', 'fordoyelsessystemet.html', 'mage tarm lever'], ['Hjerte og lunger', 'hjerte-og-lunger.html', ''], ['Hjernen og nervesystemet', 'nervesystemet.html', 'nervesystemet sentralnervesystemet'], ['Nyrer og urinveier', 'urinveiene.html', ''], ['Hormonkjertler', 'hormonsystemet.html', 'endokrinologi'], ['Kjønnsorganer', 'kjonnsorganer.html', ''], ['Blod og immunforsvar', 'blod-og-immunforsvar.html', 'lymfe'], ['Matens reise', 'matens-reise.html', 'fordøyelsen mat avføring svelging peristaltikk animasjon'],
   ...TEMAER.flatMap(t => [[t.navn + ' i 3D', t.id + '.html', 'anatomi dybde utforsk ' + t.omr.map(o => o[1]).join(' ')], ['Oppgaver: ' + t.navn, t.id + '.html#oppgaver', 'quiz test']]),
@@ -87,6 +90,7 @@ function post(fag, no, la, lenke, sted, alt, felt){
     tekst:norm([sted, ...felt.map(f => f[1])].join(' '))};
 }
 async function lesKilde(k){
+  if (k.regioner) return k.regioner.flatMap(r => [post(k.id, r.navn, r.la, r.fil, 'Region', [], [['', r.om]]), ...r.steder.map(s => post(k.id, s.navn, s.la, `${r.fil}#${s.id}`, `Sted i ${r.navn.toLowerCase()}`, [], [['', s.om], ...s.fakta, ['Hos pasienten', s.klinikk]]))]);
   if (k.leksjon){
     const l = await hent(k.leksjon);
     return l.parts.flatMap(p => p.ch.map(c => post(k.id, c.title, '', `${k.side}#k${c.id}`, `${l.title} · ${p.n}`, [], c.text.map(t => ['', t]))));

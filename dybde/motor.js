@@ -11,7 +11,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz, isolerer, kanPeke, svarUtsnitt } from '../oppgaver.js?v=e0d63645';
 import { MotionQuality, buildLods, buildBvhs, dampedUpdate, LITE, ledig } from '../rask.js?v=59ab94e8';
 import { hentPakke, pakkUt, finere } from '../nett.js?v=c7177ef0';
-import { studio, beinMat, flateMat, organMat, PYNT } from '../vev.js?v=e26e5b36';
+import { studio, beinMat, flateMat, organMat, PYNT } from '../vev.js?v=66fa9208';
 import { zoomerFor } from './zoomer.js?v=4086a51e';
 import { vevFor, ALLTID_KODE, KODE_PAA } from './vevkart.js?v=0bc9fded';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;

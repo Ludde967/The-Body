@@ -71,5 +71,16 @@
  "beinmargen": {"side": "beinmargen.html", "zoom": 1.1},
  "blodcellene": {"side": "blodcellene.html", "zoom": 1.1},
  "beinvevet": {"side": "beinvevet.html", "zoom": 1.1},
- "muskelfiberen": {"side": "muskelfiberen.html", "zoom": 1.05, "gjor": "document.querySelector('[data-r=sarkomer]').click()"}
+ "muskelfiberen": {"side": "muskelfiberen.html", "zoom": 1.05, "gjor": "document.querySelector('[data-r=sarkomer]').click()"},
+ "region-hodet": {"side": "hodet.html", "gjor": "const k=window.__kropp;k.settDyp(1,true)"},
+ "region-halsen": {"side": "halsen.html", "gjor": "const k=window.__kropp;k.settDyp(2,true)"},
+ "region-armen": {"side": "armen.html", "gjor": "const k=window.__kropp;k.visSted('armhulen')", "zoom": 1.0},
+ "region-brystkassen": {"side": "brystkassen.html", "gjor": "const k=window.__kropp;k.visSted('midtre-mediastinum')", "zoom": 0.95},
+ "region-buken": {"side": "buken.html", "gjor": "const k=window.__kropp;k.visSted('bak-bukhinnen')", "zoom": 0.95},
+ "region-ryggen": {"side": "ryggen.html", "gjor": "const k=window.__kropp;k.settDyp(1,true)", "zoom": 1.5},
+ "region-bekkenet": {"side": "bekkenet.html", "gjor": "const k=window.__kropp;k.visSted('bak-i-bekkenet')", "zoom": 0.9},
+ "region-beinet": {"side": "beinet.html", "gjor": "const k=window.__kropp;k.visSted('knehasen')", "zoom": 0.95},
+ "region-kropp-hud": {"side": "kropp.html", "b": 760, "h": 1120, "mot": [0, 0.855, 0], "fra": [0, 0, 1], "avstand": 3.3, "gjor": "const k=window.__kropp;k.scene.traverse(o=>{if(o.geometry?.type==='CircleGeometry')o.visible=false});k.settDyp(0,true)"},
+ "region-kropp-muskler": {"side": "kropp.html", "b": 760, "h": 1120, "mot": [0, 0.855, 0], "fra": [0, 0, 1], "avstand": 3.3, "gjor": "const k=window.__kropp;k.scene.traverse(o=>{if(o.geometry?.type==='CircleGeometry')o.visible=false});k.paa.organer=k.paa.nerver=k.paa.aarer=false;k.settDyp(1,true);k.vis();k.scene.traverse(o=>{if(o.geometry?.type==='CircleGeometry')o.visible=false})"},
+ "region-kropp-skjelett": {"side": "kropp.html", "b": 760, "h": 1120, "mot": [0, 0.855, 0], "fra": [0, 0, 1], "avstand": 3.3, "gjor": "const k=window.__kropp;k.scene.traverse(o=>{if(o.geometry?.type==='CircleGeometry')o.visible=false});k.paa.organer=k.paa.nerver=k.paa.aarer=false;k.settDyp(3,true);k.vis();k.scene.traverse(o=>{if(o.geometry?.type==='CircleGeometry')o.visible=false})"}
 }

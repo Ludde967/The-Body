@@ -1,7 +1,7 @@
 /* Matens reise: en styrt 3D-animasjon fra munnen til endetarmen. Modellen og veien kommer fra dybde/mage.json (ekstra.vei), visningen fra dybde/motor.js.
    Maten tegnes som mange små klumper som følger veien. Tarmen buler ut der maten er, og snører seg sammen bak den. */
 import * as THREE from 'three';
-import { side } from './motor.js?v=f9f322d2';
+import { side } from './motor.js?v=7e4c0941';
 
 const STEG = [
   {id:'munn', navn:'Munnen', la:'Cavitas oris', fra:'munn', til:.55, tid:'Under ett minutt', vis:['munn'], kam:{d:.3, v:[1, .18, .75], opp:0}, mat:'Brødskive med ost og en tomat',
