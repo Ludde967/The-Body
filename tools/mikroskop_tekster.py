@@ -8,7 +8,7 @@ MAPPER=[
 ('urin','Nyrene og urinveiene','Systema urinarium','Der blodet filtreres, og veien urinen tar ut.','nyrebark'),
 ('hormon','Hormonkjertlene','Glandulae endocrinae','Kjertler som slipper hormoner rett i blodet.','skjoldbrusk'),
 ('immun','Lymfe og immunforsvar','Systema lymphoideum','Organene der immuncellene modnes og møter smitte.','lymfeknute'),
-('nerve','Nervesystemet','Systema nervosum','Lillehjernen og ryggmargen.','lillehjerne'),
+('nerve','Nervesystemet','Systema nervosum','Hjernebarken, lillehjernen, ryggmargen og nervene ut i kroppen.','lillehjerne'),
 ('kjonn','Kjønnsorganene og morkaken','Systemata genitalia','Der kjønnscellene lages, og der fosteret får næring.','morkake')]
 LES=[('Fargene','De fleste snitt er farget med hematoksylin og eosin (HE). Hematoksylin farger cellekjernene blålilla. Eosin farger cytoplasma, muskel og kollagen rosa.'),
 ('Start med oversikten','Se først på hele bildet. Finn overflaten, hulrommene og lagene før du zoomer inn på cellene.'),
@@ -49,7 +49,7 @@ T=[
 ('thymus','immun','Thymus','Thymus','Mørk bark og lys marg i små lapper.','Her modnes T-cellene. De som angriper kroppens egne celler, blir fjernet. Thymus er størst hos barn og blir gradvis erstattet av fett.','lapper med mørk bark og lys marg. Hassalls legemer i margen er sikre kjennetegn.'),
 ('mandel','immun','Ganemandelen','Tonsilla palatina','Lymfevev rett under epitelet i svelget.','Mandelen fanger opp smitte fra mat og luft. Dype krypter gjør overflaten stor, og folliklene under inneholder B-celler.','tettpakkede lymfocytter. I liten forstørrelse ser du også plateepitel med dype krypter.'),
 ('lillehjerne','nerve','Lillehjernen','Cerebellum','Tre tydelige lag med store Purkinjeceller mellom.','Lillehjernen samordner bevegelser og balanse. Purkinjecellene er de eneste som sender signaler ut fra barken, og de demper cellene de når.','et lyst lag ytterst, et tett, mørkt kornlag under, og én rad store celler på grensen.'),
-('hjernebark','nerve','Hjernebarken','Cortex cerebri','Nerveceller og støtteceller i grå substans.','Pyramidecellene er de store nervecellene i hjernebarken og sender signaler videre. Rundt dem ligger gliaceller som støtter, gir næring og isolerer.','spredte, store nerveceller med trekantet form i et trådete, lyst nettverk.'),
+('hjernebark','nerve','Hjernebarken','Cortex cerebri','Nerveceller og støtteceller i grå substans.','Pyramidecellene er de store nervecellene i hjernebarken og sender signaler videre. Rundt dem ligger gliaceller som støtter, gir næring og isolerer.','et lyst lag ytterst med få celler, og under det mange nerveceller, flere av dem trekantede.'),
 ('ryggmarg','nerve','Ryggmargen','Medulla spinalis','Grå substans som en sommerfugl, med hvit substans rundt.','Den grå substansen inneholder nervecellene. Motoriske celler ligger i forhornet, og sensoriske signaler kommer inn i bakhornet. Den hvite substansen er nervebanene opp og ned.','en sommerfugl eller H i midten av et rundt tverrsnitt.'),
 ('nerve','nerve','Perifer nerve','Nervus periphericus','Bunter av nervefibre pakket i bindevev.','Nervefibrene ligger i bunter. Hver fiber har endonevrium rundt, hver bunt har perinevrium, og hele nerven har epinevrium. Myelinet rundt fibrene gjør at signalet går raskt.','runde bunter med små ringer, der hver ring er en nervefiber.'),
 ('testikkel','kjonn','Testikkelen','Testis','Rør der sædcellene lages.','Sædcellene dannes fra ytterkanten og inn mot midten av rørene. Sertolicellene støtter dem. Leydigcellene mellom rørene lager testosteron.','tette, runde rør med mange lag celler, og små grupper av celler mellom rørene.'),
@@ -224,6 +224,20 @@ BILDE = {
   (.480,.265,'Livmorkjertel','Glandula uterina','Rørformet kjertel som vokser når østrogenet øker.'),
   (.330,.480,'Stroma','Stroma endometrii','Bindevev med mange celler mellom kjertlene.'),
   (.610,.315,'Blod','Sanguis','Røde blodceller fra årene i slimhinnen.')]),
+'hjernebark': dict(fil='Visual cortex - intermed mag.jpg', farging='Synsbarken fra menneske, fra overflaten øverst til hvit substans nederst. Farget med Luxol fast blue, som gjør myelin blått.', merker=[
+  (.860,.020,'Hjernehinne','Pia mater et arachnoidea','Tynne hinner med blodårer over barken.'),
+  (.600,.140,'Molekylærlaget','Lamina molecularis','Det ytterste laget. Få celler, mest nervetråder.'),
+  (.863,.477,'Pyramidecelle','Neuron pyramidale','Trekantet nervecelle med spissen mot overflaten.'),
+  (.525,.420,'Blodåre','Vas sanguineum','Går fra overflaten og ned i barken. Det hvite rommet rundt er trolig blitt større da snittet ble laget.'),
+  (.517,.780,'Nervefibre','Neurofibrae','Blå bunter med myelin på vei gjennom barken.'),
+  (.400,.975,'Hvit substans','Substantia alba','Tett med myeliniserte nervefibre under barken.')]),
+'nerve': dict(fil='1319B Nerve Mag.jpg', av='OpenStax og Regents of University of Michigan Medical School', utsnitt=(.0085,.018,.655,.775), farging='Nerve i tverrsnitt. Deler av tre bunter er med, og det lyse området mellom dem er bindevev.', merker=[
+  (.250,.850,'Nervebunt','Fasciculus','Mange nervefibre samlet i én bunt.'),
+  (.625,.600,'Perinevrium','Perineurium','Tett, tynt lag rundt hver bunt.'),
+  (.380,.200,'Epinevrium','Epineurium','Løst bindevev som holder buntene sammen.'),
+  (.943,.760,'Nervefiber','Neurofibra','Aksonet ligger i midten. Den lyse ringen rundt er der myelinet var.'),
+  (.872,.485,'Endonevrium','Endoneurium','Tynt bindevev mellom de enkelte nervefibrene.'),
+  (.300,.430,'Liten blodåre','Vas nervorum','Gir næring til nerven.')]),
 'ryggmarg': dict(fil='Spinal cord (254 22) Mammal; cross-section.jpg', farging='Ryggmarg fra pattedyr. Bildet viser omtrent halve tverrsnittet. De lyse sprekkene oppsto da snittet ble laget.', merker=[
   (.360,.660,'Grå substans','Substantia grisea','Her ligger nervecellene og koblingene mellom dem.'),
   (.700,.450,'Hvit substans','Substantia alba','Nervebaner på vei opp og ned. Hullete fordi myelinet er løst ut.'),
