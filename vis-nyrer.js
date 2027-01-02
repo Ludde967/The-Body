@@ -2,7 +2,7 @@
    en dråpe filtrat, og tre diagrammer: nefron (osmolalitet og volum langs nefronet, kan dras), filtrasjon (kreftene
    i glomerulus) og raas (renin–angiotensin–aldosteron trinn for trinn). */
 import * as THREE from 'three';
-import { Organ3D } from './organ3d.js?v=26724744';
+import { Organ3D } from './organ3d.js?v=f36693cf';
 import { makeChart, sm, lerp, fmt, svgEl, scene2d } from './vis-felles.js?v=0b3d4fed';
 
 /* ---------- Modellen: en dråpe filtrat gjennom nefronet på 10 tidsenheter ---------- */

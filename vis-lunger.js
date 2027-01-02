@@ -1,7 +1,7 @@
 /* Bildet til leksjonen om lungene: 3D-lunger som puster (mellomgulvet senkes, brystkassen utvides),
    et tegnet nærbilde av alveolen med gassutveksling, og fire diagrammer som styres av samme klokke:
    pust (én pust på 5 s), volum (spirogram), gass (blodet gjennom kapillæren) og o2 (dissosiasjonskurven). */
-import { Organ3D } from './organ3d.js?v=26724744';
+import { Organ3D } from './organ3d.js?v=f36693cf';
 import { makeChart, sm, lerp, fmt, svgEl, scene2d } from './vis-felles.js?v=0b3d4fed';
 
 /* ---------- Modellen ---------- */

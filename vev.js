@@ -14,23 +14,27 @@ export function studio(renderer, scene, styrke = .55){
 }
 
 /* Støyen ligger ferdig regnet ut i to små 3D-teksturer. Det gir samme mønster som å regne ut tilfeldige tall for hver piksel,
-   men er mange ganger raskere. uSt: de fire hjørnene (x, y) i hver rute, så to oppslag holder til alle åtte. uCe: plassen til hver celle, og et tall for den. */
+   men er mange ganger raskere. uSt: de fire hjørnene (x, y) i hver rute, så to oppslag holder til alle åtte. uCe: plassen til hver celle, og et tall for den. uLi: fire uavhengige støymønstre som skjermkortet jevner ut selv,
+   til farger og forskyvninger der det ikke trengs full presisjon. */
 const N_ST = 32;
 function stoytekstur(){
   let f = 1234567; const tall = () => { f = Math.imul(f ^ f >>> 15, f | 1); f ^= f + Math.imul(f ^ f >>> 7, f | 61); f = f + 0x6D2B79F5 | 0; return (f ^ f >>> 14) & 255; };
   const n = N_ST, L = Uint8Array.from({length: n*n*n}, tall), h = new Uint8Array(n*n*n*4), at = (x, y, z) => L[(z%n)*n*n + (y%n)*n + x%n];
   for (let z = 0, i = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++, i += 4) h.set([at(x, y, z), at(x+1, y, z), at(x, y+1, z), at(x+1, y+1, z)], i);
   const lag = d => { const t = new THREE.Data3DTexture(d, n, n, n); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.NearestFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.unpackAlignment = 4; t.needsUpdate = true; return t; };
-  return {uSt: {value: lag(h)}, uCe: {value: lag(Uint8Array.from({length: n*n*n*4}, tall))}};
+  const myk = d => { const t = lag(d); t.minFilter = t.magFilter = THREE.LinearFilter; return t; };
+  return {uSt: {value: lag(h)}, uCe: {value: lag(Uint8Array.from({length: n*n*n*4}, tall))}, uLi: {value: myk(Uint8Array.from({length: n*n*n*4}, tall))}};
 }
 /** Må legges i sh.uniforms av alle skyggeprogrammer som bruker STOY. */
 export const STOY_U = stoytekstur();
 export const STOY = `
-uniform lowp sampler3D uSt, uCe;
+uniform lowp sampler3D uSt, uCe, uLi;
 float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float vn(vec3 x){ vec3 g = floor(x), f = x - g; ivec3 i = ivec3(g); f = f*f*(3.0-2.0*f);
   vec4 c = mix(texelFetch(uSt, i & 31, 0), texelFetch(uSt, (i + ivec3(0,0,1)) & 31, 0), f.z); vec2 r = mix(c.xz, c.yw, f.x); return mix(r.x, r.y, f.y); }
-float fbm(vec3 p){ return vn(p)*.55 + vn(p*2.03+3.1)*.3 + vn(p*4.1+7.7)*.15; }
+vec3 vl3(vec3 x){ vec3 i = floor(x), f = x - i; return texture(uLi, (i + f*f*(3.0-2.0*f) + .5)*.03125).xyz; }
+float vl(vec3 x){ return vl3(x).x; }
+float fbm(vec3 p){ return vl(p)*.55 + vl(p*2.03+3.1)*.3 + vl(p*4.1+7.7)*.15; }
 vec3 bumpN(vec3 pos, vec3 n, vec2 dH, float fd){
   vec3 sx = dFdx(pos), sy = dFdy(pos), r1 = cross(sy, n), r2 = cross(n, sx);
   float det = dot(sx, r1) * fd; vec3 g = sign(det) * (dH.x*r1 + dH.y*r2); return normalize(abs(det)*n - g); }`;
@@ -114,9 +118,9 @@ const ORGAN = `
 varying vec3 vObj; varying float vAo, vCav, vSec; uniform vec3 uC1, uC2, uC3, uCav; uniform vec4 uP, uQ, uR; uniform float uLite;
 float hB = 0.0, rM = 0.0;
 vec3 celler(vec3 p){                                                    // avstand til nærmeste og nest nærmeste celle, og et tilfeldig tall for cella
-  vec3 i = floor(p), f = fract(p), o = uLite > .5 ? step(.5, f) - 1.0 : vec3(-1.0); int n = uLite > .5 ? 2 : 3; float d1 = 9.0, d2 = 9.0, id = 0.0;
-  for (int z=0; z<n; z++) for (int y=0; y<n; y++) for (int x=0; x<n; x++){
-    vec3 g = o + vec3(float(x),float(y),float(z)); vec4 t = texelFetch(uCe, ivec3(i+g) & 31, 0); vec3 r = g + t.xyz*.9 - f; float d = dot(r,r);
+  vec3 i = floor(p), f = fract(p), o = step(.5, f) - 1.0; float d1 = 9.0, d2 = 9.0, id = 0.0;
+  for (int z=0; z<2; z++) for (int y=0; y<2; y++) for (int x=0; x<2; x++){
+    vec3 g = o + vec3(float(x),float(y),float(z)); vec4 t = texelFetch(uCe, ivec3(i+g) & 31, 0); vec3 r = g + (t.xyz*.72 + .14) - f; float d = dot(r,r);
     if (d < d1){ d2 = d1; d1 = d; id = t.w; } else if (d < d2) d2 = d; }
   return vec3(sqrt(d1), sqrt(d2), id); }
 // årer med jevn tykkelse: avstand til en linje i støyen, målt i meter
@@ -127,19 +131,19 @@ vec3 vev(vec3 p){
   float px = length(vec3(length(dFdx(p)), length(dFdy(p)), 0.0))*.75;
   float stor = fbm(p*38.0), mid = fbm(p*120.0+4.0);
   vec3 c = mix(uC1, uC2, smoothstep(.3,.75,stor*.65+mid*.35)*uP.z);
-  c *= mix(1.0, mix(.86,1.1,vn(p*21.0+8.0)), uP.z);
-  float ff = 1.0 - smoothstep(.25,.9,px*900.0), fin = vn(p*900.0)*.6 + vn(p*2100.0)*.4;
+  c *= mix(1.0, mix(.86,1.1,vl(p*21.0+8.0)), uP.z);
+  float ff = 1.0 - smoothstep(.25,.9,px*900.0), fin = vl(p*900.0)*.6 + vl(p*2100.0)*.4;
   c *= mix(1.0, mix(.86,1.1,fin), uR.z*ff); hB += (fin-.5)*.00005*uR.z*ff;
   if (uP.y > 0.0){                                                      // lunge: uregelmessige småfelt med tynne, brutte, grå skiller
-    vec3 v = p + (vec3(vn(p*90.0), vn(p*90.0+31.0), vn(p*90.0+57.0))-.5)*.011 + (vec3(vn(p*330.0), vn(p*330.0+31.0), vn(p*330.0+57.0))-.5)*.0035;
+    vec3 v = p + (vl3(p*90.0)-.5)*.011 + (vl3(p*330.0)-.5)*.0035;
     vec3 w = celler(v*uP.x); float gap = w.y - w.x, fd = 1.0 - smoothstep(.12,.5,px*uP.x);
-    float kant = (1.0 - smoothstep(.0,.085,gap))*smoothstep(.38,.66,vn(p*70.0+3.0)*.7+vn(p*310.0)*.3);
+    float kant = (1.0 - smoothstep(.0,.085,gap))*smoothstep(.38,.66,vl(p*70.0+3.0)*.7+vl(p*310.0)*.3);
     c *= mix(1.0, mix(.88,1.09,w.z), uP.y*fd);
     c = mix(c, uC3, kant*uP.y*fd*.62);
-    c = mix(c, uC3*.55, smoothstep(.70,.80,vn(p*520.0))*smoothstep(.52,.75,vn(p*62.0+17.0))*uP.y*.6*ff);
+    c = mix(c, uC3*.55, smoothstep(.70,.80,vl(p*520.0))*smoothstep(.52,.75,vl(p*62.0+17.0))*uP.y*.6*ff);
     hB += (smoothstep(0.0,.35,gap)*.00016 - kant*.00006)*uP.y*fd;
   } else if (uP.y < 0.0){                                               // fett og kjertler: runde klumper i to størrelser
-    float k = -uP.y; vec3 v = p + (vec3(vn(p*uP.x*.6), vn(p*uP.x*.6+31.0), vn(p*uP.x*.6+57.0))-.5)*(1.9/uP.x);
+    float k = -uP.y; vec3 v = p + (vl3(p*uP.x*.6)-.5)*(1.9/uP.x);
     vec3 w = celler(v*uP.x); float fd = 1.0 - smoothstep(.15,.6,px*uP.x), hv = smoothstep(0.0,.55,w.y-w.x);
     c = mix(c, uCav, (1.0-smoothstep(0.0,.28,w.y-w.x))*.55*k*fd); c *= mix(1.0, mix(.88,1.08,w.z), k*fd);
     hB += hv*.42/uP.x*k*fd*.5;
@@ -147,18 +151,18 @@ vec3 vev(vec3 p){
     if (f2 > 0.0 && uLite < .5){ vec3 z = celler(v*uP.x*2.7+9.0); float g2 = z.y-z.x; hB += smoothstep(0.0,.5,g2)*.10/uP.x*k*f2; c = mix(c, uCav, (1.0-smoothstep(0.0,.25,g2))*.22*k*f2); }
   }
   if (uP.w > 0.0){                                                      // årer: noen få tydelige, mange tynne
-    float f = uR.y; vec3 q = p + (vec3(vn(p*f*1.6), vn(p*f*1.6+31.0), vn(p*f*1.6+57.0))-.5)*(.75/f);
-    float a = aare(q*f, f, .00055*mix(.35,1.0,vn(p*f*.8+2.0)), px)*smoothstep(.40,.56,vn(p*f*.55+11.0));
-    float b = aare(q*f*2.6+5.0, f*2.6, .00024, px)*smoothstep(.42,.62,vn(p*f*.9+23.0));
-    float d = uLite < .5 ? aare(q*f*6.5+9.0, f*6.5, .00011, px)*smoothstep(.40,.65,vn(p*f*1.7+3.0)) : 0.0;
+    float f = uR.y; vec3 q = p + (vl3(p*f*1.6)-.5)*(.75/f);
+    float a = aare(q*f, f, .00055*mix(.35,1.0,vl(p*f*.8+2.0)), px)*smoothstep(.40,.56,vl(p*f*.55+11.0));
+    float b = aare(q*f*2.6+5.0, f*2.6, .00024, px)*smoothstep(.42,.62,vl(p*f*.9+23.0));
+    float d = uLite < .5 ? aare(q*f*6.5+9.0, f*6.5, .00011, px)*smoothstep(.40,.65,vl(p*f*1.7+3.0)) : 0.0;
     c = mix(c, uC3, clamp(a*.85 + b*.6 + d*.42, 0.0, .9)*uP.w); hB += (a*.00016 + b*.00006)*uP.w;
   }
   if (uR.x > 0.0){                                                      // striper: lillehjernens folder, luftrørets ringer, muskelbunter
     float f = uQ.w, fd = 1.0 - smoothstep(.15,.5,px*f/6.28), s = smoothstep(-.35,.8,sin(p.y*f + fbm(p*44.0)*3.2 + p.x*f*.15));
     c = mix(c, uCav, (1.0-s)*.55*uR.x*fd); hB += s*1.5/f*uR.x*fd;
   } else if (uR.x < 0.0){                                               // muskel: tynne fibre som følger en bølget retning
-    vec3 r = normalize(vec3(.45,.75,.35) + (vec3(vn(p*16.0), vn(p*16.0+31.0), vn(p*16.0+57.0))-.5)*1.5), t = p - r*dot(p,r)*.92;
-    float f1 = 1.0 - smoothstep(.2,.8,px*650.0), s = vn(t*650.0)*.6 + vn(t*1500.0)*.4;
+    vec3 r = normalize(vec3(.45,.75,.35) + (vl3(p*16.0)-.5)*1.5), t = p - r*dot(p,r)*.92;
+    float f1 = 1.0 - smoothstep(.2,.8,px*650.0), s = vl(t*650.0)*.6 + vl(t*1500.0)*.4;
     c *= mix(1.0, mix(.74,1.2,s), -uR.x*f1); hB += (s-.5)*.00009*-uR.x*f1;
   }
   if (uQ.x > 0.0) hB += (fbm(p*170.0)-.5)*.0007*uQ.x*(1.0 - smoothstep(.2,.8,px*170.0));
