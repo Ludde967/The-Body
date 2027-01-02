@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beinvevet i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Beinvevet i 3D på norsk: osteoner, havers kanaler, osteocytter, osteoblaster og osteoklaster.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet beinvevet selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/beinvev.json</code> og <code>dybde/beinvev.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'beinvevet.html', data:'beinvev', prefix:'kroppen-bv-best', farge:'#8a7a50', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Beinvevet', latin:'Textus osseus', sok:'Søk, f.eks. osteon, Volkmann eller osteoklast',
+  intro:`<p>Bein er levende vev som hele tiden brytes ned og bygges opp igjen.</p><p>Det harde beinet ytterst er bygd av søyler. Innerst er det lett og svampete.</p>`,
+  tall:[['10 %', 'av skjelettet byttes hvert år'], ['0,2 mm', 'bredt osteon']],
+  kinds:{bein:{navn:'Hardt bein', farge:'#eee0c0', ru:0.6, blank:0.12},
+    bein2:{farge:'#d9c9a2', ru:0.6, blank:0.12},
+    kanal:{navn:'Kanaler', farge:'#e08a5a', ru:0.45, blank:0.3},
+    kanal2:{farge:'#f0a86a', ru:0.45, blank:0.3},
+    celle:{navn:'Celler', farge:'#6a3fa0', ru:0.4, blank:0.35},
+    blast:{farge:'#4fa0e0', ru:0.4, blank:0.35},
+    klast:{farge:'#d94f8a', ru:0.4, blank:0.35},
+    periost:{navn:'Beinhinne', farge:'#d98f8a', ru:0.5, blank:0.2},
+    fiber:{farge:'#fbf6ea', ru:0.45, blank:0.3},
+    svamp:{navn:'Svampete bein', farge:'#e6d6b0', ru:0.6, blank:0.12},
+    arterie:{navn:'Blodårer', farge:'#c8352c', ru:0.32, blank:0.5}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'bein', navn:'Beinvevet', fra:[.4, .3, 1]}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Skjelettet', 'skjelett.html'], ['Beinmargen', 'beinmargen.html'], ['Bein i mikroskopet', 'mikroskop.html#bein']],
+  hjem:{mot:[0.00016, 1.14684, -0.00356], hoyde:0.0315, bredde:0.0284, fra:[.4, .3, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

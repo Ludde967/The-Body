@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neglen og fingertuppen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Neglen i 3D på norsk: matrisen, halvmånen, neglesengen, neglebåndet og fingertuppen på langs.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet fingertuppen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/neglen.json</code> og <code>dybde/neglen.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'neglen.html', data:'neglen', prefix:'kroppen-ng-best', farge:'#b0694a', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Neglen og fingertuppen', latin:'Unguis', sok:'Søk, f.eks. matrise, lunula eller paronyki',
+  intro:`<p>Neglen er hardt keratin som vokser ut fra matrisen, skjult under neglebåndet.</p>`,
+  tall:[['3 mm', 'vokser den i måneden'], ['6 mnd.', 'tar det å bytte en fingernegl']],
+  kinds:{negl:{navn:'Negl', farge:'#f4dcd2', ru:0.2, blank:0.7},
+    matrix:{farge:'#c9608a', ru:0.45, blank:0.3},
+    lunula:{farge:'#fbeee8', ru:0.35, blank:0.45},
+    seng:{farge:'#e0707a', ru:0.42, blank:0.3},
+    epon:{farge:'#d98f78', ru:0.5, blank:0.2},
+    hypo:{farge:'#e0a890', ru:0.5, blank:0.2},
+    hud:{navn:'Hud', farge:'#e8b898', ru:0.55, blank:0.15},
+    fett:{navn:'Fett', farge:'#f1c95c', ru:0.35, blank:0.45},
+    bein:{navn:'Bein', farge:'#eadfc4', ru:0.65, blank:0.1},
+    brusk:{navn:'Brusk', farge:'#9cc4d6', ru:0.35, blank:0.4},
+    sene:{navn:'Sener', farge:'#f0ead8', ru:0.45, blank:0.3},
+    sene2:{farge:'#d8e0e0', ru:0.45, blank:0.3}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'negl', navn:'Fingertuppen', fra:[.3, .35, 1]}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Huden', 'huden.html'], ['Ledd', 'ledd.html']],
+  hjem:{mot:[0.15863, 1.24945, -0.00335], hoyde:0.0175, bredde:0.0517, fra:[.3, .35, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>
