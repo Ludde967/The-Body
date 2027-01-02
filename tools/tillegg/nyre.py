@@ -5,7 +5,7 @@ O = []
 def d(id, no, la, region, sub, kind, z, f, p, x='', alt=(), mid=True, **kw): O.append(dict(id=id, no=no, la=la, region=region, sub=sub, kind=kind, z=z if isinstance(z, list) else [z], f=f, p=p, x=x, alt=list(alt), mid=mid, **{**({'valg': EGEN} if str(z).startswith('egen') else {}), **kw}))
 R = 'urin'; S = 'Urinveiene'; G = dict(fra=[.1, .05, 1])
 d('nyren', 'Nyren', 'Ren', R, S, 'nyre', 'Kidney', 'Renser blodet, lager urin og styrer vann, salter, syre og blodtrykk.', 'Bak bukhinnen, fra Th12 til L3. Høyre ligger litt lavere på grunn av leveren.', 'Bankeømhet over nyrene tyder på nyrebekkenbetennelse.', ['ren', 'nyre'], mid=False, mikro=[['nyrebark', 'nyrebarken']], fra=[.3, .1, 1])
-d('binyren', 'Binyren', 'Glandula suprarenalis', R, S, 'binyre', 'Suprarenal gland', 'Lager kortisol, aldosteron og adrenalin.', 'Som en hette på toppen av nyren.', '', ['glandula suprarenalis'], mid=False, lenker=[['Binyren lag for lag', 'hormoner.html#binyrebark']], fra=[.3, .1, 1])
+d('binyren', 'Binyren', 'Glandula suprarenalis', R, S, 'binyre', 'Suprarenal gland', 'Lager kortisol, aldosteron og adrenalin.', 'Som en hette på toppen av nyren.', '', ['glandula suprarenalis'], mid=False, lenker=[['Binyren lag for lag', 'hormoner.html#binyrelag']], fra=[.3, .1, 1])
 d('urinlederen', 'Urinlederen', 'Ureter', R, S, 'ureter', 'Ureter', 'Skyver urinen ned til blæren med muskelbølger.', 'Langs psoasmuskelen og over bekkenkanten. Omtrent 25 cm.', 'Steiner setter seg fast tre steder: ved nyrebekkenet, over bekkenkanten og ved blæren. Smerten kommer i tak.', ['ureter'], mid=False, mikro=[['urinleder', 'urinlederen']], **G)
 d('urinblaeren', 'Urinblæren', 'Vesica urinaria', R, S, 'blare', 'Urinary bladder', 'Lagrer urinen, 400 til 600 ml.', 'Bak skambeinet.', 'Trang kommer ved 200 til 300 ml.', ['vesica urinaria', 'blæren'], **G)
 d('urinroret', 'Urinrøret', 'Urethra', R, S, 'ror', 'Urethra', 'Fører urinen ut.', 'Hos menn omtrent 20 cm, hos kvinner 4 cm. Modellen viser en mann.', 'Kort urinrør gjør at kvinner oftere får urinveisinfeksjon.', ['urethra'], fra=[1, .05, .3])
@@ -61,7 +61,7 @@ GRUPPER = {
 STD = dict(tett=8e5, minst=500, mest=14000, steg=3e-5)
 PYNT = [dict(z=['egen:plate-bark'], kind='pbark', region='nefron', valg=EGEN), dict(z=['egen:plate-marg'], kind='pmarg', region='nefron', valg=EGEN)]
 def egne(D):
-    from .form import kurve, ror, kule, slaa, enhet, prisme, snitt_plan, ramme, dreid, klipp, kryss
+    from .form import kurve, ror, kule, slaa, enhet, prisme, snitt_plan, ramme, dreid, klipp, kryss, treff
     from nettverktoy import sveis, glatt, del_opp
     from shapely.geometry import Polygon, LineString, Point
     from shapely.ops import unary_union, polygonize
@@ -74,9 +74,17 @@ def egne(D):
     hel = snitt_plan((kv, kf), n, p0); ut('nyrekapselen', klipp(kv, kf, np.where(np.abs((kv-p0)@n) < 1e-9, 1e-9, (kv-p0)@n)))
     import trimesh
     kl = trimesh.Trimesh(kv, kf, process=False).section(plane_origin=p0, plane_normal=n); P2 = max((Polygon(np.c_[(x-p0)@side, (x-p0)@lang]*1e3).buffer(0) for x in kl.discrete), key=lambda g: g.area); print('snitt', P2.area, P2.bounds)
-    P2 = P2.buffer(-.25); cen = np.array([((pv.mean(0)-p0)@side)*1e3-2, ((pv.mean(0)-p0)@lang)*1e3]); inne = P2.buffer(-9); t_ = next((t for t in np.linspace(0, 1, 60) if inne.contains(Point(cen*(1-t)))), .6); cen = cen*(1-t_); print('midt', cen, P2.contains(Point(cen)))
+    P2 = P2.buffer(13).buffer(-13.25); lat = 1 if (c0-pa)@side > 0 else -1; cen = np.array([-lat*3., 0]); print('midt', cen, P2.contains(Point(cen)), lat)
     def Ro(a): g = P2.exterior.intersection(LineString([cen, cen+200*np.array([np.cos(a), np.sin(a)])])); q = np.array([np.array(x.coords[0]) for x in getattr(g, 'geoms', [g])]); return np.linalg.norm(q-cen, axis=1).max()
-    lat = 1 if (c0-pa)@side > 0 else -1; vink = np.radians(np.linspace(-128, 128, 9)); pol = lambda r, a: cen+np.array([lat*r*np.cos(a), r*np.sin(a)]); RO = lambda a: Ro(a if lat > 0 else np.pi-a)
+    pq = np.c_[(pv-p0)@side, (pv-p0)@lang]*1e3-cen; an = np.degrees(np.arctan2(pq[:, 1], pq[:, 0]*lat)); pr = np.linalg.norm(pq, axis=1); topp = []
+    for a in sorted(range(-135, 136, 3), key=lambda a: -pr[np.abs(an-a) < 4].max(initial=0)):                                    # nyrebegrene: der nyrebekkenet når lengst ut
+        m_ = np.abs(an-a) < 4
+        if m_.any() and pr[m_].max() > 12 and all(abs(a-b) > 27 for b, _ in topp): topp.append((a, pr[m_].max()))
+    vink = sorted(a for a, _ in topp)
+    for _ in range(6):
+        k = [-150]+vink+[150]; g = [(y-x, (x+y)/2) for x, y in zip(k[:-1], k[1:])]; h, m_ = max(g)
+        if h > 52: vink = sorted(vink+[m_])
+    print('begre', topp, vink); tipp = dict(topp); gv = np.r_[-148, vink, 148]; pol = lambda r, a: cen+np.array([lat*r*np.cos(a), r*np.sin(a)]); RO = lambda a: Ro(a if lat > 0 else np.pi-a)
     def legg(id, polys, z0, z1):
         M_ = [];
         for g in polys:
@@ -89,11 +97,11 @@ def egne(D):
         for r in [q.exterior, *q.interiors]:
             c = np.array(r.coords); m = len(c); j = np.arange(m-1); M_.append((np.r_[np.c_[c, np.full(m, z0)], np.c_[c, np.full(m, z1)]], np.r_[np.c_[j, j+1, j+1+m], np.c_[j, j+1+m, j+m]]))
         return slaa(M_)
-    pyr, pap = [], []; dv = (vink[1]-vink[0])/2
-    for a in vink:
-        g = np.linspace(-dv*.8, dv*.8, 24); ba = [pol(RO(a+x)-7.2+1.0*(x/dv)**2*-1, a+x) for x in g]; rb = RO(a)-7.2; ra = max(rb-15.5, rb*.42); w = 2.3; ax = np.array([lat*np.cos(a), np.sin(a)]); tv = np.array([-ax[1], ax[0]]); sp = cen+ax*ra
+    pyr, pap = [], []
+    for j, v0 in enumerate(vink):
+        a = np.radians(v0); l_, h_ = np.radians((gv[j]-v0)/2)*.86, np.radians((gv[j+2]-v0)/2)*.86; l_, h_ = max(l_, -.42), min(h_, .42); g = np.linspace(l_, h_, 24); ba = [pol(RO(a+x)-7.2, a+x) for x in g]; rb = RO(a)-7.2; ra = min(rb-8, max(tipp.get(v0, 0)-.5, rb-17, 9)); w = 2.1; ax = np.array([lat*np.cos(a), np.sin(a)]); tv = np.array([-ax[1], ax[0]]); sp = cen+ax*ra
         q = Polygon([*ba, *(sp+tv*lat*w*np.cos(t)-ax*1.6*np.sin(t) for t in np.linspace(0, np.pi, 12))]).buffer(-.25).buffer(.25).intersection(P2.buffer(-1)); pyr.append(q); pap.append(q.intersection(Point(sp).buffer(4.2)))
-    alle = unary_union(pyr); rr = np.radians(np.linspace(-150, 150, 90)); sinus = Polygon([*(pol(min(max(RO(np.clip(a, -2.23, 2.23))-23.5, RO(np.clip(a, -2.23, 2.23))*.38), 21), a) for a in rr), pol(60, np.radians(168)), pol(60, np.radians(-168))]).buffer(1).intersection(P2).difference(alle.buffer(.6)); sinus = max(getattr(sinus, 'geoms', [sinus]), key=lambda g: g.area)
+    alle = unary_union(pyr); rr = np.radians(np.linspace(-150, 150, 90)); sinus = Polygon([*(pol(min(max(RO(np.clip(a, -2.23, 2.23))-22, 9), 24), a) for a in rr), pol(60, np.radians(168)), pol(60, np.radians(-168))]).buffer(1).intersection(P2).difference(alle.buffer(.6)); sinus = max(getattr(sinus, 'geoms', [sinus]), key=lambda g: g.area)
     soyle = P2.buffer(-7.2).difference(alle.buffer(.25)).difference(sinus.buffer(.3)); bark = P2.difference(P2.buffer(-7.2)).difference(alle.buffer(.25)).difference(sinus.buffer(.3))
     legg('nyrebarken', [bark], -2, .35); legg('nyresoylene', [soyle], -2, .25); legg('nyrepyramide', [p.difference(q.buffer(.05)) for p, q in zip(pyr, pap)], -2, .9); legg('nyrepapille', pap, -2, 1.3); legg('nyresinus', [sinus], -2, -.3)
     # ---------- Nefronet ----------
@@ -127,16 +135,23 @@ def egne(D):
     al = [slaa([kule(np.array(c)+o, r, 10, 7) for o, r in (((-.38, 0, 0), .42), ((.15, .22, .1), .46), ((.55, -.1, 0), .36))]) for c in ((-12, -2.6, 3), (-4.5, -2.3, 2.5), (2, -2.8, 3.6), (4, -2.2, -1), (11.5, -2.5, 3.4), (12.6, -6.5, 1), (-5, -8, 2), (3, -8.4, 2.6), (-13, -7.6, 2))]; T('albumin', *al, b=b2)
     T('vann-og-smaa-stoffer', *[kule((fx+rng.uniform(-.2, .2), y, rng.uniform(4.6, 6.6)), rng.uniform(.17, .27), 10, 7) for fx in (fot[:-1]+fot[1:])[::3]/2 for y in np.linspace(-3.4, 5.6, 11)], b=b2)
     # ---------- Blæren åpnet ----------
-    bv, bf = sveis(*D['Urinary bladder'], 1e-5); tm = trimesh.Trimesh(bv, bf, process=False); nn = tm.vertex_normals*(1 if tm.volume > 0 else -1); bf = bf if tm.volume > 0 else bf[:, ::-1]; ind = glatt(bv-nn*.0038, bf, 4); pl = np.array([0, .855, .008]); nb = enhet([0, .38, 1.]); flytt = np.array([0, 0, 0.])
-    ut('detrusor', snitt_plan((np.r_[bv, ind], np.r_[bf, bf[:, ::-1]+len(bv)]), nb, pl)); uo = np.array([0, .8325, -.014]); ta = trimesh.Trimesh(ind, bf, process=False); pk = lambda x, y: np.array([x, y, -1.])
-    sl1 = glatt(bv-nn*.0042, bf, 4); s = (sl1-pl)@nb+.0006; s = np.where(np.abs(s) < 1e-9, 1e-9, s); slim = klipp(sl1, bf, s); cen_ = ind.mean(0); from_ = lambda r: __import__('tillegg.form', fromlist=['treff']).treff(slim, cen_, r)
+    bv, bf = sveis(*D['Urinary bladder'], 1e-5); tm = trimesh.Trimesh(bv, bf, process=False); nn = tm.vertex_normals*(1 if tm.volume > 0 else -1); bf = bf if tm.volume > 0 else bf[:, ::-1]; pl = np.array([0, .855, .008]); nb = enhet([0, .38, 1.]); flytt = np.array([0, 0, 0.])
+    ut('detrusor', snitt_plan((bv, bf), nb, pl)); uo = np.array([0, .8325, -.014]); mid_ = (bv.min(0)+bv.max(0))/2; fn = trimesh.Trimesh(bv, bf, process=False); ii = ((fn.triangles_center-mid_)*fn.face_normals).sum(1) < 0; u__, h__ = np.unique(bf[ii], return_inverse=True); sl1, bf = (bv+nn*.0003)[u__], h__.reshape(-1, 3); ind = sl1; print('innside', ii.sum())
+    s = (sl1-pl)@nb+.0006; s = np.where(np.abs(s) < 1e-9, 1e-9, s); slim = klipp(sl1, bf, s); cen_ = ind.mean(0); tr_ = lambda r: treff(slim, cen_, r)
+    def from_(r):                                                          # treffer strålen et hull (urinrøret), brukes midten av treffene rundt
+        h = tr_(r)
+        if h is not None: return h
+        for w in (.05, .1, .15, .2, .3, .4):
+            L = [x for x in (tr_(enhet(r)+w*np.array([np.cos(t), 0, np.sin(t)])) for t in np.arange(0, 6.28, .5)) if x is not None]
+            if len(L) > 5: return np.mean(L, 0)
+        raise SystemExit(f'ingen treff {r} {cen_}')
     a1, a2, a3 = from_([.55, -.55, -.75]), from_([-.55, -.55, -.75]), from_([0, -1, -.12]); print('trigonum', a1, a2, a3)
     sv, sf = slim; sv, sf = del_opp(sv, sf); u_ = np.array([1., 0, 0]); q2 = lambda p: np.c_[np.atleast_2d(p)[:, 0], np.atleast_2d(p)[:, 1]-.35*np.atleast_2d(p)[:, 2]]; T3 = q2(np.array([a1, a2, a3])); cc = T3.mean(0)
     def sd(p):                                                            # avstand fra kanten av trekanten
         r = []
         for i in range(3): e = T3[(i+1) % 3]-T3[i]; m_ = np.array([e[1], -e[0]])/np.linalg.norm(e); m_ = m_ if (cc-T3[i])@m_ < 0 else -m_; r.append((p-T3[i])@m_)
         return np.max(r, 0)
-    h = sd(q2(sv)); h = np.where(sv[:, 2] > cen_[2]+.012, .05, h); h = np.where(np.abs(h) < 1e-9, 1e-9, h); tr = klipp(sv, sf, h); ut('trigonum', (tr[0]+enhet(cen_-tr[0].mean(0))*.0005, tr[1])); ut('blaereslimhinne', klipp(sv, sf, -h))
+    h = sd(q2(sv)); h = np.where(sv[:, 2] > a3[2]+.004, .05, h); h = np.where(np.abs(h) < 1e-9, 1e-9, h); tr = klipp(sv, sf, h); ut('trigonum', (tr[0]+enhet(cen_-tr[0].mean(0))*.0005, tr[1])); ut('blaereslimhinne', klipp(sv, sf, -h))
     def ring(p, r_, t_): e = enhet(cen_-p); u, w, _ = ramme(e); a = np.linspace(0, 2*np.pi, 41); return ror(p+e*.0012+r_*(np.cos(a)[:, None]*u*1.35+np.sin(a)[:, None]*w), t_, 10)
     ure = []
     for p, sgn in ((a1, 1), (a2, -1)): x = D['Ureter.l' if sgn > 0 else 'Ureter.r'][0]; lav = x[x[:, 1].argsort()[:60]].mean(0); ure += [ring(p, .0021, .0008), ror(K([p, p+enhet(p-cen_)*.006+[sgn*.004, .004, 0], (lav+p)/2+[sgn*.004, .003, -.003], lav, lav+[sgn*.002, .012, -.002]], 40), .0021, 14)]

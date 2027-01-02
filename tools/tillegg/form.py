@@ -44,11 +44,12 @@ def dreid(profil, c, R, a0=0., a1=360., n=72, bolge=None, luft=1e-5):
         r = p[:, 0] + (bolge(a, p) if bolge else 0); V.append(np.asarray(c) + np.outer(r*np.cos(a), R[0]) + np.outer(r*np.sin(a), R[1]) + np.outer(p[:, 1], R[2]))
     V = np.concatenate(V); i = np.arange(n)[:, None]*m; j = np.arange(m); k = (j+1) % m
     F = [np.concatenate([np.stack([i+j, i+m+j, i+m+k], -1).reshape(-1, 3), np.stack([i+j, i+m+k, i+k], -1).reshape(-1, 3)])]
+    q = np.roll(p, -1, 0); ut = (p[:, 0]*q[:, 1]-q[:, 0]*p[:, 1]).sum()*np.linalg.det(np.array(R, float)) > 0; F = [F[0] if ut else F[0][:, ::-1]]    # utsiden vender ut når profilen går mot klokken
     if not hel:
         for a, s in ((A[0], 1), (A[-1], -1)):
-            q = p.copy(); q[:, 0] += bolge(a, p) if bolge else 0; w, f = trimesh.creation.triangulate_polygon(Polygon(q).buffer(0), engine='earcut'); t = np.sin(a)*np.asarray(R[0])-np.cos(a)*np.asarray(R[1]); F.append(f+len(V))
-            V = np.r_[V, np.asarray(c) + np.outer(w[:, 0]*np.cos(a), R[0]) + np.outer(w[:, 0]*np.sin(a), R[1]) + np.outer(w[:, 1], R[2]) + t*s*luft]
-    F = np.concatenate(F); w = V - V.mean(0); vol = np.einsum('ij,ij->', w[F[:, 0]], np.cross(w[F[:, 1]], w[F[:, 2]])); return V, F if vol > 0 else F[:, ::-1]
+            q = p.copy(); q[:, 0] += bolge(a, p) if bolge else 0; g = Polygon(q).buffer(0); t = np.sin(a)*np.asarray(R[0])-np.cos(a)*np.asarray(R[1])
+            for g1 in getattr(g, 'geoms', [g]): w, f = trimesh.creation.triangulate_polygon(g1, engine='earcut'); X = np.asarray(c) + np.outer(w[:, 0]*np.cos(a), R[0]) + np.outer(w[:, 0]*np.sin(a), R[1]) + np.outer(w[:, 1], R[2]) + t*s*luft; z = np.cross(X[f[:, 1]]-X[f[:, 0]], X[f[:, 2]]-X[f[:, 0]])@(t*s) < 0; f = f.copy(); f[z] = f[z][:, ::-1]; F.append(f+len(V)); V = np.r_[V, X]
+    return V, np.concatenate(F)
 def bue(r, t0, t1, n=30, z=0.):
     """Punkter på en sirkel: t er vinkelen fra aksen i grader. Gir (radius, høyde)."""
     t = np.radians(np.linspace(t0, t1, n)); return np.c_[r*np.sin(t), r*np.cos(t)+z]
