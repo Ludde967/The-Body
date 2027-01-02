@@ -3,7 +3,7 @@ import numpy as np
 from .form import EGEN
 O = []
 def d(id, no, la, region, sub, kind, z, f, p, x='', alt=(), **kw): O.append(dict(id=id, no=no, la=la, region=region, sub=sub, kind=kind, z=z if isinstance(z, list) else [z], f=f, p=p, x=x, alt=list(alt), mid=True, **{**({'valg': EGEN} if str(z).startswith('egen') else {}), **kw}))
-AP = lambda id: dict(snitt={'apen': ['egen:'+id+'-apen']}); S = 'Kamrene'; R = 'kamre'; M = [['hjerte', 'hjertemuskelen']]
+AP = lambda id: dict(snitt={'apen': ['egen:'+id+'-apen']}); S = 'Kamrene'; R = 'kamre'; M = [['hjertemuskel', 'hjertemuskelen']]
 d('hoyre-forkammer', 'Høyre forkammer', 'Atrium dextrum', R, S, 'hoyre1', 'Right atrium', 'Tar imot oksygenfattig blod fra hulvenene og fra hjertets egne vener.', 'Til høyre og litt foran. Danner høyre hjertegrense på røntgen.', 'Trykk 0 til 8 mmHg. Crista terminalis skiller den glatte delen fra den ru delen med kammuskler.', ['right atrium', 'høyre atrium'], **AP('ra'))
 d('hoyre-hjertekammer', 'Høyre hjertekammer', 'Ventriculus dexter', R, S, 'hoyre2', 'Right ventricle', 'Pumper oksygenfattig blod til lungene.', 'Lengst framme, rett bak brystbeinet.', 'Veggen er 3 til 5 mm. Trykk omtrent 25/5 mmHg. Et stikk i brystet treffer oftest dette kammeret.', ['høyre ventrikkel'], **AP('rv'))
 d('venstre-forkammer', 'Venstre forkammer', 'Atrium sinistrum', R, S, 'venstre1', 'Left atrium', 'Tar imot oksygenrikt blod fra de fire lungevenene.', 'Lengst bak, rett foran spiserøret.', 'Ved atrieflimmer dannes blodpropper oftest i hjerteøret (auricula). Ses best med ultralyd fra spiserøret.', ['venstre atrium'], **AP('la'))
