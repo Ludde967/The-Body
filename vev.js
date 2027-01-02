@@ -310,15 +310,15 @@ export function muskelMat(lite = {value: 0}){
 }
 
 /* ---------- Hud ---------- */
-/** Hud med porer, rødme og leppefarge. uValgt og uPek er nummeret på området som er valgt eller pekes på (-1 = ingen). */
+/** Hud med porer, rødme og leppefarge. */
 export function hudMat(lite = {value: 0}){
   const m = new THREE.MeshPhysicalMaterial({color: '#fff', roughness: .52, specularIntensity: .75, sheen: .35, sheenRoughness: .5, sheenColor: new THREE.Color('#d98a70'), side: THREE.DoubleSide});
-  const u = m.userData = {uValgt: {value: -1}, uPek: {value: -1}, uVorte: {value: new THREE.Vector4(.1026, 1.2775, .122, .0125)}, uMann: {value: 1}};
+  const u = m.userData = {uVorte: {value: new THREE.Vector4(.1026, 1.2775, .122, .0125)}, uMann: {value: 1}};
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, STOY_U, u, {uLite: lite});
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, cav, sec, reg; uniform float uValgt, uPek; varying vec3 vObj; varying vec3 vS; varying vec2 vM;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vS = vec3(ao, cav, sec); float rg = floor(reg*255.0 + .5); vM = vec2(rg == uValgt ? 1.0 : 0.0, rg == uPek ? 1.0 : 0.0);');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj, vS; varying vec2 vM; uniform vec4 uVorte; uniform float uLite, uMann; float hB = 0.0, rM = 0.0;' + STOY + `
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, cav, sec; varying vec3 vObj, vS;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vS = vec3(ao, cav, sec);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj, vS; uniform vec4 uVorte; uniform float uLite, uMann; float hB = 0.0, rM = 0.0;' + STOY + `
 vec3 hud(vec3 p){
   float px = length(fwidth(p))*.6, flekk = fbm(p*17.0), fin = fbm(p*95.0 + 3.0), rod = vS.z;
   vec3 c = mix(vec3(.640,.392,.277), vec3(.560,.318,.215), smoothstep(.3, .75, flekk));                            // grunnfarge med rolige flekker
@@ -348,9 +348,7 @@ vec3 hud(vec3 p){
 }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         float ao = clamp(vS.x*1.02, 0.0, 1.0); vec3 aoF = pow(vec3(ao), vec3(.62,1.05,1.2));
-        diffuseColor.rgb = gl_FrontFacing ? hud(vObj)*mix(vec3(.28,.10,.08), vec3(1.0), aoF) : vec3(.10,.025,.02);
-        { vec2 me = smoothstep(.42, .58, vM), kant = vec2(1.0) - smoothstep(.0, .5, abs(vM - .5)*2.0);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.0,.34,.62), me.y*(1.0-me.x)*.42); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.95,.52,.03), me.x*.5); }`)
+        diffuseColor.rgb = gl_FrontFacing ? hud(vObj)*mix(vec3(.28,.10,.08), vec3(1.0), aoF) : vec3(.10,.025,.02);`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + rM, .3, .9);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = bumpN(-vViewPosition, normal, vec2(dFdx(hB), dFdy(hB)), faceDirection);')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>

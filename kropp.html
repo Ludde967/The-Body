@@ -105,14 +105,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #fader input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-left:-9px;border-radius:50%;background:#f6f1e4;border:3px solid #16181b;box-shadow:0 0 0 1px #f6f1e4}
 #fader input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#f6f1e4;border:3px solid #16181b;box-shadow:0 0 0 1px #f6f1e4}
 #fader input:focus-visible{outline:2px solid #ffc533;outline-offset:2px;border-radius:12px}
-@media(max-width:860px){#fader{right:8px;top:44%;transform:translateY(-50%);height:46%;padding:12px 2px 12px 6px;border-radius:14px}#fader .navn{width:82px}#fader .navn button{font-size:12px;padding:2px 2px}}
+@media(max-width:860px){#fader{right:6px;top:44%;transform:translateY(-50%);height:46%;padding:14px 3px;border-radius:22px}#fader .navn{width:0}#fader .navn button{display:none;right:10px;font-size:13px;padding:5px 10px;min-height:0;border-radius:999px;background:rgba(20,23,27,.85);pointer-events:none}#fader .navn button[aria-current=true]{display:block}}
 #bTilbake{background:var(--bone);color:#16181b;font-weight:600}
 @media(max-width:860px){.brikker button{min-height:44px}}
 </style>
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=ccff48fe"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av hele kroppen">
     <div class="loading" id="loading"><span id="loadTxt">Laster kroppen …</span><div class="bar"><i id="loadBar"></i></div></div>
@@ -141,7 +141,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   </aside>
 </main>
 <footer>
-  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut organene, forenklet og komprimert modellene, laget vevsutseendet og skrevet norske navn og forklaringer. Den tilpassede modellen (<code>organs.json</code> og <code>organs.b64.txt</code>) deles under CC BY-SA 4.0.</p>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut organene, forenklet og komprimert modellene, laget vevsutseendet og skrevet norske navn og forklaringer. Den tilpassede modellen (<code>organs.json</code> og <code>organs.b64.txt</code>) deles under CC BY-SA 4.0. Det gjør også huden (<code>hud.json</code> og <code>modeller/hud-*.bin</code>). Z-Anatomy har bare en mannskropp, så kvinnekroppen er formet ut fra den.</p>
 </footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
@@ -153,10 +153,10 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { LITE, MotionQuality, dampedUpdate, ledig } from './rask.js?v=59ab94e8';
-import { hentPakke, pakkUt, finere } from './nett.js?v=2ff74901';
+import { hentPakke, pakkUt, finere } from './nett.js?v=c7177ef0';
 import { dybdeside } from './dybde/temaer.js?v=4e6c13fa';
 import { fotoKnapp } from './foto.js?v=47c57c2b';
-import { studio, organMat, beinMat, flateMat, muskelMat, hudMat, HUDPYNT, PYNT } from './vev.js?v=a73512c1';
+import { studio, organMat, beinMat, flateMat, muskelMat, hudMat, HUDPYNT, PYNT } from './vev.js?v=e26e5b36';
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const $ = id => document.getElementById(id);
@@ -334,7 +334,11 @@ function tegnHud(){
   HUD.rot.visible = hudSynlig(); if (!HUD.mesh) return; const t = tetthet(0);
   for (const m of [...HUD.rot.children]) if (m.material !== DYBDEMAT){ if (m.userData.slag === 'hornhinne') m.visible = t >= 1; else gjennom(m, t); }
 }
-function merkHud(){ if (!HUD.mesh) return; const u = HUD.mesh.material.userData; u.uValgt.value = valgt?.lag === 'hud' ? valgt.nr : -1; u.uPek.value = peker?.lag === 'hud' ? peker.nr : -1; }
+/** Farger hudområdet. Trekantene til hvert område ligger samlet i nettet, så det er nok å peke på dem. */
+function merkHud(s, d){
+  const g = HUD.mesh.geometry, st = HUD.data.filer.mann.nett.hud.d, x = g.index.count/st[st.length - 1], geo = new THREE.BufferGeometry(); for (const k of ['position', 'normal']) geo.setAttribute(k, g.attributes[k]);
+  geo.setIndex(new THREE.BufferAttribute(g.index.array.slice(st[d.nr]*x, st[d.nr+1]*x), 1)); geo.boundingSphere = g.boundingSphere; geo.boundingBox = g.boundingBox; const m = new THREE.Mesh(geo, s.hud); m.raycast = () => {}; m.renderOrder = 2; scene.add(m); s.m.push(m);
+}
 /** Oppdaterer bildet når faderen flytter seg. Listene over trekanter røres ikke, så det går fort. */
 function visFader(){
   for (const g of GRUPPER) if (g.mesh) g.tegn(); tegnHud(); marker('valgt', valgt); marker('peker', peker && peker !== valgt ? peker : null);
@@ -343,7 +347,7 @@ function visFader(){
   const sk = GRUPPER.map(g => g.mesh?.visible && g.mesh.castShadow ? 1 : 0).join('') + (hudSynlig() && tetthet(0) > .55); if (sk !== visFader.sk){ visFader.sk = sk; renderer.shadowMap.needsUpdate = true; }
   aoDone = false; invalidate();
 }
-function settDyp(t, straks){ dypMaal = Math.min(5, Math.max(0, t)); if (straks || reduce) dyp = dypMaal; visFader(); }
+function settDyp(t, straks){ dypMaal = Math.min(5, Math.max(0, t)); if (straks || reduce) dyp = dypMaal; lastMotion = performance.now(); visFader(); }
 /** Flytter faderen så en del blir synlig. */
 function avdekk(b){ const nr = Math.min(skallNr(b), 5); if (skallNr(b) < dypMaal - .3 || ytre(nr)) settDyp(nr); }
 const ytre = nr => dypMaal < nr - .05 && LAG.some(l => l.id === 'muskler' ? paa.muskler && dypMaal < Math.min(nr, 3) - .05 : paa[l.id] && SKALL[l.id] < nr && dypMaal < SKALL[l.id] + .95);
@@ -434,12 +438,14 @@ function synlig(b, g){
 }
 const GULL = new THREE.Color('#ffc533'), BLAA = new THREE.Color('#00a8ff');
 const merke = f => new THREE.MeshStandardMaterial({color: f, emissive: f, emissiveIntensity: .22, roughness: .42, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, transparent: true, opacity: .78});
-const merker = {valgt: {mat: merke(GULL), m: []}, peker: {mat: merke(BLAA), m: []}};
+const merkHudMat = f => { const m = merke(f); m.opacity = .4; m.emissiveIntensity = .12; return m; };
+const merker = {valgt: {mat: merke(GULL), hud: merkHudMat(GULL), m: []}, peker: {mat: merke(BLAA), hud: merkHudMat(BLAA), m: []}};
 /** Legger farge over én del uten å røre det store nettet. */
 function marker(slag, d){
-  merkHud(); const s = merker[slag]; s.m.forEach(m => { scene.remove(m); m.geometry.dispose(); }); s.m = [];
+  const s = merker[slag]; s.m.forEach(m => { scene.remove(m); m.geometry.dispose(); }); s.m = [];
   if (!d) return;
   if (dybde?.mesh.has(d)){ return; }
+  if (d.lag === 'hud'){ if (hudDekker() && HUD.sex === SEX) merkHud(s, d); return; }
   for (const {g, b} of d.biter){
     const v = synlig(b, g); if (!v || !g.mesh || !g.mesh.visible || g.tett < .5) continue;
     const geo = new THREE.BufferGeometry(); for (const k of ['position', 'normal']) geo.setAttribute(k, g.mesh.geometry.attributes[k]);
@@ -596,8 +602,8 @@ function treff(e){
   }
   return del;
 }
-/** Hudområdet i treffpunktet: nummeret til det nærmeste hjørnet i trekanten. */
-function hudDel(g, h){ const p = g.attributes.position.array, ix = g.index.array; let d = Infinity, n = 0; for (let k = 0; k < 3; k++){ const i = ix[h.faceIndex*3 + k], q = Math.hypot(p[i*3]-h.point.x, p[i*3+1]-h.point.y, p[i*3+2]-h.point.z); if (q < d){ d = q; n = g.attributes.reg.array[i]; } } return HUD.del[n]; }
+/** Hudområdet i treffpunktet, ut fra nummeret på trekanten. */
+function hudDel(g, h){ const st = HUD.data.filer.mann.nett.hud.d, t = h.faceIndex*3*st[st.length - 1]/g.index.count; let n = 0; while (st[n+1] <= t) n++; return HUD.del[n]; }
 canvas.addEventListener('pointerdown', e => { ned = e.isPrimary ? {x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch'} : null; });
 canvas.addEventListener('pointercancel', () => { ned = null; });
 canvas.addEventListener('pointerup', e => { if (ned && Math.hypot(e.clientX-ned.x, e.clientY-ned.y) < (ned.touch ? 12 : 6)){ const b = treff(e); if (b && b === valgt) flyTil(b.midte, avstand(b)); else velg(b, false); } ned = null; });
@@ -680,7 +686,11 @@ const upd = (t, f) => { $('loadTxt').textContent = t; $('loadBar').style.width =
   await fast.warm(renderer, scene, camera);
   { // skyggeprogrammene for halvgjennomsiktige lag gjøres klare, så faderen ikke hakker første gang
     const mat = new Set(GRUPPER.map(g => g.mat)); if (HUD.mesh) HUD.rot.children.forEach(m => mat.add(m.material)); mat.delete(DYBDEMAT);
-    const l = [...mat].filter(m => !m.transparent); l.forEach(m => { m.transparent = true; m.needsUpdate = true; }); await renderer.compileAsync(scene, camera).catch(() => {}); l.forEach(m => { m.transparent = false; m.needsUpdate = true; }); visFader();
+    const l = [...mat].filter(m => !m.transparent); l.forEach(m => { m.transparent = true; m.needsUpdate = true; }); await renderer.compileAsync(scene, camera).catch(() => {}); l.forEach(m => { m.transparent = false; m.needsUpdate = true; });
+    // hvert trinn tegnes én gang i et bitte lite bilde, så nettene ligger klare på skjermkortet
+    const lite = new THREE.WebGLRenderTarget(4, 4, {type: THREE.HalfFloatType});
+    for (const d of [.5, 1.5, 2.5, 3.5, 4.5]){ await pust(); await ledig(); if (dybde || dyp !== dypMaal) break; const foer = dyp; dyp = d; visFader(); renderer.shadowMap.needsUpdate = true; renderer.setRenderTarget(lite); renderer.render(scene, camera); renderer.setRenderTarget(null); dyp = foer; visFader(); renderer.shadowMap.needsUpdate = true; }
+    lite.dispose(); visFader();
   }
   if (!TELEFON) await finereSkjelett().catch(e => console.warn('Fikk ikke hentet det fine skjelettet', e)); window.__fullt = true;
 })().catch(err => { $('loadTxt').textContent = 'Kunne ikke laste 3D-modellen. Last siden på nytt. (' + err.message + ')'; console.error(err); });

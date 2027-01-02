@@ -166,12 +166,12 @@ if __name__ == '__main__':
     M = coo_matrix((np.ones(len(f)*3), (f.ravel(), np.repeat(G, 3))), (len(v), len(REGIONER))).tocsr(); reg = np.asarray(M.argmax(1)).ravel()
     ut = {}
     def lag(fil, nett):
-        p = Pakke(); [p.legg(k, a, b, at) for k, (a, b, at) in nett.items()]; print(fil, p.skriv(R/'modeller'/fil)//1024, 'kB'); return {'fil': 'modeller/'+fil, 'nett': p.nett}
+        p = Pakke(); [p.legg(k, a, b, at, omr=G if k == 'hud' else None) for k, (a, b, at) in nett.items()]; print(fil, p.skriv(R/'modeller'/fil)//1024, 'kB'); return {'fil': 'modeller/'+fil, 'nett': p.nett}
     enkel = lambda l, o=True: (lambda a, b: (a, b, verdier(a, b, 30) if o else {}))(*slaa(l))
     d = {}
-    d['mann'] = lag('hud-mann.bin', {'hud': (v, f, {**verdier(v, f), 'r': reg, 't': rodme(v, f, reg)}), 'haar': enkel([HAAR[0]]), 'bryn': enkel(HAAR[1:]), 'vipper': enkel(VIPP, False), 'negler': enkel(NEGL, False),
+    d['mann'] = lag('hud-mann.bin', {'hud': (v, f, {**verdier(v, f), 't': rodme(v, f, reg)}), 'haar': enkel([HAAR[0]]), 'bryn': enkel(HAAR[1:]), 'vipper': enkel(VIPP, False), 'negler': enkel(NEGL, False),
         **{k: enkel([a+'.l', a+'.r'], False) for k, a in (('hvit', 'Sclera'), ('iris', 'Iris'), ('linse', 'Lens'), ('hornhinne', 'Cornea'))}})
-    w = kvinne(v, f, G); d['kvinne'] = lag('hud-kvinne.bin', {'hud': (w, f, {**verdier(w, f), 'r': reg, 't': rodme(v, f, reg)})})
+    w = kvinne(v, f, G); d['kvinne'] = lag('hud-kvinne.bin', {'hud': (w, f, {**verdier(w, f), 't': rodme(v, f, reg)})})
     x = np.abs(v[:, 0]); regioner = []
     for i, r in enumerate(REGIONER):
         q = v[reg == i]; midt = np.abs(q[:, 0]).min() < .012; p = q if midt else q[q[:, 0] > 0]; regioner.append(dict(id=r[0], no=r[1], la=r[2], sub=[n for n, a in GRUPPER if IDS.index(a) <= i][-1], mn=p.min(0).round(4).tolist(), mx=p.max(0).round(4).tolist(), **({} if midt else {'par': 1})))

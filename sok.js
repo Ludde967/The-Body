@@ -23,7 +23,7 @@ const SIDER = [
   ['Anatomi', 'anatomi.html', 'oversikt kroppen 3d'],
   ['Skjelettet i 3D', 'skjelett.html', 'bein knokler anatomi utforsk'], ['Oppgaver om skjelettet', 'skjelett.html#oppgaver', 'quiz test bein'],
   ['Musklene i 3D', 'muskler.html', 'anatomi utforsk'], ['Oppgaver om musklene', 'muskler.html#oppgaver', 'quiz test'],
-  ['Hele kroppen i 3D', 'kropp.html', 'anatomi samlet kropp lag skjelett muskler organer årer nerver utforsk'],
+  ['Hele kroppen i 3D', 'kropp.html', 'anatomi samlet kropp lag hud fader skjelett muskler organer årer nerver utforsk'],
   ['Organene i 3D', 'organer.html', 'anatomi utforsk'], ['Oppgaver om organene', 'organer.html#oppgaver', 'quiz test'],
   ['Organer', 'organene.html', 'oversikt dybde nært hold'], ['Matens reise', 'matens-reise.html', 'fordøyelsen mat avføring svelging peristaltikk animasjon'],
   ...TEMAER.flatMap(t => [[t.navn + ' i 3D', t.id + '.html', 'anatomi dybde utforsk ' + t.omr.map(o => o[1]).join(' ')], ['Oppgaver: ' + t.navn, t.id + '.html#oppgaver', 'quiz test']]),

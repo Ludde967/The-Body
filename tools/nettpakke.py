@@ -42,10 +42,11 @@ def rekkefolge(f, nv, cache=24):
 class Pakke:
     def __init__(s): s.buf = bytearray(); s.nett = {}
     def _put(s, b): p = len(s.buf); s.buf.extend(b); return p
-    def legg(s, navn, v, f, attr=None, steg=5e-5):
+    def legg(s, navn, v, f, attr=None, steg=5e-5, omr=None):
         """steg: avrunding i meter (0,05 mm). attr: {navn: uint8/int8 per punkt}."""
         v = np.asarray(v, np.float64); f = np.asarray(f, np.int64); attr = attr or {}
-        f = rekkefolge(f, len(v)); flat = f.ravel()
+        # omr: nummeret på området hver trekant hører til. Områdene legges etter hverandre, og starten på hvert står i «d».
+        f = rekkefolge(f, len(v)) if omr is None else np.concatenate([rekkefolge(f[omr == i], len(v)) for i in range(omr.max()+1)]); flat = f.ravel()
         _, forst = np.unique(flat, return_index=True); orden = flat[np.sort(forst)]
         ny = np.full(len(v), -1, np.int64); ny[orden] = np.arange(len(orden)); f = ny[f]; v = v[orden]
         mn = np.round(v.min(0), 6); q = np.round((v - mn) / steg).astype(np.int64)
@@ -57,6 +58,7 @@ class Pakke:
         g = dict(v=len(v), n=len(flat), s=steg, mn=[float(x) for x in mn], mx=[round(float(x), 6) for x in v.max(0)], p=s._put((z & 255).astype(np.uint8).tobytes() + (z >> 8).astype(np.uint8).tobytes()))
         g['i'] = s._put(b''.join(((c >> k) & 255).astype(np.uint8).tobytes() for k in ((0, 8, 16) if wide else (0, 8))))
         if wide: g['w'] = 1
+        if omr is not None: g['d'] = np.r_[0, np.cumsum(np.bincount(omr))].tolist()
         for k, a in attr.items():
             a = np.asarray(a)[orden].astype(np.uint8); g[k] = s._put(np.diff(a, prepend=np.uint8(0)).astype(np.uint8).tobytes())
         s.nett[navn] = g; return g
