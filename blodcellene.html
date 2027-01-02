@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blodcellene i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Blodcellene i 3D på norsk: røde blodceller, blodplater og de fem hvite, åpnet så du ser kjernen og kornene.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet blodcellene og røret selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/blodceller.json</code> og <code>dybde/blodceller.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'blodcellene.html', data:'blodceller', prefix:'kroppen-bc-best', farge:'#b0403f', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Blodcellene', latin:'Haemocyti', sok:'Søk, f.eks. nøytrofil, hematokrit eller blodplate',
+  intro:`<p>Hver type hvit blodcelle har sin egen kjerne og sine egne korn. Det er slik du kjenner dem igjen i mikroskopet.</p><p>Velg «Blodet i et rør» for å se hva blodet består av.</p>`,
+  tall:[['5 l', 'blod i en voksen'], ['99 %', 'av cellene er røde']],
+  kinds:{cyt1:{navn:'Hvite blodceller', farge:'#e9d3dc', ru:0.35, blank:0.4},
+    cyt2:{farge:'#a9cdea', ru:0.35, blank:0.4},
+    cyt3:{farge:'#c9cfe0', ru:0.35, blank:0.4},
+    cyt4:{farge:'#f2d6c4', ru:0.35, blank:0.4},
+    cyt5:{farge:'#d6cdea', ru:0.35, blank:0.4},
+    rod:{navn:'Røde blodceller', farge:'#c9372f', ru:0.35, blank:0.45},
+    kim2:{navn:'Blodplater', farge:'#c79ad9', ru:0.4, blank:0.35},
+    plasma:{navn:'Plasma', farge:'#f0d67a', ru:0.2, blank:0.6},
+    kaps:{farge:'#f3ead8', ru:0.45, blank:0.2}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'blod', navn:'Blodcellene', fra:[.1, .12, 1]}, {id:'ror', navn:'Blodet i et rør', fra:[.4, .2, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Blodet i mikroskopet', 'mikroskop.html#blod'], ['Blodprøver', 'blodprover.html'], ['Beinmargen', 'beinmargen.html'], ['Alt om blod og immunforsvar', 'blod-og-immunforsvar.html']],
+  pyntKinds:{mork:{farge:'#5b3a92', ru:.4, blank:.35}, kornr:{farge:'#c98aa8', ru:.4}, kornrod:{farge:'#e8603a', ru:.35, blank:.45}, kornb:{farge:'#33286e', ru:.4, blank:.3}, glass:{farge:'#dfeef2', ru:.1, blank:1, op:.1}},
+  hjem:{mot:[0.39994, 0.8003, -0.00079], hoyde:0.024, bredde:0.0355, fra:[.1, .12, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

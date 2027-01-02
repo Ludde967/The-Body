@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mellomgulvet og lungehinnene i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Mellomgulvet, lungehinnene og mediastinum i 3D på norsk: åpningene i T8, T10 og T12, pleura, recessus og de fire rommene.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet lungehinnene og rommene selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/mellomgulv.json</code> og <code>dybde/mellomgulv.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'mellomgulvet.html', data:'mellomgulv', prefix:'kroppen-mg-best', farge:'#a04f45', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Mellomgulvet og lungehinnene', latin:'Diaphragma, pleura et mediastinum', sok:'Søk, f.eks. hiatus, recessus eller mediastinum',
+  intro:`<p>Mellomgulvet er den viktigste pustemuskelen. Det går tre åpninger gjennom det.</p><p>Velg «Lungehinnene» eller «Mediastinum» for å se hvordan brystkassen er delt opp.</p>`,
+  tall:[['C3–C5', 'n. phrenicus'], ['T8, T10, T12', 'åpningene']],
+  kinds:{musk:{navn:'Mellomgulvet', farge:'#b5433c', ru:0.45, blank:0.3},
+    sene:{farge:'#eee6d2', ru:0.45, blank:0.3},
+    apn1:{navn:'Åpninger', farge:'#4f7fe0', ru:0.35, blank:0.45},
+    apn2:{farge:'#f0b43c', ru:0.35, blank:0.45},
+    apn3:{farge:'#e85a3c', ru:0.35, blank:0.45},
+    par:{navn:'Lungehinner', farge:'#4fc0d9', ru:0.35, blank:0.45},
+    visc:{farge:'#a5e3ee', ru:0.35, blank:0.45},
+    rom:{farge:'#24505c', ru:0.5, blank:0.2},
+    rec:{farge:'#8f5fb0', ru:0.45, blank:0.25},
+    topp:{farge:'#3f8fd0', ru:0.35, blank:0.45},
+    lunge:{navn:'Lunger', farge:'#e0a0a0', ru:0.5, blank:0.25},
+    med:{navn:'Mediastinum', farge:'#d9b08a', ru:0.5, blank:0.2},
+    bein:{navn:'Bein', farge:'#eadfc4', ru:0.65, blank:0.1},
+    arterie:{farge:'#c8352c', ru:0.32, blank:0.5},
+    me1:{farge:'#4f9fe0', ru:0.4, blank:0.3, op:.32},
+    me2:{farge:'#f0c64a', ru:0.4, blank:0.3, op:.45},
+    me3:{farge:'#e0605a', ru:0.4, blank:0.3, op:.3},
+    me4:{farge:'#5fb86a', ru:0.4, blank:0.3, op:.35}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'mellomgulv', navn:'Mellomgulvet', fra:[.35, -.45, 1]}, {id:'pleura', navn:'Lungehinnene', fra:[.15, .2, 1], alene:true}, {id:'mediastinum', navn:'Mediastinum', fra:[1, .15, .45], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Lungene', 'lungene.html'], ['Hjertet', 'hjertet.html'], ['Spiserøret', 'spiseroret.html']],
+  pyntKinds:{vene:{farge:'#3f62b5', ru:.35}, arterie:{farge:'#c8352c', ru:.35}, spiseror:{farge:'#d98a6a', ru:.45}, hjerte:{farge:'#a8434a', ru:.42}, luft:{farge:'#9fc6d8', ru:.4}, tymus:{farge:'#e6c07a', ru:.5}},
+  hjem:{mot:[-0.00042, 1.1522, 0.01697], hoyde:0.2463, bredde:0.2809, fra:[.35, -.45, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

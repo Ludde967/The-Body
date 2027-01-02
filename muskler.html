@@ -7,7 +7,7 @@
 <meta name="claude:search" content="En interaktiv 3D-modell av musklene i menneskekroppen på norsk. Du roterer og zoomer modellen, klikker på en muskel for å se norsk og latinsk navn, utspring, feste, funksjon og nerve, ser utspring og feste markert på skjelettet, skreller av muskellag for å komme til de dype musklene og tar oppgaver der du klikker på eller skriver navnet på musklene, på norsk eller latin. Ser ut som en anatomisk atlasplansje med røde muskler og hvite sener på mørk bakgrunn.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="felles.css?v=95176877">
 <style>
 /* VOICE: rolig, klinisk og presis, som et godt anatomiatlas.
    IDEA: samme utstillingsskap som skjelettet, nå med musklene på plass.
@@ -120,7 +120,7 @@ footer a{color:inherit}
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=56716a5f"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av musklene">
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av musklene …</span><div class="bar"><i id="loadBar"></i></div></div>
@@ -171,7 +171,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js?v=e0d63645';
-import { LITE, MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js?v=b9e53aea';
+import { LITE, MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js?v=59ab94e8';
 
 /* ---------- Emner i appen ---------- */
 const $ = id => document.getElementById(id);
@@ -609,7 +609,7 @@ function loop(){
   const wantAO = useAO && !focusRegion && !isolerer(Q), settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
   if (moving || dirty || settle){
     if (moving) fast.render(now);                                   // samme bilde uten dybdeskygge mens det beveger seg
-    else { fast.end(); ao.enabled = wantAO; composer.render(); aoDone = true; } // stillbilde i full kvalitet
+    else { ao.enabled = wantAO; aoDone = fast.still(composer, ao, now); } // stillbilde i full kvalitet
     dirty = false; placeMarks();
   }
   requestAnimationFrame(loop);

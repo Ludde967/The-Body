@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galleblæren og galleveiene i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Galleblæren og galleveiene i 3D på norsk, åpnet: galleblæregangen, choledochus, bukspyttgangen og papilla Vateri.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet de åpnede galleveiene selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/galleblaeren.json</code> og <code>dybde/galleblaeren.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'galleblaeren.html', data:'galleblaeren', prefix:'kroppen-gb-best', farge:'#5f7f3a', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Galleblæren og galleveiene', latin:'Vesica biliaris et ductus biliferi', sok:'Søk, f.eks. papilla, cysticus eller gallestein',
+  intro:`<p>Leveren lager galle hele tiden. Galleblæren lagrer den og tømmer seg når du spiser fett.</p><p>Velg «Åpnet» for å følge gallen fra leveren til tarmen, og se hvor steinene setter seg fast.</p>`,
+  tall:[['½–1 l', 'galle i døgnet'], ['10–15 %', 'av voksne har gallestein']],
+  kinds:{galle:{navn:'Galleblæren', farge:'#5f9a4a', ru:0.35, blank:0.5},
+    gang:{navn:'Ganger', farge:'#a9c04a', ru:0.35, blank:0.45},
+    gb1:{farge:'#7fae5a', ru:0.4, blank:0.4},
+    gb2:{farge:'#5f9a4a', ru:0.4, blank:0.4},
+    gb3:{farge:'#45803f', ru:0.4, blank:0.4},
+    cyst:{farge:'#c9cf52', ru:0.4, blank:0.35},
+    hep:{farge:'#d9b84a', ru:0.4, blank:0.35},
+    hep2:{farge:'#e0a24a', ru:0.4, blank:0.35},
+    hep3:{farge:'#c98f3a', ru:0.4, blank:0.35},
+    chol:{farge:'#a9c04a', ru:0.4, blank:0.35},
+    pgang:{navn:'Bukspyttgang', farge:'#e9dfae', ru:0.4, blank:0.35},
+    pgang2:{farge:'#cfc28a', ru:0.4, blank:0.35},
+    stein:{navn:'Stein', farge:'#8a5a2e', ru:0.45, blank:0.35},
+    musk:{navn:'Muskel', farge:'#b5433c', ru:0.42, blank:0.3},
+    pap:{farge:'#f0a08c', ru:0.4, blank:0.35},
+    duo:{navn:'Tarm', farge:'#d98a6a', ru:0.42, blank:0.35}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'galle', navn:'På plass', fra:[.1, -.1, 1]}, {id:'apen', navn:'Åpnet', fra:[.1, .15, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Leveren', 'leveren.html'], ['Bukspyttkjertelen', 'bukspyttkjertelen.html'], ['Blodprøver', 'blodprover.html'], ['Alt om fordøyelsen', 'fordoyelsessystemet.html']],
+  pyntKinds:{lever:{farge:'#9a4a34', ru:.5, op:.22}, tarm:{farge:'#d98a6a', ru:.45, op:.45}, pank:{farge:'#e6c07a', ru:.5, op:.5}},
+  hjem:{mot:[-0.03752, 1.12603, 0.05393], hoyde:0.0851, bredde:0.0577, fra:[.1, -.1, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

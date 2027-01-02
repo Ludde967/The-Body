@@ -13,12 +13,28 @@ export function studio(renderer, scene, styrke = .55){
   s.traverse(o => o.material?.dispose()); geo.dispose(); pm.dispose();
 }
 
+/* Støyen ligger ferdig regnet ut i to små 3D-teksturer. Det gir samme mønster som å regne ut tilfeldige tall for hver piksel,
+   men er mange ganger raskere. uSt: de fire hjørnene (x, y) i hver rute, så to oppslag holder til alle åtte. uCe: plassen til hver celle, og et tall for den. uLi: fire uavhengige støymønstre som skjermkortet jevner ut selv,
+   til farger og forskyvninger der det ikke trengs full presisjon. */
+const N_ST = 32;
+function stoytekstur(){
+  let f = 1234567; const tall = () => { f = Math.imul(f ^ f >>> 15, f | 1); f ^= f + Math.imul(f ^ f >>> 7, f | 61); f = f + 0x6D2B79F5 | 0; return (f ^ f >>> 14) & 255; };
+  const n = N_ST, L = Uint8Array.from({length: n*n*n}, tall), h = new Uint8Array(n*n*n*4), at = (x, y, z) => L[(z%n)*n*n + (y%n)*n + x%n];
+  for (let z = 0, i = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++, i += 4) h.set([at(x, y, z), at(x+1, y, z), at(x, y+1, z), at(x+1, y+1, z)], i);
+  const lag = d => { const t = new THREE.Data3DTexture(d, n, n, n); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.NearestFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.unpackAlignment = 4; t.needsUpdate = true; return t; };
+  const myk = d => { const t = lag(d); t.minFilter = t.magFilter = THREE.LinearFilter; return t; };
+  return {uSt: {value: lag(h)}, uCe: {value: lag(Uint8Array.from({length: n*n*n*4}, tall))}, uLi: {value: myk(Uint8Array.from({length: n*n*n*4}, tall))}};
+}
+/** Må legges i sh.uniforms av alle skyggeprogrammer som bruker STOY. */
+export const STOY_U = stoytekstur();
 export const STOY = `
+uniform lowp sampler3D uSt, uCe, uLi;
 float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
-  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
-float fbm(vec3 p){ return vn(p)*.55 + vn(p*2.03+3.1)*.3 + vn(p*4.1+7.7)*.15; }
+float vn(vec3 x){ vec3 g = floor(x), f = x - g; ivec3 i = ivec3(g); f = f*f*(3.0-2.0*f);
+  vec4 c = mix(texelFetch(uSt, i & 31, 0), texelFetch(uSt, (i + ivec3(0,0,1)) & 31, 0), f.z); vec2 r = mix(c.xz, c.yw, f.x); return mix(r.x, r.y, f.y); }
+vec3 vl3(vec3 x){ vec3 i = floor(x), f = x - i; return texture(uLi, (i + f*f*(3.0-2.0*f) + .5)*.03125).xyz; }
+float vl(vec3 x){ return vl3(x).x; }
+float fbm(vec3 p){ return vl(p)*.55 + vl(p*2.03+3.1)*.3 + vl(p*4.1+7.7)*.15; }
 vec3 bumpN(vec3 pos, vec3 n, vec2 dH, float fd){
   vec3 sx = dFdx(pos), sy = dFdy(pos), r1 = cross(sy, n), r2 = cross(n, sx);
   float det = dot(sx, r1) * fd; vec3 g = sign(det) * (dH.x*r1 + dH.y*r2); return normalize(abs(det)*n - g); }`;
@@ -59,7 +75,7 @@ export function beinMat(akse, skala = 1){
   const u = {uAkse: {value: new THREE.Vector4(...(akse ? [...akse.ax, akse.h] : [0,0,0,0]))}, uMidt: {value: new THREE.Vector3(...(akse?.c || [0,0,0]))}, uSk: {value: skala}};
   m.userData = {tint: {value: new THREE.Color(0)}, amt: {value: 0}};
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, u, {uTint: m.userData.tint, uAmt: m.userData.amt});
+    Object.assign(sh.uniforms, STOY_U, u, {uTint: m.userData.tint, uAmt: m.userData.amt});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, cav; varying vec3 vObj; varying float vAo, vCav;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao; vCav = cav;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uTint; uniform float uAmt;' + STOY + BEIN)
@@ -79,7 +95,7 @@ export function flateMat(o){
   const m = new THREE.MeshPhysicalMaterial({roughness: .4, ...o});
   m.userData = {tint: {value: new THREE.Color(0)}, amt: {value: 0}};
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, {uTint: m.userData.tint, uAmt: m.userData.amt});
+    Object.assign(sh.uniforms, STOY_U, {uTint: m.userData.tint, uAmt: m.userData.amt});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying vec3 vObj; varying float vAo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj; varying float vAo; uniform vec3 uTint; uniform float uAmt;' + STOY)
       .replace('#include <color_fragment>', `#include <color_fragment>\n${SKYGGE}
@@ -101,12 +117,11 @@ const TELEFON = matchMedia('(pointer: coarse)').matches;
 const ORGAN = `
 varying vec3 vObj; varying float vAo, vCav, vSec; uniform vec3 uC1, uC2, uC3, uCav; uniform vec4 uP, uQ, uR; uniform float uLite;
 float hB = 0.0, rM = 0.0;
-vec3 h33(vec3 p){ return vec3(h3(p), h3(p+vec3(19.1,7.3,3.7)), h3(p+vec3(5.9,31.7,13.3))); }
 vec3 celler(vec3 p){                                                    // avstand til nærmeste og nest nærmeste celle, og et tilfeldig tall for cella
-  vec3 i = floor(p), f = fract(p), o = uLite > .5 ? step(.5, f) - 1.0 : vec3(-1.0); int n = uLite > .5 ? 2 : 3; float d1 = 9.0, d2 = 9.0, id = 0.0;
-  for (int z=0; z<n; z++) for (int y=0; y<n; y++) for (int x=0; x<n; x++){
-    vec3 g = o + vec3(float(x),float(y),float(z)), r = g + h33(i+g)*.9 - f; float d = dot(r,r);
-    if (d < d1){ d2 = d1; d1 = d; id = h3(i+g+2.3); } else if (d < d2) d2 = d; }
+  vec3 i = floor(p), f = fract(p), o = step(.5, f) - 1.0; float d1 = 9.0, d2 = 9.0, id = 0.0;
+  for (int z=0; z<2; z++) for (int y=0; y<2; y++) for (int x=0; x<2; x++){
+    vec3 g = o + vec3(float(x),float(y),float(z)); vec4 t = texelFetch(uCe, ivec3(i+g) & 31, 0); vec3 r = g + (t.xyz*.72 + .14) - f; float d = dot(r,r);
+    if (d < d1){ d2 = d1; d1 = d; id = t.w; } else if (d < d2) d2 = d; }
   return vec3(sqrt(d1), sqrt(d2), id); }
 // årer med jevn tykkelse: avstand til en linje i støyen, målt i meter
 float aare(vec3 q, float f, float bredde, float px){
@@ -116,19 +131,19 @@ vec3 vev(vec3 p){
   float px = length(vec3(length(dFdx(p)), length(dFdy(p)), 0.0))*.75;
   float stor = fbm(p*38.0), mid = fbm(p*120.0+4.0);
   vec3 c = mix(uC1, uC2, smoothstep(.3,.75,stor*.65+mid*.35)*uP.z);
-  c *= mix(1.0, mix(.86,1.1,vn(p*21.0+8.0)), uP.z);
-  float ff = 1.0 - smoothstep(.25,.9,px*900.0), fin = vn(p*900.0)*.6 + vn(p*2100.0)*.4;
+  c *= mix(1.0, mix(.86,1.1,vl(p*21.0+8.0)), uP.z);
+  float ff = 1.0 - smoothstep(.25,.9,px*900.0), fin = vl(p*900.0)*.6 + vl(p*2100.0)*.4;
   c *= mix(1.0, mix(.86,1.1,fin), uR.z*ff); hB += (fin-.5)*.00005*uR.z*ff;
   if (uP.y > 0.0){                                                      // lunge: uregelmessige småfelt med tynne, brutte, grå skiller
-    vec3 v = p + (vec3(vn(p*90.0), vn(p*90.0+31.0), vn(p*90.0+57.0))-.5)*.011 + (vec3(vn(p*330.0), vn(p*330.0+31.0), vn(p*330.0+57.0))-.5)*.0035;
+    vec3 v = p + (vl3(p*90.0)-.5)*.011 + (vl3(p*330.0)-.5)*.0035;
     vec3 w = celler(v*uP.x); float gap = w.y - w.x, fd = 1.0 - smoothstep(.12,.5,px*uP.x);
-    float kant = (1.0 - smoothstep(.0,.085,gap))*smoothstep(.38,.66,vn(p*70.0+3.0)*.7+vn(p*310.0)*.3);
+    float kant = (1.0 - smoothstep(.0,.085,gap))*smoothstep(.38,.66,vl(p*70.0+3.0)*.7+vl(p*310.0)*.3);
     c *= mix(1.0, mix(.88,1.09,w.z), uP.y*fd);
     c = mix(c, uC3, kant*uP.y*fd*.62);
-    c = mix(c, uC3*.55, smoothstep(.70,.80,vn(p*520.0))*smoothstep(.52,.75,vn(p*62.0+17.0))*uP.y*.6*ff);
+    c = mix(c, uC3*.55, smoothstep(.70,.80,vl(p*520.0))*smoothstep(.52,.75,vl(p*62.0+17.0))*uP.y*.6*ff);
     hB += (smoothstep(0.0,.35,gap)*.00016 - kant*.00006)*uP.y*fd;
   } else if (uP.y < 0.0){                                               // fett og kjertler: runde klumper i to størrelser
-    float k = -uP.y; vec3 v = p + (vec3(vn(p*uP.x*.6), vn(p*uP.x*.6+31.0), vn(p*uP.x*.6+57.0))-.5)*(1.9/uP.x);
+    float k = -uP.y; vec3 v = p + (vl3(p*uP.x*.6)-.5)*(1.9/uP.x);
     vec3 w = celler(v*uP.x); float fd = 1.0 - smoothstep(.15,.6,px*uP.x), hv = smoothstep(0.0,.55,w.y-w.x);
     c = mix(c, uCav, (1.0-smoothstep(0.0,.28,w.y-w.x))*.55*k*fd); c *= mix(1.0, mix(.88,1.08,w.z), k*fd);
     hB += hv*.42/uP.x*k*fd*.5;
@@ -136,18 +151,18 @@ vec3 vev(vec3 p){
     if (f2 > 0.0 && uLite < .5){ vec3 z = celler(v*uP.x*2.7+9.0); float g2 = z.y-z.x; hB += smoothstep(0.0,.5,g2)*.10/uP.x*k*f2; c = mix(c, uCav, (1.0-smoothstep(0.0,.25,g2))*.22*k*f2); }
   }
   if (uP.w > 0.0){                                                      // årer: noen få tydelige, mange tynne
-    float f = uR.y; vec3 q = p + (vec3(vn(p*f*1.6), vn(p*f*1.6+31.0), vn(p*f*1.6+57.0))-.5)*(.75/f);
-    float a = aare(q*f, f, .00055*mix(.35,1.0,vn(p*f*.8+2.0)), px)*smoothstep(.40,.56,vn(p*f*.55+11.0));
-    float b = aare(q*f*2.6+5.0, f*2.6, .00024, px)*smoothstep(.42,.62,vn(p*f*.9+23.0));
-    float d = uLite < .5 ? aare(q*f*6.5+9.0, f*6.5, .00011, px)*smoothstep(.40,.65,vn(p*f*1.7+3.0)) : 0.0;
+    float f = uR.y; vec3 q = p + (vl3(p*f*1.6)-.5)*(.75/f);
+    float a = aare(q*f, f, .00055*mix(.35,1.0,vl(p*f*.8+2.0)), px)*smoothstep(.40,.56,vl(p*f*.55+11.0));
+    float b = aare(q*f*2.6+5.0, f*2.6, .00024, px)*smoothstep(.42,.62,vl(p*f*.9+23.0));
+    float d = uLite < .5 ? aare(q*f*6.5+9.0, f*6.5, .00011, px)*smoothstep(.40,.65,vl(p*f*1.7+3.0)) : 0.0;
     c = mix(c, uC3, clamp(a*.85 + b*.6 + d*.42, 0.0, .9)*uP.w); hB += (a*.00016 + b*.00006)*uP.w;
   }
   if (uR.x > 0.0){                                                      // striper: lillehjernens folder, luftrørets ringer, muskelbunter
     float f = uQ.w, fd = 1.0 - smoothstep(.15,.5,px*f/6.28), s = smoothstep(-.35,.8,sin(p.y*f + fbm(p*44.0)*3.2 + p.x*f*.15));
     c = mix(c, uCav, (1.0-s)*.55*uR.x*fd); hB += s*1.5/f*uR.x*fd;
   } else if (uR.x < 0.0){                                               // muskel: tynne fibre som følger en bølget retning
-    vec3 r = normalize(vec3(.45,.75,.35) + (vec3(vn(p*16.0), vn(p*16.0+31.0), vn(p*16.0+57.0))-.5)*1.5), t = p - r*dot(p,r)*.92;
-    float f1 = 1.0 - smoothstep(.2,.8,px*650.0), s = vn(t*650.0)*.6 + vn(t*1500.0)*.4;
+    vec3 r = normalize(vec3(.45,.75,.35) + (vl3(p*16.0)-.5)*1.5), t = p - r*dot(p,r)*.92;
+    float f1 = 1.0 - smoothstep(.2,.8,px*650.0), s = vl(t*650.0)*.6 + vl(t*1500.0)*.4;
     c *= mix(1.0, mix(.74,1.2,s), -uR.x*f1); hB += (s-.5)*.00009*-uR.x*f1;
   }
   if (uQ.x > 0.0) hB += (fbm(p*170.0)-.5)*.0007*uQ.x*(1.0 - smoothstep(.2,.8,px*170.0));
@@ -212,10 +227,23 @@ const VEV = {
   skjede:      ['#c07b74', '#aa645e', '#802c34', '#7c4039', [0,0,.5,.35],    [.15,.32,.6,1500], [.22,60,.3,.9]],
   baand:       ['#d2b195', '#bf9a7c', '#96503f', '#93705a', [0,0,.5,.2],     [.06,.32,.3,0],    [-.6,60,.25,.85]],
   hud:         ['#cc9c82', '#ba876c', '#96584e', '#895c48', [0,0,.4,.05],    [.12,.52,.5,0],    [0,40,.6,.2]],
+  lymfeknute:  ['#b98a6a', '#a37052', '#8c3a2c', '#7d5038', [620,-.45,.5,.45],[.14,.28,.5,0],   [0,90,.35,.95]],
+  lymfekar:    ['#dccfa6', '#cdbb88', '#b08a5a', '#a08a5c', [0,0,.5,.1],     [.05,.24,.4,0],    [-.25,60,.2,1]],
+  muskel:      ['#8a2c24', '#9d3c30', '#5a1512', '#5a1a16', [0,0,.5,.12],    [.08,.38,.5,0],    [-1,40,.3,.85]],
+  nerve:       ['#e2cf9e', '#d3bb82', '#a8604f', '#a3885a', [0,0,.5,.12],    [.06,.34,.5,0],    [-.55,60,.3,.8]],
+  fett:        ['#e3bd66', '#d39f48', '#9a3a26', '#b5813f', [150,-.8,.6,.35],[.10,.26,.5,0],    [0,46,.15,1]],
+  sene:        ['#ddd3bd', '#cdbf9f', '#a8806a', '#9f8e70', [0,0,.5,.06],    [.05,.28,.4,0],    [-.75,60,.25,.9]],
   labia:       ['#bd7c76', '#a8655f', '#80343c', '#7a4540', [0,0,.4,.2],     [.10,.40,.5,0],    [0,55,.4,.5]],
 };
-const VAATT = new Set(['csf','lunge','mage','tarm','kolon','nett','hinne','lever','galle','milt','nyre','hjerte','hjerne','livmor','blaere','slimhinne','skjoldkjertel']);
+const VAATT = new Set(['csf','lunge','mage','tarm','kolon','nett','hinne','lever','galle','milt','nyre','hjerte','hjerne','livmor','blaere','slimhinne','skjoldkjertel','lymfeknute','lymfekar','muskel','fett','sene']);
 
+/** Farger vevet om. farge: fargekode for delen, eller null for den naturlige fargen. Flekker, furer og årer følger med, så overflaten ser like ekte ut. */
+function palett(u, k, farge, andel){
+  const nat = k.slice(0, 4).map(c => new THREE.Color(c)), ut = [u.uC1.value, u.uC2.value, u.uC3.value, u.uCav.value];
+  if (!farge) return ut.forEach((c, i) => c.copy(nat[i]));
+  const f = new THREE.Color(farge).lerp(nat[0], 1 - andel);
+  ut.forEach((c, i) => { for (const q of ['r', 'g', 'b']) c[q] = f[q]*Math.min(1.3, Math.max(.12, nat[i][q]/Math.max(nat[0][q], .02))); if (i === 2) c.lerp(nat[2], .45); });
+}
 /** Organmateriale. lite: uniform som er 1 mens bildet beveger seg (LITE i rask.js). ekstra: valg til three-materialet.
     krok: GLSL fra sider som flytter eller skjærer i organene: {navn, uniforms, vert, flytt, frag, kast, farge, lys, innsideFarge}. */
 export function organMat(vev, lite = {value: 0}, ekstra = {}, krok = {}){
@@ -224,9 +252,9 @@ export function organMat(vev, lite = {value: 0}, ekstra = {}, krok = {}){
   const kr = k => krok[k] || '', u = {uC1: {value: new THREE.Color(k[0])}, uC2: {value: new THREE.Color(k[1])}, uC3: {value: new THREE.Color(k[2])}, uCav: {value: new THREE.Color(k[3])},
     uP: {value: new THREE.Vector4(...k[4])}, uQ: {value: new THREE.Vector4(...k[5])}, uR: {value: new THREE.Vector4(...k[6])}};
   if (krok.utenFett) u.uQ.value.z = 0;
-  Object.assign(m.userData, {tint: {value: new THREE.Color(0)}, amt: {value: 0}});
+  Object.assign(m.userData, {tint: {value: new THREE.Color(0)}, amt: {value: 0}, palett: (farge, andel = .85) => palett(u, k, farge, andel)});
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, u, {uTint: m.userData.tint, uAmt: m.userData.amt, uLite: lite}, krok.uniforms);
+    Object.assign(sh.uniforms, STOY_U, u, {uTint: m.userData.tint, uAmt: m.userData.amt, uLite: lite}, krok.uniforms);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, cav, sec; varying vec3 vObj; varying float vAo, vCav, vSec;\n' + kr('vert'))
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao; vCav = cav; vSec = sec;\n' + kr('flytt'));
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uTint; uniform float uAmt;' + STOY + ORGAN + kr('frag'))
@@ -260,7 +288,7 @@ export function organMat(vev, lite = {value: 0}, ekstra = {}, krok = {}){
 export function muskelMat(lite = {value: 0}){
   const m = new THREE.MeshStandardMaterial({color: '#fff', roughness: .46});
   m.onBeforeCompile = sh => {
-    sh.uniforms.uLite = lite;
+    Object.assign(sh.uniforms, STOY_U); sh.uniforms.uLite = lite;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, sec, fx, fy, fz, tverr; varying vec3 vObj, vFib; varying float vAo, vSec, vTv;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao; vSec = sec; vTv = tverr; vFib = (vec3(fx, fy, fz)*255.0 - 127.0)/127.0;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj, vFib; varying float vAo, vSec, vTv; uniform float uLite; float hB = 0.0, senev = 0.0;' + STOY)
@@ -279,4 +307,76 @@ export function muskelMat(lite = {value: 0}){
   };
   m.customProgramCacheKey = () => 'muskel-v4';
   return m;
+}
+
+/* ---------- Hud ---------- */
+/** Hud med porer, rødme og leppefarge. */
+export function hudMat(lite = {value: 0}){
+  const m = new THREE.MeshPhysicalMaterial({color: '#fff', roughness: .52, specularIntensity: .75, sheen: .35, sheenRoughness: .5, sheenColor: new THREE.Color('#d98a70'), side: THREE.DoubleSide});
+  const u = m.userData = {uVorte: {value: new THREE.Vector4(.1026, 1.2775, .122, .0125)}, uMann: {value: 1}};
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, STOY_U, u, {uLite: lite});
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, cav, sec; varying vec3 vObj, vS;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vS = vec3(ao, cav, sec);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj, vS; uniform vec4 uVorte; uniform float uLite, uMann; float hB = 0.0, rM = 0.0;' + STOY + `
+vec3 hud(vec3 p){
+  float px = length(fwidth(p))*.6, flekk = fbm(p*17.0), fin = fbm(p*95.0 + 3.0), rod = vS.z;
+  vec3 c = mix(vec3(.640,.392,.277), vec3(.560,.318,.215), smoothstep(.3, .75, flekk));                            // grunnfarge med rolige flekker
+  c = mix(c, vec3(.66,.43,.27), smoothstep(.45,.8,vl(p*9.0+31.0))*.35);
+  c = mix(c, vec3(.600,.235,.170), clamp(rod*.62 + (fin-.5)*.30, 0.0, .8));                                        // blodet skinner gjennom
+  c = mix(c, vec3(.40,.34,.33), (1.0 - smoothstep(.0,.05,abs(vl(p*vec3(26.0,11.0,26.0)+5.0)-.5)))*.07*(1.0-rod));  // svake blodårer
+  float f0 = 1.0 - smoothstep(.2,.8,px*900.0);
+  { vec3 i = floor(p*52.0); vec4 t = texelFetch(uCe, ivec3(i) & 31, 0); float d = length(p*52.0 - i - (.3 + .4*t.xyz)), w = .012 + .05*fract(t.w*7.3);  // noen få føflekker
+    c = mix(c, vec3(.27,.13,.08), (1.0 - smoothstep(w*.6, w*1.25 + px*52.0, d))*step(.72, t.w)*step(.5, vl(p*7.0+71.0))*.6); }
+  float ax = abs(p.x);
+  if (p.z > .05 && abs(p.y - 1.531) < .03 && ax < .034){                                                             // lepper
+    float s = ax/.0262, hel = sqrt(max(1.0 - s*s, 0.0)), dy = p.y - 1.5315 + (vl(p*300.0)-.5)*.0012;
+    float topp = hel*(.0062 + .0030*exp(-pow((ax-.0065)/.006, 2.0))), bunn = hel*.0118, w = .0011;
+    float l = smoothstep(-bunn-w, -bunn+w, dy)*(1.0 - smoothstep(topp-w, topp+w, dy))*step(s, 1.0);
+    float r = sin(p.x*2600.0 + vl(p*420.0)*5.0)*.5 + .5, fl = 1.0 - smoothstep(.2,.8,px*420.0);
+    c = mix(c, mix(vec3(.47,.160,.135), vec3(.55,.215,.18), r*fl*.6+.2), l*mix(.72,.86,1.0-uMann)); hB -= (1.0-r)*.00010*l*fl; rM -= .14*l; }
+  { float d = length(vec3(ax, p.yz) - uVorte.xyz)/uVorte.w + (vl(p*260.0)-.5)*.22;                                   // brystvorter
+    c = mix(c, vec3(.36,.145,.105), (1.0 - smoothstep(.82, 1.12, d))*.62); }
+  if (uMann > .5 && p.y > 1.45 && p.z > -.02){                                                                       // svak skjeggskygge
+    float kj = smoothstep(1.472, 1.496, p.y)*(1.0 - smoothstep(1.528, 1.553, p.y + ax*-.35))*smoothstep(.0,.035,p.z);
+    c *= mix(vec3(1.0), vec3(.84,.87,.91), kj*.55); }
+  // porer og fine linjer
+  if (f0 > 0.0){ float a = vl(p*900.0), b = vl(p*1900.0+7.0), t = vn(vec3(p.x*700.0+p.y*260.0, p.y*700.0-p.x*260.0, p.z*700.0)); hB += ((a-.5)*.6 + (b-.5)*.35 + (t-.5)*.5)*.000075*f0; c *= mix(1.0, .94 + .12*a, f0); }
+  float f1 = 1.0 - smoothstep(.25,.9,px*260.0); hB += (vl(p*260.0)-.5)*.00016*f1;
+  float cv = vS.y*2.0 - 1.0; c *= mix(vec3(1.0), vec3(.80,.60,.54), smoothstep(.05,.9,cv)*.8);
+  rM += (fin-.5)*.14 - rod*.03; return c;
+}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float ao = clamp(vS.x*1.02, 0.0, 1.0); vec3 aoF = pow(vec3(ao), vec3(.62,1.05,1.2));
+        diffuseColor.rgb = gl_FrontFacing ? hud(vObj)*mix(vec3(.28,.10,.08), vec3(1.0), aoF) : vec3(.10,.025,.02);`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + rM, .3, .9);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = bumpN(-vViewPosition, normal, vec2(dFdx(hB), dFdy(hB)), faceDirection);')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        { float ndv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0); totalEmissiveRadiance += diffuseColor.rgb*vec3(1.0,.42,.30)*(pow(1.0-ndv, 3.0)*.16 + vS.z*.035)*ao; }`) // lyset som går inn i huden og kommer rødere ut
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= mix(vec3(.50,.36,.33), vec3(1.0), ao); reflectedLight.indirectSpecular *= ao*ao; reflectedLight.directSpecular *= mix(.25,1.0,ao);');
+  };
+  m.customProgramCacheKey = () => 'hud-v1';
+  return m;
+}
+/** Øyne, hår og negler til huden. */
+export const HUDPYNT = {
+  hvit: () => new THREE.MeshPhysicalMaterial({color: '#e9e0d8', roughness: .28, clearcoat: .8, clearcoatRoughness: .06}),
+  linse: () => new THREE.MeshBasicMaterial({color: '#050404'}),
+  hornhinne: () => new THREE.MeshPhysicalMaterial({color: '#ffffff', roughness: .03, transparent: true, opacity: .12, depthWrite: false, specularIntensity: 1, envMapIntensity: 1.6}),
+  negler: () => new THREE.MeshPhysicalMaterial({color: '#d9a392', roughness: .3, clearcoat: .5, clearcoatRoughness: .2}),
+  vipper: () => new THREE.MeshStandardMaterial({color: '#1c130e', roughness: .6}),
+  haar: () => haarMat('#2e1d13'), bryn: () => haarMat('#35231a'),
+  iris: () => { const m = new THREE.MeshStandardMaterial({color: '#fff', roughness: .5}); m.onBeforeCompile = sh => { Object.assign(sh.uniforms, STOY_U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;' + STOY).replace('#include <color_fragment>', `#include <color_fragment>
+      { vec2 q = vec2(abs(vObj.x) - .03115, vObj.y - 1.59115); float r = length(q)/.0064, a = atan(q.y, q.x), s = vn(vec3(a*14.0, r*2.2, 1.0))*.6 + vn(vec3(a*34.0, r*3.0, 5.0))*.4;
+        diffuseColor.rgb = mix(vec3(.05,.10,.15), vec3(.20,.30,.35), s); diffuseColor.rgb = mix(vec3(.34,.22,.09), diffuseColor.rgb, smoothstep(.38,.62,r + (s-.5)*.2)); diffuseColor.rgb *= 1.0 - smoothstep(.82,1.0,r)*.8; }`); };
+    m.customProgramCacheKey = () => 'iris-v1'; return m; },
+};
+function haarMat(farge){
+  const m = new THREE.MeshStandardMaterial({color: farge, roughness: .5, side: THREE.DoubleSide});
+  m.onBeforeCompile = sh => { Object.assign(sh.uniforms, STOY_U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying vec3 vObj; varying float vAo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj; varying float vAo;' + STOY).replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(.55, 1.6, vl(vObj*vec3(420.0,90.0,420.0)))*mix(.25, 1.0, vAo);'); };
+  m.customProgramCacheKey = () => 'haar-v1'; return m;
 }

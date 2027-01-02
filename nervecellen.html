@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nervecellen og synapsen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Nervecellen, synapsen og gliacellene i 3D på norsk: dendritter, akson, myelin, signalstoffer og blod-hjerne-barrieren.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet cellene selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/nervecelle.json</code> og <code>dybde/nervecelle.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'nervecellen.html', data:'nervecelle', prefix:'kroppen-nc-best', farge:'#4f6fb0', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Nervecellen og synapsen', latin:'Neuron et synapsis', sok:'Søk, f.eks. Ranvier, vesikkel eller astrocytt',
+  intro:`<p>En nervecelle samler signaler i den ene enden og sender ett nytt ut i den andre.</p><p>Velg «Synapsen» for å se hvordan signalet hopper videre, og «Gliacellene» for cellene som hjelper til.</p>`,
+  tall:[['86 mrd.', 'nerveceller i hjernen'], ['120 m/s', 'i de raskeste fibrene']],
+  kinds:{soma:{navn:'Nervecellen', farge:'#7fa6e0', ru:0.4, blank:0.35},
+    dend:{farge:'#6a90d4', ru:0.4, blank:0.3},
+    hals:{farge:'#f0a040', ru:0.4, blank:0.35},
+    aks:{farge:'#9fc0f0', ru:0.4, blank:0.3},
+    kjerne:{farge:'#8f6fc9', ru:0.4, blank:0.35},
+    nissl:{farge:'#c77fb5', ru:0.45, blank:0.3},
+    myelin:{navn:'Myelin', farge:'#f2e3b0', ru:0.4, blank:0.35},
+    ran:{farge:'#e8743c', ru:0.4, blank:0.35},
+    ende:{farge:'#5fc0c9', ru:0.4, blank:0.35},
+    ves:{navn:'Signalstoff', farge:'#f0c94a', ru:0.35, blank:0.45},
+    stoff:{farge:'#f08a3c', ru:0.35, blank:0.45},
+    ca:{farge:'#5fc46a', ru:0.35, blank:0.45},
+    res:{farge:'#d9527a', ru:0.35, blank:0.45},
+    pump:{farge:'#a98fe8', ru:0.35, blank:0.45},
+    mito2:{farge:'#d97f4a', ru:0.4, blank:0.3},
+    astro:{navn:'Gliaceller', farge:'#e0a24a', ru:0.42, blank:0.3},
+    mikro:{farge:'#8fc46a', ru:0.42, blank:0.3},
+    epen:{farge:'#d99aa8', ru:0.42, blank:0.3},
+    kap:{navn:'Blodåre', farge:'#c8352c', ru:0.32, blank:0.5}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'nevron', navn:'Nervecellen', fra:[.25, .3, 1]}, {id:'synapse', navn:'Synapsen', fra:[.2, .25, 1], alene:true}, {id:'glia', navn:'Gliacellene', fra:[.15, .2, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Nerven og refleksbuen', 'nerven.html'], ['Nerven i mikroskopet', 'mikroskop.html#nerve'], ['Alt om nervesystemet', 'nervesystemet.html']],
+  pyntKinds:{mito:{farge:'#d97f4a', ru:.4}, aks:{farge:'#9fc0f0', ru:.4}, mork:{farge:'#4a3a6e', ru:.4}},
+  hjem:{mot:[-0.00047, 1.70004, -0.00214], hoyde:0.0502, bredde:0.0986, fra:[.25, .3, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

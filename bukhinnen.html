@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bukhinnen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Bukhinnen i 3D på norsk: nettene, krøsene, nettposen og Douglas’ rom, på plass og i snitt.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet snittet gjennom buken selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/bukhinnen.json</code> og <code>dybde/bukhinnen.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'bukhinnen.html', data:'bukhinnen', prefix:'kroppen-bh-best', farge:'#3f7f8f', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Bukhinnen', latin:'Peritoneum', sok:'Søk, f.eks. bursa omentalis, mesenteriet eller Douglas',
+  intro:`<p>Bukhinnen er en tynn, glatt hinne som kler buken og de fleste organene. Organene er dyttet inn i den, som en knyttneve i en ballong.</p><p>Velg «Snittet» for å se hva som ligger foran og bak bukhinnen.</p>`,
+  tall:[['1,7 m²', 'like stor som huden'], ['50 ml', 'væske i et friskt bukhulrom']],
+  kinds:{nett:{navn:'Nettene', farge:'#f0cb62', ru:0.45, blank:0.3},
+    nett2:{farge:'#e0a85a', ru:0.45, blank:0.3},
+    kros:{navn:'Krøs', farge:'#d98a5a', ru:0.45, blank:0.3},
+    kros2:{farge:'#e8a878', ru:0.45, blank:0.3},
+    par:{navn:'Bukhinnen', farge:'#4fc0d9', ru:0.35, blank:0.45},
+    visc:{farge:'#a5e3ee', ru:0.35, blank:0.45},
+    hul:{navn:'Hulrom', farge:'#24505c', ru:0.5, blank:0.2},
+    bursa:{farge:'#4a6fb0', ru:0.5, blank:0.2},
+    doug:{farge:'#8f5fb0', ru:0.5, blank:0.2},
+    lever1:{navn:'Organer', farge:'#9a4a34', ru:0.42, blank:0.35},
+    mage1:{farge:'#e08a78', ru:0.42, blank:0.35},
+    kolon1:{farge:'#c9885a', ru:0.42, blank:0.35},
+    tynn1:{farge:'#e5a07a', ru:0.42, blank:0.35},
+    pank1:{farge:'#e6c07a', ru:0.45, blank:0.3},
+    duo1:{farge:'#d9806a', ru:0.42, blank:0.35},
+    rekt1:{farge:'#a8684a', ru:0.42, blank:0.35},
+    livm1:{farge:'#cf6a7f', ru:0.42, blank:0.35},
+    blae1:{farge:'#d9c27a', ru:0.42, blank:0.35}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'kros', navn:'På plass', fra:[.2, .1, 1]}, {id:'snitt', navn:'Snittet', fra:[.18, .12, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['CT av buken', 'ct.html'], ['Alt om fordøyelsen', 'fordoyelsessystemet.html']],
+  pyntKinds:{svakmage:{farge:'#d9917f', ru:.45}, lever:{farge:'#9a4a34', ru:.45}, tarm:{farge:'#c98f6a', ru:.45}, vegg:{farge:'#d9a88f', ru:.6}, virvel:{farge:'#eadfc4', ru:.65}, skive:{farge:'#9cc4d6', ru:.5}},
+  hjem:{mot:[0.00336, 1.03979, 0.03777], hoyde:0.3589, bredde:0.2373, fra:[.2, .1, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

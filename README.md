@@ -13,6 +13,8 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `skrift/` – skriftene Inter Tight, Bodoni Moda (titler) og Source Serif 4 (latin) (SIL Open Font License), så ingenting hentes fra Google
 - `bilder/` – bildene på forsiden og mappekortene, tatt av de ekte 3D-modellene. Når modellene endres: `node tools/bilder.mjs`, så `python3 tools/bilder_webp.py`. Utsnittene står i `tools/bilder.json`. `lag-*.webp` er kroppen på forsiden, lag for lag i nøyaktig samme utsnitt, og `index.html` har navnene som peker på den
 - `kropp.html` – hele kroppen: skjelett, muskler, blodårer, nerver og organer i samme modell, med lag som kan slås av og på, og en dybdevisning av hvert organ med årene og nervene det får (listen `FORSYNING` på siden)
+- Faderen i `kropp.html` går fra hud (0) til indre organer (5). Rekkefølgen står i `TRINN` og `SKALL`. Huden ligger i `hud.json`, `modeller/hud-mann.bin` og `modeller/hud-kvinne.bin`, og lages av `tools/hud_pakk.py` fra hudområdene i Z-Anatomy. Navnene på områdene står i `tools/hud_regioner.py`. Z-Anatomy har bare en mannskropp, så kvinnekroppen er formet ut fra den. Øk `HUD_V` i `kropp.html` når filene endres.
+- `rask.js` styrer kvaliteten mens en modell snurres, og `vev.js` lager overflatene (vev, bein, muskel og hud). `dybde/vevkart.js` sier hvilket vev hver del på dybdesidene har.
 - `kropp.json` og `modeller/kropp-*.bin` – lette utgaver av musklene, årene og nervene til `kropp.html`. Lag dem på nytt med `tools/kropp_pakk.py` når `muscles.*`, `vessels.*` eller `nerves.*` endres
 - `skjelett.html` – 3D-skjelettet med oppgaver (Three.js lastes fra jsDelivr)
 - `bones.json` – navn, regioner og plassering av hvert bein i datafilen
@@ -26,10 +28,11 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `organer.html` – 3D-organene med oppgaver
 - `organs.json` – navn, forklaringer og plassering av hvert organ i datafilene
 - `organene.html` – oversikten «Organer», med alle organene på nært hold
+- `neglen.html`, `spiseroret.html`, `endetarmen.html`, `galleblaeren.html`, `bukspyttkjertelen.html`, `bukhinnen.html`, `mellomgulvet.html`, `blodareveggen.html`, `hjernehinnene.html`, `hjernens-blodarer.html`, `nervecellen.html`, `nerven.html`, `autonome-nervesystemet.html`, `biskjoldbruskkjertlene.html`, `brystet.html`, `lyskekanalen.html`, `lymfeknuten.html`, `milten.html`, `brisselen.html`, `mandelen.html`, `beinmargen.html`, `blodcellene.html`, `beinvevet.html`, `muskelfiberen.html` – 24 sider for resten av pensum, bygget på samme måte. Modellene lages av `immun.py`, `fordoy.py`, `nervevev.py` og `resten.py` i `tools/tillegg/`
 - `hjerne.html`, `oyet.html`, `oret.html`, `nesen.html`, `munnen.html`, `huden.html`, `hjertet.html`, `lungene.html`, `fordoyelsen.html`, `nyrene.html`, `hormoner.html`, `kjonnsorganer.html`, `ledd.html` og `lymfe.html` – dybdesidene. Hver side er bare et oppsett (farger, områder, knapper) til den felles motoren
 - `dybde/motor.js` og `dybde/stil.css` – den felles motoren for dybdesidene: visning, utsnitt på nært hold (`alene`), snitt, liste og oppgaver
 - `dybde/<tema>.json` og `.bin` – tekster og geometri. Rett tekstene i `tools/tillegg/<tema>.py`, og kjør `python3 tools/tillegg_pakk.py --tekst <tema>`. Uten `--tekst` lages også geometrien på nytt, og da trengs uttrekkene fra Z-Anatomy (`tools/tillegg_hent_*.py`)
-- `dybde/temaer.js` – listen over dybdesidene, som søket, flashkortene og fremgangen bruker. Lages av `tools/temaer.py`, som leser sidene
+- `dybde/temaer.js` – listen over dybdesidene, som søket, flashkortene og fremgangen bruker. Lages av `tools/temaer.mjs`, som leser sidene og `MAPPER`
 - `matens-reise.html` og `dybde/reise.js` – maten fra munnen til endetarmen, 11 stopp med animasjon og opplesing i nettleseren
 - `blodarer.html` – 3D-blodårene med oppgaver, filter for arterier og vener
 - `vessels.json` og `vessels.bin` – navn, forklaringer og geometri for blodårene (gzip)

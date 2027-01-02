@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biskjoldbruskkjertlene og epifysen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Biskjoldbruskkjertlene og epifysen på nært hold i 3D på norsk: cellene som lager parathormon og melatonin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet kjertelvevet selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/smaakjertler.json</code> og <code>dybde/smaakjertler.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'biskjoldbruskkjertlene.html', data:'smaakjertler', prefix:'kroppen-bs-best', farge:'#a8742a', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Biskjoldbruskkjertlene og epifysen', latin:'Glandulae parathyroideae et glandula pinealis', sok:'Søk, f.eks. PTH, oksyfile eller pinealocytt',
+  intro:`<p>Biskjoldbruskkjertlene passer på kalsium i blodet.</p><p>Velg «Epifysen» for å se kjertelen som styrer døgnrytmen.</p>`,
+  tall:[['4', 'biskjoldbruskkjertler'], ['2,2–2,6', 'kalsium i blodet, mmol/l']],
+  kinds:{hoved:{navn:'Hormonceller', farge:'#d9a0c0', ru:0.42, blank:0.3},
+    pineal:{farge:'#b9a0e0', ru:0.42, blank:0.3},
+    oksy:{farge:'#e8705a', ru:0.42, blank:0.3},
+    glia:{navn:'Støtteceller', farge:'#e0c890', ru:0.5, blank:0.2},
+    fett:{navn:'Fett', farge:'#f6dc80', ru:0.3, blank:0.5},
+    sand:{navn:'Kalkkorn', farge:'#f4efe0', ru:0.55, blank:0.2},
+    arterie:{navn:'Blodårer', farge:'#c8352c', ru:0.32, blank:0.5},
+    kaps:{navn:'Kapsel', farge:'#e6d3b0', ru:0.55, blank:0.15}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'biskjold', navn:'Biskjoldbruskkjertelen', fra:[.3, .35, 1]}, {id:'epifyse', navn:'Epifysen', fra:[.3, .35, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Skjoldbruskkjertelen', 'skjoldbruskkjertelen.html'], ['Alle hormonkjertlene', 'hormoner.html']],
+  pyntKinds:{mork:{farge:'#4a2f6e', ru:.4}},
+  hjem:{mot:[0.00013, 1.05005, -0.00253], hoyde:0.0238, bredde:0.0299, fra:[.3, .35, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

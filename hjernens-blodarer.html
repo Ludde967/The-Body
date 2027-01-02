@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hjernens blodårer i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Hjernens blodårer i 3D på norsk: Willis’ ring, hjernearteriene med områdene sine, og venesinusene.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet de dype arteriene, den øvre delen av den fremre hjernearterien og områdene selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/hjernearer.json</code> og <code>dybde/hjernearer.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'hjernens-blodarer.html', data:'hjernearer', prefix:'kroppen-ha-best', farge:'#a83f4a', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Hjernens blodårer', latin:'Arteriae et venae encephali', sok:'Søk, f.eks. Willis, MCA eller sinus cavernosus',
+  intro:`<p>Hjernen bruker en femtedel av oksygenet i kroppen. Stopper blodet, dør cellene i løpet av minutter.</p><p>Velg «Områdene» for å se hva hver arterie forsyner, og «Venene» for veien ut.</p>`,
+  tall:[['1,9 mill.', 'nerveceller dør i minuttet ved slag'], ['15 %', 'av blodet går til hjernen']],
+  kinds:{caro:{navn:'Halspulsåren', farge:'#d93a2e', ru:0.32, blank:0.5},
+    aca:{navn:'Fremre', farge:'#4f9fe0', ru:0.34, blank:0.45},
+    mca:{navn:'Midtre', farge:'#e8743c', ru:0.34, blank:0.45},
+    dyp:{farge:'#f4c04a', ru:0.34, blank:0.45},
+    pca:{navn:'Bakre', farge:'#5fb86a', ru:0.34, blank:0.45},
+    kom:{navn:'Forbindelser', farge:'#f0e04a', ru:0.34, blank:0.45},
+    kom2:{farge:'#d9c83a', ru:0.34, blank:0.45},
+    vert:{navn:'Bakre kretsløp', farge:'#a95fd0', ru:0.34, blank:0.45},
+    bas:{farge:'#8a4fc0', ru:0.34, blank:0.45},
+    sca:{farge:'#d98fd0', ru:0.34, blank:0.45},
+    aica:{farge:'#c06fb0', ru:0.34, blank:0.45},
+    picak:{farge:'#e0a0e0', ru:0.34, blank:0.45},
+    sin1:{navn:'Venesinuser', farge:'#3f62b5', ru:0.34, blank:0.45},
+    sin2:{farge:'#5f86d6', ru:0.34, blank:0.45},
+    sin3:{farge:'#4fa0c9', ru:0.34, blank:0.45},
+    sin4:{farge:'#3f7fc9', ru:0.34, blank:0.45},
+    sin5:{farge:'#6a6fd0', ru:0.34, blank:0.45},
+    sin6:{farge:'#8f5fc9', ru:0.34, blank:0.45},
+    sin7:{farge:'#7fb0e0', ru:0.34, blank:0.45},
+    sin8:{farge:'#4f8fa8', ru:0.34, blank:0.45},
+    sin9:{farge:'#2f4a9a', ru:0.34, blank:0.45}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'arterier', navn:'Arteriene', fra:[.5, -.35, 1]}, {id:'omrader', navn:'Områdene', fra:[1, .2, .35], alene:true}, {id:'vener', navn:'Venene', fra:[.9, .45, .7], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Hjernen', 'hjerne.html'], ['Alle blodårene', 'blodarer.html'], ['MR av hjernen', 'mr.html'], ['Alt om nervesystemet', 'nervesystemet.html']],
+  pyntKinds:{hjernesvak:{farge:'#d9b8b0', ru:.6, op:.13}, stammesvak:{farge:'#e0c8b0', ru:.6, op:.4}},
+  hjem:{mot:[0, 1.605, .004], hoyde:.10, bredde:.15, fra:[.55, -.3, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

@@ -126,3 +126,5 @@ footer a{color:inherit}
 .mikro img{display:block;width:100%;height:150px;object-fit:cover}
 .mikro span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:14px;font-weight:600;background:linear-gradient(transparent,rgba(8,10,12,.85))}
 .list li button i.sw{flex:none;max-width:none;overflow:visible}
+/* Når delene vises i naturlige farger, sier ikke fargeprikkene noe */
+.uten-kode .list .sw,.uten-kode .tag.k::before{display:none}.uten-kode .tag.k{border-color:currentColor}

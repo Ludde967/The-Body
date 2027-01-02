@@ -6,14 +6,14 @@
    - Modell: {id, navn, c, fil, liste, side, felt:[[etikett, nøkkel], …]} der hvert element har id, no, la og gjerne alt, sub og geo.
      Siden må kunne åpne «side#id» (med -h/-v når elementet finnes på begge sider).
    - Leksjon: {id:'fysiologi', navn, c, leksjon:'leksjoner/….json', side} der siden kan åpne «side#k» + kapittel-id. */
-import { TEMAER, felt as temaFelt } from './dybde/temaer.js?v=4e6c13fa';
+import { TEMAER, felt as temaFelt, mine } from './dybde/temaer.js?v=6dd0b21f';
 const KILDER = [
   {id:'skjelett', navn:'Skjelett', c:'#1d9a8c', fil:'bones.json?v=4', liste:'bones', side:'skjelett.html', bein:true},
   {id:'muskler', navn:'Muskler', c:'#e5484d', fil:'muscles.json', liste:'muscles', side:'muskler.html', felt:[['Funksjon', 'f'], ['Utspring', 'o'], ['Feste', 'e'], ['Nerve', 'n']]},
   {id:'organer', navn:'Organer', c:'#e05c8a', fil:'organs.json?v=3', liste:'organs', side:'organer.html', felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Visste du', 'x']]},
   {id:'blodarer', navn:'Blodårer', c:'#b8324f', fil:'vessels.json?v=1', liste:'vessels', side:'blodarer.html', felt:[['Hva den gjør', 'f'], ['Kommer fra eller går til', 'u'], ['Hvor', 'p'], ['Verdt å vite', 'x']]},
   {id:'nerver', navn:'Nerver', c:'#5b7f2b', fil:'nerves.json?v=1', liste:'nerves', side:'nerver.html', felt:[['Hva den gjør', 'f'], ['Muskler', 'm'], ['Følelse', 's'], ['Utspring', 'u'], ['Forløp', 'p'], ['Verdt å vite', 'x']]},
-  ...TEMAER.map(t => ({id:t.id, navn:t.navn, c:t.c, fil:`dybde/${t.data}.json`, liste:'deler', side:t.id + '.html', felt:temaFelt(t)})),
+  ...TEMAER.map(t => ({id:t.id, navn:t.navn, c:t.c, fil:`dybde/${t.data}.json`, liste:'deler', med:mine(t), side:t.id + '.html', felt:temaFelt(t)})),
   {id:'mikroskop', navn:'Mikroskop', c:'#8a4fb0', fil:'mikroskop.json', liste:'snitt', side:'mikroskop.html', felt:[['Hva du ser', 'kort'], ['Kjennes igjen på', 'kjenn'], ['Forklaring', 'f']]},
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/hjertesyklus.json', side:'leksjon.html?l=hjertesyklus'},
   {id:'fysiologi', navn:'Fysiologi', c:'#3b82d6', leksjon:'leksjoner/lunger.json', side:'leksjon.html?l=lunger'},
@@ -25,7 +25,7 @@ const SIDER = [
   ['Musklene i 3D', 'muskler.html', 'anatomi utforsk'], ['Oppgaver om musklene', 'muskler.html#oppgaver', 'quiz test'],
   ['Hele kroppen i 3D', 'kropp.html', 'anatomi samlet kropp lag skjelett muskler organer årer nerver utforsk'],
   ['Organene i 3D', 'organer.html', 'anatomi utforsk'], ['Oppgaver om organene', 'organer.html#oppgaver', 'quiz test'],
-  ['Organer', 'organene.html', 'oversikt dybde nært hold'], ['Matens reise', 'matens-reise.html', 'fordøyelsen mat avføring svelging peristaltikk animasjon'],
+  ['Organer', 'organene.html', 'oversikt dybde nært hold'], ['Sanseorganer', 'sanser.html', 'øye øre nese tunge hud'], ['Alt om fordøyelsen', 'fordoyelsessystemet.html', 'mage tarm lever'], ['Hjerte og lunger', 'hjerte-og-lunger.html', ''], ['Hjernen og nervesystemet', 'nervesystemet.html', 'nervesystemet sentralnervesystemet'], ['Nyrer og urinveier', 'urinveiene.html', ''], ['Hormonkjertler', 'hormonsystemet.html', 'endokrinologi'], ['Kjønnsorganer', 'kjonnsorganer.html', ''], ['Blod og immunforsvar', 'blod-og-immunforsvar.html', 'lymfe'], ['Matens reise', 'matens-reise.html', 'fordøyelsen mat avføring svelging peristaltikk animasjon'],
   ...TEMAER.flatMap(t => [[t.navn + ' i 3D', t.id + '.html', 'anatomi dybde utforsk ' + t.omr.map(o => o[1]).join(' ')], ['Oppgaver: ' + t.navn, t.id + '.html#oppgaver', 'quiz test']]),
   ['Blodårene i 3D', 'blodarer.html', 'arterier vener anatomi utforsk'], ['Oppgaver om blodårene', 'blodarer.html#oppgaver', 'quiz test arterier vener'],
   ['Nervene i 3D', 'nerver.html', 'anatomi utforsk'], ['Oppgaver om nervene', 'nerver.html#oppgaver', 'quiz test'],
@@ -92,7 +92,7 @@ async function lesKilde(k){
     return l.parts.flatMap(p => p.ch.map(c => post(k.id, c.title, '', `${k.side}#k${c.id}`, `${l.title} · ${p.n}`, [], c.text.map(t => ['', t]))));
   }
   const [d, src] = await Promise.all([hent(k.fil), k.bein ? hent(k.side, true).catch(() => '') : '']);
-  if (!k.bein) return d[k.liste].map(x => {
+  if (!k.bein) return d[k.liste].filter(k.med || (() => true)).map(x => {
     const sider = x.paired || (x.geo && x.geo.p === undefined && x.geo.h);
     return post(k.id, x.no, x.la, `${k.side}#${x.id}${sider ? '-h' : ''}`, x.sub, x.alt, k.felt.map(([e, n]) => [e, x[n]]));
   });

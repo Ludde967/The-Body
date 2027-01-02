@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strupehodet i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Strupehodet i 3D på norsk: bruskene, stemmebåndene og strupemusklene.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, delt lappene i segmenter og tegnet stemmebåndene, lungeblærene og gassutvekslingen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/lunge.json</code> og <code>dybde/lunge.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'strupehodet.html',
+  data:'lunge',
+  prefix:'kroppen-st-best',
+  farge:'#3a7a6a',
+  ord:['del', 'deler', 'delen'],
+  fokus:'tone',
+  tittel:'Strupehodet',
+  latin:'Larynx',
+  sok:'Søk, f.eks. stemmebånd, cricoid eller posticus',
+  intro:`<p>Strupehodet holder luftveien åpen, lager stemmen og stenger når du svelger.</p><p>Alle de små musklene styres av n. laryngeus recurrens, bortsett fra cricothyroideus.</p>`,
+  tall:[['100–250', 'svingninger i sekundet når du snakker'], ['C4–C6', 'høyden på halsen']],
+  kinds:{lapp1:{navn:'Høyre lunge', farge:'#e0958c', ru:.42, blank:.35}, lapp2:{farge:'#e8b08a', ru:.42, blank:.35}, lapp3:{farge:'#c97a86', ru:.42, blank:.35}, lapp4:{navn:'Venstre lunge', farge:'#dd8f9c', ru:.42, blank:.35}, lapp5:{farge:'#c27a72', ru:.42, blank:.35}, pleura:{farge:'#cfe0e6', ru:.2, op:.12, blank:.6}, muskel:{farge:'#a8403c', ru:.45, blank:.25},
+    'rør1':{navn:'Luftveier', farge:'#e6e0cc', ru:.45, blank:.2}, 'rør2':{farge:'#7fc2b4', ru:.45, blank:.2}, 'rør3':{farge:'#8fb7dd', ru:.45, blank:.2}, 'rør4':{farge:'#e8c26a', ru:.45, blank:.2}, 'rør5':{farge:'#d8d2ba', ru:.45, blank:.2}, lungeart:{navn:'Lungearterier', farge:'#4d72c4', ru:.35, blank:.4}, lungeven:{navn:'Lungevener', farge:'#d9564a', ru:.35, blank:.4},
+    seg1:{farge:'#e8735a', ru:.45, blank:.25}, seg2:{farge:'#5a9fd6', ru:.45, blank:.25}, seg3:{farge:'#f2c14e', ru:.45, blank:.25}, seg4:{farge:'#5fbf8a', ru:.45, blank:.25}, seg5:{farge:'#b07fd0', ru:.45, blank:.25}, seg6:{farge:'#f08fb0', ru:.45, blank:.25}, seg7:{farge:'#7fd0d0', ru:.45, blank:.25}, seg8:{farge:'#e89a4a', ru:.45, blank:.25}, seg9:{farge:'#8f9fe0', ru:.45, blank:.25}, seg10:{farge:'#a8c85a', ru:.45, blank:.25},
+    brusk1:{farge:'#bcd8dc', ru:.4, blank:.3}, brusk2:{navn:'Brusk', farge:'#8fc0cc', ru:.4, blank:.3}, brusk3:{farge:'#e8c26a', ru:.4, blank:.3}, brusk4:{farge:'#a8dcc4', ru:.4, blank:.3}, bein:{farge:'#eadfc4', ru:.5}, stemme:{farge:'#f7f0e0', ru:.3, blank:.5}, stemme2:{farge:'#e8a09a', ru:.35, blank:.4}, band:{farge:'#d8c8a0', ru:.5}, mus1:{navn:'Muskel', farge:'#c0483f', ru:.45, blank:.25}, mus2:{farge:'#d9705a', ru:.45, blank:.25}, mus3:{farge:'#a83a4a', ru:.45, blank:.25}, mus4:{farge:'#e08a6a', ru:.45, blank:.25}, mus5:{farge:'#b85a72', ru:.45, blank:.25},
+    bronkiole:{farge:'#ecd0bf', ru:.45, blank:.2}, alveol:{farge:'#f0b3a8', ru:.4, blank:.35}, gang:{farge:'#e6c2a8', ru:.45}, 'kapillær':{farge:'#a04aa8', ru:.35, blank:.4}, type1:{farge:'#f0b3a8', ru:.4, blank:.25}, type2:{farge:'#f0c04a', ru:.4, blank:.25}, vaske:{farge:'#a8d8e8', ru:.15, op:.45}, makro:{farge:'#7fc28a', ru:.4, blank:.3}, basal:{farge:'#f4ecd0', ru:.5}, endotel:{farge:'#c97a9c', ru:.4, blank:.25}, blod:{farge:'#d23c34', ru:.35, blank:.4}, o2:{farge:'#ff5a4a', ru:.3, blank:.5}, co2:{farge:'#8fa4b8', ru:.3, blank:.5}, elast:{farge:'#9f8fe0', ru:.4}},
+  pyntKinds:{'rør':{farge:'#d8d2ba', ru:.45, blank:.2}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'strupe', navn:'Delene', fra:[.55, .25, 1]}],
+  alt:'Oversikt',
+  altOppgave:'Alt',
+  minUtsnitt:.03,
+  gjennom:0,
+  lys:[.3, 1.3, 1.6],
+  lenker:[['Lungene', 'lungene.html'], ['Nervene på halsen', 'nerver.html#laryngeus-recurrens-h']],
+  hjem:{mot:[0, 1.484, .0168], hoyde:.0607, bredde:.0509, fra:[.55, .25, 1]},
+  med:d => ['Bruskene', 'Stemmen', 'Strupemusklene'].includes(d.sub),
+  naer:.002,
+  minAvstand:.01});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

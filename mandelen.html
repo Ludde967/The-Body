@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandlene og Peyers plakk i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Mandelen og Peyers plakk åpnet i 3D på norsk: krypter, follikler, kimsentre og M-celler.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet mandelen og Peyers plakk selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/mandel.json</code> og <code>dybde/mandel.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'mandelen.html', data:'mandel', prefix:'kroppen-ml-best', farge:'#a04f6a', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Mandlene og Peyers plakk', latin:'Tonsillae et noduli lymphoidei aggregati', sok:'Søk, f.eks. krypt, M-celle eller kimsenter',
+  intro:`<p>Mandlene og Peyers plakk er lymfevev rett under en slimhinne. De tar prøver av det du puster inn og spiser.</p><p>Velg «Peyers plakk» for å se det samme i tarmen.</p>`,
+  tall:[['4 steder', 'i Waldeyers ring'], ['ca. 30', 'Peyers plakk i ileum']],
+  kinds:{epi:{navn:'Epitel', farge:'#eebfae', ru:0.45, blank:0.25},
+    sinus:{navn:'Krypter', farge:'#8f4a52', ru:0.5, blank:0.2},
+    foll:{navn:'B-celler', farge:'#7a62b8', ru:0.45, blank:0.25},
+    kim:{navn:'Kimsenter', farge:'#d9a6e6', ru:0.4, blank:0.3},
+    para:{navn:'T-celler', farge:'#4f9fc9', ru:0.45, blank:0.25},
+    kaps:{navn:'Kapsel og bindevev', farge:'#ead9b6', ru:0.6, blank:0.15},
+    kjert:{farge:'#e6b060', ru:0.4, blank:0.35},
+    trab:{navn:'M-celler', farge:'#3fae8f', ru:0.4, blank:0.35},
+    rod:{navn:'Muskel', farge:'#c05a4c', ru:0.45, blank:0.3}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'mandel', navn:'Mandelen', fra:[.35, .45, 1]}, {id:'peyer', navn:'Peyers plakk', fra:[.35, .45, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Mandelen i mikroskopet', 'mikroskop.html#mandel'], ['Munnen og svelget', 'munnen.html'], ['Alt om blod og immunforsvar', 'blod-og-immunforsvar.html']],
+  hjem:{mot:[0.09988, 0.79667, -0.00222], hoyde:0.0295, bredde:0.0407, fra:[.35, .45, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

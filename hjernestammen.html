@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hjernestammen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Hjernestammen i 3D på norsk: midthjernen, broen, den forlengede marg og alle hjernenervekjernene.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, delt opp og glattet hjernebarken, laget et kort stykke av ryggmargen ut fra tverrsnittet, tegnet nerverøttene og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/hjerne.json</code> og <code>dybde/hjerne.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'hjernestammen.html',
+  data:'hjerne',
+  prefix:'kroppen-hs-best',
+  farge:'#8a5a8f',
+  ord:['del', 'deler', 'delen'],
+  fokus:'tone',
+  tittel:'Hjernestammen',
+  latin:'Truncus encephali',
+  sok:'Søk, f.eks. nucleus ambiguus, pons eller oliva',
+  intro:`<p>Hjernestammen styrer pust, hjerterytme og våkenhet, og her ligger kjernene til hjernenerve III til XII.</p><p>Trykk «Se kjernene inni» for å gjøre overflaten gjennomsiktig.</p>`,
+  tall:[['10 av 12', 'hjernenerver kommer herfra'], ['3 deler', 'midthjernen, broen og forlengede marg']],
+  kinds:{panne:{navn:'Pannelappen', farge:'#d98a80', ru:.42, blank:.35}, isse:{navn:'Isselappen', farge:'#d9b36c', ru:.42, blank:.35}, tinning:{navn:'Tinninglappen', farge:'#8fb878', ru:.42, blank:.35}, bakhode:{navn:'Bakhodelappen', farge:'#8b9fd0', ru:.42, blank:.35}, limbisk:{navn:'Beltevindingen og insula', farge:'#b98ac4', ru:.42, blank:.35}, fure:{navn:'Furer', farge:'#94605f', ru:.5},
+    kjerne:{navn:'Hjernekjerner', farge:'#c9798c', ru:.4, blank:.3}, kjertel:{navn:'Hormonkjertler', farge:'#e2a04f', ru:.4, blank:.3}, hvit:{navn:'Hvit substans', farge:'#ece2cf', ru:.45, blank:.2}, nerve:{farge:'#f0d98a', ru:.4}, csf:{navn:'Hulrom med hjernevæske', farge:'#57b7dd', ru:.25, blank:.6}, pleksus:{farge:'#c9484f', ru:.5}, hinne:{navn:'Hjernehinner', farge:'#c9d3cf', ru:.5, op:.45},
+    stamme:{navn:'Hjernestammen', farge:'#dcc09a', ru:.45, blank:.3}, stammebane:{farge:'#efe4cb', ru:.45, blank:.3}, rodkjerne:{farge:'#c0483c', ru:.45}, lillehjerne:{navn:'Lillehjernen', farge:'#cf9a8c', ru:.5, blank:.25}, vermis:{farge:'#b87f9c', ru:.5, blank:.25},
+    motor:{navn:'Bevegelse', farge:'#dd5a4e', ru:.5, flat:true}, sans:{navn:'Sanser', farge:'#4c8fd6', ru:.5, flat:true}, motorkjerne:{farge:'#dd5a4e', ru:.5}, sansekjerne:{farge:'#4c8fd6', ru:.5}, graa:{farge:'#b59aa6', ru:.5, flat:true}, ganglion:{farge:'#e0b64a', ru:.45}},
+  pyntKinds:{indrehvit:{farge:'#e9dcc6', ru:.5}, marg:{farge:'#f1e8d6', ru:.5, flat:true}, margned:{farge:'#f1e8d6', ru:.5}, pia:{farge:'#b9c6d2', ru:.5, op:.28}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'stamme', navn:'Hjernestammen', fra:[.75, .1, .8]}],
+  knapper:[{id:'inn', navn:'Se kjernene inni', paa:false, gjelder:() => false}],
+  alt:'Oversikt',
+  gjennom:.02,
+  minUtsnitt:.03,
+  naer:.002,
+  minAvstand:.01,
+  hooks:{paint(c){ const Q = c.Q, ytre = ['mesencephalon', 'pons', 'medulla-oblongata'], kjerne = b => b.sub === 'Hjernenervekjernene' || b.base === 'nucleus-ruber'; if (Q ? Q.mode !== 'click' || ytre.includes(Q.target?.base) : !c.pa('inn') || ytre.includes(c.valgt?.base)) return; for (const b of c.ORG) if (ytre.includes(b.base)){ c.gjennomsiktig(b.mat, .28); b.group.renderOrder = 3; } }, velg(c, b){ if (b && (b.sub === 'Hjernenervekjernene' || ['nucleus-ruber', 'pyramis', 'oliva'].includes(b.base))) c.toggle(document.getElementById('k-inn'), true); }},
+  hjem:{mot:[0, 1.578, -.015], hoyde:.0884, bredde:.057, fra:[.75, .1, .8]},
+  med:d => ['Midthjernen', 'Hjernebroen', 'Den forlengede marg', 'Hjernenervekjernene'].includes(d.sub),
+  lenker:[['Hjernenervene', 'nerver.html'], ['MR av hjernen', 'mr.html']],
+  altOppgave:'Alt'});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

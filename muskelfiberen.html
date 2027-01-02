@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muskelfiberen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Muskelfiberen i 3D på norsk: fra muskel til myofibrill, og sarkomeren med aktin, myosin, troponin og titin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet muskelfiberen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/muskelfiber.json</code> og <code>dybde/muskelfiber.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'muskelfiberen.html', data:'muskelfiber', prefix:'kroppen-mf-best', farge:'#a8403a', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Muskelfiberen', latin:'Myocytus et sarcomerum', sok:'Søk, f.eks. sarkomer, troponin eller T-rør',
+  intro:`<p>En muskel er bunter av fibre, og hver fiber er full av tynne tråder som drar i hverandre.</p><p>Velg «Sarkomeren» for å se trådene som får muskelen til å trekke seg sammen.</p>`,
+  tall:[['2,2 µm', 'lang sarkomer'], ['640', 'muskler i kroppen, omtrent']],
+  kinds:{hinne:{navn:'Hinner', farge:'#efe4cc', ru:0.55, blank:0.15},
+    hinne2:{farge:'#d9c8a4', ru:0.55, blank:0.15},
+    hinne3:{farge:'#c9a890', ru:0.55, blank:0.15},
+    fiber:{navn:'Fibre', farge:'#c0483f', ru:0.42, blank:0.35},
+    kjerne:{farge:'#5a3a8f', ru:0.4, blank:0.35},
+    fibrill:{farge:'#e88a78', ru:0.42, blank:0.3},
+    sr:{navn:'Kalsiumlager', farge:'#4fa8d9', ru:0.38, blank:0.4},
+    tror:{farge:'#f4c83a', ru:0.38, blank:0.4},
+    aktin:{navn:'Tynne tråder', farge:'#4f8fe0', ru:0.38, blank:0.4},
+    tropo:{farge:'#f4e04a', ru:0.38, blank:0.4},
+    trop:{farge:'#5fc46a', ru:0.38, blank:0.4},
+    myosin:{navn:'Tykke tråder', farge:'#c93a3a', ru:0.38, blank:0.4},
+    hode:{farge:'#f0826a', ru:0.38, blank:0.4},
+    titin:{farge:'#d9a8f0', ru:0.4, blank:0.35},
+    z:{navn:'Skiver', farge:'#8f6fc9', ru:0.4, blank:0.35},
+    m:{farge:'#e8a83c', ru:0.4, blank:0.35}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'fiber', navn:'Muskelen', fra:[.9, .45, 1]}, {id:'sarkomer', navn:'Sarkomeren', fra:[.25, .3, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Musklene', 'muskler.html'], ['Muskelen i mikroskopet', 'mikroskop.html#skjelettmuskel'], ['Nervecellen og synapsen', 'nervecellen.html']],
+  hjem:{mot:[0.11913, 1.14989, -8e-05], hoyde:0.0179, bredde:0.0436, fra:[.9, .45, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

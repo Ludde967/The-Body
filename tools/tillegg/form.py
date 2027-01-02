@@ -103,3 +103,16 @@ def treff(m, o, r):
     """Første punkt der strålen fra o i retning r treffer nettet."""
     v, f = m; a, e1, e2 = v[f[:, 0]], v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]]; r = enhet(r); h = np.cross(r, e2); d = (e1*h).sum(1); d = np.where(np.abs(d) < 1e-16, 1e-16, d); s = np.asarray(o)-a; u = (s*h).sum(1)/d; q = np.cross(s, e1); w = q@r/d; t = (e2*q).sum(1)/d
     i = (u >= 0) & (w >= 0) & (u+w <= 1) & (t > 1e-6); return np.asarray(o)+r*t[i].min() if i.any() else None
+def tett_hull(v, f, naer, ringer=9):
+    """Lukker åpningen nærmest punktet naer med en flate som følger bøyningen rundt."""
+    from collections import defaultdict; from scipy.sparse import coo_matrix, diags; from scipy.sparse.linalg import spsolve
+    e = np.r_[f[:, :2], f[:, 1:], f[:, [2, 0]]]; kjent = set(map(tuple, e.tolist())); nx = {b: a for a, b in e.tolist() if (b, a) not in kjent}; L = []
+    while nx:
+        s = next(iter(nx)); p = [s]
+        while p[-1] in nx: p.append(nx.pop(p[-1]))
+        if p[0] == p[-1] and len(p) > 4: L.append(p[:-1])
+    l = np.array(min(L, key=lambda p: np.linalg.norm(v[p].mean(0)-naer))); m = len(l); c = v[l].mean(0); n = len(v); j = np.arange(m); k = (j+1) % m; R = [l]; ny = []
+    for i in range(1, ringer): R.append(n+len(ny)+j); ny += list(c+(v[l]-c)*(1-i/ringer))
+    mid = n+len(ny); ny.append(c); F = [np.r_[np.c_[a[j], a[k], b[k]], np.c_[a[j], b[k], b[j]]] for a, b in zip(R, R[1:])]+[np.c_[R[-1][j], R[-1][k], np.full(m, mid)]]; V = np.r_[v, ny]; G = np.r_[f, np.concatenate(F)]
+    a = np.r_[G[:, 0], G[:, 1], G[:, 2]]; b = np.r_[G[:, 1], G[:, 2], G[:, 0]]; w = 1/(np.linalg.norm(V[a]-V[b], axis=1)+1e-5); A = coo_matrix((w, (a, b)), (len(V),)*2).tocsr(); A = A+A.T; d = np.asarray(A.sum(1)).ravel(); B = A@diags(np.zeros(len(V)))+diags(np.ones(len(V)))-diags(1/np.maximum(d, 1e-9))@A
+    Q = (B.T@B).tocsr(); i = np.arange(n, len(V)); o = np.arange(n); V[i] = spsolve(Q[i][:, i].tocsc(), -(Q[i][:, o]@V[o])); return V, G

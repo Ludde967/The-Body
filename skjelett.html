@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Et interaktivt, anatomisk detaljert 3D-skjelett av menneskekroppen på norsk med alle 206 bein. Du roterer og zoomer modellen, klikker på et bein for å se norsk og latinsk navn med en kort forklaring, søker i en liste sortert etter kroppsregion, isolerer ett bein, viser skjelettet i eksplodert visning eller tar oppgaver der du klikker på eller skriver navnet på beina. Ser ut som en anatomisk atlasplansje med elfenbensfargede bein på mørk bakgrunn. Første modul i en læringsapp om anatomi, fysiologi, farmakologi og sykdomslære.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="felles.css?v=95176877">
 <style>
 /* VOICE: rolig, klinisk og presis, som et godt anatomiatlas.
    IDEA: en anatomisk plansje med et preparat i et mørkt utstillingsskap.
@@ -116,7 +116,7 @@ footer a{color:inherit}
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=56716a5f"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av skjelettet">
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av skjelettet …</span><div class="bar"><i id="loadBar"></i></div></div>
@@ -162,10 +162,10 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js?v=e0d63645';
-import { MotionQuality, inChunks } from './rask.js?v=b9e53aea';
+import { MotionQuality, inChunks } from './rask.js?v=59ab94e8';
 import { fotoKnapp } from './foto.js?v=47c57c2b';
-import { hentPakke, pakkUt } from './nett.js?v=d23df4b2';
-import { studio, beinMat, flateMat, PYNT } from './vev.js?v=c4734233';
+import { hentPakke, pakkUt } from './nett.js?v=c7177ef0';
+import { studio, beinMat, flateMat, PYNT } from './vev.js?v=e26e5b36';
 
 /* ---------- Emner i appen (nye moduler legges til her) ---------- */
 const $ = id => document.getElementById(id);
@@ -630,7 +630,7 @@ composer.addPass(ao); composer.addPass(new OutputPass());
 const useAO = !matchMedia('(pointer: coarse)').matches;
 const fastComposer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, samples:4}));
 fastComposer.addPass(new RenderPass(scene, camera)); fastComposer.addPass(new OutputPass());
-const fast = new MotionQuality(fastComposer, {meshes: () => [], basePR: renderer.getPixelRatio(), key: 'kvalitet-skjelett'}); // under bevegelse: senker kantutjevning/oppløsning hvis maskinen er treg
+const fast = new MotionQuality(fastComposer, {meshes: () => [...root.children, ...extras.children], basePR: renderer.getPixelRatio(), key: 'kvalitet-skjelett'}); // under bevegelse: senker kantutjevning/oppløsning hvis maskinen er treg
 function resize(){ invalidate(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); fast.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
 const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 { const h = homePose(); controls.target.copy(h.t); camera.position.copy(h.p); }
@@ -649,7 +649,7 @@ function loop(){
   if (moving || dirty || settle){
     // under bevegelse: uten dybdeskygge (raskt); når bildet står stille: ett bilde med dybdeskygge
     if (moving) fast.render(now);
-    else { fast.end(); ao.enabled = wantAO && !!(dirty || settle); composer.render(); aoDone = true; }
+    else { ao.enabled = wantAO && !!(dirty || settle); aoDone = fast.still(composer, ao, now); }
     dirty = false;
     placeMarks(now);
   } else if (selected || flashes.size) placeMarks(now);

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryggmargen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Ryggmargen på tvers i 3D på norsk: grå substans, oppadstigende og nedadgående baner, nerverøtter og hinner.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=56716a5f"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, delt opp og glattet hjernebarken, laget et kort stykke av ryggmargen ut fra tverrsnittet, tegnet nerverøttene og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/hjerne.json</code> og <code>dybde/hjerne.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'ryggmargen.html',
+  data:'hjerne',
+  prefix:'kroppen-rm-best',
+  farge:'#7a6a3f',
+  ord:['del', 'deler', 'delen'],
+  fokus:'tone',
+  tittel:'Ryggmargen',
+  latin:'Medulla spinalis',
+  sok:'Søk, f.eks. pyramidebane, forhorn eller dorsalrot',
+  intro:`<p>Ryggmargen er kuttet tvers over, så du ser banene inni.</p><p>Smerte og temperatur krysser i ryggmargen. Leddsans og vibrasjon krysser først i den forlengede marg. Derfor gir en halvsidig skade utfall på begge sider.</p>`,
+  tall:[['45 cm', 'lang'], ['31 par', 'spinalnerver'], ['L1–L2', 'her slutter den']],
+  kinds:{panne:{navn:'Pannelappen', farge:'#d98a80', ru:.42, blank:.35}, isse:{navn:'Isselappen', farge:'#d9b36c', ru:.42, blank:.35}, tinning:{navn:'Tinninglappen', farge:'#8fb878', ru:.42, blank:.35}, bakhode:{navn:'Bakhodelappen', farge:'#8b9fd0', ru:.42, blank:.35}, limbisk:{navn:'Beltevindingen og insula', farge:'#b98ac4', ru:.42, blank:.35}, fure:{navn:'Furer', farge:'#94605f', ru:.5},
+    kjerne:{navn:'Hjernekjerner', farge:'#c9798c', ru:.4, blank:.3}, kjertel:{navn:'Hormonkjertler', farge:'#e2a04f', ru:.4, blank:.3}, hvit:{navn:'Hvit substans', farge:'#ece2cf', ru:.45, blank:.2}, nerve:{farge:'#f0d98a', ru:.4}, csf:{navn:'Hulrom med hjernevæske', farge:'#57b7dd', ru:.25, blank:.6}, pleksus:{farge:'#c9484f', ru:.5}, hinne:{navn:'Hjernehinner', farge:'#c9d3cf', ru:.5, op:.45},
+    stamme:{navn:'Hjernestammen', farge:'#dcc09a', ru:.45, blank:.3}, stammebane:{farge:'#efe4cb', ru:.45, blank:.3}, rodkjerne:{farge:'#c0483c', ru:.45}, lillehjerne:{navn:'Lillehjernen', farge:'#cf9a8c', ru:.5, blank:.25}, vermis:{farge:'#b87f9c', ru:.5, blank:.25},
+    motor:{navn:'Bevegelse', farge:'#dd5a4e', ru:.5, flat:true}, sans:{navn:'Sanser', farge:'#4c8fd6', ru:.5, flat:true}, motorkjerne:{farge:'#dd5a4e', ru:.5}, sansekjerne:{farge:'#4c8fd6', ru:.5}, graa:{farge:'#b59aa6', ru:.5, flat:true}, ganglion:{farge:'#e0b64a', ru:.45}},
+  pyntKinds:{indrehvit:{farge:'#e9dcc6', ru:.5}, marg:{farge:'#f1e8d6', ru:.5, flat:true}, margned:{farge:'#f1e8d6', ru:.5}, pia:{farge:'#b9c6d2', ru:.5, op:.28}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'marg', navn:'Delene', fra:[.12, 1, .5]}],
+  alt:'Oversikt',
+  gjennom:.02,
+  minUtsnitt:.03,
+  naer:.002,
+  minAvstand:.01,
+  hjem:{mot:[0, 1.461, -.0249], hoyde:.0205, bredde:.0435, fra:[.12, 1, .5]},
+  med:d => d.region === 'marg',
+  lenker:[['Hjernenervene', 'nerver.html'], ['MR av hjernen', 'mr.html']],
+  altOppgave:'Alt'});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

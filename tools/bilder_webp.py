@@ -25,7 +25,9 @@ def lagre(im, navn, b, h, q=84): im.resize((b, h), Image.LANCZOS).save(UT / f'{n
 def kort(im, navn): lagre(Image.alpha_composite(bakgrunn(*im.size), im).convert('RGB'), navn, 960, 640)
 
 # Mappekortene, 3:2
-DYBDE = ['organer-alle', 'matens-reise', 'hjerne', 'oyet', 'oret', 'nesen', 'munnen', 'huden', 'hjertet', 'lungene', 'fordoyelsen', 'nyrene', 'hormoner', 'kjonnsorganer', 'ledd', 'lymfe']
+DYBDE = ['organer-alle', 'matens-reise', 'hjerne', 'oyet', 'oret', 'nesen', 'munnen', 'huden', 'hjertet', 'lungene', 'fordoyelsen', 'nyrene', 'hormoner', 'kjonnsorganer', 'ledd', 'lymfe',
+  'fordoyelsen-hele', 'magesekken', 'hormoner-alle', 'mannens-organer', 'tungen', 'tykktarmen', 'leveren', 'strupehodet', 'hjernekamrene', 'hjernestammen', 'lillehjernen', 'ryggmargen', 'urinblaeren', 'skjoldbruskkjertelen', 'binyrene', 'kvinnens-organer', 'livmoren', 'testikkelen', 'prostata',
+  'neglen', 'spiseroret', 'endetarmen', 'galleblaeren', 'bukspyttkjertelen', 'bukhinnen', 'mellomgulvet', 'blodareveggen', 'hjernehinnene', 'hjernens-blodarer', 'nervecellen', 'nerven', 'autonome-nervesystemet', 'biskjoldbruskkjertlene', 'brystet', 'lyskekanalen', 'lymfeknuten', 'milten', 'brisselen', 'mandelen', 'beinmargen', 'blodcellene', 'beinvevet', 'muskelfiberen']
 for n in ['skjelett', 'muskler', 'organer', 'fysiologi', 'lunger', 'nyrer', 'blodarer', 'nerver', *DYBDE]: kort(apne(n), n)
 
 # Oppgaver: hånden med nummererte nåler, slik de ser ut i oppgavene
