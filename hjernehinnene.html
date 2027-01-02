@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hjernehinnene i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Hjernehinnene lag for lag i 3D på norsk: dura, araknoidea, pia, lengdesinus, brovener og granulasjoner, med epidural og subdural blødning.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet hjernehinnene selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/hjernehinner.json</code> og <code>dybde/hjernehinner.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'hjernehinnene.html', data:'hjernehinner', prefix:'kroppen-hh-best', farge:'#3f7a9a', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Hjernehinnene', latin:'Meninges', sok:'Søk, f.eks. falx, brovene eller araknoidea',
+  intro:`<p>Tre hinner pakker inn hjernen. Mellom dem ligger årene som kan blø.</p><p>Hvilket lag blodet ligger i, avgjør hva du ser på CT og hvor fort det haster.</p>`,
+  tall:[['150 ml', 'hjernevæske'], ['3', 'hinner']],
+  kinds:{hud:{navn:'Hodebunn', farge:'#e0b090', ru:0.55, blank:0.15},
+    galea:{farge:'#f0e6d0', ru:0.5, blank:0.25},
+    bein:{navn:'Bein', farge:'#eadfc4', ru:0.65, blank:0.1},
+    dura:{navn:'Hinner', farge:'#8fa8c4', ru:0.5, blank:0.25},
+    dura2:{farge:'#a9c0d6', ru:0.5, blank:0.25},
+    arak:{farge:'#d6b0e0', ru:0.4, blank:0.35},
+    pia:{farge:'#f4d0e0', ru:0.35, blank:0.45},
+    csf:{navn:'Hjernevæske', farge:'#2f6a86', ru:0.45, blank:0.25},
+    gran:{farge:'#9fe0c4', ru:0.4, blank:0.35},
+    bark:{navn:'Hjernen', farge:'#c98f96', ru:0.5, blank:0.2},
+    hvit:{farge:'#f4ead8', ru:0.5, blank:0.2},
+    arterie:{navn:'Blodårer', farge:'#c8352c', ru:0.32, blank:0.5},
+    arterie2:{farge:'#e8604a', ru:0.32, blank:0.5},
+    vene:{farge:'#3f62b5', ru:0.32, blank:0.5},
+    vene2:{farge:'#6a90e0', ru:0.32, blank:0.5}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'hinner', navn:'Hjernehinnene', fra:[.25, .35, 1]}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Hjernekamrene', 'hjernekamrene.html'], ['CT', 'ct.html'], ['Alt om nervesystemet', 'nervesystemet.html']],
+  hjem:{mot:[5e-05, 1.70773, -0.0046], hoyde:0.0464, bredde:0.0516, fra:[.25, .35, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

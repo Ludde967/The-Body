@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Det autonome nervesystemet i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Det autonome nervesystemet i 3D på norsk: sympatikus og parasympatikus, gangliene, vagusnerven og hva de gjør med hvert organ.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet de autonome nervene og koblingene selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/autonom.json</code> og <code>dybde/autonom.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'autonome-nervesystemet.html', data:'autonom', prefix:'kroppen-an-best', farge:'#7a4fa0', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Det autonome nervesystemet', latin:'Systema nervosum autonomicum', sok:'Søk, f.eks. vagus, grensestreng eller muskarin',
+  intro:`<p>Dette er nervene du ikke styrer selv. Rødt er sympatikus, som gjør deg klar til innsats. Blått er parasympatikus, som får deg til å hvile og fordøye.</p><p>Velg «Koblingene» for å se signalstoffene og reseptorene.</p>`,
+  tall:[['T1–L2', 'sympatikus'], ['III, VII, IX, X, S2–S4', 'parasympatikus']],
+  kinds:{symp:{navn:'Sympatikus', farge:'#e0392e', ru:0.35, blank:0.45},
+    symp2:{farge:'#f0603c', ru:0.35, blank:0.45},
+    symp3:{farge:'#f0845a', ru:0.35, blank:0.45},
+    symp4:{farge:'#c92f4a', ru:0.35, blank:0.45},
+    symp5:{farge:'#f0a07a', ru:0.35, blank:0.45},
+    gang:{navn:'Ganglier', farge:'#f4c83a', ru:0.35, blank:0.45},
+    para:{navn:'Parasympatikus', farge:'#2f7fe0', ru:0.35, blank:0.45},
+    para1:{farge:'#4fb0e8', ru:0.35, blank:0.45},
+    para2:{farge:'#3fc0c9', ru:0.35, blank:0.45},
+    para3:{farge:'#6a90f0', ru:0.35, blank:0.45},
+    para4:{farge:'#3f5fc9', ru:0.35, blank:0.45},
+    oye:{navn:'Organer', farge:'#eef0f0', ru:0.25, blank:0.6},
+    kjert:{farge:'#e6b060', ru:0.45, blank:0.3},
+    hjerte:{farge:'#a8434a', ru:0.42, blank:0.35, op:.3},
+    lunge:{farge:'#9cc4d6', ru:0.42, blank:0.35, op:0.5},
+    lever:{farge:'#9a4a34', ru:0.42, blank:0.35, op:.2},
+    mage:{farge:'#d98f7a', ru:0.42, blank:0.35, op:.24},
+    tarm:{farge:'#cf9a7a', ru:0.42, blank:0.35, op:.16},
+    bin:{farge:'#e8b83a', ru:0.42, blank:0.35},
+    nyre:{farge:'#8f3f3a', ru:0.42, blank:0.35, op:0.55},
+    blaere:{farge:'#d9c27a', ru:0.42, blank:0.35, op:0.5},
+    pre:{navn:'Celle nummer én', farge:'#5fc46a', ru:0.35, blank:0.45},
+    mot:{farge:'#a98fe8', ru:0.35, blank:0.45},
+    stoff:{navn:'Signalstoff', farge:'#f4d540', ru:0.35, blank:0.45},
+    musk:{navn:'Organer', farge:'#b5524a', ru:0.45, blank:0.3},
+    gra:{farge:'#b9a0a8', ru:0.55, blank:0.15}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'autonom', navn:'I kroppen', fra:[.35, .05, 1]}, {id:'kobling', navn:'Koblingene', fra:[.05, .1, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Nervene i kroppen', 'nerver.html'], ['Nervecellen og synapsen', 'nervecellen.html'], ['Alt om nervesystemet', 'nervesystemet.html']],
+  pyntKinds:{hjernesvak2:{farge:'#d9b8b0', ru:.6, op:.35}, margsvak:{farge:'#f0e0c0', ru:.6, op:.55}},
+  hjem:{mot:[-0.00022, 1.21076, 0.01384], hoyde:0.8995, bredde:0.2565, fra:[.35, .05, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

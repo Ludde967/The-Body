@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nerven og refleksbuen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Nerven på tvers og refleksbuen i 3D på norsk: epineurium, perineurium, Schwannceller, spinalganglion, for- og bakrot.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet nerven og refleksbuen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/nerven.json</code> og <code>dybde/nerven.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'nerven.html', data:'nerven', prefix:'kroppen-nv-best', farge:'#b08a2a', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Nerven og refleksbuen', latin:'Nervus periphericus et arcus reflexus', sok:'Søk, f.eks. spinalganglion, perineurium eller muskelspole',
+  intro:`<p>En nerve er en kabel med tusenvis av fibre, pakket i bunter.</p><p>Velg «Refleksbuen» for å følge signalet fra muskelen, inn i ryggmargen og ut igjen.</p>`,
+  tall:[['31 par', 'spinalnerver'], ['1 mm', 'gror en nerve i døgnet']],
+  kinds:{epin:{navn:'Bindevev', farge:'#e9dcc0', ru:0.6, blank:0.1},
+    perin:{farge:'#8fb0c9', ru:0.45, blank:0.3},
+    endon:{farge:'#f0ead8', ru:0.6, blank:0.1},
+    aks:{navn:'Fibre', farge:'#5f8fe0', ru:0.4, blank:0.35},
+    myelin:{farge:'#f2dc8a', ru:0.4, blank:0.35},
+    arterie:{navn:'Blodåre', farge:'#c8352c', ru:0.32, blank:0.5},
+    hvit:{navn:'Ryggmargen', farge:'#f0e8d4', ru:0.55, blank:0.15},
+    gra:{farge:'#b9a0a8', ru:0.55, blank:0.15},
+    sens0:{navn:'Røtter', farge:'#a9c4e8', ru:0.45, blank:0.3},
+    gang:{farge:'#e8c04a', ru:0.4, blank:0.35},
+    mot0:{farge:'#e8a9a0', ru:0.45, blank:0.3},
+    nerve:{navn:'Nerver', farge:'#f4d540', ru:0.4, blank:0.3},
+    nerve2:{farge:'#e0b838', ru:0.4, blank:0.3},
+    nerve3:{farge:'#c99f2e', ru:0.4, blank:0.3},
+    symp:{farge:'#b06ad0', ru:0.4, blank:0.35},
+    sens:{navn:'Følelse inn', farge:'#2f6fd6', ru:0.35, blank:0.45},
+    mot:{navn:'Bevegelse ut', farge:'#d93a2e', ru:0.35, blank:0.45},
+    inter:{farge:'#3fa86a', ru:0.35, blank:0.45},
+    musk:{navn:'Muskel', farge:'#b5524a', ru:0.45, blank:0.3},
+    spole:{farge:'#f0b0a0', ru:0.4, blank:0.35}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'nerve', navn:'Nerven på tvers', fra:[.45, .45, 1]}, {id:'refleks', navn:'Refleksbuen', fra:[.05, .25, 1], alene:true}],
+  alt:'Oversikt', altOppgave:'Alt', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Ryggmargen', 'ryggmargen.html'], ['Nervene i kroppen', 'nerver.html'], ['Alt om nervesystemet', 'nervesystemet.html']],
+  hjem:{mot:[0.00013, 1.70009, -0.00018], hoyde:0.0231, bredde:0.0241, fra:[.45, .45, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>
