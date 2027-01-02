@@ -308,3 +308,77 @@ export function muskelMat(lite = {value: 0}){
   m.customProgramCacheKey = () => 'muskel-v4';
   return m;
 }
+
+/* ---------- Hud ---------- */
+/** Hud med porer, rødme og leppefarge. uValgt og uPek er nummeret på området som er valgt eller pekes på (-1 = ingen). */
+export function hudMat(lite = {value: 0}){
+  const m = new THREE.MeshPhysicalMaterial({color: '#fff', roughness: .52, specularIntensity: .75, sheen: .35, sheenRoughness: .5, sheenColor: new THREE.Color('#d98a70'), side: THREE.DoubleSide});
+  const u = m.userData = {uValgt: {value: -1}, uPek: {value: -1}, uVorte: {value: new THREE.Vector4(.1026, 1.2775, .122, .0125)}, uMann: {value: 1}};
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, STOY_U, u, {uLite: lite});
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, cav, sec, reg; uniform float uValgt, uPek; varying vec3 vObj; varying vec3 vS; varying vec2 vM;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vS = vec3(ao, cav, sec); float rg = floor(reg*255.0 + .5); vM = vec2(rg == uValgt ? 1.0 : 0.0, rg == uPek ? 1.0 : 0.0);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj, vS; varying vec2 vM; uniform vec4 uVorte; uniform float uLite, uMann; float hB = 0.0, rM = 0.0;' + STOY + `
+vec3 hud(vec3 p){
+  float px = length(fwidth(p))*.6, flekk = fbm(p*17.0), fin = fbm(p*95.0 + 3.0), rod = vS.z;
+  vec3 c = mix(vec3(.640,.392,.277), vec3(.560,.318,.215), smoothstep(.3, .75, flekk));                            // grunnfarge med rolige flekker
+  c = mix(c, vec3(.66,.43,.27), smoothstep(.45,.8,vl(p*9.0+31.0))*.35);
+  c = mix(c, vec3(.600,.235,.170), clamp(rod*.62 + (fin-.5)*.30, 0.0, .8));                                        // blodet skinner gjennom
+  c = mix(c, vec3(.40,.34,.33), (1.0 - smoothstep(.0,.05,abs(vl(p*vec3(26.0,11.0,26.0)+5.0)-.5)))*.07*(1.0-rod));  // svake blodårer
+  float f0 = 1.0 - smoothstep(.2,.8,px*900.0);
+  { vec3 i = floor(p*52.0); vec4 t = texelFetch(uCe, ivec3(i) & 31, 0); float d = length(p*52.0 - i - (.3 + .4*t.xyz)), w = .012 + .05*fract(t.w*7.3);  // noen få føflekker
+    c = mix(c, vec3(.27,.13,.08), (1.0 - smoothstep(w*.6, w*1.25 + px*52.0, d))*step(.72, t.w)*step(.5, vl(p*7.0+71.0))*.6); }
+  float ax = abs(p.x);
+  if (p.z > .05 && abs(p.y - 1.531) < .03 && ax < .034){                                                             // lepper
+    float s = ax/.0262, hel = sqrt(max(1.0 - s*s, 0.0)), dy = p.y - 1.5315 + (vl(p*300.0)-.5)*.0012;
+    float topp = hel*(.0062 + .0030*exp(-pow((ax-.0065)/.006, 2.0))), bunn = hel*.0118, w = .0011;
+    float l = smoothstep(-bunn-w, -bunn+w, dy)*(1.0 - smoothstep(topp-w, topp+w, dy))*step(s, 1.0);
+    float r = sin(p.x*2600.0 + vl(p*420.0)*5.0)*.5 + .5, fl = 1.0 - smoothstep(.2,.8,px*420.0);
+    c = mix(c, mix(vec3(.47,.160,.135), vec3(.55,.215,.18), r*fl*.6+.2), l*mix(.72,.86,1.0-uMann)); hB -= (1.0-r)*.00010*l*fl; rM -= .14*l; }
+  { float d = length(vec3(ax, p.yz) - uVorte.xyz)/uVorte.w + (vl(p*260.0)-.5)*.22;                                   // brystvorter
+    c = mix(c, vec3(.36,.145,.105), (1.0 - smoothstep(.82, 1.12, d))*.62); }
+  if (uMann > .5 && p.y > 1.45 && p.z > -.02){                                                                       // svak skjeggskygge
+    float kj = smoothstep(1.472, 1.496, p.y)*(1.0 - smoothstep(1.528, 1.553, p.y + ax*-.35))*smoothstep(.0,.035,p.z);
+    c *= mix(vec3(1.0), vec3(.84,.87,.91), kj*.55); }
+  // porer og fine linjer
+  if (f0 > 0.0){ float a = vl(p*900.0), b = vl(p*1900.0+7.0), t = vn(vec3(p.x*700.0+p.y*260.0, p.y*700.0-p.x*260.0, p.z*700.0)); hB += ((a-.5)*.6 + (b-.5)*.35 + (t-.5)*.5)*.000075*f0; c *= mix(1.0, .94 + .12*a, f0); }
+  float f1 = 1.0 - smoothstep(.25,.9,px*260.0); hB += (vl(p*260.0)-.5)*.00016*f1;
+  float cv = vS.y*2.0 - 1.0; c *= mix(vec3(1.0), vec3(.80,.60,.54), smoothstep(.05,.9,cv)*.8);
+  rM += (fin-.5)*.14 - rod*.03; return c;
+}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float ao = clamp(vS.x*1.02, 0.0, 1.0); vec3 aoF = pow(vec3(ao), vec3(.62,1.05,1.2));
+        diffuseColor.rgb = gl_FrontFacing ? hud(vObj)*mix(vec3(.28,.10,.08), vec3(1.0), aoF) : vec3(.10,.025,.02);
+        { vec2 me = smoothstep(.42, .58, vM), kant = vec2(1.0) - smoothstep(.0, .5, abs(vM - .5)*2.0);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.0,.34,.62), me.y*(1.0-me.x)*.42); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.95,.52,.03), me.x*.5); }`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + rM, .3, .9);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = bumpN(-vViewPosition, normal, vec2(dFdx(hB), dFdy(hB)), faceDirection);')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        { float ndv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0); totalEmissiveRadiance += diffuseColor.rgb*vec3(1.0,.42,.30)*(pow(1.0-ndv, 3.0)*.16 + vS.z*.035)*ao; }`) // lyset som går inn i huden og kommer rødere ut
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= mix(vec3(.50,.36,.33), vec3(1.0), ao); reflectedLight.indirectSpecular *= ao*ao; reflectedLight.directSpecular *= mix(.25,1.0,ao);');
+  };
+  m.customProgramCacheKey = () => 'hud-v1';
+  return m;
+}
+/** Øyne, hår og negler til huden. */
+export const HUDPYNT = {
+  hvit: () => new THREE.MeshPhysicalMaterial({color: '#e9e0d8', roughness: .28, clearcoat: .8, clearcoatRoughness: .06}),
+  linse: () => new THREE.MeshBasicMaterial({color: '#050404'}),
+  hornhinne: () => new THREE.MeshPhysicalMaterial({color: '#ffffff', roughness: .03, transparent: true, opacity: .12, depthWrite: false, specularIntensity: 1, envMapIntensity: 1.6}),
+  negler: () => new THREE.MeshPhysicalMaterial({color: '#d9a392', roughness: .3, clearcoat: .5, clearcoatRoughness: .2}),
+  vipper: () => new THREE.MeshStandardMaterial({color: '#1c130e', roughness: .6}),
+  haar: () => haarMat('#2e1d13'), bryn: () => haarMat('#35231a'),
+  iris: () => { const m = new THREE.MeshStandardMaterial({color: '#fff', roughness: .5}); m.onBeforeCompile = sh => { Object.assign(sh.uniforms, STOY_U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;' + STOY).replace('#include <color_fragment>', `#include <color_fragment>
+      { vec2 q = vec2(abs(vObj.x) - .03115, vObj.y - 1.59115); float r = length(q)/.0064, a = atan(q.y, q.x), s = vn(vec3(a*14.0, r*2.2, 1.0))*.6 + vn(vec3(a*34.0, r*3.0, 5.0))*.4;
+        diffuseColor.rgb = mix(vec3(.05,.10,.15), vec3(.20,.30,.35), s); diffuseColor.rgb = mix(vec3(.34,.22,.09), diffuseColor.rgb, smoothstep(.38,.62,r + (s-.5)*.2)); diffuseColor.rgb *= 1.0 - smoothstep(.82,1.0,r)*.8; }`); };
+    m.customProgramCacheKey = () => 'iris-v1'; return m; },
+};
+function haarMat(farge){
+  const m = new THREE.MeshStandardMaterial({color: farge, roughness: .5, side: THREE.DoubleSide});
+  m.onBeforeCompile = sh => { Object.assign(sh.uniforms, STOY_U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying vec3 vObj; varying float vAo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj; varying float vAo;' + STOY).replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(.55, 1.6, vl(vObj*vec3(420.0,90.0,420.0)))*mix(.25, 1.0, vAo);'); };
+  m.customProgramCacheKey = () => 'haar-v1'; return m;
+}

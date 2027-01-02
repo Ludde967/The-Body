@@ -32,6 +32,7 @@ export function pakkUt(b, g){
     geo.setAttribute(navn, new THREE.BufferAttribute(a, 1, true));
   };
   byte('ao', 'o', 252); byte('cav', 'c', 124); if (g.t !== undefined) byte('sec', 't', 0);
+  if (g.r !== undefined) byte('reg', 'r', 0); // nummeret til hudområdet
   if (g.fx !== undefined) for (const k of ['fx', 'fy', 'fz']) byte(k, k, 127); // retningen til muskelfibrene
   if (g.tl !== undefined){ // plassen på tvers av fibrene, i 0,1 mm, delt i lav og høy byte
     const a = new Float32Array(n); let l = 0, h = 0; for (let i = 0; i < n; i++){ l = (l + b[g.tl+i]) & 255; h = (h + b[g.th+i]) & 255; a[i] = ((l | h << 8) - 32768)*1e-4; }
@@ -62,6 +63,7 @@ export function finere(geo, mal = 9000, runder = 2){
     }
     for (const k in A){
       if (k === 'position' || k === 'normal') continue; const g = A[k], q = g.itemSize, a = new g.array.constructor((nv + m)*q); a.set(g.array);
+      if (k === 'reg'){ for (let j = 0; j < m; j++) a[nv + j] = g.array[par[j*2]]; ut.setAttribute(k, new THREE.BufferAttribute(a, q, g.normalized)); continue; } // et nummer har ingen mellomting
       for (let j = 0; j < m; j++) for (let c = 0; c < q; c++) a[(nv + j)*q + c] = (g.array[par[j*2]*q + c] + g.array[par[j*2+1]*q + c])/2;
       ut.setAttribute(k, new THREE.BufferAttribute(a, q, g.normalized));
     }

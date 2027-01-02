@@ -4,8 +4,8 @@
    største synlige området. Slik peker den alltid på noe du faktisk ser. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { hentPakke, pakkUt } from '../nett.js?v=c7177ef0';
-import { studio, beinMat, organMat, PYNT } from '../vev.js?v=b79138d4';
+import { hentPakke, pakkUt } from '../nett.js?v=2ff74901';
+import { studio, beinMat, organMat, PYNT } from '../vev.js?v=a73512c1';
 
 const lin = h => new THREE.Color(h);
 const cache = new Map();
