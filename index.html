@@ -8,7 +8,7 @@
 <script>if (location.hash === '#fremgang') location.replace('fremgang.html');</script>
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="felles.css?v=95176877">
 <link rel="preload" href="skrift/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="bilder/lag-muskler.webp" imagesrcset="bilder/lag-muskler-liten.webp 720w, bilder/lag-muskler.webp 1200w" imagesizes="(max-width:900px) 94vw, 860px">
 <style>
@@ -126,24 +126,24 @@ body{background:var(--card)}
 </style>
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=8be97b5c"></script>
 <main>
   <section class="hero" id="hero">
     <div class="bredde">
       <div class="ord">
         <h1>Se hvordan kroppen er bygd, og hvordan den virker</h1>
         <p>Utforsk kroppen i 3D, hør den forklart, og test deg selv på norsk og latin.</p>
-        <div class="valg"><a class="knapp" id="apne" href="muskler.html">Åpne musklene i 3D</a><a class="knapp lys" id="fortsett" href="skjelett.html" hidden></a><a class="knapp lys" id="repeter" href="flashkort.html" hidden></a></div>
+        <div class="valg"><a class="knapp" id="apne" href="skjelett.html">Åpne skjelettet i 3D</a><a class="knapp lys" id="fortsett" href="skjelett.html" hidden></a><a class="knapp lys" id="repeter" href="flashkort.html" hidden></a></div>
         <button class="stort-sok" type="button" data-sok><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Søk etter lårbein, femoralis eller systole</span></button>
       </div>
       <div class="scenen"><div class="figur" id="figur">
-        <img class="pa" data-lag="muskler" src="bilder/lag-muskler.webp" srcset="bilder/lag-muskler-liten.webp 720w, bilder/lag-muskler.webp 1200w" sizes="(max-width:900px) 94vw, 860px" width="1200" height="1425" fetchpriority="high" alt="3D-modell av overkroppen som viser musklene">
+        <img class="pa" data-lag="skjelett" src="bilder/lag-skjelett.webp" srcset="bilder/lag-skjelett-liten.webp 720w, bilder/lag-skjelett.webp 1200w" sizes="(max-width:900px) 94vw, 860px" width="1200" height="1425" fetchpriority="high" alt="3D-modell av overkroppen som viser skjelettet">
         <div class="skann"></div><div class="navn" id="navn"></div>
       </div></div>
     </div>
     <div class="rekke" role="group" aria-label="Velg lag på kroppen"><div id="rekke">
-      <button type="button" data-lag="skjelett" aria-pressed="false"><b>Skjelett</b><span>206 bein</span></button>
-      <button type="button" data-lag="muskler" aria-pressed="true"><b>Muskler</b><span>186 muskler og sener</span></button>
+      <button type="button" data-lag="skjelett" aria-pressed="true"><b>Skjelett</b><span>206 bein</span></button>
+      <button type="button" data-lag="muskler" aria-pressed="false"><b>Muskler</b><span>186 muskler og sener</span></button>
       <button type="button" data-lag="organer" aria-pressed="false"><b>Organer</b><span>over 100 deler</span></button>
       <button type="button" data-lag="blodarer" aria-pressed="false"><b>Blodårer</b><span>104 arterier og vener</span></button>
       <button type="button" data-lag="nerver" aria-pressed="false"><b>Nerver</b><span>72 nerver</span></button>
@@ -190,7 +190,7 @@ body{background:var(--card)}
   nerver: [["phrenicus-h", "Mellomgulvsnerven", "N. phrenicus", 47.5, 24.2, "v"], ["radialis-h", "Radialisnerven", "N. radialis", 22.5, 55.8, "v"], ["facialis-v", "Ansiktsnerven (VII)", "N. facialis", 57.5, 14.2, "h"], ["medianus-v", "Medianusnerven", "N. medianus", 72.5, 52.5, "h"]]};
   const OM = {skjelett:'skjelettet', muskler:'musklene', organer:'organene', blodarer:'blodårene', nerver:'nervene'};
   const $ = id => document.getElementById(id), fig = $('figur'), rekke = $('rekke');
-  let na = 'muskler', stopp = false, ro = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let na = 'skjelett', stopp = false, ro = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const hent = l => { let b = fig.querySelector(`[data-lag=${l}]`); if (!b){ b = new Image(); b.dataset.lag = l; b.alt = '3D-modell av overkroppen som viser ' + OM[l]; b.sizes = '(max-width:900px) 94vw, 860px';
     b.srcset = `bilder/lag-${l}-liten.webp 720w, bilder/lag-${l}.webp 1200w`; b.width = 1200; b.height = 1425; fig.querySelector('.skann').before(b); } return b.decode().then(() => b, () => b); };
   const tegnNavn = l => $('navn').innerHTML = NAVN[l].map(([id, no, la, x, y, s]) => { const k = innerWidth <= 900 ? (y < 30 ? 36 : 23) : y < 53 ? 20 : 17;  // der armene er, må navnet lenger ut
@@ -212,7 +212,7 @@ body{background:var(--card)}
   // Går gjennom lagene én gang når siden åpnes, til du rører siden selv
   for (const t of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll']) addEventListener(t, () => stopp = true, {once:true, passive:true});
   if (!ro && !navigator.connection?.saveData) addEventListener('load', async () => {
-    for (const l of ['skjelett', 'organer', 'blodarer', 'nerver', 'muskler']){ await new Promise(r => setTimeout(r, 2600)); if (stopp || document.hidden) return; await hent(l); if (stopp) return; visLag(l); }
+    for (const l of ['organer', 'blodarer', 'nerver', 'muskler', 'skjelett']){ await new Promise(r => setTimeout(r, 2600)); if (stopp || document.hidden) return; await hent(l); if (stopp) return; visLag(l); }
   });
 
   $('und').innerHTML = undersider('tolkning').map(x => `<li><a href="${x.href}"><img src="bilder/${x.bilde}.webp" width="96" height="64" loading="lazy" alt=""><div><b>${x.navn}</b><small>${x.om}</small></div><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>`).join('');

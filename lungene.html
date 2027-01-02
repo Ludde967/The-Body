@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lungene · Kroppens Oppbygning og Funksjon</title>
+<title>Lungene i 3D · Kroppens Oppbygning og Funksjon</title>
 <meta name="claude:search" content="Lungene i 3D: lappene, de 19 lungesegmentene, bronkiene, strupehodet med stemmebåndene og en lungeblære på nært hold.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="felles.css?v=95176877">
 <link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=8be97b5c"></script>
 <main></main>
 <footer>
   <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, delt lappene i segmenter og tegnet stemmebåndene, lungeblærene og gassutvekslingen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/lunge.json</code> og <code>dybde/lunge.bin</code>) deles under CC BY-SA 4.0.</p>
@@ -21,8 +21,15 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
 import { side } from './dybde/motor.js?v=7d7b2eb7';
-side({fil:'lungene.html', data:'lunge', prefix:'kroppen-lu-best', farge:'#2f7a86', ord:['del', 'deler', 'delen'], fokus:'tone',
-  tittel:'Lungene og strupehodet', latin:'Pulmones et larynx', sok:'Søk, f.eks. S6, stemmebånd eller surfaktant',
+side({fil:'lungene.html',
+  data:'lunge',
+  prefix:'kroppen-lu-best',
+  farge:'#2f7a86',
+  ord:['del', 'deler', 'delen'],
+  fokus:'tone',
+  tittel:'Lungene',
+  latin:'Pulmones',
+  sok:'Søk, f.eks. S6, hovedbronkie eller surfaktant',
   intro:`<p>Luften går gjennom strupehodet og luftrøret, og videre i stadig smalere greiner til rundt 480 millioner lungeblærer.</p>
     <p>Velg «Segmentene» for å se hvordan hver lapp er delt, eller «Lungeblærene» og «Gassutvekslingen» for å se dem på nært hold.</p>`,
   tall:[['23', 'forgreininger fra luftrøret'], ['0,5 l', 'luft i hvert åndedrag i hvile']],
@@ -33,11 +40,18 @@ side({fil:'lungene.html', data:'lunge', prefix:'kroppen-lu-best', farge:'#2f7a86
     bronkiole:{farge:'#ecd0bf', ru:.45, blank:.2}, alveol:{farge:'#f0b3a8', ru:.4, blank:.35}, gang:{farge:'#e6c2a8', ru:.45}, 'kapillær':{farge:'#a04aa8', ru:.35, blank:.4}, type1:{farge:'#f0b3a8', ru:.4, blank:.25}, type2:{farge:'#f0c04a', ru:.4, blank:.25}, vaske:{farge:'#a8d8e8', ru:.15, op:.45}, makro:{farge:'#7fc28a', ru:.4, blank:.3}, basal:{farge:'#f4ecd0', ru:.5}, endotel:{farge:'#c97a9c', ru:.4, blank:.25}, blod:{farge:'#d23c34', ru:.35, blank:.4}, o2:{farge:'#ff5a4a', ru:.3, blank:.5}, co2:{farge:'#8fa4b8', ru:.3, blank:.5}, elast:{farge:'#9f8fe0', ru:.4}},
   pyntKinds:{'rør':{farge:'#d8d2ba', ru:.45, blank:.2}},
   felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
-  omradevis:true, regions:[{id:'lapper', navn:'Lappene', fra:[.05, .05, 1]}, {id:'segment', navn:'Segmentene', alene:true, fra:[.05, .05, 1]}, {id:'bronkier', navn:'Bronkier og årer', svak:.12, fra:[.05, .05, 1]}, {id:'strupe', navn:'Strupehodet', alene:true, fra:[.55, .25, 1]}, {id:'alveol', navn:'Lungeblærene nært', alene:true, fra:[.1, .12, 1]}, {id:'gass', navn:'Gassutvekslingen nært', alene:true, fra:[.25, .3, 1]}],
+  omradevis:true,
+  regions:[{id:'lapper', navn:'Lappene', fra:[.05, .05, 1]}, {id:'segment', navn:'Segmentene', alene:true, fra:[.05, .05, 1]}, {id:'bronkier', navn:'Bronkier og årer', svak:.12, fra:[.05, .05, 1]}, {id:'alveol', navn:'Lungeblærene nært', alene:true, fra:[.1, .12, 1]}, {id:'gass', navn:'Gassutvekslingen nært', alene:true, fra:[.25, .3, 1]}],
   knapper:[{id:'lunger', navn:'Lunger', gjelder:b => b.sub === 'Lungelappene'}, {id:'ar', navn:'Blodårer', gjelder:b => b.sub === 'Blodårene i lungene'}, {id:'rundt', navn:'Hinner og mellomgulv', paa:false, gjelder:b => b.sub === 'Rundt lungene'}],
   hooks:{region(c, r){ c.toggle(document.getElementById('k-lunger'), !(c.Q && r === 'bronkier')); }, velg(c, b){ if (b?.region === 'bronkier') c.toggle(document.getElementById('k-lunger'), false); if (b?.sub === 'Lungelappene') c.toggle(document.getElementById('k-rundt'), false); }},
-  alt:'Begge lungene', altOppgave:'Alt', minUtsnitt:.03, gjennom:0, lys:[.3, 1.3, 1.6], lenker:[['Slik puster vi', 'leksjon.html?l=lunger'], ['Røntgen av lungene', 'rontgen.html']],
-  hjem:{mot:[0, 1.315, .01], hoyde:.31, bredde:.27, fra:[.1, .05, 1]}});
+  alt:'Begge lungene',
+  altOppgave:'Alt',
+  minUtsnitt:.03,
+  gjennom:0,
+  lys:[.3, 1.3, 1.6],
+  lenker:[['Strupehodet', 'strupehodet.html'], ['Slik puster vi', 'leksjon.html?l=lunger'], ['Røntgen av lungene', 'rontgen.html']],
+  hjem:{mot:[0, 1.315, .01], hoyde:.31, bredde:.27, fra:[.1, .05, 1]},
+  med:d => d.region !== 'strupe'});
 </script>
 <script type="module" src="mobil.js?v=33950266"></script>
 </body>

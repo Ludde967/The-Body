@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urinblæren og urinveiene i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Urinlederne, urinblæren og urinrøret i 3D på norsk, med blæren åpnet.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet snittet av nyren, nefronet, filteret og den åpne blæren selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/nyre.json</code> og <code>dybde/nyre.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'urinblaeren.html',
+  data:'nyre',
+  prefix:'kroppen-ub-best',
+  farge:'#a8743a',
+  ord:['del', 'deler', 'delen'],
+  fokus:'tone',
+  tittel:'Urinblæren og urinveiene',
+  latin:'Vesica urinaria et viae urinariae',
+  sok:'Søk, f.eks. trigonum, detrusor eller ureter',
+  intro:`<p>Urinlederne skyver urinen ned i blæren, som lagrer den til du går på do.</p><p>Parasympatikus (S2–S4) tømmer blæren. Sympatikus holder den igjen, og den ytre lukkemuskelen styrer du selv.</p>`,
+  tall:[['300–500 ml', 'før du må tisse'], ['3 steder', 'der nyrestein setter seg fast']],
+  kinds:{nyre:{navn:'Nyre', farge:'#a24a3a', ru:.38, blank:.45}, binyre:{farge:'#e0a93f', ru:.45, blank:.25}, ureter:{navn:'Urinveier', farge:'#eccb8a', ru:.4, blank:.3}, blare:{farge:'#d48a72', ru:.4, blank:.35}, ror:{farge:'#e6b49b', ru:.4}, arterie:{navn:'Arterier', farge:'#cf3a2f', ru:.35, blank:.4}, arterie2:{farge:'#e0604a', ru:.35, blank:.4}, vene:{navn:'Vener', farge:'#3f62b5', ru:.35, blank:.4}, vene2:{farge:'#5f86d0', ru:.35, blank:.4},
+    bark:{farge:'#d08a66', ru:.5, blank:.2}, pyr:{farge:'#8f3038', ru:.45, blank:.3}, papille:{farge:'#c9606a', ru:.4, blank:.4}, soyle:{farge:'#e0a67e', ru:.5, blank:.2}, fett:{farge:'#f0d68a', ru:.4, blank:.35}, bekken:{farge:'#f3e6c4', ru:.35, blank:.45},
+    glom:{farge:'#d8362e', ru:.35, blank:.45}, kapsel:{farge:'#e8c9a0', ru:.4, blank:.3}, prox:{farge:'#f0a03c', ru:.4, blank:.3}, ned:{farge:'#5fb3c8', ru:.4, blank:.3}, opp:{farge:'#3f7fc0', ru:.4, blank:.3}, macula:{farge:'#f2e04a', ru:.35, blank:.4}, dist:{farge:'#8a6fd0', ru:.4, blank:.3}, saml:{farge:'#5fae6a', ru:.4, blank:.3}, aff:{farge:'#e8553f', ru:.35, blank:.4}, eff:{farge:'#b03a5c', ru:.35, blank:.4}, vasa:{farge:'#c06a9a', ru:.35, blank:.4},
+    endotel:{farge:'#d9705f', ru:.4, blank:.3}, basal:{farge:'#f0e2b4', ru:.5}, podo:{farge:'#6fb58a', ru:.4, blank:.3}, spalte:{farge:'#3f5fb0', ru:.4}, alb:{farge:'#f2c14e', ru:.4, blank:.3}, vann:{farge:'#6fc0ee', ru:.2, blank:.7}, blod:{farge:'#d23c34', ru:.35, blank:.4}, slim:{farge:'#eeb0a4', ru:.3, blank:.55}, trig:{farge:'#f0cf8a', ru:.3, blank:.5}, lukk:{farge:'#a8403c', ru:.45, blank:.25}, lukk2:{farge:'#8f3a6a', ru:.45, blank:.25}},
+  pyntKinds:{pbark:{farge:'#c98a66', ru:.8, op:.3}, pmarg:{farge:'#8f3038', ru:.8, op:.35}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  bein:{op:.13, modus:'svak', med:b => /^(l[1-5]|t1[12]|ribbein-1[12]-.|hoftebein-.|korsbein|halebein)$/.test(b.id || '')},
+  regions:[{id:'urin', navn:'Urinveiene', fra:[.1, .05, 1]}, {id:'blaere', navn:'Blæren åpnet', alene:true, fra:[.1, .55, 1]}],
+  knapper:[{id:'skj', navn:'Skjelett', gjelder:b => !!b.bein}],
+  hooks:{region(c, r){ c.toggle(document.getElementById('k-skj'), !r || r === 'urin'); }, velg(c, b){ if (b && b.region !== 'urin') c.toggle(document.getElementById('k-skj'), false); }},
+  alt:'Oversikt',
+  minUtsnitt:.03,
+  gjennom:0,
+  lys:[.3, 1.3, 1.6],
+  lenker:[['Nyrene', 'nyrene.html'], ['Urinlederen i mikroskopet', 'mikroskop.html#urinleder']],
+  hjem:{mot:[0, .9277, .0231], hoyde:.4095, bredde:.1447, fra:[.1, .05, 1]},
+  med:d => d.region === 'blaere' || ['urinlederen', 'urinblaeren', 'urinroret'].includes(d.id),
+  altOppgave:'Alt',
+  naer:.002,
+  minAvstand:.01});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

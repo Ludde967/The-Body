@@ -6,7 +6,7 @@
 <title>Fremgang · Kroppens Oppbygning og Funksjon</title>
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="felles.css?v=95176877">
 <style>
 .side{max-width:960px}
 .tall{display:flex;flex-wrap:wrap;gap:20px 56px;margin:0 0 8px}
@@ -36,7 +36,7 @@ details[open]>summary .pil{transform:rotate(45deg)}
 </style>
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=8be97b5c"></script>
 <main class="side">
   <div class="sidehode"><h1>Fremgang</h1><p id="ingress">Alt lagres bare i denne nettleseren.</p></div>
   <div class="tall" id="tall"></div>
@@ -45,7 +45,7 @@ details[open]>summary .pil{transform:rotate(45deg)}
   <h2 class="overskrift">Oppgaver i fysiologi og organer</h2><div class="liste" id="oppgaver"></div>
 </main>
 <script type="module">
-import { TEMAER } from './dybde/temaer.js?v=4e6c13fa';
+import { TEMAER } from './dybde/temaer.js?v=074d9bb7';
 {
   const les = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const json = k => { try { return JSON.parse(les(k) || '{}') || {}; } catch { return {}; } };
@@ -59,7 +59,7 @@ import { TEMAER } from './dybde/temaer.js?v=4e6c13fa';
     ['blodarer', 'Blodårer', 'kroppen-b-best', 104, [['hode','Hode og hals'],['hjerne','Hjernen'],['bryst','Brystet'],['buk','Buken'],['bekken','Bekkenet'],['arm','Armen'],['bein','Beinet'],['alle','Hele kroppen']]],
     ['nerver', 'Nerver', 'kroppen-n-best', 72, [['hode','Hjernenervene'],['plexus','Plexus brachialis'],['arm','Armen'],['bryst','Ryggmarg og bryst'],['bekken','Buk og bekken'],['bein','Beinet'],['alle','Hele kroppen']]],
   ];
-  const DYBDE = TEMAER.map(t => [t.id, t.navn, t.prefix, t.n, [...t.omr, ['alle', t.alle]]]);
+  const DYBDE = [...new Set(TEMAER.map(t => t.mappe))].map(m => [m === 'Anatomi' ? 'Ledd' : m, TEMAER.filter(t => t.mappe === m).map(t => [t.id, t.navn, t.prefix, t.k, t.omr.length > 1 ? [...t.omr, ['alle', t.alle]] : t.omr])]);
   const TYPER = [['click','no','Klikk, norsk'],['click','la','Klikk, latin'],['write','no','Skriv, norsk'],['write','la','Skriv, latin']];
   const best = (p, o, t, l) => les(`${p}-${o}-${t}-${l}`) || (p === 'kroppen-best' && l === 'no' ? les(`${p}-${o}-${t}`) : null);
   let tatt = 0, sum = 0;
@@ -71,15 +71,15 @@ import { TEMAER } from './dybde/temaer.js?v=4e6c13fa';
     return `<details><summary class="rad"><b>${navn}</b>${strek(pst(n, alle), `${n} av ${alle} oppgaver tatt`)}<small>${n} av ${alle} tatt</small><span class="pil"></span></summary>
       <div class="omrader"><table><thead><tr><th>Beste resultat</th>${TYPER.map(t => `<th>${t[2]}</th>`).join('')}</tr></thead><tbody>${rader}</tbody></table><a class="knapp lys" href="${id}.html#oppgaver">Ta en oppgave</a></div></details>`;
   }).join('');
-  const gruppe = (html, l) => `<details><summary class="rad gruppe"><b>Organer på nært hold, ledd og lymfe</b><span></span><small>${l} temaer</small><span class="pil"></span></summary><div class="indre">${html}</div></details>`;
-  $('anatomi').innerHTML = anatomi(TEMA) + gruppe(anatomi(DYBDE), DYBDE.length);
+  const gruppe = (navn, html, l) => `<details><summary class="rad gruppe"><b>${navn}</b><span></span><small>${l} ${l === 1 ? 'side' : 'sider'}</small><span class="pil"></span></summary><div class="indre">${html}</div></details>`;
+  $('anatomi').innerHTML = anatomi(TEMA) + DYBDE.map(([m, l]) => gruppe(m, anatomi(l), l.length)).join('');
   // Flashkort: {kortnøkkel: [boks, forfall, …]}, lagret av flashkort.html. Et kort i boks 3 eller høyere kan du
   const tell = (lager, id) => { let kan = 0, klar = 0; for (const [k, v] of Object.entries(lager)) if (k.split(':')[0] === id && Array.isArray(v)){ if (v[0] >= 3) kan++; if (v[1] <= Date.now()) klar++; } return {kan, klar}; };
   const rad = (href, navn, t, alle) => `<a class="rad" href="${href}"><b>${navn}</b>${strek(pst(t.kan, alle), `${t.kan} av ${alle} kan du`)}<small>${t.klar ? `${t.klar} å repetere` : `${t.kan} av ${alle}`}</small><span class="pil"></span></a>`;
   const K = json('kroppen-kort'), KT = json('kroppen-kort-tall'), O = json('kroppen-ov'), OT = json('kroppen-ov-tall');
   let kan = 0, klar = 0; const med = t => (kan += t.kan, klar += t.klar, t);
   const kortrad = l => l.map(([id, navn, , n]) => rad('flashkort.html#' + id, navn, med(tell(K, id)), +KT[id] || n)).join('');
-  $('flashkort').innerHTML = kortrad(TEMA) + gruppe(kortrad(DYBDE), DYBDE.length);
+  $('flashkort').innerHTML = kortrad(TEMA) + DYBDE.map(([m, l]) => gruppe(m, kortrad(l.filter(t => t[3])), l.filter(t => t[3]).length)).join('');
   $('oppgaver').innerHTML = Object.entries(OT).map(([id, [navn, n]]) => rad('oppgaver.html#' + id, navn, med(tell(O, id)), n)).join('') || '<a class="rad" href="oppgaver.html"><b>Gå til oppgavene</b><span></span><span></span><span class="pil"></span></a>';
   $('tall').innerHTML = tatt || kan || klar ? `<div><b>${kan}</b><span>kort og oppgaver du kan</span></div><div><b>${klar}</b><span>klare til repetisjon</span></div>${tatt ? `<div><b>${Math.round(sum / tatt)} %</b><span>i snitt på 3D-oppgavene</span></div>` : ''}` : '';
   if (!tatt && !kan && !klar) $('ingress').textContent = 'Her ser du hva du kan, og hva det er på tide å repetere. Ta din første oppgave, så fylles siden ut. Alt lagres bare i denne nettleseren.';

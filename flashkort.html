@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Flashkort på norsk for anatomi: bein, muskler, organer, blodårer og nerver med norske og latinske navn, utspring, feste, funksjon, nerve og forklaringer. Smart repetisjon som tar opp igjen kortene du bommer på oftest, og lagrer fremgangen i nettleseren.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="felles.css?v=95176877">
 <style>
 /* VOICE: rolig og oppmuntrende, som en studiekamerat som hører deg i pensum.
    IDEA: en kortstokk på pulten: ett kort om gangen, snu det, vær ærlig med deg selv.
@@ -119,7 +119,7 @@ footer p{margin:0 auto 4px;max-width:860px}
 </style>
 </head>
 <body>
-<script src="meny.js?v=74a67bdd"></script>
+<script src="meny.js?v=8be97b5c"></script>
 <main id="app"><p class="loading">Laster kortene …</p></main>
 <footer>
   <p>Navn og forklaringer kommer fra anatomisidene på nettstedet. Fremgangen lagres bare i denne nettleseren.</p>
@@ -137,7 +137,8 @@ const store = {
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- Kortstokkene ---------- */
-import { TEMAER, felt } from './dybde/temaer.js?v=4e6c13fa';
+import { TEMAER as ALLE, felt, mine } from './dybde/temaer.js?v=074d9bb7';
+const TEMAER = ALLE.filter(t => t.k);
 const DECKS = {
   skjelett: {navn:'Skjelettet', ent:'bein', file:'bones.json?v=4', page:'skjelett.html', c:'#1d9a8c',
     regions:[['hode','Hode og hals'],['rygg','Ryggsøyle'],['bryst','Brystkasse'],['arm','Skulder, arm og hånd'],['bein','Bekken, bein og fot']]},
@@ -200,7 +201,7 @@ function buildCards(data, boneSrc){
     cards.push({key:'nerver:' + n.id, deck:'nerver', region:n.region, sub:n.sub, no:n.no, la:n.la, alt:n.alt || [],
       link:'nerver.html#' + n.id + (n.geo.p === undefined ? '-h' : ''), facts, clue:[['Område', n.sub], ...facts.slice(0, 3)]});
   }
-  for (const t of TEMAER) for (const d of data[t.id].deler){
+  for (const t of TEMAER) for (const d of data[t.id].deler.filter(mine(t))){
     const facts = felt(t).map(([n, k]) => [n, d[k]]).filter(f => f[1]);
     cards.push({key:t.id + ':' + d.id, deck:t.id, region:d.region, sub:d.sub, no:d.no, la:d.la, alt:d.alt || [], link:`${t.id}.html#${d.id}`, facts, clue:[['Område', d.sub], ...facts.slice(0, t.hormon ? 3 : 2)]});
   }
@@ -278,7 +279,7 @@ function setup(){
   $('app').innerHTML = `<div class="sidehode"><h1>Flashkort</h1>
     <p>Se navnet, tenk gjennom svaret, snu kortet og vær ærlig med deg selv. Kortene du bommer på kommer igjen snart, og de du kan kommer sjeldnere.</p></div>
     <div class="decks" role="group" aria-label="Kortstokker">${HOVED.map(deckBtn).join('')}</div>
-    <details class="flere"${opt.decks.some(id => TEMA[id]) || opt.flere ? ' open' : ''}><summary>Organene på nært hold, ledd og lymfe (${TEMAER.length} kortstokker)</summary><div class="decks" role="group" aria-label="Kortstokker for hvert organ">${TEMAER.map(t => deckBtn(t.id)).join('')}</div></details>
+    <details class="flere"${opt.decks.some(id => TEMA[id]) || opt.flere ? ' open' : ''}><summary>Hvert organ og leddene (${TEMAER.length} kortstokker)</summary>${[...new Set(TEMAER.map(t => t.mappe))].map(m => `<p class="seglabel">${m === 'Anatomi' ? 'Ledd' : m}</p><div class="decks" role="group" aria-label="${m}">${TEMAER.filter(t => t.mappe === m).map(t => deckBtn(t.id)).join('')}</div>`).join('')}</details>
     ${opt.decks.length ? `<div class="regs"><p class="seglabel">Område (velg ingen for alle)</p>${regs}</div>` : ''}
     <div class="opts">
       ${seg('Språk på kortet', 'lang', [['no', 'Norsk'], ['la', 'Latin']])}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binyrene i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Binyrene i 3D på norsk, med barkens tre soner og margen på nært hold.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=95176877">
+<link rel="stylesheet" href="dybde/stil.css?v=3ab1dd1b">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=8be97b5c"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet hypofysen, folliklene, binyrelagene og den langerhanske øya på nært hold selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/hormon.json</code> og <code>dybde/hormon.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=7d7b2eb7';
+side({fil:'binyrene.html',
+  data:'hormon',
+  prefix:'kroppen-bn-best',
+  farge:'#b07a24',
+  ord:['del', 'deler', 'delen'],
+  fokus:'tone',
+  tittel:'Binyrene',
+  latin:'Glandulae suprarenales',
+  sok:'Søk, f.eks. zona fasciculata, kortisol eller marg',
+  intro:`<p>Binyrebarken lager aldosteron, kortisol og kjønnshormoner. Margen lager adrenalin.</p><p>Velg «Binyren lag for lag». Huskeregelen er salt, sukker og sex, utenfra og inn.</p>`,
+  kinds:{hyp:{navn:'Hode', farge:'#c78fd6', ru:.4, blank:.3}, hypof:{farge:'#f09a5a', ru:.4, blank:.3}, epif:{farge:'#5fc0b0', ru:.4, blank:.3}, skjold:{navn:'Hals og bryst', farge:'#d8604f', ru:.4, blank:.35}, biskj:{farge:'#f2d04a', ru:.4, blank:.3}, thymus:{farge:'#e0b8a0', ru:.45, blank:.2}, pank:{navn:'Mage og bekken', farge:'#e6c06a', ru:.45, blank:.25}, biny:{farge:'#e8963a', ru:.45, blank:.3}, egg:{farge:'#eaa0b4', ru:.4, blank:.35}, test:{farge:'#b9a3e0', ru:.4, blank:.35},
+    ade:{farge:'#e8a87c', ru:.45, blank:.25}, nev:{farge:'#a8b8d8', ru:.45, blank:.25, op:.62}, stilk:{farge:'#c8b8d0', ru:.45, op:.6}, kjer:{farge:'#7a5fc0', ru:.4, blank:.3}, nerv:{farge:'#f4d95a', ru:.4}, vene:{navn:'Blodårer', farge:'#3f62b5', ru:.35, blank:.4}, arterie:{farge:'#cf3a2f', ru:.35, blank:.4}, c1:{farge:'#f08a5a', ru:.4, blank:.3}, c2:{farge:'#e86a9a', ru:.4, blank:.3}, c3:{farge:'#5fa8d8', ru:.4, blank:.3}, c4:{farge:'#7fc26a', ru:.4, blank:.3}, c5:{farge:'#8f6fd0', ru:.4, blank:.3},
+    foll:{farge:'#e59a8a', ru:.42, blank:.25}, koll:{farge:'#f0b45a', ru:.25, blank:.6}, ccel:{farge:'#5fb3a8', ru:.4, blank:.3}, kaps:{farge:'#e8dcc4', ru:.55}, zg:{farge:'#e8735a', ru:.42, blank:.25}, zf:{farge:'#f2c96a', ru:.42, blank:.25}, zr:{farge:'#c98a4a', ru:.42, blank:.25}, marg:{farge:'#9a5fb0', ru:.42, blank:.25}, beta:{farge:'#5f8fd8', ru:.42, blank:.25}, alfa:{farge:'#ee7a5a', ru:.42, blank:.25}, delta:{farge:'#7fca7a', ru:.42, blank:.25}, acin:{farge:'#d8b0a8', ru:.45, blank:.2}, gang:{farge:'#f0e2b4', ru:.4}},
+  felt:[['Hva det gjør', 'f'], ['Hormoner', 'h'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  bein:{op:.13, modus:'svak', med:b => /^(l[1-2]|t1[0-2]|ribbein-1[0-2]-.)$/.test(b.id || '')},
+  regions:[{id:'kropp', navn:'Kjertlene', fra:[.15, .03, 1]}, {id:'binyrelag', navn:'Binyren lag for lag', alene:true, fra:[.42, .2, 1]}],
+  knapper:[{id:'skj', navn:'Skjelett', gjelder:b => !!b.bein}],
+  hooks:{region(c, r){ c.toggle(document.getElementById('k-skj'), !r || r === 'kropp'); }, velg(c, b){ if (b && b.region !== 'kropp') c.toggle(document.getElementById('k-skj'), false); }},
+  alt:'Oversikt',
+  minUtsnitt:.05,
+  gjennom:0,
+  lys:[.3, 1.3, 1.6],
+  lenker:[['Alle hormonkjertlene', 'hormoner.html'], ['Blodprøver', 'blodprover.html'], ['Nyrene', 'nyrene.html'], ['Binyren i mikroskopet', 'mikroskop.html#binyre']],
+  hjem:{mot:[0, 1.161, -.0249], hoyde:.0674, bredde:.2265, fra:[.15, .03, 1]},
+  tall:[['3 soner', 'i barken'], ['80 %', 'av hormonet fra margen er adrenalin']],
+  med:d => d.region === 'binyrelag' || d.id === 'binyrene',
+  altOppgave:'Alt',
+  naer:.002,
+  minAvstand:.01});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>
