@@ -51,5 +51,11 @@ def todelt(a, b, navn):
     im = LAG[b].copy(); im.paste(LAG[a].crop((0, 0, 800, 1900)), (0, 0)); kort(im.crop((140, 0, 1460, 880)), navn)
 todelt('muskler', 'skjelett', 'anatomi'); todelt('blodarer', 'muskler', 'kropp')
 
+# Regionene, og kroppen på oversikten: skjelett på den ene halvdelen og muskler på den andre
+for n in ['hodet', 'halsen', 'armen', 'brystkassen', 'buken', 'ryggen', 'bekkenet', 'beinet']: kort(apne('region-' + n), 'region-' + n)
+def halvt(a, b): im = a.copy(); m = im.width//2; im.paste(b.crop((m, 0, im.width, im.height)), (m, 0)); return im
+mus = apne('region-kropp-muskler'); lagre(halvt(apne('region-kropp-skjelett'), mus), 'region-kropp', 760, 1120)
+im = halvt(apne('region-kropp-hud'), mus); kort(im.crop((60, 0, 700, 427)).resize((1200, 800), Image.LANCZOS), 'regioner')
+
 # Ikonet i fanen: hjertet
 im = apne('fysiologi').crop((330, 0, 930, 600)); Image.alpha_composite(bakgrunn(600, 600), im).convert('RGB').resize((96, 96), Image.LANCZOS).save(UT / 'ikon.png')

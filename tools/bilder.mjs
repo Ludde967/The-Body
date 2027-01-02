@@ -42,7 +42,8 @@ async function taSide([side, liste]){
   await p.addStyleTag({content:'.stage{position:fixed!important;inset:0;z-index:99;height:100vh!important;max-height:none!important}.stage>:not(canvas){display:none!important}'});
   await p.waitForTimeout(1500);
   // Dybdesidene (dybde/motor.js) gir fra seg kameraet selv. Der velges utsnittet med et klikk (gjor), og zoom går nærmere
-  const dybde = await p.evaluate(() => { const c = window.__side; if (c) window.__b = {camera:c.camera, controls:c.controls, scene:c.scene, renderer:c.renderer, THREE:c.THREE, tegn:() => c.tegn(), deler:[], pynt:[]}; return !!c; });
+  // «Hele kroppen» og regionsidene (kropp.js) gjør det samme
+  const dybde = await p.evaluate(() => { const c = window.__side; if (c) window.__b = {camera:c.camera, controls:c.controls, scene:c.scene, renderer:c.renderer, THREE:c.THREE, tegn:() => c.tegn(), deler:[], pynt:[]}; const k = window.__kropp; if (k) window.__b = {camera:k.camera, controls:k.controls, scene:k.scene, renderer:k.renderer, THREE:k.THREE, tegn:() => k.tegn(), deler:[], pynt:[]}; return !!c || !!k; });
   if (dybde) await p.waitForFunction(() => window.__fullt, null, {timeout:300000});
   for (const [navn, o] of liste){
     await p.setViewportSize({width:o.b || 1200, height:o.h || 800});
@@ -51,7 +52,7 @@ async function taSide([side, liste]){
     await p.waitForTimeout(1200);
     const url = await p.evaluate(o => {
       const {camera, controls, scene, renderer, THREE, tegn} = window.__b;
-      window.__stopp = true;
+      window.__stopp = true; camera.clearViewOffset();
       // Lyssett som i et fotostudio: ett tydelig hovedlys, mørkere skygger og en lys kant bakfra
       if (!window.__lys && o.mot){ window.__lys = true; scene.environmentIntensity *= .6;
         scene.traverse(l => { if (l.isHemisphereLight) l.intensity *= .45; if (l.isDirectionalLight) l.intensity *= l.position.z < 0 ? 2.6 : l.position.x < 0 ? .45 : 1.15; }); }

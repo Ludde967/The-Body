@@ -13,6 +13,16 @@
 const MAPPER = [
   {id:'anatomi', navn:'Anatomi', href:'anatomi.html', bilde:'anatomi', om:'Hvordan kroppen er bygd. Snu og zoom i 3D, med navn på norsk og latin.', sider:[
     {navn:'Hele kroppen', la:'Corpus humanum', href:'kropp.html', bilde:'kropp', om:'Dra i faderen fra hud til indre organer, skru lag av og på, og gå i dybden i hvert organ.'},
+    {navn:'Region for region', la:'Regiones corporis', href:'regioner.html', bilde:'regioner', om:'Velg armen, halsen eller bekkenet, og se bein, muskler, nerver og årer der samlet.', sider:[
+      {navn:'Hodet', la:'Caput', href:'hodet.html', bilde:'region-hodet', om:'Ansiktet, øyehulen, hjernen og nervene som går ut gjennom skallebunnen.'},
+      {navn:'Halsen', la:'Collum', href:'halsen.html', bilde:'region-halsen', om:'Trekantene på halsen, med halspulsåren og skjoldbruskkjertelen.'},
+      {navn:'Armen', la:'Membrum superius', href:'armen.html', bilde:'region-armen', om:'Armhulen, albuegropen, karpaltunnelen og hånden.'},
+      {navn:'Brystkassen', la:'Thorax', href:'brystkassen.html', bilde:'region-brystkassen', om:'Ribbeina, hjertet på plass, og det som ligger mellom lungene.'},
+      {navn:'Buken', la:'Abdomen', href:'buken.html', bilde:'region-buken', om:'Lyskekanalen, årene til tarmen, og nyrene bak bukhinnen.'},
+      {navn:'Ryggen', la:'Dorsum', href:'ryggen.html', bilde:'region-ryggen', om:'Musklene i lag, ryggmargen, og stedet for spinalpunksjon.'},
+      {navn:'Bekkenet', la:'Pelvis', href:'bekkenet.html', bilde:'region-bekkenet', om:'Bekkenbunnen, organene og nervene, hos mann og kvinne.'},
+      {navn:'Beinet', la:'Membrum inferius', href:'beinet.html', bilde:'region-beinet', om:'Lårtrekanten, knehasen, losjene i leggen og fotsålen.'},
+    ]},
     {navn:'Skjelett', la:'Systema skeletale', href:'skjelett.html', bilde:'skjelett', om:'Alle 206 bein, med landemerker.'},
     {navn:'Ledd', la:'Juncturae', href:'ledd.html', bilde:'ledd', om:'Leddbånd, menisker, skiver og slimposer i alle de store leddene.'},
     {navn:'Beinvevet', la:'Textus osseus', href:'beinvevet.html', bilde:'beinvevet', om:'Osteonene og cellene som bygger og bryter ned bein.'},
@@ -169,7 +179,7 @@ window.undersider = id => klar(MAPPER.find(m => m.id === id).sider);   // forsid
 
 /* Søket hentes først når noen er på vei til å bruke det */
 let sok = null;
-const hentSok = () => sok ||= import('./sok.js?v=7ce2208a');
+const hentSok = () => sok ||= import('./sok.js?v=a3b079ea');
 const apneSok = () => hentSok().then(m => m.apne());
 document.addEventListener('pointerover', e => { if (e.target.closest?.('[data-sok]')) hentSok(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-sok]')) apneSok(); });

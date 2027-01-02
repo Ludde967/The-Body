@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hentPakke, pakkUt } from './nett.js?v=c7177ef0';
-import { studio, organMat } from './vev.js?v=e26e5b36';
+import { studio, organMat } from './vev.js?v=66fa9208';
 const LETT = {value: matchMedia('(pointer: coarse)').matches ? 1 : 0}; // hjertet slår hele tiden, så telefoner får et lettere mønster
 
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);

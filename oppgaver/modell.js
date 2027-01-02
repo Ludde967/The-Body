@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hentPakke, pakkUt } from '../nett.js?v=c7177ef0';
-import { studio, beinMat, organMat, PYNT } from '../vev.js?v=e26e5b36';
+import { studio, beinMat, organMat, PYNT } from '../vev.js?v=66fa9208';
 
 const lin = h => new THREE.Color(h);
 const cache = new Map();
