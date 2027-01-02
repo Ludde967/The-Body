@@ -12,7 +12,7 @@
 (() => {
 const MAPPER = [
   {id:'anatomi', navn:'Anatomi', href:'anatomi.html', bilde:'anatomi', om:'Hvordan kroppen er bygd. Snu og zoom i 3D, med navn på norsk og latin.', sider:[
-    {navn:'Hele kroppen', la:'Corpus humanum', href:'kropp.html', bilde:'kropp', om:'Dra faderen fra hud til indre organer, skru av og på skjelett, muskler, årer, nerver og organer i én kropp, og gå i dybden i hvert organ.'},
+    {navn:'Hele kroppen', la:'Corpus humanum', href:'kropp.html', bilde:'kropp', om:'Skru av og på skjelett, muskler, årer, nerver og organer i én kropp, og gå i dybden i hvert organ.'},
     {navn:'Skjelett', la:'Systema skeletale', href:'skjelett.html', bilde:'skjelett', om:'Alle 206 bein, med landemerker.'},
     {navn:'Ledd', la:'Juncturae', href:'ledd.html', bilde:'ledd', om:'Leddbånd, menisker, skiver og slimposer i alle de store leddene.'},
     {navn:'Muskler', la:'Systema musculare', href:'muskler.html', bilde:'muskler', om:'186 muskler og sener i lag, med utspring, feste, funksjon og nerve.'},
@@ -108,7 +108,7 @@ window.undersider = id => klar(MAPPER.find(m => m.id === id).sider);   // forsid
 
 /* Søket hentes først når noen er på vei til å bruke det */
 let sok = null;
-const hentSok = () => sok ||= import('./sok.js?v=e04b6064');
+const hentSok = () => sok ||= import('./sok.js?v=6c9f4c0e');
 const apneSok = () => hentSok().then(m => m.apne());
 document.addEventListener('pointerover', e => { if (e.target.closest?.('[data-sok]')) hentSok(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-sok]')) apneSok(); });
