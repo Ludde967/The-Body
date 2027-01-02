@@ -25,7 +25,8 @@ def lagre(im, navn, b, h, q=84): im.resize((b, h), Image.LANCZOS).save(UT / f'{n
 def kort(im, navn): lagre(Image.alpha_composite(bakgrunn(*im.size), im).convert('RGB'), navn, 960, 640)
 
 # Mappekortene, 3:2
-for n in ['skjelett', 'muskler', 'organer', 'fysiologi', 'lunger', 'nyrer', 'blodarer', 'nerver']: kort(apne(n), n)
+DYBDE = ['organer-alle', 'matens-reise', 'hjerne', 'oyet', 'oret', 'nesen', 'munnen', 'huden', 'hjertet', 'lungene', 'fordoyelsen', 'nyrene', 'hormoner', 'kjonnsorganer', 'ledd', 'lymfe']
+for n in ['skjelett', 'muskler', 'organer', 'fysiologi', 'lunger', 'nyrer', 'blodarer', 'nerver', *DYBDE]: kort(apne(n), n)
 
 # Oppgaver: hånden med nummererte nåler, slik de ser ut i oppgavene
 im = apne('hand'); im.paste((0, 0, 0, 0), (1124, 0, 1200, 530)); d = ImageDraw.Draw(im)  # lårbeinet i kanten

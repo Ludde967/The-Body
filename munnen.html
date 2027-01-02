@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munnen, tungen og tennene i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Munnen i 3D på norsk: tungen med papiller, smaksløken, tennene, en tann åpnet, spyttkjertlene og ganen. Med oppgaver på norsk og latin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=74a67bdd"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet papillene, smaksløken og den åpne tannen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/munn.json</code> og <code>dybde/munn.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'munnen.html', data:'munn', prefix:'kroppen-mu-best', farge:'#b0485a', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Munnen, tungen og tennene', latin:'Cavitas oris, lingua et dentes', sok:'Søk, f.eks. jeksel, parotis eller smak',
+  intro:`<p>Her starter fordøyelsen. Tennene knuser maten, tungen flytter den, og spyttet gjør den glatt og begynner å bryte ned stivelse.</p>
+    <p>Velg «Tannen åpnet» eller «Smaksløken» for å se dem på nært hold.</p>`,
+  tall:[['32', 'tenner hos voksne'], ['1–1,5 l', 'spytt i døgnet']],
+  kinds:{tunge:{navn:'Tunge', farge:'#d0746c', ru:.5, blank:.25}, pap1:{navn:'Papiller', farge:'#f0a090', ru:.4, blank:.3}, pap2:{farge:'#c03a3a', ru:.4, blank:.3}, pap3:{farge:'#e08a4f', ru:.4, blank:.3}, pap4:{farge:'#efc4b8', ru:.5}, muskel:{navn:'Muskler', farge:'#b5483f', ru:.45, blank:.2}, muskel2:{farge:'#c9604a', ru:.45, blank:.2}, muskel3:{farge:'#9c3a44', ru:.45, blank:.2}, gane:{navn:'Gane', farge:'#d98c82', ru:.35, blank:.4}, gane2:{farge:'#c76a66', ru:.35, blank:.4}, mandel:{farge:'#b77fc0', ru:.4, blank:.3}, brusk:{farge:'#9cc4d6', ru:.35}, gingiva:{farge:'#dd8f8c', ru:.35, blank:.5},
+    kjertel1:{navn:'Spyttkjertler', farge:'#e6b060', ru:.45}, kjertel2:{farge:'#d98f4a', ru:.45}, kjertel3:{farge:'#e8c98a', ru:.45}, gang:{farge:'#f3e0a0', ru:.35, blank:.4}, tann1:{navn:'Tenner', farge:'#f4efe0', ru:.22, blank:.7}, tann2:{farge:'#ecdfc0', ru:.22, blank:.7}, tann3:{farge:'#e3d8c6', ru:.22, blank:.7}, tann4:{farge:'#f0e6cf', ru:.22, blank:.7},
+    emalje:{farge:'#f3f5f4', ru:.12, blank:1}, dentin:{farge:'#ecd08f', ru:.5}, pulpa:{farge:'#d9605c', ru:.4, blank:.3}, sement:{farge:'#cbb083', ru:.6}, rothinne:{farge:'#b9827a', ru:.5}, kjeve:{farge:'#e7dcc2', ru:.7}, nervear:{farge:'#f4d03f', ru:.4},
+    smak:{farge:'#e8913c', ru:.4, blank:.3}, stotte:{farge:'#7fa8d0', ru:.4, blank:.3}, basal:{farge:'#9a5f8f', ru:.45}, pore:{farge:'#c9483f', ru:.4}, epitel:{farge:'#eebfae', ru:.5, blank:.15}, nerve:{farge:'#f4d95a', ru:.4}},
+  pyntKinds:{kjeve:{farge:'#e7dcc2', ru:.7}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'tunge', navn:'Tungen', fra:[.5, .75, 1]}, {id:'tenner', navn:'Tennene', fra:[.35, .05, 1]}, {id:'munn', navn:'Gane og svelg', fra:[.9, .25, .7]}, {id:'spytt', navn:'Spyttkjertlene', fra:[1, .05, .55]}, {id:'tann', navn:'Tannen åpnet', alene:true, fra:[.2, .12, 1]}, {id:'smak', navn:'Smaksløken', alene:true, fra:[.15, .25, 1]}],
+  knapper:[{id:'tenner', navn:'Tenner', gjelder:b => b.region === 'tenner' || b.base === 'tannkjoettet'}, {id:'kjertler', navn:'Spyttkjertler', gjelder:b => b.region === 'spytt'}, {id:'tunge', navn:'Tunge', gjelder:b => b.region === 'tunge'}],
+  hooks:{region(c, r){ c.toggle(document.getElementById('k-tenner'), r !== 'tunge'); }, velg(c, b){ if (b && (b.region === 'tunge' || ['droevelen', 'bloete-gane', 'strupelokket', 'ganemandelen'].includes(b.base))) c.toggle(document.getElementById('k-tenner'), false); }},
+  alt:'Hele munnen', minUtsnitt:.012, gjennom:.03, naer:.002, minAvstand:.01,
+  lenker:[['Matens reise', 'matens-reise.html'], ['Tungen i mikroskopet', 'mikroskop.html#tunge']],
+  hjem:{mot:[0, 1.533, .05], hoyde:.085, bredde:.14, fra:[.75, .25, 1]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

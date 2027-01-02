@@ -1,0 +1,24 @@
+/* Matens reise: stoppene langs bunnen av modellen og teksten ved siden av */
+body.reise .tabs, body.reise .list, body.reise #info, body.reise #quiz, body.reise .regions, body.reise .tools, body.reise .hint{display:none!important}
+body.reise aside{display:flex;flex-direction:column;overflow:hidden}
+#reise{flex:1;min-height:0;display:flex;flex-direction:column}
+#stopp{flex:1;min-height:0;overflow-y:auto;padding:24px 22px 16px}
+#stopp .nr{margin:0 0 6px;font-size:13px;color:var(--muted,#667)}
+#stopp h1{margin:0 0 2px;font-size:28px;line-height:1.15}
+#stopp .stor{font-size:17px;line-height:1.55;margin:14px 0}
+#reise .styr{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line,#d5dad9);background:inherit}
+#reise .styr button{min-height:46px;border-radius:12px;border:1px solid var(--line,#c9d0cf);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:0 14px}
+#reise .styr .hoved{flex:1;background:var(--acc);border-color:var(--acc);color:#fff}
+#reise .styr button:disabled{opacity:.35;cursor:default}
+#reise .styr [aria-pressed=true]{background:#10282b;color:#fff;border-color:#10282b}
+#reise .styr button:focus-visible, .linje button:focus-visible{outline:3px solid #ff3fb4;outline-offset:2px}
+.linje{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;display:flex;z-index:4;background:linear-gradient(transparent,#070b0fd9 55%)}
+.linje button{flex:1;min-width:0;min-height:44px;background:none;border:0;color:#cfd6d8;font:inherit;font-size:12px;cursor:pointer;padding:0;position:relative}
+.linje i{display:block;width:13px;height:13px;border-radius:50%;background:#2b353a;border:2px solid #7d8b90;margin:0 auto 6px;position:relative;z-index:1;box-sizing:border-box}
+.linje button+button::before{content:'';position:absolute;top:11px;left:-50%;width:100%;height:2px;background:#4a565b}
+.linje .gjort i{background:#e0a45c;border-color:#e0a45c}.linje .gjort+button::before{background:#e0a45c}
+.linje [aria-current] i{background:#fff;border-color:#fff;box-shadow:0 0 0 5px #ffffff33}.linje [aria-current]{color:#fff;font-weight:700}
+.linje span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px;text-shadow:0 1px 3px #000}
+@media (max-width:900px){#stopp{padding:16px 16px 10px}#stopp h1{font-size:22px}#stopp .stor{font-size:16px;margin:8px 0}.linje{padding:30px 6px 4px}.linje span{display:none}.linje [aria-current] span{display:block;position:absolute;left:50%;top:-14px;transform:translateX(-50%);overflow:visible;font-size:12px}.linje button:first-child[aria-current] span{left:4px;transform:none}.linje button:last-child[aria-current] span{left:auto;right:4px;transform:none}}
+@media (max-width:860px){body.reise .stage{min-height:0!important;height:50svh!important}body.reise aside{overflow:visible}#stopp{overflow:visible}#reise .styr{position:sticky;bottom:0;background:var(--bg);z-index:5}body.reise .mpeek, body.reise .mhelp{display:none!important}}
+@media (max-height:500px) and (max-width:950px){body.reise .stage{height:78svh!important}}

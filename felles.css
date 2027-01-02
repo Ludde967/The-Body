@@ -45,6 +45,8 @@ a{color:inherit}
 .meny-under a:hover{background:rgba(255,255,255,.1);color:#fff}
 .meny-under a.her{background:var(--bein);color:var(--dyp);font-weight:600}
 .meny-under a:first-child.her{margin-left:0}
+.meny-under .opp{margin-right:8px;color:#fff;font-weight:600;box-shadow:inset 0 0 0 1px rgba(244,234,216,.35)}
+.meny-under a.opp:first-child{margin-left:0}
 .meny-alt{display:none}
 
 /* Sideoppsett */
@@ -113,6 +115,7 @@ footer p{margin:0 0 4px;max-width:110ch}
   .meny-alt section:last-child{border:0}
   .meny-alt section>a{display:flex;align-items:center;min-height:44px;font:500 23px/1.2 var(--tittel);text-decoration:none}
   .meny-alt div{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px}
+  .meny-alt section p{margin:10px 0 2px;font-size:14px;font-weight:600;color:var(--mute)}
   .meny-alt div a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px;text-decoration:none}
   .meny-alt div a.her{background:var(--ink);border-color:var(--ink);color:#fff}
 }

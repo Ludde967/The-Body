@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lymfesystemet i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Lymfesystemet i 3D på norsk: lymfeknutene i hodet, halsen, armhulen, brystet, buken og lysken, brystlymfegangen, milten, brisselen og mandlene, og hvor de tar imot lymfe fra. Med oppgaver på norsk og latin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=74a67bdd"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, samlet lymfeknutene i grupper, flyttet og lagt til noen grupper, tegnet lymfebanene selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/lymfe.json</code> og <code>dybde/lymfe.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'lymfe.html', data:'lymfe', prefix:'kroppen-ly-best', farge:'#3d8f5f', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Lymfesystemet', latin:'Systema lymphoideum', sok:'Søk, f.eks. armhule, lyske eller milt',
+  intro:`<p>Hver dag lekker noen liter væske ut av de minste blodårene. Lymfebanene samler den opp, fører den gjennom lymfeknutene og tømmer den tilbake i blodet på halsen.</p>
+    <p>I lymfeknutene leter immunforsvaret etter mikrober og kreftceller. Derfor må en lege vite hvilket område hver gruppe knuter tar imot lymfe fra.</p>`,
+  tall:[['500–600', 'lymfeknuter i kroppen'], ['2–4 l', 'lymfe i døgnet']],
+  kinds:{knute:{navn:'Lymfeknuter', farge:'#7ecb6f', ru:.34, blank:.4}, bane:{navn:'Lymfebaner', farge:'#f0cf5a', ru:.3, blank:.5}, organ:{navn:'Lymfatisk organ', farge:'#c77bb0', ru:.36, blank:.35}},
+  pyntKinds:{arterie:{farge:'#b8443c', ru:.34, blank:.4}, vene:{farge:'#4a6ea8', ru:.34, blank:.4}, tunge:{farge:'#b9605c', ru:.5}, luft:{farge:'#c9c6b8', ru:.5, op:.5}, hud:{farge:'#d9a98c', ru:.7, op:.3, rand:true}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'organer', navn:'Organer', fra:[.45, .1, 1]}, {id:'baner', navn:'Lymfebaner', fra:[.25, .05, 1]}, {id:'hals', navn:'Hodet og halsen', fra:[.9, .1, .7], ene:true}, {id:'arm', navn:'Armen og armhulen', fra:[.25, .05, 1], ene:true}, {id:'bryst', navn:'Brystet', fra:[.3, .08, 1]}, {id:'buk', navn:'Buken', fra:[.25, .05, 1]}, {id:'bekken', navn:'Bekkenet og beinet', fra:[.25, .05, 1], ene:true}],
+  knapper:[{id:'hud', navn:'Huden', gjelder:b => b.kind === 'hud'}, {id:'bein', navn:'Skjelett', gjelder:b => b.bein}, {id:'aarer', navn:'Store blodårer', gjelder:b => b.kind === 'arterie' || b.kind === 'vene'}],
+  bein:{modus:'svak', op:.12}, utenforUtsnitt:['cubitales', 'popliteales', 'tibiales', 'baner-bein', 'baner-arm'],
+  hjem:{mot:[0, .86, 0], hoyde:1.76, bredde:.72}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>
