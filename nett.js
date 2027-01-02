@@ -42,3 +42,31 @@ export function pakkUt(b, g){
   geo.boundingSphere = geo.boundingBox.getBoundingSphere(new THREE.Sphere());
   return geo;
 }
+
+/** Gjør et grovt nett rundere (Phong-tessellering): hver trekant deles i fire, og de nye punktene legges på den krumme flaten som normalene beskriver.
+    Skarpe kanter og åpne render står i ro. Kjøres til nettet har rundt `mal` trekanter, høyst `runder` ganger. */
+export function finere(geo, mal = 9000, runder = 2){
+  for (let r = 0; r < runder && geo.index.count/3 < mal; r++){
+    const A = geo.attributes, P = A.position.array, N = A.normal.array, I = geo.index.array, nv = P.length/3, kant = new Map(), par = [], nI = new Uint32Array(I.length*4);
+    const midt = (a, b) => { const k = a < b ? a*nv + b : b*nv + a; let e = kant.get(k); if (!e){ e = {i: nv + par.length/2, n: 0}; kant.set(k, e); par.push(a, b); } e.n++; return e.i; };
+    for (let i = 0, o = 0; i < I.length; i += 3){ const a = I[i], b = I[i+1], c = I[i+2], x = midt(a, b), y = midt(b, c), z = midt(c, a); nI.set([a, x, z, x, b, y, z, y, c, x, y, z], o); o += 12; }
+    const m = par.length/2, ut = new THREE.BufferGeometry(), nP = new Float32Array((nv + m)*3); nP.set(P);
+    for (const e of kant.values()){
+      const j = e.i - nv, a = par[j*2]*3, b = par[j*2+1]*3, o = e.i*3, dx = P[b]-P[a], dy = P[b+1]-P[a+1], dz = P[b+2]-P[a+2];
+      let x = P[a] + dx/2, y = P[a+1] + dy/2, z = P[a+2] + dz/2;
+      if (e.n === 2 && N[a]*N[b] + N[a+1]*N[b+1] + N[a+2]*N[b+2] > .72){
+        const s = (dx*N[a] + dy*N[a+1] + dz*N[a+2])*.1875, t = (dx*N[b] + dy*N[b+1] + dz*N[b+2])*.1875; // midten flyttet mot tangentplanene i begge endene
+        x += t*N[b] - s*N[a]; y += t*N[b+1] - s*N[a+1]; z += t*N[b+2] - s*N[a+2];
+      }
+      nP[o] = x; nP[o+1] = y; nP[o+2] = z;
+    }
+    for (const k in A){
+      if (k === 'position' || k === 'normal') continue; const g = A[k], q = g.itemSize, a = new g.array.constructor((nv + m)*q); a.set(g.array);
+      for (let j = 0; j < m; j++) for (let c = 0; c < q; c++) a[(nv + j)*q + c] = (g.array[par[j*2]*q + c] + g.array[par[j*2+1]*q + c])/2;
+      ut.setAttribute(k, new THREE.BufferAttribute(a, q, g.normalized));
+    }
+    ut.setAttribute('position', new THREE.BufferAttribute(nP, 3)); ut.setIndex(new THREE.BufferAttribute(nv + m > 65535 ? nI : new Uint16Array(nI), 1)); ut.computeVertexNormals();
+    ut.boundingBox = geo.boundingBox; ut.boundingSphere = geo.boundingSphere; geo = ut;
+  }
+  return geo;
+}

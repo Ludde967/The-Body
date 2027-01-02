@@ -124,7 +124,7 @@ footer a{color:inherit}
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=70c6c82c"></script>
+<script src="meny.js?v=56716a5f"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av nervene">
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av nervene …</span><div class="bar"><i id="loadBar"></i></div></div>
@@ -175,7 +175,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz, isolerer, kanPeke, svarUtsnitt } from './oppgaver.js?v=e0d63645';
-import { MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js?v=b9e53aea';
+import { MotionQuality, buildLods, buildBvhs, dampedUpdate } from './rask.js?v=59ab94e8';
 
 /* ---------- Emner i appen ---------- */
 const $ = id => document.getElementById(id);
@@ -524,7 +524,7 @@ function loop(){
   const wantAO = useAO && !focusRegion && !isolerer(Q), settle = !aoDone && !down && now - lastMotion > 300; // ikke tung AO-tegning mens musknappen holdes nede
   if (moving || dirty || settle){
     if (moving) fast.render(now);                                   // samme bilde uten dybdeskygge mens det beveger seg
-    else { fast.end(); ao.enabled = wantAO; composer.render(); aoDone = true; } // stillbilde i full kvalitet
+    else { ao.enabled = wantAO; aoDone = fast.still(composer, ao, now); } // stillbilde i full kvalitet
     dirty = false;
   }
   requestAnimationFrame(loop);
