@@ -236,17 +236,18 @@ export function side(S){
 
   /* ---------- Oppgaver ---------- */
   const KORT = {ligamentum:'lig.', ligamenta:'ligg.', articulatio:'art.', nodi:'nodi', musculus:'m.', nervus:'n.'};
-  const iOmr = a => d => a === 'alle' || d.region === a;
+  const iOmr = (a, t) => d => (a === 'alle' || d.region === a) && !(t === 'click' && S.ikkeKlikk?.includes(d.id));   // ikkeKlikk: ligger så dypt at de bare er med i skriveoppgavene
   const quiz = new Quiz({
     el:$('quiz'), prefix:S.prefix, noun:S.ord, areas:[...REG, ...(REG.length > 1 ? [{id:'alle', navn:S.altOppgave || S.alt || 'Hele kroppen', big:true}] : [])],
-    items:a => [...DEF.values()].filter(iOmr(a)).map(d => byId.get(d.par && !S.bareSide ? `${d.id}-${Math.random() < .5 ? 'h' : 'v'}` : d.id)), count:a => [...DEF.values()].filter(iOmr(a)).length,
+    items:(a, t) => [...DEF.values()].filter(iOmr(a, t)).map(d => byId.get(d.par && !S.bareSide ? `${d.id}-${Math.random() < .5 ? 'h' : 'v'}` : d.id)), count:(a, t) => [...DEF.values()].filter(iOmr(a, t)).length,
     same:(a, b) => a.base === b.base, name:(b, l, s) => s ? nameOf(b.def, b.side, l) : l === 'la' ? b.la : b.no,
     answers:(b, l) => { const d = b.def, la = [d.la]; for (const [x, k] of Object.entries(KORT)) if (d.la.toLowerCase().startsWith(x + ' ')) la.push(k + d.la.slice(x.length), d.la.slice(x.length + 1)); const no = [d.no], alt = d.alt || [];
       const norsk = a => /[æøå]|bånd|ledd|knut|lapp|hinne|nerve|bark|skive|kjertel/i.test(a); la.push(...alt.filter(a => !norsk(a))); return l === 'la' ? la : [...no, ...alt, ...la]; },
     rivals:t => ORG.filter(b => b.base !== t.base), sideOf:b => b.side, sidedClick:false,
     menuNote:(t, l) => t === 'click' ? `Du får navnet${l === 'la' ? ' på latin' : ''} og skal klikke på riktig ${entall} i modellen. Svarer du feil, blir den riktige grønn.${S.bareSide ? '' : ' Begge sider godtas.'}` : `Én ${entall} vises i rosa. Du skriver navnet ${l === 'la' ? 'på latin' : 'på norsk. Det latinske navnet er også godkjent'}. Små skrivefeil er greit.`,
     onStart(a, t){ Q = quiz.state; select(null); skjult.clear(); isolate = false; setRegion(t === 'click' && a !== 'alle' ? a : null, false); if (t === 'click') a === 'alle' ? resetView() : frameRegion(a); },
-    onShow(t, mode){ flashes.clear(); if (mode === 'click' && ALENE.size && ALENE.has(t.region) !== ALENE.has(focus)){ const r = ALENE.has(t.region) ? t.region : null; setRegion(r, true); } paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*2.6, tett*1.6), fra(t)); },
+    onShow(t, mode){ flashes.clear(); if (mode === 'click' && S.omradevis && Q.area === 'alle' && focus !== t.region) setRegion(t.region, true);   // dype deler: gå til området, så delen kan nås
+      else if (mode === 'click' && ALENE.size && ALENE.has(t.region) !== ALENE.has(focus)){ const r = ALENE.has(t.region) ? t.region : null; setRegion(r, true); } paint(); if (mode === 'write') flyTo(centerOf(t), Math.max(t.size*2.6, tett*1.6), fra(t)); },
     onFlash(b, c, ms = 1100){ flashes.set(b.id, {c, until:performance.now() + ms}); paint(); }, colors:{OK, NO},
     onReveal(t, mode, feil){ if (mode === 'click') flyTo(...svarUtsnitt(t, feil, centerOf, Math.max(t.size*3, tett*2)), fra(t)); },
     onDone(){ flashes.clear(); paint(); }, onStop(){ Q = null; flashes.clear(); setRegion(null, false); paint(); resetView(); },
@@ -291,7 +292,7 @@ export function side(S){
     if (moving || dirty || settle){ if (moving) fast.render(now); else { fast.end(); ao.enabled = useAO && !isolerer(Q); composer.render(); aoDone = true; } dirty = false; }
     requestAnimationFrame(loop);
   }
-  const ctx = {S, scene, camera, controls, renderer, THREE, ORG, DEF, byId, DECOR, BEIN, rot, pyntG, beinG, flyTo, select, setRegion, setTab, paint, invalidate, resetView, pa, toggle, materiale, tegn(){ fast.end(); ao.enabled = true; composer.render(); }, get valgt(){ return selected; }, get fokus(){ return focus; }, get Q(){ return Q; }, quiz, stage, avst};
+  const ctx = {S, scene, camera, controls, renderer, THREE, ORG, DEF, byId, DECOR, BEIN, rot, pyntG, beinG, flyTo, select, setRegion, setTab, paint, invalidate, resetView, pa, toggle, materiale, gjennomsiktig, tegn(){ fast.end(); ao.enabled = true; composer.render(); }, get valgt(){ return selected; }, get fokus(){ return focus; }, get Q(){ return Q; }, quiz, stage, avst};
   window.__side = ctx;
   renderInfo(); requestAnimationFrame(loop);
   ctx.klar = bygg().then(async () => {

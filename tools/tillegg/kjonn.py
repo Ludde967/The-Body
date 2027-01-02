@@ -41,8 +41,8 @@ t('sekundarfollikkel', 'Sekundærfollikkel', 'Folliculus ovaricus secundarius', 
 t('moden-follikkel', 'Moden follikkel', 'Folliculus ovaricus tertiarius', 'f4', 'Et væskefylt hulrom med egget på en liten haug. Omtrent 2 cm før eggløsning.', 'Buler ut på overflaten.', 'Høyt østrogen utløser LH-toppen, og egget løsner omtrent 36 timer senere.', ['graafsk follikkel', 'tertiærfollikkel'])
 t('eggcellen', 'Eggcellen', 'Ovocytus', 'oo', 'Den største cellen i kroppen, 0,1 mm.', 'Inne i hver follikkel.', 'Fullfører delingen (meiose II) bare hvis den blir befruktet.', ['oocytt', 'ovocytus'])
 t('egglosning', 'Eggløsningen', 'Ovulatio', 'f5', 'Follikkelen sprekker, og egget slippes ut med celler rundt seg.', 'På overflaten, omtrent 14 dager før neste mens.', 'Kan gi en kort smerte på den ene siden.', ['ovulasjon'])
-t('det-gule-legemet', 'Det gule legemet', 'Corpus luteum', 'gul', 'Lager progesteron, så slimhinnen er klar for et befruktet egg.', 'Det som er igjen av follikkelen.', 'Lever i 14 dager. Ved svangerskap holder hCG det i live. Det er hCG en graviditetstest måler.', ['corpus luteum'])
-t('det-hvite-legemet', 'Det hvite legemet', 'Corpus albicans', 'hvit', 'Arret etter et gammelt gult legeme.', 'I barken.', '', ['corpus albicans'])
+t('det-gule-legemet', 'Det gule legemet', 'Corpus luteum', 'gul', 'Lager progesteron, så slimhinnen er klar for et befruktet egg.', 'Det som er igjen av follikkelen.', 'Lever i 14 dager. Ved svangerskap holder hCG det i live. Det er hCG en graviditetstest måler.', ['corpus luteum', 'gult legeme'])
+t('det-hvite-legemet', 'Det hvite legemet', 'Corpus albicans', 'hvit', 'Arret etter et gammelt gult legeme.', 'I barken.', '', ['corpus albicans', 'hvitt legeme'])
 t('eggstokkmarg', 'Eggstokkmargen', 'Medulla ovarii', 'margen', 'Årer og nerver til eggstokken.', 'I midten.', '', ['medulla ovarii'])
 R = 'testikkel'; S = 'Testikkelen åpnet'
 t('tunica-albuginea', 'Den hvite kapselen', 'Tunica albuginea', 'kaps', 'Holder testikkelen samlet.', 'Ytterst. Sender skillevegger innover.', '', ['tunica albuginea'])

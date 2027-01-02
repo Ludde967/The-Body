@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Hjertet i 3D: åpne kamrene, klaffene, kransårene, ledningssystemet, hjerteveggen lag for lag og hjertemuskelcellen på nært hold.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=cbf935ce">
+<link rel="stylesheet" href="felles.css?v=508dac99">
 <link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=80269081"></script>
+<script src="meny.js?v=74a67bdd"></script>
 <main></main>
 <footer>
   <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, skåret hjertet over og tegnet ledningssystemet, hjerteveggen og hjertemuskelcellen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/hjerte.json</code> og <code>dybde/hjerte.bin</code>) deles under CC BY-SA 4.0.</p>
@@ -20,7 +20,7 @@
 </footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
-import { side } from './dybde/motor.js?v=6447872b';
+import { side } from './dybde/motor.js?v=2dba5ec8';
 side({fil:'hjertet.html', data:'hjerte', prefix:'kroppen-hj2-best', farge:'#a8323c', ord:['del', 'deler', 'delen'], fokus:'tone',
   tittel:'Hjertet', latin:'Cor', sok:'Søk, f.eks. LAD, mitralklaffen eller His-bunten',
   intro:`<p>To pumper i én muskel. Høyre side sender blodet til lungene, og venstre side sender det ut til hele kroppen.</p>
@@ -34,7 +34,7 @@ side({fil:'hjertet.html', data:'hjerte', prefix:'kroppen-hj2-best', farge:'#a832
     celle:{farge:'#cf6a5f', ru:.42, blank:.3}, skive:{farge:'#4f6fc0', ru:.4}, fibril:{farge:'#e8a08c', ru:.45}, mito:{farge:'#f0a83c', ru:.4, blank:.3}, kjerne:{farge:'#7a5fc0', ru:.4, blank:.3}, trør:{farge:'#5fc0b0', ru:.4}, sr:{farge:'#a8d06a', ru:.4}},
   pyntKinds:{blod:{farge:'#d23c34', ru:.35, blank:.4}},
   felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
-  regions:[{id:'kamre', navn:'Kamrene og årene', fra:[.1, .1, 1]}, {id:'klaffer', navn:'Klaffene', fra:[.05, .5, 1]}, {id:'kranser', navn:'Kransårene', fra:[.3, .1, 1]}, {id:'ledning', navn:'Ledningssystemet', svak:.2, fra:[.05, .35, 1]}, {id:'vegg', navn:'Hjerteveggen nært', alene:true, fra:[-.5, .55, 1]}, {id:'celle', navn:'Muskelcellen nært', alene:true, fra:[.12, .35, 1]}],
+  omradevis:true, ikkeKlikk:['venstre-hovedstamme', 'septalgrener'], regions:[{id:'kamre', navn:'Kamrene og årene', fra:[.1, .1, 1]}, {id:'klaffer', navn:'Klaffene', fra:[.05, .5, 1]}, {id:'kranser', navn:'Kransårene', fra:[.3, .1, 1]}, {id:'ledning', navn:'Ledningssystemet', svak:.2, fra:[.05, .35, 1]}, {id:'vegg', navn:'Hjerteveggen nært', alene:true, fra:[-.5, .55, 1]}, {id:'celle', navn:'Muskelcellen nært', alene:true, fra:[.12, .35, 1]}],
   knapper:[{id:'apen', navn:'Åpne hjertet', paa:false, snitt:'apen', gjelder:b => false, gjor:(c, n) => c.toggle(document.getElementById('k-kr'), !n)}, {id:'kr', navn:'Kransårer', gjelder:b => b.region === 'kranser'}],
   hooks:{region(c, r){ c.toggle(document.getElementById('k-apen'), r === 'ledning' || r === 'klaffer'); c.toggle(document.getElementById('k-kr'), r !== 'klaffer' && r !== 'ledning'); }, velg(c, b){ const t = (k, v) => c.toggle(document.getElementById('k-' + k), v); if (!b) return; if (['ledning', 'klaffer'].includes(b.region)){ t('apen', true); t('kr', false); } else if (b.region === 'kranser' && !['septalgrener'].includes(b.base)) t('apen', false); }, paint(c){ if (c.Q || c.fokus === 'ledning') return; const apen = c.pa('apen'); for (const b of c.ORG) if (b.region === 'ledning' && b !== c.valgt && (!apen || b.base === 'purkinjefibre')) b.group.visible = false; }},
   alt:'Hele hjertet', minUtsnitt:.03, gjennom:0, lys:[.3, 1.3, 1.6], lenker:[['Hjertesyklusen', 'leksjon.html?l=hjertesyklus'], ['EKG', 'ekg.html']],

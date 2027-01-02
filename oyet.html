@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Øyet i 3D på norsk: hornhinne, regnbuehinne, linse, netthinne, øyemuskler, tåreveier og netthinnens lag med staver og tapper. Med oppgaver på norsk og latin.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=cbf935ce">
+<link rel="stylesheet" href="felles.css?v=508dac99">
 <link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=80269081"></script>
+<script src="meny.js?v=74a67bdd"></script>
 <main></main>
 <footer>
   <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet øyeeplet og netthinnens lag selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/oye.json</code> og <code>dybde/oye.bin</code>) deles under CC BY-SA 4.0.</p>
@@ -20,7 +20,7 @@
 </footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
-import { side } from './dybde/motor.js?v=6447872b';
+import { side } from './dybde/motor.js?v=2dba5ec8';
 side({fil:'oyet.html', data:'oye', prefix:'kroppen-oy-best', farge:'#2f7c8c', ord:['del', 'deler', 'delen'], fokus:'tone',
   tittel:'Øyet', latin:'Oculus et structurae pertinentes', sok:'Søk, f.eks. linse, macula eller rectus',
   intro:`<p>Lyset går gjennom hornhinnen, pupillen, linsen og glasslegemet før det treffer netthinnen. Der blir det til nervesignaler.</p>
@@ -31,7 +31,7 @@ side({fil:'oyet.html', data:'oye', prefix:'kroppen-oy-best', farge:'#2f7c8c', or
     gangl:{farge:'#e06a5a', ru:.4, blank:.3}, amak:{farge:'#b06fc0', ru:.4, blank:.3}, bipo:{farge:'#4f9bd6', ru:.4, blank:.3}, hori:{farge:'#4fb58f', ru:.4, blank:.3}, mull:{farge:'#c8ccd2', ru:.4}, stav:{navn:'Staver', farge:'#9aa6b8', ru:.35, blank:.4}, tapp:{navn:'Tapper', farge:'#e8913c', ru:.35, blank:.4}, pigm:{farge:'#4a332c', ru:.5}},
   pyntKinds:{hud:{farge:'#d9a98c', ru:.6, op:.35, rand:true}, arterie:{farge:'#cf3a2f', ru:.4}, bunn:{farge:'#8f3029', ru:.6}},
   felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
-  regions:[{id:'eple', navn:'Øyeeplet', fra:[1, .5, .75]}, {id:'muskler', navn:'Øyemusklene', fra:[.75, .6, .8]}, {id:'taarer', navn:'Øyelokk og tårer', fra:[.15, .1, 1]}, {id:'netthinne', navn:'Netthinnen nært', alene:true, fra:[.3, .22, 1]}],
+  ikkeKlikk:['glasslegemet'], regions:[{id:'eple', navn:'Øyeeplet', fra:[1, .5, .75]}, {id:'muskler', navn:'Øyemusklene', fra:[.75, .6, .8]}, {id:'taarer', navn:'Øyelokk og tårer', fra:[.15, .1, 1]}, {id:'netthinne', navn:'Netthinnen nært', alene:true, fra:[.3, .22, 1]}],
   knapper:[{id:'apen', navn:'Åpne øyet', snitt:'apen', gjelder:() => false}, {id:'muskler', navn:'Øyemuskler', gjelder:b => b.region === 'muskler'}, {id:'taarer', navn:'Øyelokk og tårer', paa:false, gjelder:b => b.region === 'taarer'}],
   hooks:{region(c, r){ const t = (id, v) => c.toggle(document.getElementById('k-' + id), v); if (r === 'eple') t('apen', true); if (r === 'muskler' || r === 'taarer'){ t('apen', false); t(r, true); } if (!r) t('apen', true); }},
   bareSide:'v', alt:'Hele øyet', minUtsnitt:.02, gjennom:.03, naer:.001, minAvstand:.008, lys:[.5, 1.3, 1.5], utenforUtsnitt:['synsnerven'],

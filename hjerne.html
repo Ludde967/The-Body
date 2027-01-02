@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Hjernen og ryggmargen i 3D på norsk: vindinger og furer, basalganglier, thalamus, hjernekamre, hjernestamme, hjernenervekjerner, lillehjernen og banene i ryggmargen på tvers. Med oppgaver på norsk og latin.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=cbf935ce">
+<link rel="stylesheet" href="felles.css?v=508dac99">
 <link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=80269081"></script>
+<script src="meny.js?v=74a67bdd"></script>
 <main></main>
 <footer>
   <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, delt opp og glattet hjernebarken, laget et kort stykke av ryggmargen ut fra tverrsnittet, tegnet nerverøttene og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/hjerne.json</code> og <code>dybde/hjerne.bin</code>) deles under CC BY-SA 4.0.</p>
@@ -20,7 +20,7 @@
 </footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <script type="module">
-import { side } from './dybde/motor.js?v=6447872b';
+import { side } from './dybde/motor.js?v=2dba5ec8';
 side({fil:'hjerne.html', data:'hjerne', prefix:'kroppen-hj-best', farge:'#a8607a', ord:['del', 'deler', 'delen'], fokus:'tone',
   tittel:'Hjernen og ryggmargen', latin:'Encephalon et medulla spinalis', sok:'Søk, f.eks. Broca, thalamus eller pyramidebane',
   intro:`<p>Her kan du gå innover i hjernen lag for lag: vindingene, kjernene, hjernekamrene, hjernestammen og lillehjernen. Ryggmargen er kuttet tvers over, så du ser banene inni.</p>
@@ -32,10 +32,12 @@ side({fil:'hjerne.html', data:'hjerne', prefix:'kroppen-hj-best', farge:'#a8607a
     motor:{navn:'Bevegelse', farge:'#dd5a4e', ru:.5, flat:true}, sans:{navn:'Sanser', farge:'#4c8fd6', ru:.5, flat:true}, motorkjerne:{farge:'#dd5a4e', ru:.5}, sansekjerne:{farge:'#4c8fd6', ru:.5}, graa:{farge:'#b59aa6', ru:.5, flat:true}, ganglion:{farge:'#e0b64a', ru:.45}},
   pyntKinds:{indrehvit:{farge:'#e9dcc6', ru:.5}, marg:{farge:'#f1e8d6', ru:.5, flat:true}, margned:{farge:'#f1e8d6', ru:.5}, pia:{farge:'#b9c6d2', ru:.5, op:.28}},
   felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
-  regions:[{id:'bark', navn:'Hjernebarken', fra:[1, .15, .45]}, {id:'indre', navn:'Dypt i hjernen', fra:[.9, .35, .7]}, {id:'kammer', navn:'Kamre og hinner', fra:[.9, .3, .5]}, {id:'stamme', navn:'Hjernestammen', fra:[.75, .1, .8]}, {id:'lille', navn:'Lillehjernen', fra:[.7, .25, -1]}, {id:'marg', navn:'Ryggmargen', fra:[.12, 1, .5]}],
+  omradevis:true, ikkeKlikk:['insula'], regions:[{id:'bark', navn:'Hjernebarken', fra:[1, .15, .45]}, {id:'indre', navn:'Dypt i hjernen', fra:[.9, .35, .7]}, {id:'kammer', navn:'Kamre og hinner', fra:[.9, .3, .5]}, {id:'stamme', navn:'Hjernestammen', fra:[.75, .1, .8]}, {id:'lille', navn:'Lillehjernen', fra:[.7, .25, -1]}, {id:'marg', navn:'Ryggmargen', fra:[.12, 1, .5]}],
   knapper:[{id:'bark', navn:'Hjernebark', gjelder:b => b.region === 'bark' || b.kind === 'indrehvit'}, {id:'hoyre', navn:'Høyre halvdel', gjelder:b => b.side === 'h' && b.region !== 'marg'}, {id:'hinner', navn:'Hjernehinner', paa:false, gjelder:b => b.kind === 'hinne'}],
   alt:'Hele hjernen', gjennom:.02, minUtsnitt:.03, naer:.002, minAvstand:.012,
-  hooks:{region(c, r){ if (!c.klarFerdig) return; const inn = r && r !== 'bark'; c.toggle(document.getElementById('k-bark'), !inn); c.toggle(document.getElementById('k-hinner'), r === 'kammer'); }, klar(c){ c.klarFerdig = true; }, velg(c, b){ if (b && ['indre', 'kammer'].includes(b.region)) c.toggle(document.getElementById('k-bark'), false); }},
+  hooks:{region(c, r){ if (!c.klarFerdig) return; const inn = r && r !== 'bark'; c.toggle(document.getElementById('k-bark'), !inn); c.toggle(document.getElementById('k-hinner'), r === 'kammer'); }, klar(c){ c.klarFerdig = true; }, velg(c, b){ if (b && ['indre', 'kammer'].includes(b.region)) c.toggle(document.getElementById('k-bark'), false); },
+    // Oppgaver i hjernestammen: overflaten blir gjennomsiktig, så kjernene inni kan klikkes på
+    paint(c){ const Q = c.Q, ytre = ['mesencephalon', 'pons', 'medulla-oblongata']; if (!Q || Q.mode !== 'click' || c.fokus !== 'stamme' || ytre.includes(Q.target?.base)) return; for (const b of c.ORG) if (ytre.includes(b.base)){ c.gjennomsiktig(b.mat, .28); b.group.renderOrder = 3; } }},
   hjem:{mot:[0, 1.615, -.008], hoyde:.2, bredde:.2, fra:[1, .15, .6]}});
 </script>
 <script type="module" src="mobil.js?v=33950266"></script>

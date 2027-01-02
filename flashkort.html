@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Flashkort på norsk for anatomi: bein, muskler, organer, blodårer og nerver med norske og latinske navn, utspring, feste, funksjon, nerve og forklaringer. Smart repetisjon som tar opp igjen kortene du bommer på oftest, og lagrer fremgangen i nettleseren.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=cbf935ce">
+<link rel="stylesheet" href="felles.css?v=508dac99">
 <style>
 /* VOICE: rolig og oppmuntrende, som en studiekamerat som hører deg i pensum.
    IDEA: en kortstokk på pulten: ett kort om gangen, snu det, vær ærlig med deg selv.
@@ -29,6 +29,7 @@ h1{font:500 clamp(36px,6vw,54px)/1.04 var(--tittel);letter-spacing:-.015em;margi
 .deck b{font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .deck b i{font-style:normal;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:14px;line-height:1}
 .deck[aria-pressed=true] b i{background:var(--c);border-color:var(--c);color:#fff}
+.flere{margin:-6px 0 22px}.flere summary{cursor:pointer;font-weight:600;padding:12px 2px;min-height:44px}.flere .decks{margin:6px 0 0}
 .deck small{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
 .stack{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);margin-top:auto}
 .stack i{display:block;height:100%}
@@ -118,10 +119,10 @@ footer p{margin:0 auto 4px;max-width:860px}
 </style>
 </head>
 <body>
-<script src="meny.js?v=80269081"></script>
+<script src="meny.js?v=74a67bdd"></script>
 <main id="app"><p class="loading">Laster kortene …</p></main>
 <footer>
-  <p>Navn og forklaringer kommer fra skjelett-, muskel-, organ-, blodåre- og nervedelen av nettstedet. Fremgangen lagres bare i denne nettleseren.</p>
+  <p>Navn og forklaringer kommer fra anatomisidene på nettstedet. Fremgangen lagres bare i denne nettleseren.</p>
 </footer>
 
 <script type="module">
@@ -136,6 +137,7 @@ const store = {
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- Kortstokkene ---------- */
+import { TEMAER, felt } from './dybde/temaer.js?v=4e6c13fa';
 const DECKS = {
   skjelett: {navn:'Skjelettet', ent:'bein', file:'bones.json?v=4', page:'skjelett.html', c:'#1d9a8c',
     regions:[['hode','Hode og hals'],['rygg','Ryggsøyle'],['bryst','Brystkasse'],['arm','Skulder, arm og hånd'],['bein','Bekken, bein og fot']]},
@@ -148,7 +150,9 @@ const DECKS = {
   nerver: {navn:'Nervene', ent:'nerver', file:'nerves.json', page:'nerver.html', c:'#5b7f2b',
     regions:[['hode','Hjernenervene'],['plexus','Plexus brachialis'],['arm','Armen'],['bryst','Ryggmarg og bryst'],['bekken','Buk og bekken'],['bein','Beinet']]},
 };
-const DECK_IDS = Object.keys(DECKS);
+const TEMA = Object.fromEntries(TEMAER.map(t => [t.id, t]));
+for (const t of TEMAER) DECKS[t.id] = {navn:t.navn, ent:'deler', file:`dybde/${t.data}.json`, page:t.id + '.html', c:t.c, regions:t.omr};
+const DECK_IDS = Object.keys(DECKS), HOVED = DECK_IDS.filter(id => !TEMA[id]);
 const LAG_M = {1:'ytterste lag', 2:'midtre lag', 3:'dypeste lag'};
 
 // Forklaringene til beina står i skjelett.html. De hentes derfra, så det bare finnes ett sted å rette dem.
@@ -195,6 +199,10 @@ function buildCards(data, boneSrc){
     const facts = [['Hva den gjør', n.f], [n.kind === 'autonom' ? 'Virker på' : 'Muskler', n.m], ['Følelse', n.s], ['Utspring', n.u], ['Forløp', n.p], ['Verdt å vite', n.x]].filter(f => f[1]);
     cards.push({key:'nerver:' + n.id, deck:'nerver', region:n.region, sub:n.sub, no:n.no, la:n.la, alt:n.alt || [],
       link:'nerver.html#' + n.id + (n.geo.p === undefined ? '-h' : ''), facts, clue:[['Område', n.sub], ...facts.slice(0, 3)]});
+  }
+  for (const t of TEMAER) for (const d of data[t.id].deler){
+    const facts = felt(t).map(([n, k]) => [n, d[k]]).filter(f => f[1]);
+    cards.push({key:t.id + ':' + d.id, deck:t.id, region:d.region, sub:d.sub, no:d.no, la:d.la, alt:d.alt || [], link:`${t.id}.html#${d.id}`, facts, clue:[['Område', d.sub], ...facts.slice(0, t.hormon ? 3 : 2)]});
   }
   return cards;
 }
@@ -269,7 +277,8 @@ function setup(){
     `<button data-${key}="${v}" aria-pressed="${String(opt[key]) === String(v)}">${t}</button>`).join('')}</div></div>`;
   $('app').innerHTML = `<div class="sidehode"><h1>Flashkort</h1>
     <p>Se navnet, tenk gjennom svaret, snu kortet og vær ærlig med deg selv. Kortene du bommer på kommer igjen snart, og de du kan kommer sjeldnere.</p></div>
-    <div class="decks" role="group" aria-label="Kortstokker">${DECK_IDS.map(deckBtn).join('')}</div>
+    <div class="decks" role="group" aria-label="Kortstokker">${HOVED.map(deckBtn).join('')}</div>
+    <details class="flere"${opt.decks.some(id => TEMA[id]) || opt.flere ? ' open' : ''}><summary>Organene på nært hold, ledd og lymfe (${TEMAER.length} kortstokker)</summary><div class="decks" role="group" aria-label="Kortstokker for hvert organ">${TEMAER.map(t => deckBtn(t.id)).join('')}</div></details>
     ${opt.decks.length ? `<div class="regs"><p class="seglabel">Område (velg ingen for alle)</p>${regs}</div>` : ''}
     <div class="opts">
       ${seg('Språk på kortet', 'lang', [['no', 'Norsk'], ['la', 'Latin']])}
@@ -322,7 +331,7 @@ function show(){
         <div class="clue">${c.clue.map(([k, v]) => `<p><b>${k}:</b> ${m(v)}</p>`).join('')}</div></div>`;
   const back = `<div class="back"><h2 class="${la ? 'la' : ''}" lang="${la ? 'la' : 'nb'}">${esc(name)}</h2><p class="lat ${la ? '' : 'la'}" lang="${la ? 'nb' : 'la'}">${esc(other)}</p>
       <dl class="facts">${c.facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}${c.lag ? `<dt>Lag</dt><dd>${c.lag[0].toUpperCase() + c.lag.slice(1)}</dd>` : ''}</dl>
-      <p class="more"><a href="${esc(c.link)}">Se ${c.deck === 'skjelett' ? 'beinet' : c.deck === 'muskler' ? 'muskelen' : c.deck === 'blodarer' ? 'blodåren' : c.deck === 'nerver' ? 'nerven' : 'organet'} i 3D</a></p></div>`;
+      <p class="more"><a href="${esc(c.link)}">Se ${c.deck === 'skjelett' ? 'beinet' : c.deck === 'muskler' ? 'muskelen' : c.deck === 'blodarer' ? 'blodåren' : c.deck === 'nerver' ? 'nerven' : TEMA[c.deck] ? 'delen' : 'organet'} i 3D</a></p></div>`;
   Q.front = front; Q.back = back; Q.tag = tag;
   $('app').innerHTML = `<div class="shead"><span>${d.navn}${opt.decks.length > 1 ? ' og mer' : ''}</span><span>${Q.done} av ${Q.total} ferdig</span></div>
     <div class="pbar"><i style="width:${Q.done / Q.total * 100}%"></i></div>
@@ -405,11 +414,11 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); if (!CA
 
 /* ---------- Last inn ---------- */
 try {
-  const [skjelett, muskler, organer, blodarer, nerver, boneSrc] = await Promise.all([
+  const svar = await Promise.all([
     ...DECK_IDS.map(id => fetch(DECKS[id].file).then(r => { if (!r.ok) throw new Error(DECKS[id].file); return r.json(); })),
     fetch('skjelett.html').then(r => r.ok ? r.text() : '').catch(() => ''),
   ]);
-  CARDS = buildCards({skjelett, muskler, organer, blodarer, nerver}, boneSrc);
+  CARDS = buildCards(Object.fromEntries(DECK_IDS.map((id, i) => [id, svar[i]])), svar.at(-1));
   const tall = {}; for (const id of DECK_IDS) tall[id] = CARDS.filter(c => c.deck === id).length;
   store.set('kroppen-kort-tall', JSON.stringify(tall)); // forsiden bruker dette til fremgangen
   setup();
