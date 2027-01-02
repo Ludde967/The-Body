@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nesen og luktesansen i 3D · Kroppens Oppbygning og Funksjon</title>
+<meta name="claude:search" content="Nesen i 3D på norsk: neseskjell, skillevegg, bihuler, luktnerven, lukteslimhinnen og arteriene som gir neseblødning. Med oppgaver på norsk og latin.">
+<link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="bilder/ikon.png">
+<link rel="stylesheet" href="felles.css?v=508dac99">
+<link rel="stylesheet" href="dybde/stil.css?v=51a5f250">
+<link rel="stylesheet" href="mobil.css?v=d6179f2c">
+</head>
+<body>
+<script src="meny.js?v=74a67bdd"></script>
+<main></main>
+<footer>
+  <p>3D-modellene er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn og Marcin Zielinski), lisensiert under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, som bygger på <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vi har valgt ut delene, gjort dem jevnere, tegnet neseskjellene, kjevehulen, luktnervene og lukteslimhinnen selv og skrevet navn og forklaringer. Den tilpassede modellen (<code>dybde/nese.json</code> og <code>dybde/nese.bin</code>) deles under CC BY-SA 4.0.</p>
+  <p>Fargene er valgt for å skille delene fra hverandre og er ikke naturlige. Til læring, ikke klinisk bruk.</p>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script type="module">
+import { side } from './dybde/motor.js?v=2dba5ec8';
+side({fil:'nesen.html', data:'nese', prefix:'kroppen-ne-best', farge:'#a3553f', ord:['del', 'deler', 'delen'], fokus:'tone',
+  tittel:'Nesen', latin:'Nasus et regio olfactoria', sok:'Søk, f.eks. neseskjell, bihule eller lukt',
+  intro:`<p>Nesen varmer, fukter og renser luften før den når lungene. I taket sitter luktecellene, som er nerveceller i direkte kontakt med luften.</p>
+    <p>Du ser inn i venstre side av nesen fra midten. Slå på skilleveggen for å se hva som ligger mellom de to sidene.</p>`,
+  tall:[['4', 'par bihuler'], ['400', 'typer luktemottakere']],
+  kinds:{bein:{navn:'Bein', farge:'#e9dcbc', ru:.6}, brusk:{navn:'Brusk', farge:'#9cc4d6', ru:.35, blank:.3}, brusk2:{farge:'#7fb2cc', ru:.35, blank:.3}, brusk3:{farge:'#b4d3de', ru:.35, blank:.3}, skjell1:{navn:'Neseskjell', farge:'#e59a86', ru:.32, blank:.5}, skjell2:{farge:'#d97d6d', ru:.32, blank:.5}, skjell3:{farge:'#c9655b', ru:.32, blank:.5}, slim:{navn:'Slimhinne', farge:'#d98e82', ru:.35, blank:.4, op:.3}, gane:{farge:'#cf7f74', ru:.35, blank:.4}, tube:{farge:'#c7a0d6', ru:.4}, taare:{farge:'#58aede', ru:.25, blank:.6},
+    sinus1:{navn:'Bihuler', farge:'#6fb0e0', ru:.25, blank:.5, op:.72}, sinus2:{farge:'#5cc0a6', ru:.25, blank:.5, op:.72}, sinus3:{farge:'#a58be0', ru:.25, blank:.5, op:.78}, sinus4:{farge:'#e0a04f', ru:.25, blank:.5, op:.72}, nerve:{navn:'Luktnerven', farge:'#f4d95a', ru:.4, blank:.2}, nerve2:{farge:'#f0c83c', ru:.4}, lukt:{farge:'#f2e08a', ru:.4, op:.35}, arterie:{navn:'Blodårer', farge:'#cf3a2f', ru:.35, blank:.4}, arterie2:{farge:'#e0684a', ru:.35, blank:.4}, kiessel:{farge:'#a81f2b', ru:.35, blank:.4},
+    gangl:{farge:'#f0c53c', ru:.4, blank:.3}, cilie:{farge:'#f7e6a0', ru:.4}, stotte:{farge:'#e3a493', ru:.45}, basal:{farge:'#a8607a', ru:.45}, kjertel:{farge:'#7fb5dd', ru:.35, blank:.4}, glom:{farge:'#e28a3c', ru:.4}, mitral:{farge:'#5c86d6', ru:.4, blank:.3}},
+  pyntKinds:{hud:{farge:'#d9a98c', ru:.6, op:.4, rand:true}, kjeve:{farge:'#e7dcc2', ru:.7, op:.35, rand:true}},
+  felt:[['Hva det gjør', 'f'], ['Hvor', 'p'], ['Verdt å vite', 'x']],
+  regions:[{id:'ytre', navn:'Brusk og skillevegg', fra:[.55, .15, 1]}, {id:'hule', navn:'Nesehulen', fra:[-1, .1, .25]}, {id:'bihuler', navn:'Bihulene', fra:[.5, .12, 1]}, {id:'lukt', navn:'Luktesansen', fra:[-1, .1, .25]}, {id:'aarer', navn:'Arteriene', fra:[-1, .1, .25]}, {id:'nar', navn:'Lukteslimhinnen nært', alene:true, fra:[.25, .15, 1]}],
+  knapper:[{id:'skille', navn:'Skillevegg', paa:false, gjelder:b => ['septumbrusken', 'plogbeinet'].includes(b.base)}, {id:'kjeve', navn:'Overkjeven', gjelder:b => b.kind === 'kjeve'}],
+  hooks:{region(c, r){ c.toggle(document.getElementById('k-skille'), r === 'ytre'); }, velg(c, b){ if (b && ['hule', 'lukt', 'aarer'].includes(b.region)) c.toggle(document.getElementById('k-skille'), false); }},
+  bareSide:'v', alt:'Hele nesen', minUtsnitt:.015, gjennom:.03, naer:.002, minAvstand:.01, lys:[-.9, 1.1, 1.3], utenforUtsnitt:['oretrompeten', 'luktelappen'],
+  lenker:[['Nesen i mikroskopet', 'mikroskop.html#nese']],
+  hjem:{mot:[.006, 1.582, .066], hoyde:.085, bredde:.095, fra:[-1, .12, .3]}});
+</script>
+<script type="module" src="mobil.js?v=33950266"></script>
+</body>
+</html>

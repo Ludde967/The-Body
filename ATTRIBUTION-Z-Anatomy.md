@@ -69,3 +69,18 @@ Nervene på nervesiden (`nerves.json` og `nerves.bin`) kommer fra samme kilde, Z
 - Starten av n. musculocutaneus er ført opp til fasciculus lateralis, og venstre n. vagus er ført utenfor aortabuen i stedet for gjennom den.
 - Koordinatene er kvantisert til 16 bit og pakket med gzip. Akser er gjort om fra Z opp til Y opp.
 - Hjernen, hjertet, aorta og skjelettet er tatt med som forenklet bakgrunn.
+
+## Dybdesidene
+
+Modellene i `dybde/` (ledd, lymfe, hjernen, øyet, øret, nesen, munnen, huden, hjertet, lungene, fordøyelsen, nyrene, hormonkjertlene og
+kjønnsorganene) bygger på samme kilde, Z-Anatomy (`Startup.blend`), og deles under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Endringer gjort i dette prosjektet:
+
+- Delene er valgt ut, slått sammen, glattet, forenklet og kvantisert til 16 bit. De har fått norske navn, farger og forklaringer.
+- Øyet, hjertet, magesekken, nyren og blæren er skåret opp, og snittflatene er tegnet på nytt.
+- Dette er tegnet for prosjektet og finnes ikke i Z-Anatomy: hudblokken, netthinnen, sneglehuset på tvers, luktslimhinnen, tannen og smaksløken
+  i snitt, hjerteveggen og hjertemuskelcellen, ledningssystemet i hjertet, lungeblærene og gassutvekslingen, tarmtottene, mageveggen og leverlappen,
+  nefronet og filteret, hypofysen, skjoldbruskfolliklene, binyrelagene og den langerhanske øya på nært hold, den åpne livmoren, eggstokken,
+  testikkelen, sædkanalen og prostata på tvers. Størrelsene og antallet celler er forenklet for å vise prinsippet.
+- Noen lymfeknutegrupper er satt sammen på nytt eller har fått andre navn enn i Z-Anatomy, så de følger vanlig klinisk inndeling.
+- I «Matens reise» er maten, galle, bukspytt og bevegelsene i tarmen tegnet for prosjektet.

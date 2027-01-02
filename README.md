@@ -25,6 +25,12 @@ Siden er helt statisk. Start en enkel server i mappen, for eksempel `python3 -m 
 - `muscles.json` og `muscles.bin` – navn, forklaringer og geometri for musklene (gzip)
 - `organer.html` – 3D-organene med oppgaver
 - `organs.json` – navn, forklaringer og plassering av hvert organ i datafilene
+- `organene.html` – oversikten «Organer», med alle organene på nært hold
+- `hjerne.html`, `oyet.html`, `oret.html`, `nesen.html`, `munnen.html`, `huden.html`, `hjertet.html`, `lungene.html`, `fordoyelsen.html`, `nyrene.html`, `hormoner.html`, `kjonnsorganer.html`, `ledd.html` og `lymfe.html` – dybdesidene. Hver side er bare et oppsett (farger, områder, knapper) til den felles motoren
+- `dybde/motor.js` og `dybde/stil.css` – den felles motoren for dybdesidene: visning, utsnitt på nært hold (`alene`), snitt, liste og oppgaver
+- `dybde/<tema>.json` og `.bin` – tekster og geometri. Rett tekstene i `tools/tillegg/<tema>.py`, og kjør `python3 tools/tillegg_pakk.py --tekst <tema>`. Uten `--tekst` lages også geometrien på nytt, og da trengs uttrekkene fra Z-Anatomy (`tools/tillegg_hent_*.py`)
+- `dybde/temaer.js` – listen over dybdesidene, som søket, flashkortene og fremgangen bruker. Lages av `tools/temaer.py`, som leser sidene
+- `matens-reise.html` og `dybde/reise.js` – maten fra munnen til endetarmen, 11 stopp med animasjon og opplesing i nettleseren
 - `blodarer.html` – 3D-blodårene med oppgaver, filter for arterier og vener
 - `vessels.json` og `vessels.bin` – navn, forklaringer og geometri for blodårene (gzip)
 - `nerver.html` – 3D-nervene med oppgaver, filter for motoriske, sensoriske, blandede og autonome nerver

@@ -6,6 +6,7 @@
    og gjør om til WebP med tools/bilder_webp.py. Trenger Playwright. NPM=<mappe med node_modules> bruker lokale kopier av Three.js.
 
    Bildene står i bilder.json: side, punktet kameraet ser på (mot: x, y, z), retningen det ser fra (fra), avstanden, og eventuelt
+   gjor, zoom og flytt (dybdesidene: skript som velger utsnitt, hvor mye nærmere, og forskyvning i andel av avstanden),
    rutenett (lagrer hvilken del som ligger hvor i bildet),
    størrelse (b, h), knapper (av eller på), bare (bare disse delene, etter id) og uten (alt unntatt disse). Bildene får gjennomsiktig bakgrunn. */
 import { createRequire } from 'node:module';
@@ -40,21 +41,26 @@ async function taSide([side, liste]){
   if (await p.evaluate(() => [...document.scripts].some(s => s.textContent.includes('__fullt')))) await p.waitForFunction(() => window.__fullt, null, {timeout:300000});
   await p.addStyleTag({content:'.stage{position:fixed!important;inset:0;z-index:99;height:100vh!important;max-height:none!important}.stage>:not(canvas){display:none!important}'});
   await p.waitForTimeout(1500);
+  // Dybdesidene (dybde/motor.js) gir fra seg kameraet selv. Der velges utsnittet med et klikk (gjor), og zoom går nærmere
+  const dybde = await p.evaluate(() => { const c = window.__side; if (c) window.__b = {camera:c.camera, controls:c.controls, scene:c.scene, renderer:c.renderer, THREE:c.THREE, tegn:() => c.tegn(), deler:[], pynt:[]}; return !!c; });
+  if (dybde) await p.waitForFunction(() => window.__fullt, null, {timeout:300000});
   for (const [navn, o] of liste){
     await p.setViewportSize({width:o.b || 1200, height:o.h || 800});
     for (const [k, pa] of Object.entries(o.knapper || {})) await p.evaluate(([k, pa]) => { const b = document.querySelector(k); if ((b.getAttribute('aria-pressed') === 'true') !== pa) b.click(); }, [k, pa]);
+    if (o.gjor){ await p.waitForTimeout(800); await p.evaluate(o.gjor); await p.waitForTimeout(6000); }
     await p.waitForTimeout(1200);
     const url = await p.evaluate(o => {
       const {camera, controls, scene, renderer, THREE, tegn} = window.__b;
       window.__stopp = true;
       // Lyssett som i et fotostudio: ett tydelig hovedlys, mørkere skygger og en lys kant bakfra
-      if (!window.__lys){ window.__lys = true; scene.environmentIntensity *= .6;
+      if (!window.__lys && o.mot){ window.__lys = true; scene.environmentIntensity *= .6;
         scene.traverse(l => { if (l.isHemisphereLight) l.intensity *= .45; if (l.isDirectionalLight) l.intensity *= l.position.z < 0 ? 2.6 : l.position.x < 0 ? .45 : 1.15; }); }
       for (const d of [...window.__b.deler, ...window.__b.pynt]){ const g = d.group || d.mesh || d; if (g.__synlig === undefined) g.__synlig = g.visible;
         g.visible = o.bare ? o.bare.includes(d.base || d.id) : g.__synlig && !(o.uten || []).includes(d.base || d.id); }
       if (o.brennvidde) camera.fov = o.brennvidde;
-      const t = new THREE.Vector3(...o.mot);
-      controls.target.copy(t); camera.position.copy(t).add(new THREE.Vector3(...o.fra).normalize().multiplyScalar(o.avstand)); camera.lookAt(t);
+      const t = o.mot ? new THREE.Vector3(...o.mot) : controls.target.clone();
+      if (!o.mot){ camera.position.sub(t).divideScalar(o.zoom || 1); if (o.fra) camera.position.copy(new THREE.Vector3(...o.fra).normalize().multiplyScalar(camera.position.length())); camera.position.add(t); if (o.flytt){ const d = new THREE.Vector3(...o.flytt).multiplyScalar(camera.position.distanceTo(t)); t.add(d); camera.position.add(d); } camera.lookAt(t); }
+      else controls.target.copy(t), camera.position.copy(t).add(new THREE.Vector3(...o.fra).normalize().multiplyScalar(o.avstand)); camera.lookAt(t);
       camera.updateProjectionMatrix(); camera.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true;
       // Gjennomsiktig bakgrunn: tegn på svart og på hvitt, og regn ut hvor mye som slipper gjennom i hvert punkt
       const W = renderer.domElement.width, H = renderer.domElement.height, bilde = f => { scene.background = new THREE.Color(f); tegn();

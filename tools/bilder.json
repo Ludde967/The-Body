@@ -12,5 +12,21 @@
  "lag-muskler": {"side": "muskler.html", "b": 1600, "h": 1900, "mot": [0, 1.255, 0], "fra": [0.0, 0.03, 1], "avstand": 1.66, "rutenett": 60},
  "lag-organer": {"side": "organer.html", "uten": ["store-nettet", "mellomgulvet"], "b": 1600, "h": 1900, "mot": [0, 1.255, 0], "fra": [0.0, 0.03, 1], "avstand": 1.66, "rutenett": 60},
  "lag-blodarer": {"side": "blodarer.html", "b": 1600, "h": 1900, "mot": [0, 1.255, 0], "fra": [0.0, 0.03, 1], "avstand": 1.66, "rutenett": 60},
- "lag-nerver": {"side": "nerver.html", "b": 1600, "h": 1900, "mot": [0, 1.255, 0], "fra": [0.0, 0.03, 1], "avstand": 1.66, "rutenett": 60}
+ "lag-nerver": {"side": "nerver.html", "b": 1600, "h": 1900, "mot": [0, 1.255, 0], "fra": [0.0, 0.03, 1], "avstand": 1.66, "rutenett": 60},
+ "organer-alle": {"side": "organer.html", "mot": [0, 1.2, 0], "fra": [-0.45, 0.12, 1], "avstand": 1.05, "uten": ["store-nettet", "mellomgulvet"]},
+ "matens-reise": {"side": "matens-reise.html", "gjor": "window.__reise.hopp(3)"},
+ "hjerne": {"side": "hjerne.html", "zoom": 1.15},
+ "oyet": {"side": "oyet.html", "zoom": 1.1, "flytt": [0, 0.05, 0]},
+ "oret": {"side": "oret.html", "zoom": 1.1},
+ "nesen": {"side": "nesen.html", "zoom": 1.1},
+ "munnen": {"side": "munnen.html", "gjor": "document.querySelector('[data-r=tann]').click()", "zoom": 1.1},
+ "huden": {"side": "huden.html", "zoom": 1.15},
+ "hjertet": {"side": "hjertet.html", "gjor": "document.getElementById('k-apen').click()", "zoom": 1.15},
+ "lungene": {"side": "lungene.html", "zoom": 1.1},
+ "fordoyelsen": {"side": "fordoyelsen.html", "gjor": "document.querySelector('[data-r=totter]').click()", "zoom": 1.15},
+ "nyrene": {"side": "nyrene.html", "gjor": "document.querySelector('[data-r=snitt]').click()", "zoom": 1.15},
+ "hormoner": {"side": "hormoner.html", "gjor": "window.__side.setRegion('hypofyse', true)", "mot": [-0.1206, 1.0038, 0.0003], "fra": [0.12, 0.12, 1], "avstand": 0.072},
+ "kjonnsorganer": {"side": "kjonnsorganer.html", "gjor": "document.querySelector('[data-r=eggstokk]').click()", "zoom": 1.15},
+ "ledd": {"side": "ledd.html", "gjor": "document.querySelector('[data-r=kne]').click()", "zoom": 1.1, "fra": [1.3, 0.1, 0.8]},
+ "lymfe": {"side": "lymfe.html", "zoom": 2.4, "flytt": [0, 0.3, 0]}
 }
