@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Et interaktivt, anatomisk detaljert 3D-skjelett av menneskekroppen på norsk med alle 206 bein. Du roterer og zoomer modellen, klikker på et bein for å se norsk og latinsk navn med en kort forklaring, søker i en liste sortert etter kroppsregion, isolerer ett bein, viser skjelettet i eksplodert visning eller tar oppgaver der du klikker på eller skriver navnet på beina. Ser ut som en anatomisk atlasplansje med elfenbensfargede bein på mørk bakgrunn. Første modul i en læringsapp om anatomi, fysiologi, farmakologi og sykdomslære.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="felles.css?v=cbf935ce">
 <style>
 /* VOICE: rolig, klinisk og presis, som et godt anatomiatlas.
    IDEA: en anatomisk plansje med et preparat i et mørkt utstillingsskap.
@@ -107,7 +107,7 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;max-h
 .list li button[aria-current=true] i{color:#ffe3e0}
 .list li i{font-family:"Source Serif 4",Georgia,serif;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
 .empty{color:var(--mute);font-size:14px;padding:10px 0}
-footer{padding:16px max(3vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer{padding:16px max(3vw,16px);font-size:13px}
 footer p{margin:0 0 4px;max-width:110ch}
 footer a{color:inherit}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;max-height:none;position:static}.stage{min-height:64vh}.hint{display:none}}
@@ -116,7 +116,7 @@ footer a{color:inherit}
 <link rel="stylesheet" href="mobil.css?v=d6179f2c">
 </head>
 <body>
-<script src="meny.js?v=2d8a821d"></script>
+<script src="meny.js?v=80269081"></script>
 <main>
   <section class="stage" id="stage" aria-label="3D-modell av skjelettet">
     <div class="loading" id="loading"><span id="loadTxt">Laster 3D-modellen av skjelettet …</span><div class="bar"><i id="loadBar"></i></div></div>

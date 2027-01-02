@@ -4,64 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kroppens Oppbygning og Funksjon</title>
-<meta name="claude:search" content="Forsiden til en norsk læringsnettside om menneskekroppen: anatomi i 3D, fysiologi med fortalte leksjoner, oppgaver, flashkort og fremgang.">
+<meta name="claude:search" content="Forsiden til en norsk læringsnettside om menneskekroppen, der en stor 3D-figur skifter mellom skjelett, muskler, organer, blodårer og nerver: anatomi i 3D, fysiologi med fortalte leksjoner, oppgaver, flashkort og fremgang.">
 <script>if (location.hash === '#fremgang') location.replace('fremgang.html');</script>
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=27ef31e6">
-<link rel="preload" as="image" href="bilder/forside.webp" imagesrcset="bilder/forside-liten.webp 640w, bilder/forside.webp 1040w" imagesizes="(max-width:900px) 92vw, 540px">
+<link rel="stylesheet" href="felles.css?v=cbf935ce">
+<link rel="preload" href="skrift/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="bilder/lag-muskler.webp" imagesrcset="bilder/lag-muskler-liten.webp 720w, bilder/lag-muskler.webp 1200w" imagesizes="(max-width:900px) 94vw, 860px">
 <style>
-.topp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:80px}
-.topp h1{margin:0;font-size:clamp(38px,5.2vw,64px);line-height:1;letter-spacing:-.035em;font-weight:650;text-wrap:balance}
-.topp p{margin:20px 0 28px;font-size:19px;color:var(--mute);max-width:44ch;text-wrap:pretty}
+body{background:var(--card)}
+.bredde{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* Toppen: kroppen, som skifter lag når du velger i rekken under */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:var(--bein);background:radial-gradient(44% 62% at 67% 42%,#1b8087,transparent 100%),linear-gradient(105deg,var(--petrol),var(--dyp) 92%)}
+.hero .bredde{position:relative;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);min-height:min(740px,calc(100svh - 64px - 92px));align-items:center}
+.ord{padding:48px 0}
+.ord h1{margin:0;font:500 clamp(44px,5.1vw,70px)/1.01 var(--tittel);letter-spacing:-.018em;text-wrap:balance}
+.ord p{margin:20px 0 28px;max-width:33ch;font-size:19px;color:#d5e3e0;text-wrap:pretty}
 .valg{display:flex;flex-wrap:wrap;gap:12px}
-.stort-sok{display:flex;align-items:center;gap:12px;width:100%;max-width:480px;min-height:56px;margin:0 0 16px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--mute);text-align:left;cursor:text}
-.stort-sok:hover{border-color:var(--mute)}
-.stort-sok svg{flex:none;color:var(--ink)}
-.kropp{margin:0;aspect-ratio:4/5;max-height:min(680px,calc(100vh - 110px));justify-self:end;width:100%}
-.kropp img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.kropp a{position:absolute;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none;color:#fff}
-.kropp a::before,.kropp a.v::after{content:"";width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(20,30,36,.45);flex:none}
-.kropp a.v::before{content:none}
-.kropp span{padding:5px 11px;border-radius:8px;background:rgba(20,30,36,.86)}
-.kropp a:hover span{background:#fff;color:var(--ink)}
-@media(max-width:900px){.topp{grid-template-columns:minmax(0,1fr);margin-bottom:56px}.kropp{justify-self:stretch;aspect-ratio:1;max-height:none}.kropp img{object-position:50% 12%}}
-@media(max-width:560px){.valg .knapp{flex:1 1 100%}}
+.hero .knapp,.ov .knapp{background:var(--bein);border-color:var(--bein);color:var(--dyp);min-height:52px}
+.hero .knapp:hover,.ov .knapp:hover{background:#fff;border-color:#fff}
+.hero .knapp.lys,.ov .knapp.lys{background:transparent;border-color:rgba(244,234,216,.45);color:var(--bein)}
+.hero .knapp.lys:hover,.ov .knapp.lys:hover{background:rgba(244,234,216,.12);border-color:var(--bein)}
+.stort-sok{display:flex;align-items:center;gap:12px;margin:22px 0 0;padding:6px 0;min-height:44px;border:0;background:none;color:var(--bein2);font-size:16px;cursor:pointer;text-align:left}
+.stort-sok span{text-decoration:underline;text-decoration-color:rgba(185,207,205,.45);text-underline-offset:5px}
+.stort-sok:hover{color:#fff}
+.stort-sok svg{flex:none}
+.figur{position:absolute;z-index:-1;left:calc(61% - 430px + 60px);top:26px;width:860px;aspect-ratio:1600/1900}
+.figur img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.figur img.pa,.figur img.ut{visibility:visible}
+.skann{position:absolute;left:4%;right:4%;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--bein) 25% 75%,transparent);opacity:0}
+.figur.skifter img.pa{animation:inn 1s cubic-bezier(.5,0,.3,1) both}
+.figur.skifter img.ut{animation:ut 1s cubic-bezier(.5,0,.3,1) both}
+.figur.skifter .skann{animation:skann 1s cubic-bezier(.5,0,.3,1) both}
+@keyframes inn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes ut{from{clip-path:inset(0)}to{clip-path:inset(100% 0 0 0)}}
+@keyframes skann{0%{top:0;opacity:0}8%,88%{opacity:1}100%{top:100%;opacity:0}}
+/* Navn med strek til stedet på kroppen */
+.navn a{position:absolute;display:flex;align-items:center;height:44px;margin-top:-22px;text-decoration:none;color:#fff;animation:fram .5s .55s both}
+.navn a::before{content:"";flex:1;height:1px;background:rgba(244,234,216,.75)}
+.navn a::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--bein);box-shadow:0 0 0 4px rgba(6,41,46,.45)}
+.navn a.v::after{right:-4px}.navn a.h::after{left:-4px}
+.navn a.v{justify-content:flex-end}.navn a.h{flex-direction:row-reverse}
+.navn a>span{position:absolute;white-space:nowrap;font-weight:600;font-size:15px;line-height:1.2}
+@media(min-width:901px){.navn a>span{white-space:normal;width:max-content;max-width:150px}}
+.navn a.v>span{right:calc(100% + 10px);text-align:right}.navn a.h>span{left:calc(100% + 10px)}
+.navn i{display:block;font-weight:400;font-size:14px;color:var(--bein2)}
+.navn a:hover>span{text-decoration:underline;text-underline-offset:3px}
+@keyframes fram{from{opacity:0}to{opacity:1}}
+.rekke{position:relative;background:rgba(4,30,34,.82);border-top:1px solid rgba(244,234,216,.2)}
+.rekke div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1240px;margin:0 auto;padding:0 calc(max(4vw,16px) - 22px)}
+.rekke button{position:relative;min-height:92px;padding:14px 22px;border:0;background:none;text-align:left;color:var(--bein2);cursor:pointer;transition:background .2s,color .2s}
+.rekke button+button{border-left:1px solid rgba(244,234,216,.14)}
+.rekke b{display:block;font:500 27px/1.1 var(--tittel);color:var(--bein)}
+.rekke span{font-size:15px;font-variant-numeric:tabular-nums}
+.rekke button:hover{background:rgba(244,234,216,.07)}
+.rekke button[aria-pressed=true]{background:var(--bein);color:#3c5457}
+.rekke button[aria-pressed=true] b{color:var(--dyp)}
+
+.del{padding-block:clamp(56px,7vw,104px)}
+.del h2,.felt h2{margin:0;font:500 clamp(36px,4.4vw,58px)/1.04 var(--tittel);letter-spacing:-.015em;text-wrap:balance}
+.hode{display:flex;align-items:end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;margin-bottom:32px}
+.hode p,.felt p{margin:12px 0 0;max-width:52ch;font-size:18px;color:var(--mute);text-wrap:pretty}
+.mer{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+
+/* Felt i full bredde for fysiologi, undersøkelser og oppgaver */
+.felt{position:relative;isolation:isolate;overflow:hidden}
+.felt .bredde{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(32px,6vw,96px);align-items:center;padding-block:clamp(56px,6vw,92px)}
+.fys{background:radial-gradient(40% 80% at 24% 50%,#fff3e6,transparent),#f1dccb}
+.fys p{color:#5d4a42}
+.fys .bilde{margin:-40px 0;text-align:center}
+.fys .bilde img{width:min(100%,500px);height:auto;transform-origin:50% 45%;animation:slag 1.15s ease-in-out infinite}
+@keyframes slag{0%,55%,100%{transform:none}14%{transform:scale(1.022)}26%{transform:scale(.988)}}
+.rader{list-style:none;margin:26px 0 20px;padding:0}
+.rader a{display:flex;align-items:center;gap:18px;min-height:76px;padding:12px 4px;border-top:1px solid rgba(0,0,0,.16);text-decoration:none}
+.rader li:last-child a{border-bottom:1px solid rgba(0,0,0,.16)}
+.rader b{font:500 26px/1.12 var(--tittel)}
+.rader small{display:block;font-size:15px;line-height:1.4;color:var(--mute);margin-top:2px}
+.rader svg{margin-left:auto;flex:none;transition:transform .25s}
+.rader a:hover svg{transform:translateX(6px)}
+.fys small{color:#6b554c}
+.und{background:#050708;color:#e9eef0}
+.und p,.und .rader small{color:#a9b4b8}
+.und .rader a,.und .rader li:last-child a{border-color:rgba(255,255,255,.18)}
+.und .rader a{padding-left:0}
+.und .rader img{width:96px;height:64px;object-fit:cover;border-radius:8px;flex:none;background:#111}
+.und .bilde{position:absolute;z-index:-1;inset:0 0 0 46%}
+.und .bilde img{width:100%;height:100%;object-fit:cover}
+.und .bilde::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050708,rgba(5,7,8,.25) 45%,rgba(5,7,8,.1))}
+.ov{color:var(--bein);background:radial-gradient(50% 90% at 78% 40%,#1b8087,transparent),linear-gradient(100deg,var(--petrol),var(--dyp))}
+.ov p{color:#d5e3e0}
+.ov .valg{margin-top:28px}
+.ov .bilde{position:absolute;z-index:-1;right:max(0px,calc(50vw - 660px));top:0;width:min(62vw,860px)}
+.ov .bilde img{display:block;width:100%;height:auto}
+.ov .bredde{min-height:520px}
+
+@media(min-width:901px) and (max-width:1180px){.figur{left:calc(66% - 400px);width:800px}.hero .bredde{grid-template-columns:minmax(0,400px) minmax(0,1fr)}.navn a.v{display:none}}
+@media(max-width:900px){
+  .hero .bredde{display:block;min-height:0;padding-top:30px}
+  .ord{padding:0}.ord h1{font-size:clamp(38px,10.4vw,60px)}.ord p{margin:14px 0 22px;font-size:18px}
+  .stort-sok{margin-top:10px}
+  .scenen{position:relative;height:min(98vw,640px);margin:6px calc(-1*max(4vw,16px)) 0;overflow:hidden}
+  .figur{left:50%;top:10px;width:min(94vw,640px);transform:translateX(-50%)}
+  .navn a.lav{display:none}
+  .navn a>span{font-size:13px;white-space:normal;width:calc(var(--k)*min(.94vw,6.4px) + 3vw - 8px)}
+  .navn a.v>span{right:calc(100% + 7px)}.navn a.h>span{left:calc(100% + 7px)}
+  .navn i{font-size:13px}
+  .rekke div{padding:0}
+  .rekke div{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+  .rekke button{flex:0 0 auto;min-width:136px;min-height:80px;padding:12px 18px;scroll-snap-align:start}
+  .rekke b{font-size:23px}
+  .felt .bredde{grid-template-columns:minmax(0,1fr)}
+  .fys .bilde{margin:-30px 0 0}.fys .bilde img{width:min(76%,360px)}
+  .und .bilde{position:relative;inset:auto;margin:0 calc(-1*max(4vw,16px)) -56px;order:-1;height:300px;top:-56px}
+  .und .bilde::after{background:linear-gradient(transparent 50%,#050708)}
+  .ov .bredde{min-height:0;padding-bottom:min(66vw,520px)}
+  .ov .bilde{top:auto;bottom:0;right:0;width:min(100vw,760px)}
+}
+@media(max-width:560px){.hero .knapp{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.figur *,.fys .bilde img{animation:none!important}.rader svg{transition:none}}
 </style>
 </head>
 <body>
-<script src="meny.js?v=2d8a821d"></script>
-<main class="side">
-  <section class="topp">
-    <div>
-      <h1>Se hvordan kroppen er bygd, og hvordan den virker</h1>
-      <p>Utforsk kroppen i 3D, hør den forklart, og test deg selv på norsk og latin.</p>
-      <button class="stort-sok" type="button" data-sok aria-label="Søk på hele nettsiden"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Søk etter lårbein, femoralis eller systole</span></button>
-      <div class="valg"><a class="knapp" id="fortsett" href="skjelett.html">Start med skjelettet</a><a class="knapp lys" id="repeter" href="flashkort.html" hidden></a></div>
+<script src="meny.js?v=80269081"></script>
+<main>
+  <section class="hero" id="hero">
+    <div class="bredde">
+      <div class="ord">
+        <h1>Se hvordan kroppen er bygd, og hvordan den virker</h1>
+        <p>Utforsk kroppen i 3D, hør den forklart, og test deg selv på norsk og latin.</p>
+        <div class="valg"><a class="knapp" id="apne" href="muskler.html">Åpne musklene i 3D</a><a class="knapp lys" id="fortsett" href="skjelett.html" hidden></a><a class="knapp lys" id="repeter" href="flashkort.html" hidden></a></div>
+        <button class="stort-sok" type="button" data-sok><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Søk etter lårbein, femoralis eller systole</span></button>
+      </div>
+      <div class="scenen"><div class="figur" id="figur">
+        <img class="pa" data-lag="muskler" src="bilder/lag-muskler.webp" srcset="bilder/lag-muskler-liten.webp 720w, bilder/lag-muskler.webp 1200w" sizes="(max-width:900px) 94vw, 860px" width="1200" height="1425" fetchpriority="high" alt="3D-modell av overkroppen som viser musklene">
+        <div class="skann"></div><div class="navn" id="navn"></div>
+      </div></div>
     </div>
-    <figure class="scene kropp">
-      <img src="bilder/forside.webp" srcset="bilder/forside-liten.webp 640w, bilder/forside.webp 1040w" sizes="(max-width:900px) 92vw, 540px" width="1040" height="1300" fetchpriority="high" alt="3D-modell av overkroppen. Den ene halvdelen viser musklene, den andre viser skjelettet med organene bak ribbeina.">
-      <a class="v" href="muskler.html" style="right:72%;top:51%"><span>Muskler</span></a>
-      <a href="skjelett.html" style="left:60%;top:11%"><span>Skjelett</span></a>
-      <a href="blodarer.html" style="left:54.5%;top:33%"><span>Blodårer</span></a>
-      <a href="organer.html" style="left:60%;top:82%"><span>Organer</span></a>
-    </figure>
+    <div class="rekke" role="group" aria-label="Velg lag på kroppen"><div id="rekke">
+      <button type="button" data-lag="skjelett" aria-pressed="false"><b>Skjelett</b><span>206 bein</span></button>
+      <button type="button" data-lag="muskler" aria-pressed="true"><b>Muskler</b><span>186 muskler og sener</span></button>
+      <button type="button" data-lag="organer" aria-pressed="false"><b>Organer</b><span>over 100 deler</span></button>
+      <button type="button" data-lag="blodarer" aria-pressed="false"><b>Blodårer</b><span>104 arterier og vener</span></button>
+      <button type="button" data-lag="nerver" aria-pressed="false"><b>Nerver</b><span>72 nerver</span></button>
+    </div></div>
   </section>
-  <div class="mapper" data-mapper="alle"></div>
+
+  <section class="del"><div class="bredde">
+    <div class="hode"><div><h2>Anatomi</h2><p>Hvordan kroppen er bygd. Velg en del, snu og zoom i 3D, og lær navnene på norsk og latin.</p></div><a class="mer" href="anatomi.html">Hele anatomien</a></div>
+    <div class="mapper" data-mapper="anatomi"></div>
+  </div></section>
+
+  <section class="felt fys"><div class="bredde">
+    <div class="bilde"><img src="bilder/figur-hjerte.webp" width="700" height="800" loading="lazy" alt="3D-modell av hjertet med kransarteriene"></div>
+    <div><h2>Fysiologi</h2><p>Hvordan kroppen virker, forklart med stemme, 3D-modeller og diagrammer du kan dra i.</p>
+      <ul class="rader">
+        <li><a href="leksjon.html?l=hjertesyklus"><div><b>Hjertesyklusen</b><small>Trykk, klaffer og blodstrøm gjennom ett hjerteslag</small></div><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        <li><a href="leksjon.html?l=lunger"><div><b>Lungene og pusten</b><small>Pustemekanikk, lungevolumer og gassutveksling</small></div><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        <li><a href="leksjon.html?l=nyrer"><div><b>Nyrene og nefronet</b><small>Filtrasjon og hvordan urinen blir til</small></div><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+      </ul><a class="mer" href="fysiologi.html">All fysiologi</a></div>
+  </div></section>
+
+  <section class="felt und"><div class="bredde">
+    <div><h2>Tolkning av undersøkelser</h2><p>Lær en fast rekkefølge, og øv på ekte bilder og opptak.</p>
+      <ul class="rader" id="und"></ul><a class="mer" href="tolkning.html">Alle undersøkelser</a></div>
+    <div class="bilde"><img src="bilder/tolkning.webp" width="960" height="640" loading="lazy" alt="Røntgenbilde av brystet med en EKG-kurve over"></div>
+  </div></section>
+
+  <section class="felt ov"><div class="bredde">
+    <div><h2>Test deg selv</h2><p>Pek på 3D-modellen, skriv navnet, eller ta en hel eksamen. Det du bommer på, kommer igjen til du kan det.</p>
+      <div class="valg"><a class="knapp" href="oppgaver.html">Alle oppgaver</a><a class="knapp lys" href="flashkort.html">Flashkort</a><a class="knapp lys" href="oppgaver.html#eksamen">Eksamen</a></div></div>
+    <div class="bilde"><img src="bilder/figur-hand.webp" width="1200" height="800" loading="lazy" alt=""></div>
+  </div></section>
 </main>
 <footer><p>3D-modellene og bildene av dem er fra <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) og BodyParts3D, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Til læring, ikke klinisk bruk.</p></footer>
 <script>
 {
+  // Kroppen i toppen. Navnene står som [id på 3D-siden, norsk, latin, x og y i prosent av bildet, side].
+  // Punktene er hentet fra modellene med «rutenett» i tools/bilder.json.
+  const NAVN = {
+  skjelett: [["pannebein", "Pannebein", "Os frontale", 42.5, 7.5, "v"], ["skulderblad-h", "Skulderblad", "Scapula", 29.2, 34.2, "v"], ["kragebein-v", "Kragebein", "Clavicula", 67.5, 32.5, "h"], ["overarmsbein-v", "Overarmsbein", "Humerus", 74.2, 49.2, "h"]],
+  muskler: [["pannemuskel-h", "Pannemuskelen", "M. frontalis", 42.5, 7.5, "v"], ["pectoralis-major-h", "Store brystmuskel", "M. pectoralis major", 25.8, 44.2, "v"], ["deltoideus-v", "Deltamuskelen", "M. deltoideus", 74.2, 34.2, "h"], ["biceps-brachii-v", "Tohodet overarmsmuskel", "M. biceps brachii", 75.8, 50.8, "h"]],
+  organer: [["skjoldbruskkjertelen", "Skjoldbruskkjertelen", "Glandula thyroidea", 47.5, 25.8, "v"], ["leveren", "Leveren", "Hepar", 44.2, 59.2, "v"], ["pannelappen-v", "Pannelappen", "Lobus frontalis", 57.5, 7.5, "h"], ["venstre-overlapp", "Venstre lunges overlapp", "Lobus superior pulmonis sinistri", 64.2, 50.8, "h"]],
+  blodarer: [["jugularis-externa-h", "Ytre halsvene", "V. jugularis externa", 44.2, 29.2, "v"], ["v-cephalica-h", "Cephalicavenen", "V. cephalica", 25.8, 44.2, "v"], ["arcus-aortae", "Aortabuen", "Arcus aortae", 52.5, 37.5, "h"], ["brachialis-v", "Overarmsarterien", "A. brachialis", 72.5, 55.8, "h"]],
+  nerver: [["phrenicus-h", "Mellomgulvsnerven", "N. phrenicus", 47.5, 24.2, "v"], ["radialis-h", "Radialisnerven", "N. radialis", 22.5, 55.8, "v"], ["facialis-v", "Ansiktsnerven (VII)", "N. facialis", 57.5, 14.2, "h"], ["medianus-v", "Medianusnerven", "N. medianus", 72.5, 52.5, "h"]]};
+  const OM = {skjelett:'skjelettet', muskler:'musklene', organer:'organene', blodarer:'blodårene', nerver:'nervene'};
+  const $ = id => document.getElementById(id), fig = $('figur'), rekke = $('rekke');
+  let na = 'muskler', stopp = false, ro = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const hent = l => { let b = fig.querySelector(`[data-lag=${l}]`); if (!b){ b = new Image(); b.dataset.lag = l; b.alt = '3D-modell av overkroppen som viser ' + OM[l]; b.sizes = '(max-width:900px) 94vw, 860px';
+    b.srcset = `bilder/lag-${l}-liten.webp 720w, bilder/lag-${l}.webp 1200w`; b.width = 1200; b.height = 1425; fig.querySelector('.skann').before(b); } return b.decode().then(() => b, () => b); };
+  const tegnNavn = l => $('navn').innerHTML = NAVN[l].map(([id, no, la, x, y, s]) => { const k = innerWidth <= 900 ? (y < 30 ? 36 : 23) : y < 53 ? 20 : 17;  // der armene er, må navnet lenger ut
+    return `<a class="${s}${y > 45 ? ' lav' : ''}" href="${l}.html#${id}" style="--k:${k};top:${y}%;${s === 'v' ? `left:${k}%;width:${x - k}%` : `left:${x}%;width:${100 - k - x}%`}"><span>${no}<i class="la" lang="la">${la}</i></span></a>`; }).join('');
+  let nr = 0;
+  async function visLag(l){
+    if (l === na) return; const n = ++nr;
+    rekke.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lag === l));
+    $('apne').href = l + '.html'; $('apne').textContent = `Åpne ${OM[l]} i 3D`;
+    const ny = await hent(l); if (n !== nr) return;
+    fig.querySelectorAll('img').forEach(b => b.className = b.classList.contains('pa') ? 'ut' : ''); ny.className = 'pa'; na = l;
+    fig.classList.remove('skifter'); if (!ro){ void fig.offsetWidth; fig.classList.add('skifter'); } else fig.querySelectorAll('.ut').forEach(b => b.className = '');
+    tegnNavn(l);
+  }
+  fig.addEventListener('animationend', e => { if (e.animationName === 'ut') e.target.className = ''; if (e.animationName === 'skann') fig.classList.remove('skifter'); });
+  rekke.addEventListener('click', e => { const b = e.target.closest('button'); if (b) visLag(b.dataset.lag); });
+  rekke.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) hent(b.dataset.lag); });
+  tegnNavn(na);
+  // Går gjennom lagene én gang når siden åpnes, til du rører siden selv
+  for (const t of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll']) addEventListener(t, () => stopp = true, {once:true, passive:true});
+  if (!ro && !navigator.connection?.saveData) addEventListener('load', async () => {
+    for (const l of ['skjelett', 'organer', 'blodarer', 'nerver', 'muskler']){ await new Promise(r => setTimeout(r, 2600)); if (stopp || document.hidden) return; await hent(l); if (stopp) return; visLag(l); }
+  });
+
+  $('und').innerHTML = undersider('tolkning').map(x => `<li><a href="${x.href}"><img src="bilder/${x.bilde}.webp" width="96" height="64" loading="lazy" alt=""><div><b>${x.navn}</b><small>${x.om}</small></div><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>`).join('');
+
   const les = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
   // Fortsett der du slapp
-  const sist = les('kroppen-sist'), f = document.getElementById('fortsett');
+  const sist = les('kroppen-sist'), f = $('fortsett');
   if (sist && /^[a-z0-9-]+$/.test(sist.id)){
-    f.href = (/^(muskler|organer|blodarer|nerver)\.html$/.test(sist.page) ? sist.page : 'skjelett.html') + '#' + sist.id;
+    f.hidden = false; f.href = (/^(muskler|organer|blodarer|nerver)\.html$/.test(sist.page) ? sist.page : 'skjelett.html') + '#' + sist.id;
     f.textContent = 'Fortsett med ' + String(sist.name).toLowerCase();
   }
   // Det som er klart til repetisjon: flashkort (kroppen-kort) og oppgaver (kroppen-ov), lagret som [boks, forfall, …]
   const klare = k => Object.values(les(k) || {}).filter(v => Array.isArray(v) && v[1] <= Date.now()).length;
-  const kort = klare('kroppen-kort'), oppg = klare('kroppen-ov'), r = document.getElementById('repeter');
+  const kort = klare('kroppen-kort'), oppg = klare('kroppen-ov'), r = $('repeter');
   if (kort || oppg){
     r.hidden = false; r.href = kort >= oppg ? 'flashkort.html' : 'oppgaver.html#repetisjon';
     r.textContent = kort >= oppg ? `Repeter ${kort} flashkort` : `Repeter ${oppg} ${oppg === 1 ? 'oppgave' : 'oppgaver'}`;

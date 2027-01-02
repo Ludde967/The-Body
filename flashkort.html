@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Flashkort på norsk for anatomi: bein, muskler, organer, blodårer og nerver med norske og latinske navn, utspring, feste, funksjon, nerve og forklaringer. Smart repetisjon som tar opp igjen kortene du bommer på oftest, og lagrer fremgangen i nettleseren.">
 <link rel="preload" href="skrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="bilder/ikon.png">
-<link rel="stylesheet" href="felles.css?v=27ef31e6">
+<link rel="stylesheet" href="felles.css?v=cbf935ce">
 <style>
 /* VOICE: rolig og oppmuntrende, som en studiekamerat som hører deg i pensum.
    IDEA: en kortstokk på pulten: ett kort om gangen, snu det, vær ærlig med deg selv.
@@ -16,7 +16,8 @@
    LAYOUT: valg av kortstokk øverst, så kortet i midten; på mobil ligger svarknappene nederst ved tommelen. */
 :root{--again:#c62f35;--hard:#a86a00;--good:#18804a}
 main{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,16px) 40px}
-h1{font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px}
+h1{font:500 clamp(36px,6vw,54px)/1.04 var(--tittel);letter-spacing:-.015em;margin:0 0 8px}
+.sidehode{margin-top:calc(-1*clamp(18px,4vw,40px));margin-bottom:32px}
 .lead{color:var(--mute);margin:0 0 24px;max-width:62ch}
 .loading{color:var(--mute);padding:40px 0}
 
@@ -97,7 +98,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.025em;margin
 .misslist{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}
 .misslist li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 12px}
 .misslist li i{color:var(--mute);margin-left:6px}
-footer{padding:16px max(3vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer{padding:16px max(3vw,16px);font-size:13px}
 footer p{margin:0 auto 4px;max-width:860px}
 @media(max-width:700px){
   .decks{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -117,7 +118,7 @@ footer p{margin:0 auto 4px;max-width:860px}
 </style>
 </head>
 <body>
-<script src="meny.js?v=2d8a821d"></script>
+<script src="meny.js?v=80269081"></script>
 <main id="app"><p class="loading">Laster kortene …</p></main>
 <footer>
   <p>Navn og forklaringer kommer fra skjelett-, muskel-, organ-, blodåre- og nervedelen av nettstedet. Fremgangen lagres bare i denne nettleseren.</p>
@@ -266,8 +267,8 @@ function setup(){
       `<button class="chip" data-reg="${id}:${r}" aria-pressed="${opt.regs.includes(id + ':' + r)}">${n}</button>`).join('')}</div>`; }).join('');
   const seg = (name, key, items) => `<div><p class="seglabel">${name}</p><div class="seg" role="group" aria-label="${name}">${items.map(([v, t]) =>
     `<button data-${key}="${v}" aria-pressed="${String(opt[key]) === String(v)}">${t}</button>`).join('')}</div></div>`;
-  $('app').innerHTML = `<h1>Flashkort</h1>
-    <p class="lead">Se navnet, tenk gjennom svaret, snu kortet og vær ærlig med deg selv. Kortene du bommer på kommer igjen snart, og de du kan kommer sjeldnere.</p>
+  $('app').innerHTML = `<div class="sidehode"><h1>Flashkort</h1>
+    <p>Se navnet, tenk gjennom svaret, snu kortet og vær ærlig med deg selv. Kortene du bommer på kommer igjen snart, og de du kan kommer sjeldnere.</p></div>
     <div class="decks" role="group" aria-label="Kortstokker">${DECK_IDS.map(deckBtn).join('')}</div>
     ${opt.decks.length ? `<div class="regs"><p class="seglabel">Område (velg ingen for alle)</p>${regs}</div>` : ''}
     <div class="opts">
