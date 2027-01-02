@@ -12,10 +12,12 @@
 (() => {
 const MAPPER = [
   {id:'anatomi', navn:'Anatomi', href:'anatomi.html', bilde:'anatomi', om:'Hvordan kroppen er bygd. Snu og zoom i 3D, med navn på norsk og latin.', sider:[
-    {navn:'Hele kroppen', la:'Corpus humanum', href:'kropp.html', bilde:'kropp', om:'Skru av og på skjelett, muskler, årer, nerver og organer i én kropp, og gå i dybden i hvert organ.'},
+    {navn:'Hele kroppen', la:'Corpus humanum', href:'kropp.html', bilde:'kropp', om:'Dra i faderen fra hud til indre organer, skru lag av og på, og gå i dybden i hvert organ.'},
     {navn:'Skjelett', la:'Systema skeletale', href:'skjelett.html', bilde:'skjelett', om:'Alle 206 bein, med landemerker.'},
     {navn:'Ledd', la:'Juncturae', href:'ledd.html', bilde:'ledd', om:'Leddbånd, menisker, skiver og slimposer i alle de store leddene.'},
+    {navn:'Beinvevet', la:'Textus osseus', href:'beinvevet.html', bilde:'beinvevet', om:'Osteonene og cellene som bygger og bryter ned bein.'},
     {navn:'Muskler', la:'Systema musculare', href:'muskler.html', bilde:'muskler', om:'186 muskler og sener i lag, med utspring, feste, funksjon og nerve.'},
+    {navn:'Muskelfiberen', la:'Myocytus et sarcomerum', href:'muskelfiberen.html', bilde:'muskelfiberen', om:'Fra muskel til sarkomer, med aktin og myosin.'},
     {navn:'Organer', la:'Viscera', href:'organene.html', bilde:'organer', om:'Åtte mapper, fra sanseorganer til hormonkjertler. Gå inn i hvert organ og se det på nært hold.', sider:[
       {navn:'Alle organer i 3D', la:'Viscera', href:'organer.html', bilde:'organer-alle', om:'Alle organene på plass i kroppen, hos mann og kvinne.'},
       {navn:'Sanseorganer', la:'Organa sensuum', href:'sanser.html', bilde:'oyet', om:'Øyet, øret, nesen, tungen og huden.', sider:[
@@ -24,27 +26,40 @@ const MAPPER = [
         {navn:'Nesen', la:'Nasus', href:'nesen.html', bilde:'nesen', om:'Nesehulen, bihulene og cellene som lukter.'},
         {navn:'Tungen', la:'Lingua', href:'tungen.html', bilde:'tungen', om:'Papillene, musklene og smaksløken.'},
         {navn:'Huden', la:'Cutis', href:'huden.html', bilde:'huden', om:'Alle lagene i huden, hårsekken, kjertlene og følelegemene.'},
+        {navn:'Neglen', la:'Unguis', href:'neglen.html', bilde:'neglen', om:'Matrisen, neglesengen og fingertuppen på langs.'},
       ]},
       {navn:'Fordøyelsen', la:'Systema digestorium', href:'fordoyelsessystemet.html', bilde:'fordoyelsen', om:'Fra munnen til endetarmen, med leveren og bukspyttkjertelen.', sider:[
         {navn:'Matens reise', la:'Iter cibi', href:'matens-reise.html', bilde:'matens-reise', om:'Følg maten fra munnen til den kommer ut igjen, stopp for stopp.'},
         {navn:'Hele fordøyelsen', la:'Systema digestorium', href:'fordoyelsen.html', bilde:'fordoyelsen-hele', om:'Alle organene på plass i kroppen.'},
         {navn:'Munnen og tennene', la:'Cavitas oris', href:'munnen.html', bilde:'munnen', om:'Tennene, ganen og spyttkjertlene, med en åpnet tann.'},
+        {navn:'Spiserøret', la:'Oesophagus', href:'spiseroret.html', bilde:'spiseroret', om:'Innsnevringene, og lagene i veggen på nært hold.'},
         {navn:'Magesekken', la:'Gaster', href:'magesekken.html', bilde:'magesekken', om:'Delene, foldene og cellene som lager syren.'},
         {navn:'Tynntarmen', la:'Intestinum tenue', href:'tynntarmen.html', bilde:'fordoyelsen', om:'De tre delene, og tarmtottene på nært hold.'},
         {navn:'Tykktarmen', la:'Intestinum crassum', href:'tykktarmen.html', bilde:'tykktarmen', om:'Fra blindtarmen til analkanalen.'},
+        {navn:'Endetarmen', la:'Rectum et canalis analis', href:'endetarmen.html', bilde:'endetarmen', om:'Lukkemusklene, hemoroidene og tarmveggen på nært hold.'},
         {navn:'Leveren', la:'Hepar', href:'leveren.html', bilde:'leveren', om:'De åtte segmentene, og leverlappen på nært hold.'},
+        {navn:'Galleblæren', la:'Vesica biliaris', href:'galleblaeren.html', bilde:'galleblaeren', om:'Veien gallen går, og hvor steinene setter seg fast.'},
+        {navn:'Bukspyttkjertelen', la:'Pancreas', href:'bukspyttkjertelen.html', bilde:'bukspyttkjertelen', om:'Cellene som lager enzymer, og øyene som lager insulin.'},
+        {navn:'Bukhinnen', la:'Peritoneum', href:'bukhinnen.html', bilde:'bukhinnen', om:'Nettene, krøsene og hva som ligger bak bukhinnen.'},
       ]},
-      {navn:'Hjerte og lunger', la:'Cor et pulmones', href:'hjerte-og-lunger.html', bilde:'hjertet', om:'Hjertet, lungene og strupehodet.', sider:[
+      {navn:'Hjerte og lunger', la:'Cor et pulmones', href:'hjerte-og-lunger.html', bilde:'hjertet', om:'Hjertet, lungene, mellomgulvet og blodåreveggen.', sider:[
         {navn:'Hjertet', la:'Cor', href:'hjertet.html', bilde:'hjertet', om:'Åpne hjertet og se klaffene, kransårene og ledningssystemet.'},
         {navn:'Lungene', la:'Pulmones', href:'lungene.html', bilde:'lungene', om:'Segmentene, bronkiene og lungeblærene der gassene byttes.'},
         {navn:'Strupehodet', la:'Larynx', href:'strupehodet.html', bilde:'strupehodet', om:'Bruskene, stemmebåndene og musklene som styrer stemmen.'},
+        {navn:'Mellomgulvet og lungehinnene', la:'Diaphragma et pleura', href:'mellomgulvet.html', bilde:'mellomgulvet', om:'Åpningene, lungehinnene og rommene i mediastinum.'},
+        {navn:'Blodåreveggen', la:'Tunicae vasorum', href:'blodareveggen.html', bilde:'blodareveggen', om:'Arterien, venen og kapillæret, lag for lag.'},
       ]},
-      {navn:'Hjernen og ryggmargen', la:'Systema nervosum centrale', href:'nervesystemet.html', bilde:'hjerne', om:'Hjernen, hjernestammen, lillehjernen og ryggmargen.', sider:[
+      {navn:'Hjernen og nervesystemet', la:'Systema nervosum centrale', href:'nervesystemet.html', bilde:'hjerne', om:'Hjernen, ryggmargen, nervene og synapsene.', sider:[
         {navn:'Hjernen', la:'Encephalon', href:'hjerne.html', bilde:'hjerne', om:'Vindingene, kjernene og delene under hjernebarken.'},
-        {navn:'Hjernekamrene og hinnene', la:'Ventriculi et meninges', href:'hjernekamrene.html', bilde:'hjernekamrene', om:'Der hjernevæsken lages og renner.'},
+        {navn:'Hjernekamrene', la:'Ventriculi encephali', href:'hjernekamrene.html', bilde:'hjernekamrene', om:'Der hjernevæsken lages og renner.'},
+        {navn:'Hjernehinnene', la:'Meninges', href:'hjernehinnene.html', bilde:'hjernehinnene', om:'Lag for lag, og hvor blødningene oppstår.'},
+        {navn:'Hjernens blodårer', la:'Arteriae et venae encephali', href:'hjernens-blodarer.html', bilde:'hjernens-blodarer', om:'Willis’ ring, områdene til arteriene, og venene.'},
         {navn:'Hjernestammen', la:'Truncus encephali', href:'hjernestammen.html', bilde:'hjernestammen', om:'Kjernene til hjernenervene, og banene som går gjennom.'},
         {navn:'Lillehjernen', la:'Cerebellum', href:'lillehjernen.html', bilde:'lillehjernen', om:'Delene som styrer balanse og presise bevegelser.'},
         {navn:'Ryggmargen', la:'Medulla spinalis', href:'ryggmargen.html', bilde:'ryggmargen', om:'Kuttet på tvers, med banene opp og ned.'},
+        {navn:'Nervecellen og synapsen', la:'Neuron et synapsis', href:'nervecellen.html', bilde:'nervecellen', om:'Cellen, myelinet, synapsen og gliacellene.'},
+        {navn:'Nerven og refleksbuen', la:'Nervus periphericus', href:'nerven.html', bilde:'nerven', om:'Nerven på tvers, og veien en refleks går.'},
+        {navn:'Det autonome nervesystemet', la:'Systema nervosum autonomicum', href:'autonome-nervesystemet.html', bilde:'autonome-nervesystemet', om:'Sympatikus og parasympatikus, og hva de gjør med organene.'},
       ]},
       {navn:'Nyrer og urinveier', la:'Systema urinarium', href:'urinveiene.html', bilde:'nyrene', om:'Nyrene, urinlederne, blæren og urinrøret.', sider:[
         {navn:'Nyrene', la:'Renes', href:'nyrene.html', bilde:'nyrene', om:'Nyren åpnet, et helt nefron og filteret.'},
@@ -54,18 +69,27 @@ const MAPPER = [
         {navn:'Alle kjertlene', la:'Glandulae endocrinae', href:'hormoner.html', bilde:'hormoner-alle', om:'Hvor de sitter, og hvilke hormoner de lager.'},
         {navn:'Hypofysen', la:'Hypophysis', href:'hypofysen.html', bilde:'hormoner', om:'Forlappen, baklappen og forbindelsen til hjernen.'},
         {navn:'Skjoldbruskkjertelen', la:'Glandula thyroidea', href:'skjoldbruskkjertelen.html', bilde:'skjoldbruskkjertelen', om:'Folliklene, og biskjoldbruskkjertlene bak.'},
+        {navn:'Biskjoldbruskkjertlene og epifysen', la:'Glandulae parathyroideae', href:'biskjoldbruskkjertlene.html', bilde:'biskjoldbruskkjertlene', om:'Cellene som styrer kalsium og døgnrytmen.'},
         {navn:'Binyrene', la:'Glandulae suprarenales', href:'binyrene.html', bilde:'binyrene', om:'De tre sonene i barken, og margen.'},
       ]},
       {navn:'Kjønnsorganer', la:'Systemata genitalia', href:'kjonnsorganer.html', bilde:'kjonnsorganer', om:'Kvinnens og mannens organer, hver for seg.', sider:[
         {navn:'Kvinnens organer', la:'Organa genitalia feminina', href:'kvinnens-organer.html', bilde:'kvinnens-organer', om:'Livmoren, eggstokkene og egglederne på plass i bekkenet.'},
         {navn:'Livmoren', la:'Uterus', href:'livmoren.html', bilde:'livmoren', om:'Lagene, hulrommet og egglederne.'},
         {navn:'Eggstokken', la:'Ovarium', href:'eggstokken.html', bilde:'kjonnsorganer', om:'Fra hvilende follikkel til eggløsning og gult legeme.'},
+        {navn:'Brystet', la:'Mamma', href:'brystet.html', bilde:'brystet', om:'Kjertellappene, melkegangene og lymfen.'},
         {navn:'Mannens organer', la:'Organa genitalia masculina', href:'mannens-organer.html', bilde:'mannens-organer', om:'Veien fra testikkelen til urinrøret.'},
         {navn:'Testikkelen', la:'Testis', href:'testikkelen.html', bilde:'testikkelen', om:'Sædkanalene, bitestikkelen og cellene inni.'},
         {navn:'Prostata', la:'Prostata', href:'prostata.html', bilde:'prostata', om:'Sonene på tvers, og hvorfor de er viktige.'},
+        {navn:'Lyskekanalen', la:'Canalis inguinalis', href:'lyskekanalen.html', bilde:'lyskekanalen', om:'Lagene i bukveggen, og hvor brokkene kommer ut.'},
       ]},
       {navn:'Blod og immunforsvar', la:'Systema lymphoideum', href:'blod-og-immunforsvar.html', bilde:'lymfe', om:'Lymfeknutene, milten, brisselen og beinmargen.', sider:[
         {navn:'Lymfesystemet', la:'Systema lymphoideum', href:'lymfe.html', bilde:'lymfe', om:'Lymfeknutene, lymfebanene, milten og brisselen, og hvor kreft sprer seg.'},
+        {navn:'Lymfeknuten', la:'Nodus lymphoideus', href:'lymfeknuten.html', bilde:'lymfeknuten', om:'Åpnet, så du ser hvor B-cellene og T-cellene holder til.'},
+        {navn:'Milten', la:'Splen', href:'milten.html', bilde:'milten', om:'På plass i kroppen, og hvit og rød pulpa på nært hold.'},
+        {navn:'Brisselen', la:'Thymus', href:'brisselen.html', bilde:'brisselen', om:'Der T-cellene går på skole.'},
+        {navn:'Mandlene og Peyers plakk', la:'Tonsillae', href:'mandelen.html', bilde:'mandelen', om:'Kryptene, folliklene og lymfevevet i tarmen.'},
+        {navn:'Beinmargen', la:'Medulla ossium', href:'beinmargen.html', bilde:'beinmargen', om:'Der alle blodcellene lages.'},
+        {navn:'Blodcellene', la:'Haemocyti', href:'blodcellene.html', bilde:'blodcellene', om:'De røde, de fem hvite og blodplatene.'},
       ]},
     ]},
     {navn:'Blodårer', la:'Vasa sanguinea', href:'blodarer.html', bilde:'blodarer', om:'104 arterier og vener, og hva de forsyner.'},
@@ -145,7 +169,7 @@ window.undersider = id => klar(MAPPER.find(m => m.id === id).sider);   // forsid
 
 /* Søket hentes først når noen er på vei til å bruke det */
 let sok = null;
-const hentSok = () => sok ||= import('./sok.js?v=e280d543');
+const hentSok = () => sok ||= import('./sok.js?v=7ce2208a');
 const apneSok = () => hentSok().then(m => m.apne());
 document.addEventListener('pointerover', e => { if (e.target.closest?.('[data-sok]')) hentSok(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-sok]')) apneSok(); });

@@ -82,5 +82,8 @@ kjønnsorganene) bygger på samme kilde, Z-Anatomy (`Startup.blend`), og deles u
   i snitt, hjerteveggen og hjertemuskelcellen, ledningssystemet i hjertet, lungeblærene og gassutvekslingen, tarmtottene, mageveggen og leverlappen,
   nefronet og filteret, hypofysen, skjoldbruskfolliklene, binyrelagene og den langerhanske øya på nært hold, den åpne livmoren, eggstokken,
   testikkelen, sædkanalen og prostata på tvers. Størrelsene og antallet celler er forenklet for å vise prinsippet.
+- Dette er også tegnet for prosjektet: lymfeknuten, vevet i milten og brisselen, mandelen og Peyers plakk, beinmargen, blodcellene,
+  spiserørsveggen, endetarmen på langs, galleveiene på nært hold, bukhinnen på langs, hjernehinnene, nervecellen, synapsen, nerven på tvers, koblingene
+  i det autonome nervesystemet, brystet, neglen, åreveggen, lyskekanalen, beinvevet, muskelfiberen og biskjoldbruskkjertelen på nært hold.
 - Noen lymfeknutegrupper er satt sammen på nytt eller har fått andre navn enn i Z-Anatomy, så de følger vanlig klinisk inndeling.
 - I «Matens reise» er maten, galle, bukspytt og bevegelsene i tarmen tegnet for prosjektet.

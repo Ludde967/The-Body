@@ -30,11 +30,11 @@ export const felt = t => [['Hva det gjør', 'f'], ...(t.hormon ? [['Hormoner', '
 // Delene i datafilen som hører til denne siden i søket og flashkortene
 export const mine = t => d => t.sub ? t.sub.includes(d.sub) : t.ids ? t.ids.includes(d.id) : true;
 // Siden som viser et organ fra organs.json på nært hold: etter id, så gruppe (sub), så region
-const SIDE = {hypofysen:'hypofysen', epifysen:'hormoner', binyren:'binyrene', spiseroret:'fordoyelsen', brisselen:'lymfe', milten:'lymfe', mellomgulvet:'lungene', tungen:'tungen', magesekken:'magesekken', tolvfingertarmen:'tynntarmen', tynntarmen:'tynntarmen',
+const SIDE = {hypofysen:'hypofysen', epifysen:'biskjoldbruskkjertlene', biskjoldbruskkjertlene:'biskjoldbruskkjertlene', galleblaeren:'galleblaeren', gallegangen:'galleblaeren', bukspyttkjertelen:'bukspyttkjertelen', 'store-nettet':'bukhinnen', 'lille-nettet':'bukhinnen', binyren:'binyrene', spiseroret:'spiseroret', brisselen:'brisselen', milten:'milten', mellomgulvet:'mellomgulvet', tungen:'tungen', magesekken:'magesekken', tolvfingertarmen:'tynntarmen', tynntarmen:'tynntarmen',
   blindtarmen:'tykktarmen', 'oppadstigende-kolon':'tykktarmen', 'tverrgaende-kolon':'tykktarmen', 'nedadstigende-kolon':'tykktarmen', sigmoideum:'tykktarmen', leveren:'leveren', lillehjernen:'lillehjernen', midthjernen:'hjernestammen', pons:'hjernestammen', 'forlengede-marg':'hjernestammen', ventriklene:'hjernekamrene',
   eggstokken:'eggstokken', eggstokkbandet:'eggstokken', livmoren:'livmoren', livmorhalsen:'livmoren', egglederen:'livmoren', prostata:'prostata', testikkelen:'testikkelen', bitestikkelen:'testikkelen',
   'Munnen og svelget':'munnen', 'Spyttkjertlene':'munnen', 'Strupehodet':'strupehodet', 'Hormonkjertler på halsen':'skjoldbruskkjertelen', 'Hjertet':'hjertet', 'De store blodårene':'hjertet', 'Lungene og luftveiene':'lungene',
-  'Fordøyelsen':'fordoyelsen', 'Lever, galle og bukspytt':'fordoyelsen', 'Nyrene og binyrene':'nyrene', 'Urinveiene':'urinblaeren', 'Endetarmen og analkanalen':'tykktarmen', 'Kjønnsorganene (mann)':'mannens-organer', 'Indre kjønnsorganer (kvinne)':'kvinnens-organer', hjerne:'hjerne'};
+  'Fordøyelsen':'fordoyelsen', 'Lever, galle og bukspytt':'fordoyelsen', 'Nyrene og binyrene':'nyrene', 'Urinveiene':'urinblaeren', 'Endetarmen og analkanalen':'endetarmen', 'Kjønnsorganene (mann)':'mannens-organer', 'Indre kjønnsorganer (kvinne)':'kvinnens-organer', hjerne:'hjerne'};
 export const dybdeside = o => TEMAER.find(t => t.id === (SIDE[o.id] || SIDE[o.sub] || SIDE[o.region]));
 `);
 console.log(ut.map(t => `${t.mappe} / ${t.id}: ${t.n} deler (${t.k} egne), ${t.omr.length} områder`).join('\n'));
