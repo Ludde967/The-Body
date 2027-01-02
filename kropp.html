@@ -136,11 +136,11 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LITE, MotionQuality, dampedUpdate } from './rask.js?v=b9e53aea';
+import { LITE, MotionQuality, dampedUpdate, ledig } from './rask.js?v=59ab94e8';
 import { hentPakke, pakkUt } from './nett.js?v=d23df4b2';
 import { dybdeside } from './dybde/temaer.js?v=4e6c13fa';
 import { fotoKnapp } from './foto.js?v=47c57c2b';
-import { studio, organMat, beinMat, flateMat, muskelMat, PYNT } from './vev.js?v=c4734233';
+import { studio, organMat, beinMat, flateMat, muskelMat, PYNT } from './vev.js?v=705362ce';
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const $ = id => document.getElementById(id);
@@ -265,7 +265,7 @@ class Gruppe {
   oppdater(synlig){
     const ix = this.mesh.geometry.index; let n = 0; this.brukt = [];
     for (const b of this.biter){ const m = synlig(b); if (!m) continue; const l = m === 'halv' && b.midt ? b.nv : b.n; ix.array.set(this.alle.subarray(b.i0, b.i0 + l), n); n += l; this.brukt.push(b); }
-    ix.needsUpdate = true; ix.clearUpdateRanges(); ix.addUpdateRange(0, n); this.mesh.geometry.setDrawRange(0, n); this.mesh.visible = n > 0;
+    ix.needsUpdate = true; ix.clearUpdateRanges(); ix.addUpdateRange(0, n); this.mesh.geometry.setDrawRange(0, n); this.antall = n; this.mesh.visible = n > 0 && (this.naer ?? naer) === naer;
   }
   treffklar(){
     const g = new THREE.BufferGeometry(); g.setAttribute('position', this.mesh.geometry.attributes.position); g.setIndex(new THREE.BufferAttribute(this.alle, 1));
@@ -305,7 +305,7 @@ async function byggSkjelett(P){
 }
 /** Bytter til skjelettet med full detalj når resten er på plass (bare på PC, 1,7 MB). */
 async function finereSkjelett(){
-  const data = await json('bones.json?v=' + BEIN_V), hvor = new Map(), pust = () => new Promise(r => setTimeout(r, 20));
+  const data = await json('bones.json?v=' + BEIN_V), hvor = new Map(), pust = async () => { await new Promise(r => setTimeout(r, 20)); await ledig(); };
   for (const r of ['bryst', 'hode', 'rygg', 'arm', 'bein']){ const buf = await hentPakke(data.filer[r].fil + '?v=' + BEIN_V); for (const k in data.filer[r].nett) hvor.set(k, [buf, data.filer[r].nett[k]]); }
   const gamle = GRUPPER.filter(g => g.lag === 'skjelett'), nye = new Map(), deler = new Map(), alle = [...data.bones.map(b => [b, !!b.sp, b]), ...data.decor.flatMap(d => (d.sp ? [false, true] : [false]).map(sp => [d, sp]))];
   let n = 0;
@@ -316,8 +316,16 @@ async function finereSkjelett(){
     if (++n % 12 === 0) await pust();
   }
   for (const g of nye.values()){ g.ferdig(); g.mesh.visible = false; await pust(); g.treffklar(); await pust(); }
-  for (const g of gamle){ GRUPPER.splice(GRUPPER.indexOf(g), 1); rot.remove(g.mesh); g.mesh.geometry.dispose(); }
+  // Den lette utgaven beholdes og brukes på avstand, der den fine har flere trekanter enn bildet har piksler
+  for (const g of gamle) g.naer = false; for (const g of nye.values()) g.naer = true;
   GRUPPER.push(...nye.values()); deler.forEach((b, d) => { d.biter = b; }); vis();
+}
+let naer = false;
+/** Velger fint eller lett skjelett etter hvor nær kameraet er. */
+function velgSkjelett(){
+  const a = camera.position.distanceTo(controls.target), n = a < (naer ? 1.75 : 1.55); if (n === naer) return; naer = n;
+  for (const g of GRUPPER) if (g.naer !== undefined) g.mesh.visible = g.antall > 0 && g.naer === naer;
+  renderer.shadowMap.needsUpdate = true;
 }
 async function byggKropp(lag, dataP, bufP){
   const [data, buf] = await Promise.all([dataP, bufP]), D = data[lag];
@@ -554,9 +562,9 @@ controls.addEventListener('change', () => { lastMotion = performance.now(); aoDo
 function loop(){
   const now = performance.now(); let rorer = !!fly;
   if (fly){ const k = reduce ? 1 : Math.min((now - fly.t0)/750, 1), s = k < .5 ? 4*k*k*k : 1-((-2*k+2)**3)/2; camera.position.lerpVectors(fly.fromP, fly.toP, s); controls.target.lerpVectors(fly.fromT, fly.toT, s); if (k >= 1) fly = null; }
-  pekSteg(now); if (oppdaterKamera(now)) rorer = true; if (rorer){ lastMotion = now; aoDone = false; }
+  pekSteg(now); if (oppdaterKamera(now)) rorer = true; velgSkjelett(); if (rorer){ lastMotion = now; aoDone = false; }
   const ro = !aoDone && !ned && now - lastMotion > 300;
-  if (rorer || dirty || ro){ if (rorer || !ro && !aoDone) fast.render(now); else { fast.end(); ao.enabled = useAO; composer.render(); aoDone = true; } dirty = false; window.__bilder = (window.__bilder || 0) + 1; }
+  if (rorer || dirty || ro){ if (rorer || !ro && !aoDone) fast.render(now); else { ao.enabled = useAO; aoDone = fast.still(composer, ao, now); } dirty = false; window.__bilder = (window.__bilder || 0) + 1; }
   requestAnimationFrame(loop);
 }
 tegnInfo(); requestAnimationFrame(loop);

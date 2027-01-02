@@ -13,11 +13,23 @@ export function studio(renderer, scene, styrke = .55){
   s.traverse(o => o.material?.dispose()); geo.dispose(); pm.dispose();
 }
 
+/* Støyen ligger ferdig regnet ut i to små 3D-teksturer. Det gir samme mønster som å regne ut tilfeldige tall for hver piksel,
+   men er mange ganger raskere. uSt: de fire hjørnene (x, y) i hver rute, så to oppslag holder til alle åtte. uCe: plassen til hver celle, og et tall for den. */
+const N_ST = 32;
+function stoytekstur(){
+  let f = 1234567; const tall = () => { f = Math.imul(f ^ f >>> 15, f | 1); f ^= f + Math.imul(f ^ f >>> 7, f | 61); f = f + 0x6D2B79F5 | 0; return (f ^ f >>> 14) & 255; };
+  const n = N_ST, L = Uint8Array.from({length: n*n*n}, tall), h = new Uint8Array(n*n*n*4), at = (x, y, z) => L[(z%n)*n*n + (y%n)*n + x%n];
+  for (let z = 0, i = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++, i += 4) h.set([at(x, y, z), at(x+1, y, z), at(x, y+1, z), at(x+1, y+1, z)], i);
+  const lag = d => { const t = new THREE.Data3DTexture(d, n, n, n); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.NearestFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.unpackAlignment = 4; t.needsUpdate = true; return t; };
+  return {uSt: {value: lag(h)}, uCe: {value: lag(Uint8Array.from({length: n*n*n*4}, tall))}};
+}
+/** Må legges i sh.uniforms av alle skyggeprogrammer som bruker STOY. */
+export const STOY_U = stoytekstur();
 export const STOY = `
+uniform lowp sampler3D uSt, uCe;
 float h3(vec3 p){ p = fract(p*.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
-  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float vn(vec3 x){ vec3 g = floor(x), f = x - g; ivec3 i = ivec3(g); f = f*f*(3.0-2.0*f);
+  vec4 c = mix(texelFetch(uSt, i & 31, 0), texelFetch(uSt, (i + ivec3(0,0,1)) & 31, 0), f.z); vec2 r = mix(c.xz, c.yw, f.x); return mix(r.x, r.y, f.y); }
 float fbm(vec3 p){ return vn(p)*.55 + vn(p*2.03+3.1)*.3 + vn(p*4.1+7.7)*.15; }
 vec3 bumpN(vec3 pos, vec3 n, vec2 dH, float fd){
   vec3 sx = dFdx(pos), sy = dFdy(pos), r1 = cross(sy, n), r2 = cross(n, sx);
@@ -59,7 +71,7 @@ export function beinMat(akse, skala = 1){
   const u = {uAkse: {value: new THREE.Vector4(...(akse ? [...akse.ax, akse.h] : [0,0,0,0]))}, uMidt: {value: new THREE.Vector3(...(akse?.c || [0,0,0]))}, uSk: {value: skala}};
   m.userData = {tint: {value: new THREE.Color(0)}, amt: {value: 0}};
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, u, {uTint: m.userData.tint, uAmt: m.userData.amt});
+    Object.assign(sh.uniforms, STOY_U, u, {uTint: m.userData.tint, uAmt: m.userData.amt});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, cav; varying vec3 vObj; varying float vAo, vCav;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao; vCav = cav;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uTint; uniform float uAmt;' + STOY + BEIN)
@@ -79,7 +91,7 @@ export function flateMat(o){
   const m = new THREE.MeshPhysicalMaterial({roughness: .4, ...o});
   m.userData = {tint: {value: new THREE.Color(0)}, amt: {value: 0}};
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, {uTint: m.userData.tint, uAmt: m.userData.amt});
+    Object.assign(sh.uniforms, STOY_U, {uTint: m.userData.tint, uAmt: m.userData.amt});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying vec3 vObj; varying float vAo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj; varying float vAo; uniform vec3 uTint; uniform float uAmt;' + STOY)
       .replace('#include <color_fragment>', `#include <color_fragment>\n${SKYGGE}
@@ -101,12 +113,11 @@ const TELEFON = matchMedia('(pointer: coarse)').matches;
 const ORGAN = `
 varying vec3 vObj; varying float vAo, vCav, vSec; uniform vec3 uC1, uC2, uC3, uCav; uniform vec4 uP, uQ, uR; uniform float uLite;
 float hB = 0.0, rM = 0.0;
-vec3 h33(vec3 p){ return vec3(h3(p), h3(p+vec3(19.1,7.3,3.7)), h3(p+vec3(5.9,31.7,13.3))); }
 vec3 celler(vec3 p){                                                    // avstand til nærmeste og nest nærmeste celle, og et tilfeldig tall for cella
   vec3 i = floor(p), f = fract(p), o = uLite > .5 ? step(.5, f) - 1.0 : vec3(-1.0); int n = uLite > .5 ? 2 : 3; float d1 = 9.0, d2 = 9.0, id = 0.0;
   for (int z=0; z<n; z++) for (int y=0; y<n; y++) for (int x=0; x<n; x++){
-    vec3 g = o + vec3(float(x),float(y),float(z)), r = g + h33(i+g)*.9 - f; float d = dot(r,r);
-    if (d < d1){ d2 = d1; d1 = d; id = h3(i+g+2.3); } else if (d < d2) d2 = d; }
+    vec3 g = o + vec3(float(x),float(y),float(z)); vec4 t = texelFetch(uCe, ivec3(i+g) & 31, 0); vec3 r = g + t.xyz*.9 - f; float d = dot(r,r);
+    if (d < d1){ d2 = d1; d1 = d; id = t.w; } else if (d < d2) d2 = d; }
   return vec3(sqrt(d1), sqrt(d2), id); }
 // årer med jevn tykkelse: avstand til en linje i støyen, målt i meter
 float aare(vec3 q, float f, float bredde, float px){
@@ -226,7 +237,7 @@ export function organMat(vev, lite = {value: 0}, ekstra = {}, krok = {}){
   if (krok.utenFett) u.uQ.value.z = 0;
   Object.assign(m.userData, {tint: {value: new THREE.Color(0)}, amt: {value: 0}});
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, u, {uTint: m.userData.tint, uAmt: m.userData.amt, uLite: lite}, krok.uniforms);
+    Object.assign(sh.uniforms, STOY_U, u, {uTint: m.userData.tint, uAmt: m.userData.amt, uLite: lite}, krok.uniforms);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, cav, sec; varying vec3 vObj; varying float vAo, vCav, vSec;\n' + kr('vert'))
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao; vCav = cav; vSec = sec;\n' + kr('flytt'));
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uTint; uniform float uAmt;' + STOY + ORGAN + kr('frag'))
@@ -260,7 +271,7 @@ export function organMat(vev, lite = {value: 0}, ekstra = {}, krok = {}){
 export function muskelMat(lite = {value: 0}){
   const m = new THREE.MeshStandardMaterial({color: '#fff', roughness: .46});
   m.onBeforeCompile = sh => {
-    sh.uniforms.uLite = lite;
+    Object.assign(sh.uniforms, STOY_U); sh.uniforms.uLite = lite;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao, sec, fx, fy, fz, tverr; varying vec3 vObj, vFib; varying float vAo, vSec, vTv;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vAo = ao; vSec = sec; vTv = tverr; vFib = (vec3(fx, fy, fz)*255.0 - 127.0)/127.0;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj, vFib; varying float vAo, vSec, vTv; uniform float uLite; float hB = 0.0, senev = 0.0;' + STOY)

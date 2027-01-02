@@ -9,9 +9,9 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Quiz, isolerer, kanPeke, svarUtsnitt } from '../oppgaver.js?v=e0d63645';
-import { MotionQuality, buildLods, buildBvhs, dampedUpdate, LITE } from '../rask.js?v=b9e53aea';
+import { MotionQuality, buildLods, buildBvhs, dampedUpdate, LITE, ledig } from '../rask.js?v=59ab94e8';
 import { hentPakke, pakkUt } from '../nett.js?v=d23df4b2';
-import { studio, beinMat, flateMat, organMat, PYNT } from '../vev.js?v=c4734233';
+import { studio, beinMat, flateMat, organMat, PYNT } from '../vev.js?v=705362ce';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 export const DATA_V = '1';                                                 // øk når noe i dybde/*.json eller *.bin endres
@@ -37,6 +37,19 @@ function ramme(S){
   const st = document.createElement('style');
   st.textContent = `:root{--acc:${S.farge};--accInk:${S.farge}}` + Object.entries(S.kinds).map(([k, v]) => `.k-${k}{--k:${v.farge}}`).join('');
   document.head.append(st);
+}
+
+/** Slår sammen nett med punkt og normal til ett. liste: [geometri, speilvendt]. */
+function samle(liste){
+  let nv = 0, ni = 0; for (const [g] of liste){ nv += g.attributes.position.count; ni += g.index.count; }
+  const p = new Float32Array(nv*3), n = new Float32Array(nv*3), ix = new Uint32Array(ni); let v = 0, i = 0;
+  for (const [g, sp] of liste){
+    const a = g.attributes.position.array, b = g.attributes.normal.array, k = g.index.array; p.set(a, v*3); n.set(b, v*3);
+    if (sp) for (let j = v*3; j < v*3 + a.length; j += 3){ p[j] = -p[j]; n[j] = -n[j]; }
+    for (let j = 0; j < k.length; j += 3){ ix[i++] = k[j] + v; ix[i++] = k[j + (sp ? 2 : 1)] + v; ix[i++] = k[j + (sp ? 1 : 2)] + v; }
+    v += a.length/3; g.dispose();
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
 }
 
 export function side(S){
@@ -71,7 +84,7 @@ export function side(S){
       m.side = THREE.FrontSide; const for_ = m.onBeforeCompile; m.customProgramCacheKey = () => 'rand-v1';
       m.onBeforeCompile = sh => { for_(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'diffuseColor.a *= .12 + 1.6*pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.2);\n#include <opaque_fragment>'); };
     }
-    m.userData.op = op; m.transparent = op < 1; m.opacity = op; m.depthWrite = op >= 1; return m;
+    m.userData.op = op; m.transparent = op < 1; m.opacity = op; m.depthWrite = op >= 1; m.forceSinglePass = true; return m;
   }
   function gjennomsiktig(m, op){                                            // op: gjennomsiktighet, eller null for det vanlige utseendet
     const o = op === null ? m.userData.op ?? 1 : Math.min(op, m.userData.op ?? 1), t = o < 1;
@@ -105,9 +118,11 @@ export function side(S){
     const nett = data.filer.lett.nett, med = S.bein.med || (() => true), pynt = S.bein.pynt || [];
     for (const b of data.bones) if (med(b)) BEIN.push({d:b, m:b.m, omr:b.region, sp:!!b.sp, mat:svakBein ? svakMat : beinMat(b.ax), navn:b.no, la:b.la});
     for (const d of data.decor) if (pynt.includes(d.kind) && med(d)) for (const sp of d.sp ? [false, true] : [false]) BEIN.push({d, m:d.m, omr:d.region, sp, mat:svakBein ? svakMat : PYNT[d.kind]()});
+    if (svakBein && new Set(BEIN.map(b => avKnapp({bein:true, ...b}) + '')).size < 2 && !(S.knapper || []).some(k => k.gjelder && new Set(BEIN.map(b => !!k.gjelder({bein:true, ...b}))).size > 1)){
+      const g = samle(BEIN.map(b => [pakkUt(buf, nett[b.m]), b.sp])), x = mesh(g, svakMat, false, beinG); x.renderOrder = 5; x.castShadow = x.receiveShadow = false; for (const b of BEIN) b.mesh = x; return; } // alltid like gjennomsiktig, så alt tegnes på én gang
     for (const b of BEIN){ b.mesh = mesh(pakkUt(buf, nett[b.m]), b.mat, b.sp, beinG); b.mesh.userData.bein = b; if (svakBein){ b.mesh.renderOrder = 5; b.mesh.castShadow = b.mesh.receiveShadow = false; } }
     if (!svakBein) S.fulleBein = async () => { for (const r of new Set(BEIN.map(b => b.omr))){ const f = data.filer[r], b2 = await hentPakke(f.fil + '?v=' + BEIN_V);
-      for (const b of BEIN) if (b.omr === r && f.nett[b.m]){ b.mesh.geometry = pakkUt(b2, f.nett[b.m]); await new Promise(x => setTimeout(x, 4)); } shadowKey = ''; paint(); } };
+      for (const b of BEIN) if (b.omr === r && f.nett[b.m]){ b.mesh.geometry = pakkUt(b2, f.nett[b.m]); await new Promise(x => setTimeout(x, 4)); await ledig(); } shadowKey = ''; paint(); } };
   }
 
   /* ---------- Liste og info ---------- */
@@ -289,10 +304,10 @@ export function side(S){
     if (flashes.size){ let ch = false; for (const [k, f] of flashes) if (now > f.until){ flashes.delete(k); ch = true; } if (ch) paint(); }
     if (S.hooks?.bilde?.(ctx, now)) moving = true; hoverStep(now); if (updateControls(now)) moving = true; if (moving){ lastMotion = now; aoDone = false; }
     const settle = !aoDone && !down && now - lastMotion > 300;
-    if (moving || dirty || settle){ if (moving) fast.render(now); else { fast.end(); ao.enabled = useAO && !isolerer(Q); composer.render(); aoDone = true; } dirty = false; }
+    if (moving || dirty || settle){ if (moving) fast.render(now); else { ao.enabled = useAO && !isolerer(Q); aoDone = fast.still(composer, ao, now); } dirty = false; }
     requestAnimationFrame(loop);
   }
-  const ctx = {S, scene, camera, controls, renderer, THREE, ORG, DEF, byId, DECOR, BEIN, rot, pyntG, beinG, flyTo, select, setRegion, setTab, paint, invalidate, resetView, pa, toggle, materiale, gjennomsiktig, tegn(){ fast.end(); ao.enabled = true; composer.render(); }, get valgt(){ return selected; }, get fokus(){ return focus; }, get Q(){ return Q; }, quiz, stage, avst};
+  const ctx = {S, scene, camera, controls, renderer, THREE, ORG, DEF, byId, DECOR, BEIN, rot, pyntG, beinG, flyTo, select, setRegion, setTab, paint, invalidate, resetView, pa, toggle, materiale, gjennomsiktig, tegn(){ fast.end(); ao.enabled = true; ao.blendIntensity = ao.fullStyrke ?? ao.blendIntensity; composer.render(); }, get valgt(){ return selected; }, get fokus(){ return focus; }, get Q(){ return Q; }, quiz, stage, avst};
   window.__side = ctx;
   renderInfo(); requestAnimationFrame(loop);
   ctx.klar = bygg().then(async () => {
