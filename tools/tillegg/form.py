@@ -80,20 +80,24 @@ def klipp(v, f, s):
         if len(i) == 1: a = i[0]; F.append([t[a], kant(t[a], t[(a+1) % 3]), kant(t[a], t[(a+2) % 3])])
         else: a = ({0, 1, 2}-set(i)).pop(); b, c = t[(a+1) % 3], t[(a+2) % 3]; p, q = kant(t[a], b), kant(t[a], c); F += [[p, b, c], [p, c, q]]
     F = np.array(F); u, h = np.unique(F, return_inverse=True); return np.array(v)[u], h.reshape(-1, 3)
-def snitt_plan(m, n, p0, luft=2e-5):
-    """Skjærer et nett med planet gjennom p0 med normal n, beholder siden bort fra n og lukker snittflaten."""
+kryss = lambda a, b: a[:, 0]*b[:, 1]-a[:, 1]*b[:, 0]
+def snitt_plan(m, n, p0, luft=2e-5, splitt=None):
+    """Skjærer et nett med planet gjennom p0 med normal n, beholder siden bort fra n og lukker snittflaten. splitt (linje i mm i planet) gir skallet og hver del av snittflaten for seg."""
     import trimesh; from shapely.geometry import LineString; from shapely.ops import polygonize, unary_union
     from nettverktoy import sveis
     v, f = sveis(np.asarray(m[0], float), np.asarray(m[1]), 1e-6); n = enhet(n); s = (v-np.asarray(p0))@n; s = np.where(np.abs(s) < 1e-9, 1e-9, s)
     if (s < 0).all(): return v, f
     if (s > 0).all(): return None
     v, f = klipp(v, f, s); paa = np.abs((v-p0)@n) < 1e-8; e = np.sort(f[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2), axis=1); u, k = np.unique(e, axis=0, return_counts=True); e = u[(k == 1) & paa[u].all(1)]
-    a = enhet(np.cross(n, [0, 1, 0] if abs(n[1]) < .9 else [1, 0, 0])); b = np.cross(n, a); q = np.c_[(v-p0)@a, (v-p0)@b]*1e3; P, R = q[e[:, 0]], q[e[:, 1]]; D = [(v, f)]
-    for g in polygonize(unary_union([LineString([x, y]) for x, y in zip(P, R) if np.linalg.norm(x-y) > 1e-7])):
+    a = enhet(np.cross(n, [0, 1, 0] if abs(n[1]) < .9 else [1, 0, 0])); b = np.cross(n, a); q = np.c_[(v-p0)@a, (v-p0)@b]*1e3; i, j = np.unique(e, return_counts=True); fri = list(i[j == 1]); ekstra = []
+    while len(fri) > 1:                                                     # nettet kan ha åpninger: kobler de løse endene to og to
+        t = np.linalg.norm(q[fri][:, None]-q[fri][None], axis=2)+np.eye(len(fri))*1e9; x, y = np.unravel_index(t.argmin(), t.shape); ekstra.append([fri[x], fri[y]]); fri = [z for j, z in enumerate(fri) if j not in (x, y)]
+    e = np.r_[e, np.array(ekstra, int).reshape(-1, 2)]; P, R = q[e[:, 0]], q[e[:, 1]]; L = []
+    for g in polygonize(unary_union([LineString([x, y]) for x, y in zip(P, R) if np.linalg.norm(x-y) > 1e-7]+([LineString(splitt)] if splitt is not None else []))):
         c = g.representative_point(); y = (P[:, 1] > c.y) != (R[:, 1] > c.y)
         if (c.x < (R[y, 0]-P[y, 0])*(c.y-P[y, 1])/(R[y, 1]-P[y, 1])+P[y, 0]).sum() % 2 == 0: continue
-        w, t = trimesh.creation.triangulate_polygon(g, engine='earcut'); k = np.cross(w[t[:, 1]]-w[t[:, 0]], w[t[:, 2]]-w[t[:, 0]]) < 0; t = t.copy(); t[k] = t[k][:, ::-1]; D.append((np.asarray(p0)+w[:, :1]*a*1e-3+w[:, 1:]*b*1e-3+n*luft, t))
-    return slaa(D)
+        w, t = trimesh.creation.triangulate_polygon(g, engine='earcut'); k = kryss(w[t[:, 1]]-w[t[:, 0]], w[t[:, 2]]-w[t[:, 0]]) < 0; t = t.copy(); t[k] = t[k][:, ::-1]; L.append((g, (np.asarray(p0)+w[:, :1]*a*1e-3+w[:, 1:]*b*1e-3+n*luft, t)))
+    return slaa([(v, f)]+[x for _, x in L]) if splitt is None else ((v, f), L)
 def treff(m, o, r):
     """Første punkt der strålen fra o i retning r treffer nettet."""
     v, f = m; a, e1, e2 = v[f[:, 0]], v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]]; r = enhet(r); h = np.cross(r, e2); d = (e1*h).sum(1); d = np.where(np.abs(d) < 1e-16, 1e-16, d); s = np.asarray(o)-a; u = (s*h).sum(1)/d; q = np.cross(s, e1); w = q@r/d; t = (e2*q).sum(1)/d

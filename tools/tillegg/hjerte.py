@@ -81,12 +81,16 @@ GRUPPER = {
 STD = dict(tett=1.5e6, minst=500, mest=16000, steg=2e-5)
 PYNT = [dict(z=['egen:blod'], kind='blod', region='vegg', valg=EGEN)]
 def egne(D):
-    from .form import kurve, ror, kule, slaa, enhet, prisme, snitt_plan, treff, ramme
+    from .form import kurve, ror, kule, slaa, enhet, prisme, snitt_plan, treff, ramme, klipp
     from nettverktoy import sveis, glatt, del_opp
     from scipy.spatial import cKDTree
     U = {}; ut = lambda k, m: U.__setitem__('egen:'+k, m); p0 = np.array([.015, 1.285, .0295]); n0 = enhet([-.02, .42, .85]); rng = np.random.default_rng(4); K = lambda p, n=40: kurve(np.array(p, float)*1e3, n)
     for a, b in (('ra', 'Right atrium'), ('rv', 'Right ventricle'), ('la', 'Left atrium'), ('lv', 'Left ventricle'), ('ao', 'Ascending aorta'), ('pt', 'Pulmonary trunk')):
         m = sveis(*D[b], 1e-6); m = m if a in ('ao', 'pt') else (glatt(*del_opp(*m), 3), del_opp(*m)[1]) if len(m[0]) < 4000 else m; s = snitt_plan(m, n0, p0); print(a, None if s is None else len(s[1])); ut(a+'-apen', s)
+    # Skilleveggen hører til begge kamrene, så snittflaten lages for dem sammen og deles ved furen foran
+    from shapely.geometry import Point
+    _, L = snitt_plan(slaa([D['Left ventricle'], D['Right ventricle']]), n0, p0, splitt=[(-35.5, 45.6), (-46, 50.2)]); ho = [g.distance(Point(35, 21.5)) < 1.5 for g, _ in L]; print('snittflater', [(round(g.area), h) for (g, _), h in zip(L, ho)])
+    for k, b, r in (('lv', 'Left ventricle', False), ('rv', 'Right ventricle', True)): v, f = sveis(*D[b], 1e-6); s = (v-p0)@n0; ut(k+'-apen', slaa([klipp(v, f, np.where(np.abs(s) < 1e-9, 1e-9, s))]+[m for (_, m), h in zip(L, ho) if h == r]))
     v, f = D['Left pulmonary artery']; k = v[f].mean(1)[:, 1] > 1.318; i = np.unique(f[k]); w = np.full(len(v), -1); w[i] = range(len(i)); ut('lpa', (v[i], w[f[k]])); ut('pt-apen', slaa([D['Bifurcation of pulmonary trunk'], D['Right pulmonary artery'], U['egen:lpa']]))
     # ---------- Ledningssystemet: punktene finnes med stråler fra midten av hvert kammer ut til innsiden av veggen ----------
     lv, rv, ra, la = [sveis(*D[k], 1e-6) for k in ('Left ventricle', 'Right ventricle', 'Right atrium', 'Left atrium')]
